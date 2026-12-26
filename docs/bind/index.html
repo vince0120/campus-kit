@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<meta name="description" content="在本地把作业照片合成一份限大小的 A4 PDF，支持排序、裁剪、遮盖、灰度和实际压缩图预览。">
+<title>交件夹 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="bind.css">
+</head>
+<body data-app="交件夹">
+<header></header>
+<main class="shell">
+  <noscript>请使用启用了 JavaScript 的浏览器。</noscript>
+  <section class="intro">
+    <div><div class="row"><h1>作业照片合成 PDF</h1><span class="tag" id="demo">示例</span></div>
+    <p>按页整理，框选裁剪或遮盖，检查最终文件大小再交。</p></div>
+    <div class="actions"><button id="clean">清空</button><button id="open" class="primary">选择照片</button></div>
+  </section>
+  <input type="file" id="files" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+  <div id="message" role="status" hidden></div>
+  <div class="workspace">
+    <aside class="card rail">
+      <div class="between"><h2>页序</h2><span class="hint" id="count"></span></div>
+      <div id="pages"></div>
+      <button id="more" class="soft full">添加照片</button>
+    </aside>
+    <section class="card work" id="work">
+      <div id="bar" class="between wrap">
+        <div class="row"><button id="rotate">旋转</button><button id="crop" aria-pressed="false">裁剪</button><button id="mask" aria-pressed="false">遮盖</button></div>
+        <div class="row"><button id="undo">撤销</button><button id="reset">复原</button></div>
+      </div>
+      <div id="stage">
+        <div id="sheet" hidden><canvas id="canvas" aria-label="当前页图像"></canvas><div id="rect" hidden></div></div>
+        <div id="empty" class="stack"><h2>拖入照片或粘贴截图</h2><p class="hint">支持 JPG、PNG、WebP，每张不超过 25 MB。<br>一次最多 32 页。</p><button id="pick" class="primary">从本机选择</button></div>
+      </div>
+      <p id="hint" class="hint" role="status"></p>
+      <div class="between wrap" id="manage">
+        <div class="row"><button id="up">前移</button><button id="down">后移</button></div>
+        <span id="current" class="hint"></span><button id="delete" class="link danger">移除本页</button>
+      </div>
+    </section>
+    <aside class="stack options">
+      <section class="card pad stack">
+        <div class="between"><h2>交件设置</h2><span class="tag">A4</span></div>
+        <label class="field">PDF 文件名<input type="text" id="name" maxlength="80" value="课程作业" autocomplete="off"></label>
+        <label class="field">文件上限 / MB<input id="limit" type="number" inputmode="decimal" min="0.05" max="50" step="0.01" value="5"></label>
+        <div class="row" id="presets"><button data-limit="0.5">0.5</button><button data-limit="1">1</button><button data-limit="2">2</button><button data-limit="5">5</button><button data-limit="10">10</button></div>
+        <label class="field">页面方向<select id="orientation"><option value="auto">逐页适配横竖</option><option value="portrait">全部纵向</option><option value="landscape">全部横向</option></select></label>
+        <div class="between"><label><input id="numbers" type="checkbox" checked> 印页码</label><label><input id="gray" type="checkbox"> 灰度</label></div>
+        <hr class="rule">
+        <div class="between"><span class="hint">原图合计</span><strong id="weight"></strong></div>
+        <button class="primary full" id="build">生成并检查</button>
+        <div id="report" class="note" role="status" hidden></div>
+        <button id="view" hidden>复查生成结果</button>
+      </section>
+      <section class="card pad stack">
+        <h3>交件前看一眼</h3>
+        <p class="hint">按老师要求保留必要信息。遮盖需手动框选，请多留一点边缘。导出会重新编码每张图，不附加原件。</p>
+        <p class="hint">1 MB 按 1,000,000 字节计算。限额越低越可能看不清小字，请放大逐页核对。</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

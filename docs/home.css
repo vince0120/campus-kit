@@ -6,6 +6,12 @@
 .tile:hover{text-decoration:none;border-color:var(--brand);transform:translateY(-3px)}
 .art{background:var(--art);height:196px;display:grid;place-items:center;position:relative;overflow:hidden}
 .green{--art:#dbefe2}
+.blue{--art:#dfeafb;--brand:#295b9a;--tint:#e5effe}
+.pages{position:relative;width:112px;height:140px;background:white;border-radius:8px;transform:rotate(7deg);box-shadow:0 6px 15px #19386a25,-7px 4px 0 #b5c9eb,-13px 8px 0 white}
+.pages b{position:absolute;top:14px;left:14px;font-weight:800;color:var(--brand);font-size:17px}
+.pages i{position:absolute;inset:51px 14px 16px;background:repeating-linear-gradient(#d5e3f5 0 5px,transparent 5px 14px)}
+.pages span{position:absolute;bottom:16px;right:-47px;padding:5px 16px;font-weight:700;background:var(--brand);color:white;border-radius:9px;transform:rotate(-13deg)}
+.tools:has(.tile:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .amber{--art:#f9e5d3;--brand:#944623;--tint:#fce9dd}
 .cue{position:relative;width:198px;border-radius:16px;display:grid;gap:18px;grid-template-columns:1fr 1fr;background:#3d332f;color:#ffd193;box-shadow:0 10px 14px #572e1726;transform:rotate(-6deg);padding:20px}
 .cue span{font-size:17px;font-weight:650}
@@ -43,6 +49,6 @@
 .tile:only-child .miniweek{transform:scale(1.4) rotate(-6deg)}
 .tile:only-child .caption{padding:9%}
 .tile:only-child h2{font-size:32px}
-@media(max-width:640px){.tools:has(.tile:nth-child(2):last-child){grid-template-columns:1fr}}
+@media(max-width:640px){.tools:has(.tile:nth-child(2):last-child),.tools:has(.tile:nth-child(4):last-child){grid-template-columns:1fr}}
 @media(max-width:950px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.about{display:block}.about p{margin-top:10px}.lead{padding:38px 0 26px}}
 @media(max-width:640px){.lead{padding:32px 6px 24px}.lead p{font-size:15px;margin-top:12px}.tools{grid-template-columns:1fr;gap:16px}.tile:only-child{display:block}.tile:only-child .art{height:190px}.tile:only-child .miniweek{transform:rotate(-6deg)}.tile:only-child .caption{padding:20px}.tile:only-child h2{font-size:24px}.about{margin-top:28px;padding:20px 4px}.caption{padding:19px}.art{height:175px}}

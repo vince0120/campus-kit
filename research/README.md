@@ -28,6 +28,14 @@
 
 **验收场景**　“先”和“进先出”跨两条字幕也应命中。间隔很长的两句话不能拼成一次命中。通过合成的静音 WAV 测试片段定位、倍率、循环和自动停止，另测项目保存、恢复与自测成绩。见[逻辑用例](../tests/replay.test.cjs)和[浏览器用例](../tests/replay.browser.cjs)。
 
+## 04 · 交件夹
+
+周榜第 10 位 [Immich](https://github.com/immich-app/immich) 关注个人照片管理。[照片地理信息的相关讨论](https://github.com/immich-app/immich/discussions/21723) 提示照片可能带有文件之外的定位信息。学校提交材料还有具体的格式约束。例如[南京林业大学的通知](https://it.njfu.edu.cn/DFS/file/2026/03/17/20260317152815318jucazq.pdf#page=3)要求将材料按序合并成单个不超过 5 MB 的 PDF。[南京大学的作业说明](https://www.lamda.nju.edu.cn/HSEA25/HW/HSEA-hw4.pdf#page=2)也有单份 PDF 的要求。这些仅是具体课程或批次的例子，以实际通知为准。
+
+浏览器已有[本地清理照片元数据](https://github.com/iAnonymous3000/metadata-remover)等工具。这里把页序、旋转、裁剪、手动遮盖、限额和实际压缩图复查放在同一次导出中。按每次编码结果选出最占空间的页降低清晰度，达到限制后不再处理其他页。PDF 中只写重新编码的像素和可选页码。原图不作为附件或遮挡层保留。
+
+**验收场景**　大小按 PDF 最终字节数计算，包含文件头、页码和索引开销。三页合并、遮盖后旋转再调序、灰度与裁剪、超限时拒绝导出均有[算法用例](../tests/bind.test.cjs)或[浏览器用例](../tests/bind.browser.cjs)。设置环境变量 `BIND_QA_DIR` 指向一个已存在的目录，可保留浏览器生成的测试 PDF 进行额外渲染检查。
+
 ## 继续观察的需求
 
 | 线索 | 可验证的问题 |

@@ -9,6 +9,7 @@
 | 凑个空 | 只分享能参加的时间，找出全组都有空的连续时段 | [发起邀约](https://vince0120.github.io/campus-kit/meet/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meet.html) |
 | 通知钉 | 从班群通知核对作业截止、活动改期与课表冲突 | [整理通知](https://vince0120.github.io/campus-kit/due/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-due.html) |
 | 回听卡 | 关键词跨字幕检索，定位录课、挖空自测和导出 Anki | [打开录课工作区](https://vince0120.github.io/campus-kit/replay/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-replay.html) |
+| 交件夹 | 多张照片合并成一份限大小的 A4 PDF，手动遮盖、检查页序 | [整理作业](https://vince0120.github.io/campus-kit/bind/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bind.html) |
 
 ## 凑个空
 
@@ -53,6 +54,17 @@
 ![回听卡将字幕原文、挖空题和卡组并排展示](research/replay.png)
 
 字幕上限 3 MB、30000 条，文本格式会根据下一条开始时间估算结束时间。单项目最多 500 张卡、16 MB。项目保存在你选择下载的文件里。导出 Markdown 和 TSV 前请核对原文授权范围。
+
+## 交件夹
+
+1. 选择、拖入或粘贴作业照片。第一次加入会替换示例页。使用缩略图排序，或通过前移、后移调整位置。
+2. 可旋转、裁剪和框选要遮盖的区域。工具不自动识别隐私信息，遮盖请多留边缘，核对是否符合交件要求。
+3. 输入文件名和允许的 MB 数，选择页面方向、灰度和页码。每图一页，保持原比例。点击“生成并检查”，放大查看嵌入的压缩图片。
+4. 仅当最终 PDF 总字节数符合上限才提供下载。1 MB 按一百万字节计算。若在最低画质仍超出限制，可裁掉空白、拆分或调高上限。
+
+![交件夹支持页序调整、手动遮盖和目标大小](research/bind.png)
+
+支持 JPG、PNG 和 WebP，每次最多 32 页、单张最多 25 MB 和 5000 万像素，手机处理高分辨率照片时建议少量分批。支持 0.05–50 MB 的文件上限。每页经重新编码，输出为图片型 PDF，有画质损失。没有文本识别、原件签名保留或自动提交功能。编辑只在当前页面有效。
 
 ## 数据与离线使用
 

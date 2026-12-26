@@ -1,0 +1,63 @@
+:root{--brand:#275999;--ink:#1c304c;--deep:#173e6b;--tint:#e7f0fe;--muted:#64728a;--paper:#f3f5f8;--line:#dfe5ee}
+.brand{color:#172f2b}
+button,input,select{border-color:#d8dfeb}
+.workspace{display:grid;grid-template-columns:144px minmax(0,1fr) 288px;gap:16px;align-items:start}
+#message{margin-bottom:16px}
+.rail{padding:17px 13px}
+.rail h2{font-size:16px}
+#pages{display:flex;flex-direction:column;gap:10px;max-height:624px;overflow:auto;scrollbar-width:thin;margin:16px 0}
+.thumb{display:grid;place-items:center;border-radius:10px;gap:6px;min-width:0;flex:none;padding:8px;background:#f4f6fa;border:2px solid transparent;position:relative}
+.thumb[aria-pressed=true]{border-color:var(--brand);background:#e1edff}
+.thumb img{max-width:100%;width:90px;height:112px;object-fit:contain;filter:drop-shadow(0 2px 3px #00122919)}
+.thumb span{font-size:12px;line-height:16px}
+.thumb.drag{border-color:#d38129}
+#more{font-size:13px;padding:8px;gap:4px}
+.work{overflow:hidden}
+#bar,#manage{padding:15px}
+#bar button,#manage button{padding:7px 10px;font-size:13px}
+#bar .row,#manage .row{gap:6px}
+#bar button[aria-pressed=true],#presets [aria-pressed=true]{color:#fff;border-color:var(--brand);background:var(--brand)}
+#stage{background-color:#e5ebf3;background-image:radial-gradient(#cbd6e3 .8px,transparent .8px);background-size:15px 15px;display:grid;place-items:center;height:clamp(440px,62vh,690px);padding:22px;overflow:hidden;position:relative}
+body.hover #stage{outline:3px dashed var(--brand);outline-offset:-8px}
+#sheet{position:relative;box-shadow:0 6px 20px #1c304c24;background:white;max-width:100%;line-height:0}
+#canvas{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.editing #canvas{cursor:crosshair;touch-action:none}
+#rect{position:absolute;pointer-events:none;box-shadow:0 0 0 1px #fff;outline:2px solid #165394;outline-offset:1px;background:#1e67c033}
+#rect.black{background:#101010}
+#hint{padding:12px 16px;min-height:46px;border-bottom:1px solid var(--line)}
+#empty{text-align:center;padding:27px;background:white;border-radius:16px;line-height:1.9}
+.options .pad{padding:20px}
+.options label{font-size:14px}
+#presets{gap:6px;margin-top:-8px}
+#presets button{padding:6px 4px;flex:1;font-size:13px}
+#dialog{width:min(94vw,520px)}
+#dialog.preview{width:min(94vw,840px)}
+.preview .body{gap:12px;padding:20px}
+#viewer{max-height:52dvh;overflow:auto;background:#e9eef4;display:flex;justify-content:flex-start;padding:10px;border-radius:10px}
+#viewer img{display:block;max-width:100%;max-height:48dvh;object-fit:contain;margin:auto;cursor:zoom-in;flex:none;box-shadow:0 2px 5px #182e4c1f}
+#viewer.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+.preview .row{flex-wrap:wrap}
+#stats{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#savePdf{padding:11px 18px}
+#progress{width:100%;accent-color:var(--brand)}
+@media(max-width:1020px){
+ .workspace{grid-template-columns:116px minmax(0,1fr) 243px;gap:12px}.options .pad{padding:15px}
+ #bar,#manage{padding:10px}#bar button,#manage button{padding:7px 8px}
+ .thumb img{height:90px;width:66px}.rail{padding:13px 10px}
+ #bar button svg{display:none}
+}
+@media(max-width:840px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .rail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px}
+ .rail>.between{grid-column:1/-1}
+ #pages{flex-direction:row;max-height:none;margin:0;gap:7px}
+ .thumb{padding:5px;gap:4px}.thumb img{width:50px;height:64px}.thumb span{font-size:11px}
+ #more{width:68px;white-space:normal;flex-direction:column;height:92px}
+ #stage{height:clamp(345px,52vh,570px);padding:14px}
+ .intro .actions{width:100%}.intro .actions>*{flex:1}
+ #bar .row,#manage .row{gap:4px}#bar button,#manage button{padding:7px 8px;font-size:12px}
+ #hint{padding:10px 13px;font-size:12px}
+ .options .pad{padding:18px}
+ #current{font-size:12px}.preview .body{padding:13px}
+}
+@media(max-width:450px){#current{display:none}#manage .row button{font-size:13px}#bar button{padding:6px 7px}#bar{gap:5px}.intro h1{font-size:23px}.preview .primary{width:100%}}
