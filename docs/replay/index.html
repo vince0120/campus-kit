@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<meta name="description" content="在本机搜索录课字幕，跨行定位，回放原片段，制作可回听的自测卡。支持 SRT、VTT、带时间码的 TXT、Markdown 和 Anki。">
+<title>回听卡 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="replay.css">
+</head>
+<body data-app="回听卡">
+<header></header>
+<main class="shell">
+  <noscript>请使用启用了 JavaScript 的浏览器。</noscript>
+  <section class="intro">
+    <div class="grow">
+      <div class="row wrap"><h1 id="title"></h1><button class="link" id="rename" aria-label="修改课程名"></button><span class="tag" id="demo">示例字幕</span></div>
+      <p>从字幕找回老师讲过的那句话，做成能回到原处的复习卡。</p>
+    </div>
+    <div class="actions">
+      <button class="primary" id="load">导入字幕</button>
+      <button id="mediaBtn">关联录课</button>
+      <button id="save">保存与导出</button>
+    </div>
+  </section>
+  <input type="file" accept=".srt,.vtt,.txt,.json" id="sourceFile" hidden>
+  <input type="file" accept="video/*,audio/*" id="mediaFile" hidden>
+  <div id="status" role="status" hidden></div>
+  <section id="player" class="card" hidden>
+    <video id="video" controls playsinline preload="metadata"></video>
+    <div class="stack">
+      <div class="between"><strong id="filename"></strong><button class="link" id="unload">断开</button></div>
+      <div class="actions">
+        <label class="field">字幕偏移 / 秒<input type="number" id="shift" value="0" min="-3600" max="3600" step=".1"></label>
+        <label class="field">提前播放<select id="lead"><option value="0">不提前</option><option value="2" selected>2 秒</option><option value="5">5 秒</option></select></label>
+        <label class="field">播放速度<select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+      </div>
+      <div class="between wrap"><label><input type="checkbox" id="loop"> 循环片段</label><button class="soft" id="stopClip" hidden>退出片段播放</button></div>
+      <p class="hint" id="mediaNote">正偏移让播放位置向后移。更换录课前请核对时间码。</p>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="card pane">
+      <div class="between"><h2>字幕检索</h2><span class="hint" id="total"></span></div>
+      <div class="row search">
+        <input type="search" id="query" maxlength="160" aria-label="搜索字幕" placeholder="搜索一句话，支持跨行匹配">
+        <button id="all" class="soft">全部</button>
+      </div>
+      <div class="between hint"><span id="matched" aria-live="polite"></span><span>点选片段制卡</span></div>
+      <div id="results"></div>
+      <div class="between" id="pager"><button id="prev">上一页</button><span id="page" class="hint"></span><button id="next">下一页</button></div>
+    </section>
+    <div class="stack">
+      <section class="card pane stack" id="maker">
+        <div class="between"><h2>片段制卡</h2><button id="listen" class="soft">回听片段</button></div>
+        <div class="excerpt">
+          <div class="between wrap"><strong id="range"></strong><div class="row"><button id="earlier">前一句</button><button id="later">后一句</button><button id="reset">还原</button></div></div>
+          <p id="excerpt"></p>
+          <div class="row"><input id="mask" type="text" maxlength="180" placeholder="选中原文中的词，或输入关键词" aria-label="要挖空的词"><button id="cloze">一键挖空</button></div>
+        </div>
+        <div id="compose">
+          <label class="field">问题<textarea id="front" rows="2" maxlength="1200" placeholder="想用这句话考自己什么？"></textarea></label>
+          <label class="field">答案<textarea id="back" rows="2" maxlength="3000" placeholder="写下自己的理解，或用原文作答。"></textarea></label>
+          <div class="between wrap"><button class="link" id="quote">原文作答</button>
+            <div class="actions"><button id="cancel" hidden>取消编辑</button><button class="primary" id="add">加入卡组</button></div>
+          </div>
+          <div class="error" role="alert" id="cardError" hidden></div>
+        </div>
+      </section>
+      <section class="card pane" id="deck">
+        <div class="between"><div class="row"><h2 id="deckName">我的卡组</h2><span id="known" class="hint"></span></div><button id="practice" class="primary">开始自测</button></div>
+        <div id="cards"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="transcript.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

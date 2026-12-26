@@ -6,6 +6,14 @@
 .tile:hover{text-decoration:none;border-color:var(--brand);transform:translateY(-3px)}
 .art{background:var(--art);height:196px;display:grid;place-items:center;position:relative;overflow:hidden}
 .green{--art:#dbefe2}
+.amber{--art:#f9e5d3;--brand:#944623;--tint:#fce9dd}
+.cue{position:relative;width:198px;border-radius:16px;display:grid;gap:18px;grid-template-columns:1fr 1fr;background:#3d332f;color:#ffd193;box-shadow:0 10px 14px #572e1726;transform:rotate(-6deg);padding:20px}
+.cue span{font-size:17px;font-weight:650}
+.cue b{position:absolute;right:-15px;top:6px;color:#513525;background:#fff;border-radius:9px;padding:5px 10px;transform:rotate(11deg)}
+.cue div{height:42px;display:flex;align-items:center;justify-content:space-between;grid-column:1/-1}
+.cue i{height:15px;width:5px;background:#faaf75;border-radius:8px}
+.cue i:nth-child(2n){height:24px}.cue i:nth-child(3n){height:38px}.cue i:nth-child(5n){height:10px}
+.cue i:nth-child(n+8):nth-child(-n+13){background:#ffdc99;transform:scaleY(1.2)}
 .violet{--art:#e9e5fa;--brand:#5345a6;--tint:#efedff}
 .memo{position:relative;width:198px;height:124px;background:white;border-radius:14px;box-shadow:0 9px 20px #41397522;transform:rotate(6deg);padding:15px 20px;display:grid;align-content:start;gap:11px}
 .memo b{font-size:15px;color:var(--brand)}

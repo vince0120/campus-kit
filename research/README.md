@@ -20,11 +20,18 @@
 
 **验收场景**　周日发出的“明晚八点半”应指次日 20:30。旧时间和新时间同时出现时须保留原文供复核。改成“九点”却没写上下午时不能直接选定。没有确认的条目不得写进导出文件。见[解析用例](../tests/due.test.cjs)与[浏览器用例](../tests/due.browser.cjs)。
 
+## 03 · 回听卡
+
+周榜第 5 位的本地笔记项目 [Anarlog](https://github.com/fastrepl/anarlog) 有一条关于[按标题导出可管理文件](https://github.com/fastrepl/anarlog/issues/5321)的反馈。[Subtitle Edit #4854](https://github.com/SubtitleEdit/subtitleedit/issues/4854) 提到希望书签能携带时间码和原文导出。两条反馈均已关闭。已有 [asbplayer](https://github.com/asbplayer/asbplayer) 等媒体与字幕制卡工具，以及 [Lectern](https://github.com/metaxylen/lectern) 等课堂转写工具。
+
+这里聚焦学生已经有字幕、只记得笔记中的一句话、想找回原讲解的情况。工具把跨行匹配、局部回听、遮词自测、按课程名保存卡组组合在可离线打开的单文件内。格式参考 [WebVTT](https://www.w3.org/TR/webvtt1/) 的常见子集和 [Anki 文本导入](https://docs.ankiweb.net/importing/text-files.html)。不依赖平台账号、扩展或本地模型。
+
+**验收场景**　“先”和“进先出”跨两条字幕也应命中。间隔很长的两句话不能拼成一次命中。通过合成的静音 WAV 测试片段定位、倍率、循环和自动停止，另测项目保存、恢复与自测成绩。见[逻辑用例](../tests/replay.test.cjs)和[浏览器用例](../tests/replay.browser.cjs)。
+
 ## 继续观察的需求
 
 | 线索 | 可验证的问题 |
 |:--|:--|
-| 周榜第 5 位 [Anarlog](https://github.com/fastrepl/anarlog)，[导出命名建议 #5321](https://github.com/fastrepl/anarlog/issues/5321) | 课堂转写如何保留时间出处、定位复习难点，并方便迁移到自己的笔记库？ |
 | 日榜第 14 位 [MinerU](https://github.com/opendatalab/MinerU) | 已经转为 Markdown 的课程讲义，能否离线做检索与自测，同时保留章节出处？ |
 
 这些是从现有需求推导的校园场景。工具发布后会单独记录实现范围、验收方法和限制。

@@ -1,0 +1,68 @@
+:root{--brand:#964627;--deep:#71311b;--tint:#fce9dd;--ink:#352e29;--muted:#796b61;--line:#e7e2da;--paper:#f8f6f0}
+.brand{color:#172f2b}
+button,input,select,textarea{border-color:#ddd7ce}
+.intro .grow{min-width:min(100%,350px)}
+#title,#filename{overflow-wrap:anywhere}
+#title{font-size:clamp(25px,3vw,32px)}
+#status{margin-bottom:18px}
+#player{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:22px;padding:18px;margin-bottom:18px;align-items:center}
+#player .actions{align-items:end}
+#player label{font-size:13px}
+#player input[type=number]{width:100px}
+#video{width:100%;max-height:45vh;border-radius:12px;background:#181613}
+#player.audio video{height:54px;background:#eee9e3}
+#player .stack{gap:10px}
+.workspace{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
+.workspace>.stack{min-width:0}
+.pane{padding:21px 23px}
+.search{margin:16px 0 12px}
+.search input{background:#faf9f6;font-size:14px;min-height:42px}
+#results{display:grid;gap:5px;margin:12px -6px 0;max-height:630px;overflow:auto;scrollbar-width:thin;padding:1px 6px 2px}
+.hit{display:grid;grid-template-columns:auto 1fr;align-items:start;white-space:normal;text-align:left;font-weight:400;padding:14px;gap:14px;border-color:transparent;line-height:1.8;border-radius:12px}
+.hit span.time{color:var(--brand);font-size:13px;line-height:26px;font-weight:650}
+.hit[aria-pressed=true]{background:#fcf0e6;border-color:#efc5a9}
+.hit p{overflow-wrap:anywhere;white-space:pre-wrap}
+.hit .tag{margin-left:6px}
+.hit:hover:not(:disabled){background:#fff6ef;border-color:#e7ccc0}
+.hit mark{color:var(--deep);background:#ffdc93;padding:1px 2px;border-radius:4px}
+#pager{border-top:1px solid var(--line);margin-top:10px;padding-top:16px}
+.excerpt{border-radius:14px;padding:18px 20px;background:#36322d;color:#fff5e9}
+#range{font-size:14px;color:#ffca83}
+.excerpt button{padding:5px 9px;font-size:13px;background:#49443f;color:white;border-color:#625b55}
+.excerpt button:hover:not(:disabled){background:#645c55;border-color:#efc3a3}
+.excerpt .row{gap:6px}
+#excerpt{margin:18px 0 22px;font-size:18px;line-height:1.9;overflow-wrap:anywhere;white-space:pre-wrap;max-height:200px;overflow:auto}
+#excerpt::selection{background:#ffe1a4;color:#372400}
+#mask{color:#fff;background:#2d2a26;border-color:#63594f;font-size:14px;padding:8px 10px}
+#mask::placeholder{color:#c6bdb6}
+#cloze{color:#412e1c;background:#ffd28f;font-weight:650;padding:8px 12px}
+#cloze:hover{background:#ffe6bf}
+#compose{display:grid;gap:12px}
+textarea{font-size:15px}
+#cards{margin-top:13px;max-height:420px;overflow:auto}
+.flash{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.flash p{font-size:14px;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.flash small{color:var(--muted)}
+.flash .actions{gap:2px}
+.flash button{padding:6px}
+#dialog{width:min(92vw,560px)}
+#dialog .actions button{flex:1}
+#dialog .hint{line-height:1.8}
+.question,.answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.question{font-size:22px;margin:12px 0;font-weight:600}
+.answer{font-size:17px}
+#reviewSource{font-size:14px;color:var(--muted);max-height:170px;overflow:auto;overflow-wrap:anywhere}
+#dialog progress{accent-color:var(--brand);width:100%;height:10px}
+@media(max-width:990px){
+  .pane{padding:16px}.workspace{gap:14px}.hit{gap:9px;padding:11px}.excerpt{padding:15px}
+  #player{grid-template-columns:1fr 1.2fr}
+}
+@media(max-width:800px){
+  .workspace,#player{grid-template-columns:minmax(0,1fr)}
+  #results{max-height:320px}.intro .actions{width:100%;gap:7px}.intro .actions button{flex:1}
+  .hit p{font-size:14px}.hit{padding:11px 9px}#excerpt{font-size:16px}
+  #player{padding:14px}.search input,#mask,textarea{font-size:16px}
+  .search{margin-top:12px}
+  .flash button{padding:6px 4px}
+}
+@media(max-width:380px){.intro .actions button{padding:8px 6px;font-size:12px}.intro .actions button svg{display:none}.excerpt{padding:12px}#practice{padding-inline:9px}.pane{padding:13px}#mask{font-size:14px}}
