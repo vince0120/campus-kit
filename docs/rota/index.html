@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="宿舍与社团的轮流值日表。设置请假、锁定安排和休息日，均分值日和周末次数，支持只复制换班通知。">
+<title>轮到谁 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="rota.css">
+</head>
+<body data-app="轮到谁">
+<header></header>
+<main class="shell">
+  <noscript>请使用启用了 JavaScript 的浏览器。</noscript>
+  <section class="intro">
+    <div class="grow"><div class="row wrap"><h1 id="topic"></h1><span class="tag" id="demo">示例值日表</span></div>
+      <p id="dates"></p>
+    </div>
+    <div class="actions">
+      <button id="open">打开班表</button><button id="save">保存班表</button><button id="new" class="primary">新排班</button>
+    </div>
+  </section>
+  <input id="file" type="file" accept=".json" hidden>
+  <div class="workspace">
+    <section class="card pad">
+      <div class="between wrap">
+        <h2>本轮安排</h2>
+        <div class="actions"><button class="link" id="undo">撤销</button>
+          <button class="link" id="freeze" hidden>锁住过往</button>
+          <select id="order" aria-label="重排策略"><option value="fair">均分次数优先</option><option value="stable">少改原表优先</option></select>
+        </div>
+      </div>
+      <p class="hint desc">点日期可以请假、指定人选、调班或设为休息日。</p>
+      <div id="week" class="grid"></div>
+      <div id="calendar" class="grid"></div>
+      <div class="between wrap hint" id="key"><span>锁定的日期不会自动换人</span><span>虚线标出改动</span></div>
+      <div id="warning" class="error" role="alert" hidden></div>
+      <div class="actions primaryTools">
+        <button class="primary" id="copy">复制完整班表</button>
+        <button id="calendarFile">导出日历</button>
+        <button id="print">打印</button>
+      </div>
+    </section>
+    <aside class="stack">
+      <section class="card pad">
+        <div class="between"><h2>值日分配</h2><button id="add" class="link">加成员</button></div>
+        <div class="person header"><span>成员</span><span>以往</span><span>本轮</span><span>周末</span><span></span></div>
+        <div id="people"></div>
+        <p class="hint desc">点成员可设置固定忙碌日和以往次数。周末指周六、周日。</p>
+      </section>
+      <section class="card pad stack" id="changes">
+        <div class="between"><h2>临时调班</h2><span class="tag" id="changeCount"></span></div>
+        <div id="history" aria-live="polite"></div>
+        <button class="soft full" id="delta">只复制变更</button>
+        <button class="full" id="confirmPlan">记为已通知版本</button>
+        <p class="hint">发到群里后记录一次。下次请假或换班时，可以只发改动的日期。</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="solver.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

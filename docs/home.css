@@ -6,6 +6,11 @@
 .tile:hover{text-decoration:none;border-color:var(--brand);transform:translateY(-3px)}
 .art{background:var(--art);height:196px;display:grid;place-items:center;position:relative;overflow:hidden}
 .green{--art:#dbefe2}
+.pink{--art:#f6dfe8;--brand:#8f365a;--tint:#f8e6ec}
+.turns{position:relative;transform:rotate(-7deg);display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:15px;background:white;border-radius:15px;box-shadow:0 6px 16px #57283821}
+.turns i{display:grid;place-items:center;border-radius:10px;color:var(--brand);font-weight:700;font-style:normal;background:var(--tint);width:70px;height:44px}
+.turns i:nth-child(2),.turns i:nth-child(3){color:#6a4f34;background:#ffe8d2}
+.turns b{position:absolute;bottom:-5px;right:-32px;background:#943a5b;color:white;padding:6px 14px;border-radius:9px;transform:rotate(14deg)}
 .blue{--art:#dfeafb;--brand:#295b9a;--tint:#e5effe}
 .pages{position:relative;width:112px;height:140px;background:white;border-radius:8px;transform:rotate(7deg);box-shadow:0 6px 15px #19386a25,-7px 4px 0 #b5c9eb,-13px 8px 0 white}
 .pages b{position:absolute;top:14px;left:14px;font-weight:800;color:var(--brand);font-size:17px}

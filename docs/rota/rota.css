@@ -1,0 +1,78 @@
+:root{--paper:#f8f5f5;--ink:#372a36;--brand:#94405e;--deep:#702840;--tint:#f8e6ec;--muted:#776874;--line:#ebe2e7}
+.brand{color:#172f2b}
+button,select,input,textarea{border-color:#e2d7de}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:18px;align-items:start}
+.intro .grow{min-width:min(360px,100%)}
+#topic{overflow-wrap:anywhere;font-size:clamp(25px,3vw,32px)}
+#order{font-size:13px;padding:8px}
+#demo{background:#ffefd1;color:#90571a}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+#week{text-align:center;font-size:13px;color:var(--muted);margin:22px 0 10px}
+#week span:nth-last-child(-n+2){color:var(--brand)}
+.day{padding:9px 8px 11px;display:grid;align-content:space-between;gap:11px;min-height:90px;white-space:normal;grid-template-columns:minmax(0,1fr);justify-items:stretch;text-align:left;background:#fdfcfd;font-size:13px}
+.day strong{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:3px;letter-spacing:.02em}
+.day strong svg{color:var(--brand)}
+.day.weekend{background:#fbf4f1;border-color:#efe3df}
+.day.weekend strong{color:#9b5534}
+.day.changed{border:2px dashed var(--brand);padding:8px 7px 10px}
+.day.free{color:#897d84;background:#f4f3f5;border-color:transparent}
+.day.issue{background:#fff0eb;border-color:#c65d3c}
+.day em{font-style:normal;font-size:14px;color:var(--fg);display:block;overflow-wrap:anywhere;line-height:1.5;background:var(--bg);padding:5px 6px;border-radius:7px}
+.day.free em,.day.issue em{background:none;padding-left:0}
+.desc{margin-top:9px;line-height:1.75}
+#key{margin:15px 0 0}#warning{margin-top:14px}
+.primaryTools{border-top:1px solid var(--line);padding-top:19px;margin-top:20px}
+.person{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,38px) 18px;gap:5px;align-items:center;text-align:center;font-size:14px;padding:10px 0}
+button.person{width:100%;border-radius:9px;border:1px solid transparent;font-weight:500;white-space:normal}
+button.person:hover:not(:disabled){border-color:transparent;background:#faf6f8}
+.person span:first-child{display:flex;align-items:center;gap:7px;text-align:left;overflow-wrap:anywhere;min-width:0}
+.person i{background:var(--bg);color:var(--fg);font-style:normal;flex:none;border-radius:9px;width:30px;height:30px;display:inline-grid;place-items:center;font-weight:650}
+.header{font-size:12px;color:var(--muted);margin-top:9px;padding-bottom:5px}
+.person svg{color:var(--muted)}
+#history{display:grid;gap:8px;font-size:14px;max-height:210px;overflow:auto;overflow-wrap:anywhere}
+#history .line{display:grid;grid-template-columns:76px 1fr auto 1fr;font-size:13px;gap:7px}
+#history .line span{color:var(--muted)}#history .line b{color:var(--brand)}
+#history:empty{display:none}
+#history .hint{line-height:1.8}
+.choices{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:14px}
+.choices label{background:var(--paper);border-radius:7px;padding:6px 9px;overflow-wrap:anywhere;max-width:100%}
+dialog .field{min-width:0}dialog .row>*{min-width:0}
+dialog .row .field{flex:1}
+dialog .stack{gap:8px}dialog p{overflow-wrap:anywhere}
+#weekOff{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#weekOff label{display:grid;justify-items:center;gap:3px;font-size:13px;padding:7px 0}
+@media(max-width:1040px){
+ .workspace{grid-template-columns:minmax(0,1fr) 293px;gap:14px}.pad{padding:16px}
+ .day{padding:8px 5px;min-height:76px;gap:6px}.grid{gap:4px}.day.changed{padding:7px 4px}
+ .day em{padding:4px;font-size:13px}.day strong{font-size:12px}
+}
+@media(max-width:875px){
+ .workspace{grid-template-columns:minmax(0,1fr)}aside.stack{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .intro .actions{width:100%}.intro .actions button{flex:1}
+}
+@media(max-width:620px){
+ aside.stack{grid-template-columns:minmax(0,1fr)}.pad{padding:15px 12px}
+ .day{padding:6px 2px;gap:5px;min-height:62px;border-radius:7px}
+ .day.changed{padding:5px 1px}.day em{padding:4px 1px;text-align:center;font-size:12px;border-radius:4px;line-height:1.45}
+ .day strong{font-size:11px;display:block;text-align:center;letter-spacing:0}.day strong svg{width:10px;margin-left:1px}
+ .grid{gap:3px}#week{font-size:12px;margin-top:15px}#key{font-size:12px}
+ .primaryTools{gap:6px}.primaryTools button{flex:1;padding-inline:7px}
+ .primaryTools button svg{display:none}
+ .intro .actions{gap:6px}.intro .actions button{padding:9px 6px}
+ .intro .actions button svg{display:none}
+ dialog .row{flex-wrap:wrap}
+}
+@media(max-width:379px){.day strong{font-size:10px}.day strong svg{display:block;margin:auto}.grid{gap:2px}.day em{font-size:11px}.day{padding-inline:1px}.day.changed{padding-inline:0}.pad{padding:13px 9px}.primaryTools{flex-wrap:wrap}.primaryTools button{font-size:12px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ header,footer,.intro .actions,#changes,.desc,#add,.primaryTools,#order,#undo,#demo,.person svg,#key{display:none!important}
+ :root{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .shell{width:100%}.workspace{display:block}.card{box-shadow:none;border:none}.pad{padding:0}
+ .intro{padding:0 0 14px}.day{min-height:57px;gap:4px;padding:4px 8px;break-inside:avoid}.grid{gap:4px}
+ .day.changed{border:1px solid var(--line);padding:4px 8px}
+ aside.stack{display:block;margin-top:24px}#people{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+ .day,.day.changed{min-height:78px;padding:10px 7px}
+ .person{break-inside:avoid;padding:4px 0;grid-template-columns:minmax(0,1fr) repeat(3,64px)}
+ .person span:nth-child(2):before{content:"以往 "}.person b:before{content:"本轮 "}.person span:nth-child(4):before{content:"周末 "}
+ .person span,.person b{font-size:12px}.person.header{display:none}
+}
