@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="把一周能来的时间涂出来，回执粘贴到群里。自动找出小组全员都有空的时段，支持课表和日历。">
+<title>凑个空 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="meet.css">
+</head>
+<body data-app="凑个空">
+<header></header>
+<main class="shell">
+  <noscript>请使用启用 JavaScript 的浏览器打开。</noscript>
+  <div id="warning" class="error" role="alert" hidden></div>
+  <section class="intro">
+    <div class="grow">
+      <div class="row wrap"><h1 id="title"></h1><span id="mode" class="tag"></span></div>
+      <p id="dates"></p>
+    </div>
+    <div class="actions" id="actions"></div>
+  </section>
+  <div id="host" class="workspace">
+    <section class="card board">
+      <div class="between wrap">
+        <h2>一周空闲分布</h2>
+        <div class="row legend" id="legend"></div>
+      </div>
+      <p class="hint" id="gridHint">选一个开始时间，查看谁能全程参加。</p>
+      <div id="grid" class="matrix"></div>
+      <div class="between hint wrap" id="gridFoot"></div>
+    </section>
+    <aside class="stack">
+      <section class="card result">
+        <div class="between">
+          <h2 id="resultsTitle">推荐时间</h2>
+          <select id="duration" aria-label="活动时长"></select>
+        </div>
+        <div id="picks"></div>
+        <div id="detail" aria-live="polite"></div>
+      </section>
+      <section class="card pad">
+        <div class="between"><h2 id="rosterTitle">参与人</h2><button class="link" id="add">手动填报</button></div>
+        <div id="roster"></div>
+        <button id="paste" class="soft full">粘贴回执</button>
+      </section>
+      <div id="save"></div>
+    </aside>
+  </div>
+  <div id="editor" class="workspace" hidden>
+    <section class="card board">
+      <div class="between wrap"><h2>涂出能来的时间</h2><div class="row"><button class="link" id="selectAll">全选</button><button class="link" id="clearAll">清空</button><button class="link" id="undo">撤销</button></div></div>
+      <p class="hint">每格 30 分钟。点日期可选全天，点按格子可切换。</p>
+      <label class="touchMode hint"><input type="checkbox" id="dragMode"> 触屏拖选（开启后沿左侧时间列滚动）</label>
+      <div class="matrix" id="editGrid"></div>
+    </section>
+    <aside class="stack">
+      <section class="card pad stack">
+        <h2 id="editorTitle">填写空闲时间</h2>
+        <label class="field">称呼<input id="nickname" maxlength="16" autocomplete="off" placeholder="例如 小林" required></label>
+        <div id="selectionCount" class="note"></div>
+        <div class="error" id="editorError" role="alert" hidden></div>
+        <button class="primary full" id="finish"></button>
+        <button id="back" class="link full">返回汇总</button>
+      </section>
+      <section class="card pad stack">
+        <h2>用课表快速填写</h2>
+        <p class="hint">先选可约范围，导入日历扣掉忙碌时间。没选任何格子时，按整周可约计算。请再划掉用餐、休息和不想分享的时间。</p>
+        <label class="field">课前后留出路程<select id="buffer"><option value="0">不留时间</option><option value="10">10 分钟</option><option value="20">20 分钟</option><option value="30">30 分钟</option></select></label>
+        <input type="file" accept=".ics,text/calendar" id="file" hidden>
+        <button id="importFile">选取 .ics 课表</button>
+        <div id="importStatus" role="status" hidden></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
