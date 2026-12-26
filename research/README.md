@@ -12,11 +12,18 @@
 
 **验收场景**　前半小时甲乙能来，后半小时甲丙能来，整小时只能计甲一人。其他场次的回执须拒绝。浏览器切到美国时区后，同一场会议仍按北京时间显示，导出的日历按 UTC 表达。见 [算法用例](../tests/meet.test.cjs)、[日历用例](../tests/calendar.test.cjs) 和 [浏览器测试](../tests/meet.browser.cjs)。
 
+## 02 · 通知钉
+
+日榜第 1 位 [Horizon](https://github.com/Thysrael/Horizon) 的[群组来源建议 #191](https://github.com/Thysrael/Horizon/issues/191) 提到，讨论群包含频道之外的重要消息。大学里常见的例子是老师在群里再次调整作业截止时间。这个校园场景是从上述反馈推导的产品假设。
+
+已有 [Notice Hub](https://github.com/ExpertKT/notice-hub) 和 [DDL 小助手](https://github.com/AZ123IT/ddl-helper-miniprogram) 探索了通知转任务。[Obsidian Tasks #4118](https://github.com/obsidian-tasks-group/obsidian-tasks/issues/4118) 展示了数字短日期可能被反向解读的具体例子。这里选择让用户主动粘贴少量消息，按每行原始发送日计算相对日期，显式核对改期，直接与本地课表比对，减少引入账号接入、云端模型和平台依赖。
+
+**验收场景**　周日发出的“明晚八点半”应指次日 20:30。旧时间和新时间同时出现时须保留原文供复核。改成“九点”却没写上下午时不能直接选定。没有确认的条目不得写进导出文件。见[解析用例](../tests/due.test.cjs)与[浏览器用例](../tests/due.browser.cjs)。
+
 ## 继续观察的需求
 
 | 线索 | 可验证的问题 |
 |:--|:--|
-| 日榜第 1 位 [Horizon](https://github.com/Thysrael/Horizon)，[群组来源建议 #191](https://github.com/Thysrael/Horizon/issues/191) | 学生能否只粘贴几条群通知，核对日期、延期和冲突，再导出提醒，且不必授权读取整个聊天账号？ |
 | 周榜第 5 位 [Anarlog](https://github.com/fastrepl/anarlog)，[导出命名建议 #5321](https://github.com/fastrepl/anarlog/issues/5321) | 课堂转写如何保留时间出处、定位复习难点，并方便迁移到自己的笔记库？ |
 | 日榜第 14 位 [MinerU](https://github.com/opendatalab/MinerU) | 已经转为 Markdown 的课程讲义，能否离线做检索与自测，同时保留章节出处？ |
 

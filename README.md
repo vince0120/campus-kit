@@ -7,6 +7,7 @@
 | 工具 | 解决的问题 | 在线使用 | 离线文件 |
 |:--|:--|:--|:--|
 | 凑个空 | 只分享能参加的时间，找出全组都有空的连续时段 | [发起邀约](https://vince0120.github.io/campus-kit/meet/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meet.html) |
+| 通知钉 | 从班群通知核对作业截止、活动改期与课表冲突 | [整理通知](https://vince0120.github.io/campus-kit/due/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-due.html) |
 
 ## 凑个空
 
@@ -23,6 +24,23 @@
 
 支持常见的全天、按天、按周、单双周、排除日期、额外日期和单次调整。支持 UTC、北京时间、部分东八区标识及按北京时间解释的浮动时间。暂不支持完整的时区转换和复杂重复规则。导入结果只作草稿，务必与原课表核对。变化后需要重新发送回执。
 
+## 通知钉
+
+每行粘贴一条通知，选消息发送日。不同日期的消息可以分别加上方括号日期。下面这两条可以直接试。
+
+```text
+[2026-12-27 18:20] 【数学】明晚八点半前提交第三次作业
+[2026-12-28] 【英语】小组展示原定周三 14:00，改为周五 16:30
+```
+
+1. 核对原文中标出的日期、时间，编辑事项标题和时长。只有日期没有时刻的通知需要手填。
+2. 可选取本地 ICS 课表，查看冲突。改期、取消、同主题变更和重复项会提示核对。旧通知需自行点“忽略”。
+3. 点击“确认加入”，再预览导出。日历文件可带提前提醒，Markdown 文件是按时间排序的清单。未确认项、课表内容和群消息原文不会作为附注写入。标题取自原文，分享之前请核对并删去个人信息。
+
+![通知钉展示相对日期和改期核对](research/due.png)
+
+规则解析，支持常见中文日期、星期、钟点、同日时间段和部分改期表述。每周从周一开始，裸星期按发送日当天或之后最近的该星期解读，数字短日期按月/日解读。多个事项应拆行。复杂语境、跨时区和递归安排需自行确认。每批最多 120 条，每行最多 800 字。单个截止时刻以 1 分钟日程表示，提醒由导入日历的客户端执行。仅在当前页面暂存。
+
 ## 数据与离线使用
 
 - 在 [Releases](https://github.com/vince0120/campus-kit/releases/latest) 下载对应 HTML，直接用现代浏览器打开。离线文件可以独立运行。凑个空生成的邀请指向公开网页版，收件人打开它时需要网络。也可以由发起人离线手动填报。
@@ -35,8 +53,7 @@
 源码在 `docs/`，直接打开 `docs/index.html` 或用本地静态服务器访问。打包和算法测试使用 Node.js 22+，不需要安装构建依赖。
 
 ```sh
-node scripts/offline.cjs
-node --test tests/*.test.cjs
+node scripts/check.cjs
 ```
 
 打包产物在 `dist/`。浏览器集成测试额外需要 Playwright，测试会启动仅监听本机的临时服务器。
@@ -44,7 +61,7 @@ node --test tests/*.test.cjs
 ```sh
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
-node tests/meet.browser.cjs
+node scripts/check.cjs --browser
 ```
 
 如已安装 Google Chrome，可设置环境变量 `CHANNEL=chrome` 使用现有浏览器。测试数据均为虚构示例。提交问题时请使用脱敏样例，勿提交真实课表、回执或聊天记录。

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="把班群消息整理成可核对的日程。识别中文相对日期和改期通知，比对课表，导出日历与 Markdown 待办。">
+<title>通知钉 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="due.css">
+</head>
+<body data-app="通知钉">
+<header></header>
+<main class="shell">
+  <noscript>请使用启用 JavaScript 的浏览器打开。</noscript>
+  <section class="intro">
+    <div><h1>群通知转日历</h1><p>从原文核对截止时间和改期，只导出你确认的事项。</p></div>
+    <div class="actions"><button id="example">试用示例</button><button id="clear">清空重来</button></div>
+  </section>
+  <div class="layout">
+    <aside class="stack">
+      <section class="card pad stack">
+        <div class="between"><h2>群通知原文</h2><button class="link" id="paste">从剪贴板粘贴</button></div>
+        <textarea id="raw" rows="9" aria-label="群通知原文" placeholder="每条通知各占一行，例如&#10;【概率论】明晚八点半前交习题三&#10;【社团】彩排由周三改到下周五 19:00" maxlength="50000" spellcheck="false" autocomplete="off"></textarea>
+        <label class="field">消息发送日期<input id="origin" type="date" min="2000-01-01" max="2099-12-01" required></label>
+        <p class="hint">“明天”和“下周一”从发送日算起。不同日期的消息可在行首加 [2026-12-20]。</p>
+        <div id="parseError" role="alert" class="error" hidden></div>
+        <button class="primary full" id="scan">识别通知</button>
+      </section>
+      <section class="card pad stack">
+        <div class="between"><h2>和课表比一比</h2><span class="tag">可选</span></div>
+        <p class="hint">导入本地日历，检查截止时刻或活动是否撞课。课表内容不会写入导出文件。</p>
+        <input id="ics" type="file" accept=".ics,text/calendar" hidden>
+        <div class="row"><button id="upload" class="grow">选择 .ics 课表</button><button id="remove" hidden>移除</button></div>
+        <div id="icsNote" class="note" role="status" hidden></div>
+      </section>
+    </aside>
+    <section id="review">
+      <div class="between wrap sectionTitle">
+        <div class="row"><h2>逐条核对</h2><span id="demo" class="tag">示例</span></div>
+        <div id="counter" class="hint" aria-live="polite"></div>
+      </div>
+      <div id="stale" class="error" hidden>原文或发送日期已修改，请重新识别。</div>
+      <div id="empty" class="card pad stack" hidden>
+        <h2>先粘贴一条通知</h2>
+        <p>每条通知会保留原文，日期和时间分别用两种颜色标出。没有明确时间，就留空给你填写。</p>
+        <p class="quote">【英语】演讲改到<mark>下周四</mark> <mark class="hour">14:30</mark>，请提前到教室。</p>
+      </div>
+      <div class="card pad export" id="output">
+        <div><strong id="ready">还没有确认事项</strong><p class="hint">导出前可以预览和设置提醒。</p></div>
+        <button class="primary" id="preview" disabled>预览导出</button>
+      </div>
+      <div id="items"></div>
+    </section>
+  </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
