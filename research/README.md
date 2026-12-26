@@ -44,10 +44,10 @@
 
 **验收场景**　用 200 组小规模穷举分别核对两种优先级。无可用成员时保留待补项。已通知的班表可锁定，单次请假能只改一天时，少改模式不能牵连其他日期。见[穷举对照](../tests/rota.test.cjs)和[浏览器测试](../tests/rota.browser.cjs)。
 
-## 继续观察的需求
+## 06 · 讲义页签
 
-| 线索 | 可验证的问题 |
-|:--|:--|
-| 日榜第 14 位 [MinerU](https://github.com/opendatalab/MinerU) | 已经转为 Markdown 的课程讲义，能否离线做检索与自测，同时保留章节出处？ |
+日榜第 14 位 [MinerU](https://github.com/opendatalab/MinerU) 的[页码映射反馈 #1190](https://github.com/opendatalab/MinerU/issues/1190) 描述过资料转为 Markdown 后难以回到 PDF 原页的问题。该条反馈已关闭。还有[按页提取的讨论](https://github.com/opendatalab/MinerU/discussions/4546)以及 [PDF.js 跨页查询反馈](https://github.com/mozilla/pdf.js/issues/10620)。
 
-这些是从现有需求推导的校园场景。工具发布后会单独记录实现范围、验收方法和限制。
+复习时可以反过来，从多个知识点同时找出处。程序读取现有 PDF 文字层，为讲义集生成索引。通常会尝试跳过至少出现三次且覆盖六成页面的重复首尾行，同时保留原文件供本地预览。跨页匹配只看同一文件相邻页。导出索引包含文件名、页码、知识点和自填备注，默认不抄录课件段落。
+
+**验收场景**　中文讲义里的“牛顿”和“莱布尼茨”分两页时应命中两页。重复课名不应该让每页都命中。纯图页面应提示文字不足。参见[检索用例](../tests/folio.test.cjs)和[浏览器用例](../tests/folio.browser.cjs)。

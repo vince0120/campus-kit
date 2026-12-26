@@ -2,3 +2,5 @@
 *.png binary
 *.jpg binary
 *.woff2 binary
+docs/folio/vendor/* linguist-vendored
+docs/folio/sample.js linguist-generated

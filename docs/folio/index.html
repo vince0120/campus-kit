@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; worker-src blob:; font-src blob: data: 'self'; img-src blob: data: 'self'">
+<meta name="description" content="一次检索多份 PDF 课件。按提纲查找知识点、核对原页、生成打印版复习索引。文件在浏览器本地处理。">
+<title>讲义页签 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="folio.css">
+</head>
+<body data-app="讲义页签">
+<header></header>
+<main class="shell">
+  <noscript>请启用 JavaScript 后使用。</noscript>
+  <section class="intro">
+    <div><div class="row"><h1>给课件做一份页码索引</h1><span id="demo" class="tag">示例</span></div>
+      <p>粘贴复习提纲，跨文件定位原页，再导出可打印的查阅表。</p>
+    </div>
+    <div class="actions"><button id="clear">清空</button><button id="import" class="primary">添加 PDF</button></div>
+  </section>
+  <input id="file" type="file" multiple accept=".pdf,application/pdf" hidden>
+  <div class="note" id="progressBox" hidden><span id="status" role="status"></span><button class="link" id="cancel">停止导入</button></div>
+  <div class="error" id="errors" role="alert" hidden></div>
+  <div class="workspace">
+    <aside class="stack">
+      <section class="card pad">
+        <div class="between"><h2>课程资料</h2><span class="hint" id="filesTotal"></span></div>
+        <div id="docs"></div>
+        <p class="hint">可拖入 PDF。点文件名浏览原页。提取不到文字时请手动核对，暂不支持 OCR。</p>
+      </section>
+      <section class="card pad stack">
+        <div class="between"><h2>复习提纲</h2><button id="examples" class="link">示例</button></div>
+        <textarea id="outline" rows="7" maxlength="8000" placeholder="每行一个知识点，例如&#10;连续性&#10;导数 | derivative&#10;牛顿莱布尼茨" aria-label="复习提纲" spellcheck="false"></textarea>
+        <p class="hint">同义写法用 | 隔开。忽略空格和大小写，支持相邻两页之间的连续短语。</p>
+        <label class="hint"><input type="checkbox" checked id="trim"> 普通搜索忽略重复页眉和页脚</label>
+        <div class="error" id="entryError" hidden></div>
+        <button id="search" class="primary">生成索引</button>
+      </section>
+    </aside>
+    <section id="main" class="stack">
+      <div class="card pad stack">
+        <div class="between wrap"><h2 id="summary">知识点索引</h2><div class="actions"><button class="soft" id="md">导出笔记</button><button id="print">打印索引</button></div></div>
+        <div class="note" id="stale" hidden>提纲已修改。请重新生成索引，保留同名知识点的备注。</div>
+        <div id="table"></div>
+        <p class="hint">A、B 代表文件。数字按 PDF 的实际页序标注，封面也算第 1 页。点击知识点查看原文。</p>
+      </div>
+      <section class="card pad stack" id="detail" hidden>
+        <div class="between wrap"><h2 id="topic"></h2><button class="link" id="restore">恢复全部匹配</button></div>
+        <label class="field">我的备注<input id="note" maxlength="250" autocomplete="off" placeholder="记录易错点、页内位置或老师的补充"></label>
+        <div id="hits"></div>
+        <div class="between" id="pager"><button id="prev">上一组</button><span id="part" class="hint"></span><button id="next">下一组</button></div>
+      </section>
+    </section>
+  </div>
+</main>
+<article id="paper"></article>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="indexer.js"></script>
+<script src="vendor/pdfjs.js"></script>
+<script src="reader.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

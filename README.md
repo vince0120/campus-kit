@@ -11,6 +11,7 @@
 | 回听卡 | 关键词跨字幕检索，定位录课、挖空自测和导出 Anki | [打开录课工作区](https://vince0120.github.io/campus-kit/replay/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-replay.html) |
 | 交件夹 | 多张照片合并成一份限大小的 A4 PDF，手动遮盖、检查页序 | [整理作业](https://vince0120.github.io/campus-kit/bind/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bind.html) |
 | 轮到谁 | 宿舍与社团值日，处理请假、轮换、周末分配和变更通知 | [排值日表](https://vince0120.github.io/campus-kit/rota/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rota.html) |
+| 讲义页签 | 跨 PDF 检索知识点，回到原页，汇总可打印的页码索引 | [查阅讲义](https://vince0120.github.io/campus-kit/folio/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-folio.html) |
 
 ## 凑个空
 
@@ -80,6 +81,16 @@
 
 均分模式先均衡历史与本轮的累计次数，再均衡本轮周末次数，最后减少改动。记录原表后默认优先少改日期。仅在前三项目标不受影响时尝试错开连续值日，无法保证没有连班。周末指周六和周日，调休日需手动设置。提醒按北京时间生成，每次 30 分钟。
 
+## 讲义页签
+
+添加多份 PDF，每行输入一个知识点。可以用 `可导 | 可微` 这样的写法同时匹配几种表述。点开索引里的知识点，在结果中取消无关页面，或直接查看原页。写下备注后可以打印页码表或导出 Markdown。
+
+![讲义页签跨文件检索和知识点页码索引](research/folio.png)
+
+数字从 PDF 的第一张物理页算起，封面也计入。跨页检索只拼接同一文件的相邻两页。普通检索默认略过重复页眉和页脚，可关掉。图片页、特殊字体、加密文档、多栏排版和公式可能无法读取或出现错位。没有 OCR，未命中不等于资料中不存在。索引仅在当前页面，下载的笔记包含文件名、知识点、页码与自填备注。
+
+支持现代浏览器，最多同时打开 16 份文件、共 2000 页、1000 万字，单份 60 MB 以内，合计 160 MB 以内。文件较多时建议在电脑上分批操作。离线文件约 3.3 MB，包含本地 PDF 解析和字符映射资源。刷新前请导出笔记。
+
 ## 数据与离线使用
 
 - 在 [Releases](https://github.com/vince0120/campus-kit/releases/latest) 下载对应 HTML，直接用现代浏览器打开。离线文件可以独立运行。凑个空生成的邀请指向公开网页版，收件人打开它时需要网络。也可以由发起人离线手动填报。
@@ -105,4 +116,6 @@ node scripts/check.cjs --browser
 
 如已安装 Google Chrome，可设置环境变量 `CHANNEL=chrome` 使用现有浏览器。测试数据均为虚构示例。提交问题时请使用脱敏样例，勿提交真实课表、回执或聊天记录。
 
-[MIT License](LICENSE) · Built for students, with local processing and no account required.
+## 许可证
+
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。
