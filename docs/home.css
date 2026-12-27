@@ -19,6 +19,11 @@
 .tile:hover{text-decoration:none;border-color:var(--brand);transform:translateY(-3px)}
 .art{background:var(--art);height:196px;display:grid;place-items:center;position:relative;overflow:hidden}
 .green{--art:#dbefe2}
+.oat{--art:#f5e6cc;--brand:#90401c;--tint:#fff0d9}
+.slip{position:relative;transform:rotate(7deg);width:155px;height:128px;padding:12px 18px;background:#fffcf3;box-shadow:0 8px 14px #7c4d2320;border-radius:9px;color:#593520}
+.slip b{display:block;font:700 22px/36px "Segoe UI",sans-serif;border-bottom:2px dashed #cfb891;margin-bottom:10px}
+.slip i{display:block;width:97%;height:6px;margin:9px 0;background:linear-gradient(90deg,#eedec6 0 60%,transparent 60% 76%,#c6a986 76% 100%);border-radius:3px}
+.slip span{position:absolute;right:-30px;bottom:0;padding:5px 16px;border-radius:10px;background:#4a3327;color:#ffd78a;font-weight:650;transform:rotate(-15deg)}
 .teal{--art:#d7efec;--brand:#16656a;--tint:#e3f2f1}
 .folio{position:relative;transform:rotate(6deg);background:white;width:150px;height:123px;padding:15px;border-radius:6px 15px 15px 6px;box-shadow:-6px 5px 0 #91c0bc,0 6px 18px #183e3e27}
 .folio i{display:block;font:600 15px/30px "Segoe UI",sans-serif;color:#176568}

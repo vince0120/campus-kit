@@ -1,0 +1,40 @@
+const run=require('./browser.cjs'),a=require('node:assert/strict'),fs=require('node:fs/promises');
+run(async({base,page,offline,fits})=>{
+ const p=await page(1280);
+ await p.goto(base+'share/');
+ await fits(p);a.equal(await p.innerText('#net'),'¥278.90');
+ await p.click('#share');a.doesNotMatch(await p.innerText('#content'),/林遥|徒步/);
+ await p.uncheck('#anon');a.match(await p.innerText('#content'),/林遥/);await p.click('#close');
+ await p.click('[data-entry="1"]');a.ok(await p.isDisabled('#remove'));await p.click('#close');
+ await p.click('[data-person="1"]');a.doesNotMatch(await p.innerText('#dialog'),/登山杖/);await p.click('#close');
+ await p.click('#new');await p.fill('#title','聚餐');await p.fill('#members','阿明、乙、丙、丁');await p.click('#accept');
+ a.equal(await p.innerText('#net'),'¥0.00');
+ await p.click('#bill');await p.fill('#title','第一桌');await p.fill('#p0','50');await p.fill('#p1','30');await p.uncheck('[data-i="3"]');await p.click('#accept');
+ a.equal(await p.innerText('#net'),'¥80.00');
+ await p.click('#refund');await p.selectOption('#to','3');await p.fill('#amount','81.00');await p.click('#accept');
+ a.match(await p.innerText('#err'),/超过/);await p.fill('#amount','20.01');await p.click('#accept');a.equal(await p.innerText('#net'),'¥59.99');
+ await p.click('[data-entry="2"]');await p.click('#revise');await p.fill('#amount','20');await p.click('#accept');
+ a.equal(await p.innerText('#net'),'¥60.00');
+ await p.click('#edit');await p.fill('#members','新成员');await p.click('#accept');a.match(await p.innerText('[data-person="4"]'),/已结清/);
+ const [download]=await Promise.all([p.waitForEvent('download'),p.click('#save')]);
+ const file=await fs.readFile(await download.path());
+ await p.emulateMedia({media:'print'});await p.evaluate(()=>{window.print=()=>{};document.getElementById('print').click();});
+ a.match(await p.innerText('#paper'),/第一桌/);
+ const m=await page(320);await m.goto(offline('share'));await fits(m);
+ await m.setInputFiles('#json',{name:'book.json',mimeType:'application/json',buffer:file});await m.waitForSelector('[data-person="4"]');await fits(m);
+ a.equal(await m.innerText('#net'),'¥60.00');
+ let count=0;
+ while(await m.locator('[data-transfer]').count()){
+   await m.click('[data-transfer="0"]');await m.click('#accept');a.ok(++count<=4);
+ }
+ a.match(await m.innerText('#route'),/全部结清/);
+ await m.click('#bill');await m.fill('#title','<script>error</script>');await m.fill('#p3','0.03');await m.click('#none');
+ await m.click('#accept');a.match(await m.innerText('#err'),/至少/);
+ await m.check('[data-i="0"]');await m.fill('#w1','2');await m.click('#accept');
+ a.equal(await m.innerText('#net'),'¥60.03');a.equal(await m.locator('#rows script').count(),0);
+ await m.locator('.event').first().click();await m.click('#remove');await m.click('#accept');a.equal(await m.innerText('#net'),'¥60.00');
+ await m.click('#sample');a.match(await m.innerText('#dialog'),/还没有保存/);await m.click('#close');
+ await m.setInputFiles('#json',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+ await m.waitForSelector('#toast:not([hidden])');a.equal(await m.innerText('#net'),'¥60.00');
+ console.log('Share: payer split, invalid refunds, edit, restore, print, mobile settlement, no external network passed');
+});

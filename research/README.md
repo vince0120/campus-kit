@@ -2,6 +2,8 @@
 
 [2026-12-27 榜单快照](trending-2026-12-27.md)记录了 GitHub Trending 全语言日、周、月榜共 50 个榜位，去重后 46 个项目。先根据具体工作场景筛选，再查项目文档、相关社区反馈与已有校园工具。排名只能说明受到关注，不能证明用户需求的普遍程度。以下是产品假设及其依据，尚未做学生群体调查。
 
+[同日晚间复查](trending-2026-12-27-pm.md)覆盖 48 个榜位、46 个不同项目。38 个也在上一轮样本里，两轮共计 54 个不同项目。
+
 ## 01 · 凑个空
 
 日榜第 4 位 [Google OR-Tools](https://github.com/google/or-tools) 展示了调度与约束求解的价值。[学校排程示例的讨论](https://github.com/google/or-tools/issues/1478) 涉及教育场景。与此相关，[Rallly #2513](https://github.com/lukevella/rallly/issues/2513) 描述过长列表难以比较、填报时反复切换到个人日历的困扰。该问题已经关闭，这里仅采用其对使用场景的描述。[时区反馈 #1789](https://github.com/lukevella/rallly/issues/1789) 也提醒我们要验证跨时区显示。
@@ -59,3 +61,13 @@
 已有 [submission-fix](https://github.com/weeks001/submission-fix) 处理批量作业下载，[gradescope-submissions-rename](https://github.com/aghitza/gradescope-submissions-rename) 处理 Gradescope 导出文件的重命名。这里关注从群聊、网盘等不同渠道收齐文件的场景。每个学号与材料类别组成一个位置。只有学号、姓名、类别相符才自动匹配。文件名冲突、同名、零字节和重交需要复核。群提醒只给人数，原文件内容只在确认打包时读取。
 
 **验收场景**　学号 001 不会匹配 1001。同名者只交姓名时均列待核，重交时禁止自动采用最后一版。核对后归档应保留原始内容和中文文件名。参见[匹配和 ZIP 测试](../tests/collect.test.cjs)及[浏览器测试](../tests/collect.browser.cjs)。
+
+## 08 · 分分清
+
+晚间日榜第 5 位 [Google OR-Tools](https://github.com/google/or-tools) 启发了对结算优化的关注。现成开源分账工具的反馈里有两个具体场景，[Spliit #14](https://github.com/spliit-app/spliit/issues/14) 希望一次消费记录多位付款人，[Spliit #374](https://github.com/spliit-app/spliit/issues/374) 讨论均摊后差一分钱的问题。[#547](https://github.com/spliit-app/spliit/issues/547) 也讨论了余额不守恒，这条已关闭。这些问题是用户场景的来源，不代表对现有版本的评测。
+
+社团活动可能有车费全员参加、租借器材仅部分人参加、退款由另一个同学代收的情况。每笔支出先按整数份数用最大余数法分到分。退款依据该笔尚未退回的各人实际分摊额再次分配。付款、分摊与成员转账分别记账，并校验个人余额之和为零。
+
+小组最少笔数采用独立实现的子集动态规划。在任一可行的转账网络里，每个连通分量内的余额和必须为零。一个有 k 个人的连通分量至少需要 k−1 笔。把人排序，求最多可切出多少个和为零的连续段，即可求出最大的零和分组数。组内依次配平可以达到这一下界。状态数限制在 2 的 17 次方以内。
+
+**验收场景**　250 个小组与独立递归穷举对比，800 组份数分配、150 组分次退完的账单校验到分。网页实际覆盖了多人垫付、代收退款、错误更正、保存恢复和逐笔结清。见[算法测试](../tests/share.test.cjs)及[浏览器测试](../tests/share.browser.cjs)。
