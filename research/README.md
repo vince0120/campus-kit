@@ -236,3 +236,18 @@
 原始判断的 3×3 计数矩阵按甲为行、乙为列。设总条数为 N，对角线之和为 d，行合计向量与列合计向量的点积为 e。未加权 Cohen κ 为 (Nd − e) / (N² − e)，分母为零时不定义。类别相同仍可能需要讨论，例如双方的排除理由不一致。另用 [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html) 核对 704 组原始判断，矩阵全部一致，2 组未定义，其余最大绝对误差小于 3×10⁻¹⁶。
 
 **验收场景**　用两个隔离的浏览器环境传递甲乙文件，其中一人使用 320 像素宽的断网单页。检查同角色、不同批次、标准错序、书目变化、个人缺项、讨论与撤回。用 Python 解压分发包和两组结果包，借助 rispy 核对导出的查全文 RIS 与 CSV 编号、题名及源编号。另验证 8,000 条合成记录的合并和输出。见[核心测试](../tests/screen.test.cjs)及[浏览器测试](../tests/screen.browser.cjs)。
+
+## 25 · 举卡讨论
+
+[当天热榜](trending-2026-12-27-pm.md)里 MinerU 等项目让我们关注纸面信息如何进入数字工具。大学课堂有一个具体场景。[哈佛 ABLConnect](https://ablconnect.harvard.edu/peer-instructionclicker-questions)和[马里兰大学的同伴教学说明](https://physics.umd.edu/perg/role/PIProbs/)都讨论了先独立作答、与同伴讨论、再投一次的过程。比较两次百分比时，两轮到场的人可能不同。即使总数完全一样，也可能有同学中途加入或漏投。
+
+[Abstimmbar](https://github.com/virtUOS/abstimmbar)面向大学课堂提供联网作答。[微软研究院的纸卡投票工作](https://www.microsoft.com/en-us/research/publication/low-cost-audience-polling-using-computer-vision/)和 [QCMCam 介绍](https://avant-dane.blog.ac-lyon.fr/2019/12/08/qcmcam-une-alternative-a-plickers/)展示了纸卡思路。CampusKit 的取舍是一个可离线的双轮流程。无需学生设备或名册，投屏窗口先隐藏分布，交叉表只取同一卡号的交集，按次缺席单列。
+
+[OpenCV #26922](https://github.com/opencv/opencv/issues/26922) 和 [#30986](https://github.com/opencv/opencv/issues/30986) 记录了斜拍、图像边缘、小标记对其他识别器的挑战。这里未采用它们的码表和检测器。自制 CK64 使用黑框和 5×5 图案，64 个编号乘四个朝向乘水平镜像共 512 种观察图案，任意两种至少有 8 格不同。[生成程序](../scripts/vote-codes.cjs)可重建。局部阈值找四边形，对四条边重新拟合，用透视映射读原灰度图。只允许至多一个错格，并筛掉对比度低、边框不全或倾斜难辨的候选。三次稳定视频读数仍需人工确认。
+
+### 如何复测
+
+- [算法测试](../tests/vote.test.cjs)枚举 512 种姿态和逐格变化的匹配，逐一模拟带噪声透视图。另测遮挡、过斜、同帧重号、前后读数冲突、无配对和汇总导出。
+- [浏览器测试](../tests/vote.browser.cjs)用实际生成的卡片图像经过像素识别、复核和二次投票。JPEG、相机拒绝、取消、模拟视频停帧与释放、投影内容、中英文切换和 320 像素断网文件均有覆盖。测试不调用个人摄像头。
+- 另用 Chrome 输出每页 1、2、4 张的 A4 PDF，Poppler 将共 19 页渲染为长边 1600 的 PNG，68 个卡片实例（含全部 64 个编号）均识别为预期卡号和 A 朝上。只覆盖数字印刷流程。
+- 运行 `node scripts/eval-vote.cjs 20261228` 复测[合成压力场景](../scripts/eval-vote.cjs)。每组 100 帧，每帧 16 个图案。使用另一组种子 617243 调试边线后，固定代码换用 20261228。清晰组黑框边长参数 72–94 像素，旋转 ±18°，1600 张读对 1600。困难组 32–78 像素，旋转 ±34°，并加大噪声、模糊和对比度变化，1600 张读对 943，漏读 657。两组观察到 0 次错号或错选。1600 个扰乱内部图案的负例未触发识别。这些数字不代表真实教室的识别率。优先把卡拍大，按区核对和补录。

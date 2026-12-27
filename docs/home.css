@@ -283,3 +283,10 @@
 .twinart span+span{transform:rotate(9deg)}
 .twinart span+span i{background:#ad5c21}
 .twinart span+span b{color:#854115;background:#ffe3c6}
+
+.cardpoll{--art:#e0eabd;--brand:#366636;--tint:#f0f7de}
+.showcards{display:flex;align-items:center;position:relative}
+.showcards i{position:relative;display:block;font:700 13px/1.45 'Segoe UI',sans-serif;color:#203e31;background:white;padding:0 9px 10px;text-align:center;transform:rotate(-13deg);border-radius:6px;box-shadow:3px 4px 0 #8aa662}
+.showcards i:after{content:'';display:block;width:48px;height:48px;border:8px solid #1b493a;background:conic-gradient(from 90deg,#1b493a 25%,white 25% 50%,#1b493a 50% 75%,white 75%)/24px 24px}
+.showcards i+i{margin-left:-26px;z-index:1;transform:rotate(0) translateY(-10px);box-shadow:0 3px 14px #17442145}
+.showcards i:last-child{transform:rotate(14deg);z-index:0;box-shadow:4px 5px 0 #8aa662}

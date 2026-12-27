@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>举卡讨论 · CampusKit</title>
+<meta name="description" content="一人一张可旋转的纸卡。课上先独立选答，讨论后再投，按同一卡号查看两轮变化。Paper polls for peer instruction, with paired results.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="vote.css">
+</head>
+<body data-app="举卡讨论">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row wrap"><h1 id="title">举卡讨论</h1><span id="mode" class="tag"></span></div>
+  <p id="subtitle"></p></div>
+  <div class="actions"><button id="paper"></button><button id="project"></button><button class="primary" id="setup"></button></div>
+ </section>
+ <div id="alert" role="alert" class="error" hidden></div>
+ <section id="flow" class="card"></section>
+ <div id="workspace">
+  <div class="left">
+   <section class="card" id="board"></section>
+   <section class="card box" id="stage"></section>
+  </div>
+  <section class="card box" id="panel"></section>
+ </div>
+ <div id="end" class="between wrap"><p class="hint" id="privacy"></p><div class="actions">
+  <button id="share" class="link"></button><button id="demo" class="link"></button><button id="empty" class="link"></button>
+ </div></div>
+</main>
+<footer></footer>
+<dialog id="modal"></dialog>
+<input type="file" accept="image/png,image/jpeg,image/webp,.jpg,.jpeg,.png,.webp" hidden id="file">
+<section id="sheets"></section>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="card.js"></script>
+<script src="scan.js"></script>
+<script src="poll.js"></script>
+<script src="capture.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

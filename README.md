@@ -16,6 +16,19 @@
 
 动图只演示了 3 种搭法。点高度表改列高，三面都吻合后点「收录搭法」。每列从地面连续堆起时，你能集齐这道题的 [7 种解](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) 吗？
 
+**没有学生手机，也能投两次票。** [试一次举卡讨论](https://vince0120.github.io/campus-kit/vote/) · [Try Card Poll in English](https://vince0120.github.io/campus-kit/vote/?lang=en)。点「识别这组卡」即可试用，不需要相机。
+
+<details>
+<summary>看看 11 张纸卡怎么变成两轮对照表</summary>
+
+[![模拟课堂里 11 张朝向不同的纸卡，标出卡号和朝上的选项](research/vote-scan.png)](https://vince0120.github.io/campus-kit/vote/)
+
+两轮各收到 11 张，只有 10 张是同一卡号。第二轮选 B 的从 3 张变成 7 张。看右边的表，有 3 张从 C 改成了 B，还有 1 张从 B 改成了 C。
+
+[![只对照两轮都参加的模拟卡片](research/vote-summary.png)](guides/vote.md)
+
+</details>
+
 ### 发给同学的工具单
 
 | 需要做什么 | 按使用顺序打开 |
@@ -26,6 +39,7 @@
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) | 约时间 → 排值班 → 分账 → 检查要发的照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind) | 视频取点 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
+| [助教带课](https://vince0120.github.io/campus-kit/#kit=handout,vote,bubble,collect,peer) | 拼印讲义 → 举卡讨论 → 纸笔自测 → 核对收件 → 分配互评 |
 
 也可以[自己配一份](https://vince0120.github.io/campus-kit/)。在首页点「配工具单」，选好 1 到 8 款工具，用上下箭头调整顺序。复制链接直接发给同学。链接只含工具代号，不带搜索词、个人数据或进度。各工具独立运行，按浏览器返回键可继续用这份工具单。
 
@@ -69,6 +83,7 @@
 | [纸笔自测](guides/bubble.md) | 打印专用单选卡，导入照片核对浅涂、空题和多涂，按原题号重练错题 | [试做一张](https://vince0120.github.io/campus-kit/bubble/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bubble.html) |
 | [文献去重](guides/dedupe.md) | 导入多个数据库的书目，核对不同版本，逐字段合并并保留来源清单 | [核对书目](https://vince0120.github.io/campus-kit/dedupe/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dedupe.html) |
 | [双人初筛](guides/screen.md) | 分发两份文献任务，检查漏筛和排除分歧，导出查全文清单与原始判断 | [试着对表](https://vince0120.github.io/campus-kit/screen/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-screen.html) |
+| [举卡讨论](guides/vote.md) | 学生用纸卡选 A–D，老师分区扫描或手动补录。讨论后只对照两轮都出现的卡号。 | [试试举卡](https://vince0120.github.io/campus-kit/vote/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-vote.html) |
 
 ## 数据与离线使用
 

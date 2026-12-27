@@ -2,13 +2,26 @@
 
 [Open the tools](https://vince0120.github.io/campus-kit/) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
 
-CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Three-View Lab works in English and Simplified Chinese. The other tools currently use Simplified Chinese.
+CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Three-View Lab and Card Poll work in English and Simplified Chinese. The other tools currently use Simplified Chinese.
 
 **Can six and eight cubes cast exactly the same three silhouettes?** [Try the puzzle in English](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f). Pick a stack, change its height and drag the model to rotate it. When all three views match, click **Add build**. Can you collect all seven solutions?
 
 [![Two six-cube builds and an eight-cube build with identical silhouettes](research/views-demo-en.gif)](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f)
 
 [Download Three-View Lab](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-views.html) and select **English** at the top. Use **Print sheet** to make a worksheet and an optional answer key. The share link contains the puzzle only.
+
+**How many students changed their minds?** [Try Card Poll](https://vince0120.github.io/campus-kit/vote/?lang=en). Pick **Scan sample**, confirm the cards and repeat after discussion. You can try the whole demo without a camera. In class, students need only a printed card.
+
+<details>
+<summary>See a sample scan and the paired results</summary>
+
+[![A simulated scan of eleven numbered cards with the selected letter at the top](research/vote-scan.png)](https://vince0120.github.io/campus-kit/vote/?lang=en)
+
+Each round collected eleven cards. Ten appeared in both. The count for B rose from three to seven, but the grid also shows one student moving from B to C. Only matched cards contribute to the chart.
+
+[![Matched results of two simulated votes](research/vote-en-summary.png)](https://vince0120.github.io/campus-kit/vote/?lang=en)
+
+</details>
 
 ## Find tools for a class
 
@@ -44,6 +57,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Paper Quiz](https://vince0120.github.io/campus-kit/bubble/) | Print a CK60 answer sheet, review ambiguous marks from a photo, then retry missed questions by their original numbers. Single-choice practice only. |
 | [Reference Deduplication](https://vince0120.github.io/campus-kit/dedupe/) | Review duplicates across RIS, BibTeX, CSL JSON and CSV. Compare versions, pick fields and keep an audit row for every source record. |
 | [Two-Reader Screening](https://vince0120.github.io/campus-kit/screen/) | Screen titles and abstracts separately. Identify missing decisions, reconcile disagreements, then export the full-text reading list and a decision log. |
+| [Card Poll](https://vince0120.github.io/campus-kit/vote/?lang=en) | Print reusable cards, scan two rounds with a camera or photo and compare choices for the same cards. Separate projector view and aggregate CSV. |
 
 ## Privacy
 
