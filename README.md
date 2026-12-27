@@ -37,7 +37,7 @@
 | [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,due) | 查学分缺口 → 比较课表 → 记选课截止日期 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) | 约时间 → 排值班 → 分账 → 检查要发的照片 |
-| [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind) | 视频取点 → 实验对照 → 核对引文 → 整理图片交件 |
+| [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,uncertainty,pair,cite,bind) | 视频取点 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
 | [助教带课](https://vince0120.github.io/campus-kit/#kit=handout,vote,bubble,collect,peer) | 拼印讲义 → 举卡讨论 → 纸笔自测 → 核对收件 → 分配互评 |
 
@@ -84,6 +84,7 @@
 | [文献去重](guides/dedupe.md) | 导入多个数据库的书目，核对不同版本，逐字段合并并保留来源清单 | [核对书目](https://vince0120.github.io/campus-kit/dedupe/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dedupe.html) |
 | [双人初筛](guides/screen.md) | 分发两份文献任务，检查漏筛和排除分歧，导出查全文清单与原始判断 | [试着对表](https://vince0120.github.io/campus-kit/screen/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-screen.html) |
 | [举卡讨论](guides/vote.md) | 学生用纸卡选 A–D，老师分区扫描或手动补录。讨论后只对照两轮都出现的卡号。 | [试试举卡](https://vince0120.github.io/campus-kit/vote/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-vote.html) |
+| [实验不确定度](guides/uncertainty.md) | 把实验读数和公式变成带单位的结果，查看同轮测量和共享来源怎样影响不确定度，导出方差贡献图。 | [试算同尺测距](https://vince0120.github.io/campus-kit/uncertainty/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-uncertainty.html) |
 
 ## 数据与离线使用
 

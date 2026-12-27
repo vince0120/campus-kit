@@ -2,7 +2,7 @@
 
 [Open the tools](https://vince0120.github.io/campus-kit/) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
 
-CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Three-View Lab and Card Poll work in English and Simplified Chinese. The other tools currently use Simplified Chinese.
+CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Three-View Lab, Card Poll and Uncertainty Lab work in English and Simplified Chinese. The other tools currently use Simplified Chinese.
 
 **Can six and eight cubes cast exactly the same three silhouettes?** [Try the puzzle in English](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f). Pick a stack, change its height and drag the model to rotate it. When all three views match, click **Add build**. Can you collect all seven solutions?
 
@@ -27,7 +27,7 @@ Each round collected eleven cards. Ten appeared in both. The count for B rose fr
 
 Extract the complete ZIP to one folder and open `index.html`. Use the CampusKit link to return to the local directory.
 
-Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/#kit=grade,review,folio,replay,due), [course selection](https://vince0120.github.io/campus-kit/#kit=credits,plan,due), [group presentations](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) or [lab reports](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind). Choose **配工具单** on the home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
+Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/#kit=grade,review,folio,replay,due), [course selection](https://vince0120.github.io/campus-kit/#kit=credits,plan,due), [group presentations](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) or [lab reports](https://vince0120.github.io/campus-kit/#kit=motion,uncertainty,pair,cite,bind). Choose **配工具单** on the home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
 
 Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
 
@@ -58,6 +58,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Reference Deduplication](https://vince0120.github.io/campus-kit/dedupe/) | Review duplicates across RIS, BibTeX, CSL JSON and CSV. Compare versions, pick fields and keep an audit row for every source record. |
 | [Two-Reader Screening](https://vince0120.github.io/campus-kit/screen/) | Screen titles and abstracts separately. Identify missing decisions, reconcile disagreements, then export the full-text reading list and a decision log. |
 | [Card Poll](https://vince0120.github.io/campus-kit/vote/?lang=en) | Print reusable cards, scan two rounds with a camera or photo and compare choices for the same cards. Separate projector view and aggregate CSV. |
+| [Uncertainty Lab](https://vince0120.github.io/campus-kit/uncertainty/?lang=en#example=ruler) | Propagate paired readings and shared effects through unit-checked formulas, inspect sensitivities and export a variance chart. |
 
 ## Privacy
 

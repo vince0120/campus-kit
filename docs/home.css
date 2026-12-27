@@ -290,3 +290,12 @@
 .showcards i:after{content:'';display:block;width:48px;height:48px;border:8px solid #1b493a;background:conic-gradient(from 90deg,#1b493a 25%,white 25% 50%,#1b493a 50% 75%,white 75%)/24px 24px}
 .showcards i+i{margin-left:-26px;z-index:1;transform:rotate(0) translateY(-10px);box-shadow:0 3px 14px #17442145}
 .showcards i:last-child{transform:rotate(14deg);z-index:0;box-shadow:4px 5px 0 #8aa662}
+
+.uncertlab{--art:#e3ebf7;--brand:#295289;--tint:#e8f1ff}
+.uplot{position:relative;width:159px;height:101px;padding:19px 16px;display:grid;gap:14px;background:white;transform:rotate(-5deg);border-radius:9px;box-shadow:5px 6px 0 #9fb4d0}
+.uplot i{position:relative;display:block;background:#4875ae;height:3px;width:73px;margin:9px 0 0 10px}
+.uplot i:before{content:'';position:absolute;inset:-6px -1px;border-left:3px solid #4875ae;border-right:3px solid #4875ae}
+.uplot i:after{content:'';position:absolute;top:-5px;left:calc(50% - 6px);background:#234e7e;height:13px;width:13px;border-radius:50%}
+.uplot i+i{margin-left:31px;width:86px}
+.uplot i+i+i{margin-left:21px;width:47px}
+.uplot b{position:absolute;bottom:-7px;right:-19px;font-size:20px;background:#2b5485;color:white;padding:4px 13px;border-radius:10px;transform:rotate(9deg)}

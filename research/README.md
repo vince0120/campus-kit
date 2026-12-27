@@ -251,3 +251,28 @@
 - [浏览器测试](../tests/vote.browser.cjs)用实际生成的卡片图像经过像素识别、复核和二次投票。JPEG、相机拒绝、取消、模拟视频停帧与释放、投影内容、中英文切换和 320 像素断网文件均有覆盖。测试不调用个人摄像头。
 - 另用 Chrome 输出每页 1、2、4 张的 A4 PDF，Poppler 将共 19 页渲染为长边 1600 的 PNG，68 个卡片实例（含全部 64 个编号）均识别为预期卡号和 A 朝上。只覆盖数字印刷流程。
 - 运行 `node scripts/eval-vote.cjs 20261228` 复测[合成压力场景](../scripts/eval-vote.cjs)。每组 100 帧，每帧 16 个图案。使用另一组种子 617243 调试边线后，固定代码换用 20261228。清晰组黑框边长参数 72–94 像素，旋转 ±18°，1600 张读对 1600。困难组 32–78 像素，旋转 ±34°，并加大噪声、模糊和对比度变化，1600 张读对 943，漏读 657。两组观察到 0 次错号或错选。1600 个扰乱内部图案的负例未触发识别。这些数字不代表真实教室的识别率。优先把卡拍大，按区核对和补录。
+
+## 26 · 实验不确定度
+
+[晚间热榜](trending-2026-12-27-pm.md)的 NVIDIA Warp 把[自动微分](https://nvidia.github.io/warp/latest/user_guide/differentiability.html)用于模拟。大学实验也需要知道一个结果对不同输入的灵敏度。[加州州立大学长滩分校的实验手册](https://home.csulb.edu/~tgredig/phys152lab/uncertainties.html)列出不确定度传播这一学习内容。开源社区中，[Measurements.jl #77](https://github.com/JuliaPhysics/Measurements.jl/issues/77) 和 [#74](https://github.com/JuliaPhysics/Measurements.jl/issues/74) 展示了同一量重复使用与数值相同的独立测量容易混淆。[uncertainties #38](https://github.com/lmfit/uncertainties/issues/38) 也有人问及合并多个测量的方式。这里选用可检查的表达式、配对组选项与共享来源表，帮助学生明确写出假设。
+
+### 模型
+
+- [NIST 的 A 类评定](https://physics.nist.gov/cuu/Uncertainty/typea.html)、[B 类评定](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-4-type-b-evaluation-standard-uncertainty)、[不确定度合成](https://physics.nist.gov/cuu/Uncertainty/combination.html)和[包含因子](https://physics.nist.gov/cuu/Uncertainty/coverage.html)给出基础方法。只实现指南列明的一组教学情形，无外部运行依赖。
+- [公式模块](../docs/uncertainty/math.js)解析有限语法树，携带 SI 量纲、梯度和二阶导数。未执行用户提供的代码。在输入均值处求偏导，导数按原始输入单位与目标输出单位缩放。多次出现同一变量共享同一个坐标。
+- [计算模块](../docs/uncertainty/model.js)把同组第 j 轮的中心化观测除以 √(n(n−1))，形成一个向量。独立仪器分量、独立重复测量的均值标准差、共享项也写成向量。每项与灵敏度向量点乘再平方累加，等价于计算 cᵀΣc。配对组各轮的贡献合并显示。两个输出投影到相同来源后可计算相关系数，零标准不确定度时相关系数无定义。
+- 仅一阶值进入合成。界面把 ½√tr(HΣHΣ) 与约 0.1u 比较作为局部曲率检查，H 是所选输出的二阶导数矩阵。该阈值是本工具的教学提示，不是标准规定。无告警也不保证线性化成立。
+
+### 复算
+
+[国际计量局发布的 JCGM 100:2008 表 H.2 和 H.3](https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf/cb0ef43f-baa5-11cf-3f85-4dcd86f77bd6#page=98)提供五组同时测量的数据和按均值传播的对照。直接代入五轮原始观测，不把中间统计量截断。
+
+| 输出 | 估计值 Ω | 一阶 u Ω | 若忽略输入相关性 u Ω | 表 H.3 的 u Ω |
+|:--|--:|--:|--:|--:|
+| R | 127.73217 | 0.071071 | 0.194544 | 0.071 |
+| X | 219.84651 | 0.295582 | 0.200909 | 0.295 |
+| Z | 254.25970 | 0.236336 | 0.204076 | 0.236 |
+
+三个输出之间的相关系数按 R–X、R–Z、X–Z 顺序为 −0.58843、−0.48526、0.99251。X 的标准不确定度比表 H.3 所列数值大约 0.00058 Ω。按原始数据保留复算值，未推定差异原因。
+
+[单元测试](../tests/uncertainty.test.cjs)包含这个例题、同源抵消、反向影响、配对与独立读数、量纲、零斜率和解析失败。[独立复算脚本](../scripts/eval-uncertainty.py)用 NumPy 样本协方差和复步长导数核对 600 个随机实验。项目根目录运行 `python scripts/eval-uncertainty.py`，需 Node 和 NumPy。本次核对 10800 个数值，最大绝对差约 2.84 × 10⁻¹⁴。[浏览器测试](../tests/uncertainty.browser.cjs)覆盖中英文、导入、复算、CSV、SVG、错误时撤下旧结果和手机断网使用。

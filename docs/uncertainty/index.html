@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验不确定度 · CampusKit</title>
+<meta name="description" content="粘贴实验读数，核对单位和不确定度来源。查看同轮观测、共享零点对结果的影响，导出可复算的明细。An offline uncertainty budget for student labs.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body data-app="实验不确定度">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1 id="title">实验不确定度</h1><p id="subtitle"></p></div>
+  <div class="actions"><button id="open"></button><button id="save"></button><button class="primary" id="export"></button></div>
+ </section>
+ <div id="examples" class="actions"></div>
+ <button id="mini" type="button"></button>
+ <div id="experiment">
+  <div class="inputs">
+   <section class="card pad" id="parameters">
+    <div class="between wrap"><h2 id="inputTitle"></h2><div class="actions"><button id="paste" class="link"></button><button class="soft" id="addInput"></button></div></div>
+    <p id="inputNote" class="hint"></p>
+    <div id="variables"></div>
+    <div class="between wrap"><h3 id="commonTitle"></h3><button id="addSource" class="link"></button></div>
+    <div id="shared"></div><p class="hint" id="commonNote"></p>
+   </section>
+   <section class="card pad">
+    <div class="between wrap"><h2 id="outputTitle"></h2><button class="link" id="syntax"></button></div>
+    <div id="functions"></div>
+    <div class="between wrap">
+     <button class="soft" id="addOutput"></button>
+     <label id="factor" class="row"><span id="kLabel"></span><input id="k" type="text" inputmode="decimal" maxlength="30"></label>
+    </div>
+    <p class="hint" id="targetNote"></p>
+   </section>
+  </div>
+  <div class="results" tabindex="-1">
+   <p class="error" role="alert" id="err" hidden></p>
+   <div id="summary"></div>
+   <div id="budget"></div>
+  </div>
+ </div>
+ <section class="card pad" id="audit"></section>
+ <div class="between wrap" id="tail">
+   <p class="hint" id="privacy"></p><div class="actions"><button class="link" id="share"></button><button class="link" id="reset"></button></div>
+ </div>
+</main>
+<footer></footer>
+<input type="file" accept=".json,application/json" hidden id="json">
+<input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden id="csv">
+<dialog id="modal"></dialog>
+<datalist id="units"></datalist>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="math.js"></script>
+<script src="model.js"></script>
+<script src="examples.js"></script>
+<script src="language.js"></script>
+<script src="plot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
