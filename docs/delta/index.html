@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; worker-src blob:; font-src blob: data: 'self'; img-src blob: data: 'self'">
+<title>课件找改动 · CampusKit</title>
+<meta name="description" content="对照新旧 PDF，识别插页与调序，逐处查看图文改动。把笔记旧页码换成新页码，选页补印。Compare lecture PDFs and remap old study notes locally.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="delta.css">
+</head>
+<body data-app="课件找改动">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div>
+   <div class="row"><h1 id="title" data-en="Slide Changes">课件找改动</h1><span class="tag" id="demo" data-en="Demo">示例</span></div>
+   <p data-en="Find an old page in the revised PDF. Check details, update notes and reprint just the pages you need.">用旧笔记查新版 PDF 页码，放大查看公式和图表的变化，按需补印。</p>
+  </div>
+  <div class="actions">
+   <button id="reset" data-en="Demo">示例</button>
+   <button id="save"><span data-en="Export">导出 / 补印</span></button>
+   <button class="primary" id="open"><span data-en="Compare PDFs">选择两版 PDF</span></button>
+  </div>
+ </section>
+ <div id="error" class="error" role="alert" hidden></div>
+ <section class="card files between wrap">
+  <div class="pair"><div><span class="before" data-en="Old">旧</span><bdi id="oldName"></bdi></div><div><span class="after" data-en="New">新</span><bdi id="newName"></bdi></div></div>
+  <div class="actions">
+   <button id="restore" class="link" data-en="Restore JSON">读取存档</button>
+   <button id="noteButton" class="soft" data-en="Page notes ↓">笔记页码 ↓</button>
+  </div>
+ </section>
+ <div class="layout" id="workspace" hidden>
+  <aside class="card index">
+   <div class="between"><h2 data-en="Page pairs">页码对照</h2><small id="total"></small></div>
+   <div id="filters"></div>
+   <form id="jump" class="row">
+    <select id="side"><option value="old" data-en="Old">旧版</option><option value="new" data-en="New">新版</option></select>
+    <input type="number" id="page" min="1" max="240" required>
+    <button id="find" data-en="Go">查页</button>
+   </form>
+   <div class="row colHead"><span data-en="Old">旧页</span><span></span><span data-en="New">新页</span><span data-en="Check">核对状态</span></div>
+   <div id="list"></div>
+   <p class="hint" data-en="Numbers count from the first PDF page. A dash means no current match.">按 PDF 实际页序计数，封面为第 1 页。短横线表示暂时没有对应页。</p>
+  </aside>
+  <section class="card inspect">
+   <div class="between wrap">
+    <div class="row wrap"><h2 id="heading"></h2><span id="status" class="tag"></span></div>
+    <div class="actions" id="mode">
+     <button data-mode="pair" data-en="Side by side">并排</button>
+     <button data-mode="overlay" data-en="Overlay">叠色</button>
+     <button data-mode="text" data-en="Text">文字</button>
+    </div>
+   </div>
+   <div class="between wrap detail">
+    <p class="hint" id="decision"></p>
+    <label class="row hint" id="markLabel"><input type="checkbox" id="mark" checked><span data-en="Boxes">标出变化</span></label>
+    <div class="row"><button id="prev">←</button><button id="next">→</button></div>
+   </div>
+   <p id="warning" class="error" role="alert" hidden></p>
+   <div id="compare" aria-live="polite">
+    <div id="loading" class="hint" data-en="Rendering…" hidden>正在读取页面…</div>
+    <div id="pairView">
+     <figure id="aFigure"><figcaption id="aCaption" class="before"></figcaption><canvas id="a"></canvas></figure>
+     <figure id="bFigure"><figcaption id="bCaption" class="after"></figcaption><canvas id="b"></canvas></figure>
+    </div>
+    <figure id="overlayView" hidden>
+     <figcaption class="row wrap"><span class="before" data-en="Darker in old · coral">旧版更深 · 红</span><span class="after" data-en="Darker in new · blue">新版更深 · 蓝</span><small data-en="Gray below threshold. Check color-only changes side by side.">灰色表示未超过阈值。只变颜色时请并排核对。</small></figcaption>
+     <canvas id="overlay"></canvas>
+    </figure>
+    <div id="textView" hidden></div>
+   </div>
+   <div id="controls">
+    <div class="between wrap">
+     <div class="actions">
+      <button id="fit" class="soft" data-en="Whole page">整页</button>
+      <button id="spot" data-en="Zoom to change">放大改动</button>
+      <button id="prior">‹</button><span id="part" class="hint"></span><button id="following">›</button>
+     </div>
+     <label class="row hint" id="thresholdLabel"><span data-en="Threshold">差异阈值</span><input type="range" min="0" max="96" value="18" id="threshold"><output id="cut"></output></label>
+    </div>
+    <p class="hint" id="count"></p>
+   </div>
+   <div id="excerpt" hidden></div>
+   <div class="between wrap accept">
+    <div class="actions"><button id="edit" data-en="Change pairing">改配页码</button><button id="accept" class="primary"></button></div>
+    <div class="actions"><button id="undo" data-en="Undo">撤销</button><button id="redo" data-en="Redo">重做</button></div>
+   </div>
+   <div class="between wrap">
+    <p class="hint" id="review" role="status"></p>
+    <button id="todo" class="link" data-en="Next review →">下一处待核对 →</button>
+   </div>
+  </section>
+ </div>
+ <section class="card notes" id="notes">
+  <div class="between wrap">
+   <div><h2 data-en="Update page references">替换笔记页码</h2>
+    <p class="hint" data-en="Paste old page numbers or load a Lecture Index Markdown file. Unverified pages stay separate.">粘贴旧页码或读取「讲义页签」的 Markdown。待核对的页会单独列出。</p></div>
+   <div class="actions"><button id="add" class="soft" data-en="Enter notes">录入笔记</button><button id="notesExport" data-en="Export notes">导出笔记</button></div>
+  </div>
+  <div id="references"></div>
+ </section>
+ <p class="hint specs" data-en="Compares page images rendered at 1080 px on the long side and any available text. No OCR, annotations or interactive fields. Review against the originals. Save before refreshing.">对照长边 1080 像素的页面图及可读取文字。无 OCR，不比较批注和交互表单。请核对原件，刷新前保存存档。</p>
+</main>
+<footer></footer>
+<input type="file" id="json" accept=".json,application/json" hidden>
+<dialog id="load">
+ <form id="picker">
+  <div class="between"><h2 data-en="Compare two PDFs">选择两版 PDF</h2><button class="close" data-close type="button"></button></div>
+  <label class="field"><span data-en="Old PDF · matches your notes">旧版 · 笔记对应的 PDF</span><input type="file" id="old" accept=".pdf,application/pdf" required></label>
+  <label class="field"><span data-en="Updated PDF">新版 PDF</span><input type="file" id="new" accept=".pdf,application/pdf" required></label>
+  <p class="hint" data-en="Each file can have up to 240 pages and 40 MiB. Use unprotected PDFs. A successful load replaces the open comparison and its notes.">每份最多 240 页、40 MiB，需无密码保护。读取成功后替换当前对照和笔记。</p>
+  <p id="inputError" class="error" role="alert" hidden></p>
+  <div class="actions end"><button data-close type="button" data-en="Cancel">取消</button><button class="primary" data-en="Compare">开始对照</button></div>
+ </form>
+</dialog>
+<dialog id="panel"><div class="body">
+ <div class="between"><h2 id="panelTitle"></h2><button class="close" data-close></button></div>
+ <div id="content"></div>
+ <p class="error" id="panelError" role="alert" hidden></p>
+ <div class="actions end" id="cta"></div>
+</div></dialog>
+<dialog id="busy"><div class="body">
+ <h2 id="operation"></h2><progress></progress><p class="hint" id="step" role="status"></p>
+ <button id="stop" data-en="Cancel">取消</button>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../handout/vendor/pdf-lib.js"></script>
+<script src="match.js"></script>
+<script src="diff.js"></script>
+<script src="notes.js"></script>
+<script src="sample.js"></script>
+<script src="pdf.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

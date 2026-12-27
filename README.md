@@ -51,9 +51,9 @@
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 检查照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,plot,uncertainty,pair,cite,bind) | 视频取点 → 图表读数 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
-| [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,vote,board,plot,uncertainty) | 资料链接卡 → 三视图练习 → 举卡投票 → 补板书 → 取数 → 不确定度 |
-| [助教带课](https://vince0120.github.io/campus-kit/#kit=links,handout,vote,board,bubble,collect,peer) | 发链接 → 拼印 → 投票 → 整理板书 → 自测 → 核对收件 → 互评 |
-| [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,sync,replay) | 补全板书 → 定位课件 → 对齐字幕 → 循环回听 |
+| [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) | 资料链接卡 → 三视图练习 → 讨论换组 → 举卡投票 → 补板书 → 取数 → 不确定度 → 查课件变化 |
+| [助教带课](https://vince0120.github.io/campus-kit/#kit=links,handout,mix,vote,board,bubble,collect,peer) | 发链接 → 拼印 → 换组 → 投票 → 整理板书 → 自测 → 核对收件 → 互评 |
+| [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,delta,sync,replay) | 补全板书 → 定位课件 → 更新页码 → 对齐字幕 → 循环回听 |
 
 给教室里的同学发一份，点开[期末复习投屏卡](https://vince0120.github.io/campus-kit/links/#kit=changes,grade,review,folio,replay,bubble,due)。可直接投屏，也能排成纸卡。扫码后按上表顺序打开工具单。
 
@@ -109,6 +109,7 @@
 | [图上取数](guides/plot.md) | 斜拍的论文图如何读出误差棒、提取曲线，再和同学独立核对？ | [读一张图](https://vince0120.github.io/campus-kit/plot/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plot.html) |
 | [课堂链接卡](guides/links.md) | 把整组课程网址做成投屏图、可打印纸卡和文字清单，用照片回扫对应卡号。 | [做一组卡](https://vince0120.github.io/campus-kit/links/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-links.html) |
 | [讨论换组](guides/mix.md) | 安排多轮讨论，检查重复搭档。临时缺席只改当轮，可打印个人路线卡 | [试试换组](https://vince0120.github.io/campus-kit/mix/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mix.html) |
+| [课件找改动](guides/delta.md) | 匹配两版 PDF 的页码，核对公式和图表，更新笔记引用，按需补印 | [对照新旧版](https://vince0120.github.io/campus-kit/delta/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-delta.html) |
 
 ## 数据与离线使用
 

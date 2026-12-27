@@ -41,7 +41,7 @@ run(async({page,base,fits})=>{
  await p.click('#buildSet');await p.click('[data-preset="7"]');
  a.ok(await p.locator('#custom').evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight));
  await p.click('#picked [data-slug="vote"][data-action="up"]');
- const picked=['links','vote','views','board','plot','uncertainty'];
+ const picked=['links','views','vote','mix','board','plot','uncertainty','delta'];
  await p.click('#shareSet');a.deepEqual(await slugs(p),picked);
  a.equal(await p.evaluate(()=>window.copied),'https://vince0120.github.io/campus-kit/?lang=en#kit='+picked.join(','));
  await p.click('#langHome');a.equal(await p.textContent('#setName'),'自选工具单');

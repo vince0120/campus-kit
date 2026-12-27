@@ -21,7 +21,7 @@ run(async({base,page,fits})=>{
  a.ok(await p.locator('a[href="pitch/"]').isVisible());a.ok(!await p.locator('a[href="motion/"]').isVisible());
  await p.click('[data-group=""]');
  await p.fill('#find','ＰＤＦ 讲义');
- a.deepEqual(await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),['folio/','handout/']);
+ a.deepEqual(await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),['folio/','handout/','delta/']);
  await p.fill('#find','ＰＤＦ 讲义 搜索');a.equal(await p.locator('.tile:visible').getAttribute('href'),'folio/');
  await p.fill('#find','打印 双面');a.equal(await p.locator('.tile:visible').getAttribute('href'),'handout/');
  await p.fill('#find','不存在的内容');await p.click('#unfilter');

@@ -382,3 +382,12 @@ html[lang=en] .categories button{font-size:13px}
 .mix-card{--art:#e5e9f8}
 .mini-mix{padding:6px 9px;background:#f6f8fc;transform:rotate(-4deg);border:1px solid #d5dcee;border-radius:15px;box-shadow:0 9px 16px #2e3d6e1b}
 .mini-mix svg{display:block}
+
+.delta-card{--art:#f5e8d7}
+.delta-mini{display:flex;align-items:center;gap:10px;transform:rotate(-4deg);text-align:left}
+.delta-mini div{width:93px;background:#fffefa;box-shadow:0 7px 14px #47310d1a;border-radius:9px;padding:10px 12px 12px}
+.delta-mini b{font-size:10px;color:#707b73}
+.delta-mini strong{margin:6px 0 12px;background:#ffdfd0;color:#8d3e2d;display:block;padding:3px 5px;text-align:center;border-radius:5px}
+.delta-mini div:last-child strong{background:#dbeafd;color:#265f93}
+.delta-mini i{display:block;width:100%;height:4px;background:#c7d4ce;margin:6px 0;border-radius:3px}
+.delta-mini i:last-child{width:70%}.delta-mini em{font-size:22px;font-weight:550;font-style:normal}
