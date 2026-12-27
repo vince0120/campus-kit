@@ -28,6 +28,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Paired Runs](https://vince0120.github.io/campus-kit/pair/) | Compare two sets of runs by seed or sample. Inspect skipped records, export a difference plot and reuse matching rules. |
 | [Exam Planner](https://vince0120.github.io/campus-kit/review/) | Schedule multiple exams by topic around an ICS timetable. Find useful extra slots and replan missed sessions without losing completed work. |
 | [Credit Planner](https://vince0120.github.io/campus-kit/credits/) | Compare completed, ongoing and planned courses. Check required codes, module quotas and overlapping credits. |
+| [Photo Check](https://vince0120.github.io/campus-kit/scrub/) | Inspect common location and camera fields, cover visible details and export only reviewed copies in a ZIP. |
 
 ## Privacy
 

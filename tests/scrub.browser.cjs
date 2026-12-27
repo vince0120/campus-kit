@@ -1,0 +1,88 @@
+'use strict';
+const run=require('./browser.cjs'),a=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
+const {parse}=require('../docs/scrub/inspect');
+const {tagged}=require('../docs/scrub/demo');
+const qa=process.env.SCRUB_QA_DIR;
+const file=(name,buffer,mimeType='image/jpeg')=>({name,buffer,mimeType});
+const ready=p=>p.waitForSelector('#stage[data-ready=yes]');
+const save=async(name,data)=>{if(qa)await fs.writeFile(path.resolve(qa,name),data);};
+async function get(p,control,expected){
+ const [d]=await Promise.all([p.waitForEvent('download'),p.click(control)]);
+ a.equal(d.suggestedFilename(),expected);
+ const raw=await fs.readFile(await d.path());
+ for(const s of ['DEMO-CAMERA','DEMO-COMMENT','2026:04:18','PRIVATE-SOURCE','Exif\0\0'])a.equal(raw.includes(Buffer.from(s)),false);
+ return raw;
+}
+async function drag(p,x,y,b,c){
+ const r=await p.locator('#stage').boundingBox();
+ await p.mouse.move(r.x+x*r.width,r.y+y*r.height);await p.mouse.down();
+ await p.mouse.move(r.x+b*r.width,r.y+c*r.height,{steps:6});await p.mouse.up();await ready(p);
+}
+run(async({base,page,offline,fits})=>{
+ const p=await page();await p.goto(base+'scrub/');await ready(p);await fits(p);
+ a.match(await p.textContent('#fields'),/GPS/);
+ a.equal(await p.isDisabled('#zip'),true);
+ const source=Buffer.from(await p.evaluate(async()=>Array.from(new Uint8Array(await (await PhotoDemo.make()).blob.arrayBuffer()))));
+ await save('input.jpg',source);
+ await p.click('#review');await p.waitForSelector('#read');
+ a.equal(await p.isDisabled('#one'),true);a.equal(await p.isDisabled('#approve'),true);
+ await p.click('#zoom');a.ok(await p.locator('#viewer.actual img').isVisible());await p.check('#read');
+ const jpg=await get(p,'#one','CampusKit-001.jpg');
+ const info=parse(jpg);a.deepEqual(info.fields,[]);a.equal(info.width,1400);a.equal(info.height,860);await save('copy.jpg',jpg);
+ a.ok(await p.isEnabled('#zip'));
+ await p.selectOption('#format','PNG');await ready(p);a.ok(await p.isDisabled('#zip'));
+ await p.click('#turn');await ready(p);a.match(await p.textContent('#measure'),/860 × 1400/);
+ await p.click('#review');await p.check('#read');
+ const pic=await get(p,'#one','CampusKit-001.png');
+ a.deepEqual(parse(pic).fields,[]);await save('rotated.png',pic);
+ await p.click('#undo');await ready(p);a.ok(await p.isDisabled('#zip'));
+ await p.click('#undo');await ready(p);a.match(await p.textContent('#state'),/0 处/);
+ await drag(p,.72,.63,.975,.78);a.match(await p.textContent('#state'),/1 处/);
+ await p.click('#crop');await drag(p,.98,.9,.45,.08);
+ a.ok(parseInt(await p.textContent('#measure').then(s=>s.match(/\d+/)[0]))<800);
+ await p.fill('#label','<PRIVATE-SOURCE>');await ready(p);a.ok(await p.isVisible('#water'));
+ await p.click('#review');await p.check('#read');
+ const cut=await get(p,'#one','CampusKit-001.png');
+ a.deepEqual(parse(cut).fields,[]);await save('cut.png',cut);
+ await p.fill('#label','');await ready(p);a.ok(await p.isDisabled('#zip'));
+ const tiny=await p.evaluate(async()=>{
+   const c=document.createElement('canvas');c.width=120;c.height=80;
+   const g=c.getContext('2d');g.fillStyle='#aa2200';g.fillRect(0,0,33,33);
+   g.fillStyle='#33bbcc';g.fillRect(80,40,40,40);
+   const out={};
+   for(const type of ['jpeg','png','webp'])out[type]=c.toDataURL('image/'+type).split(',')[1];
+   return out;
+ });
+ const jpeg=Buffer.from(tiny.jpeg,'base64'),png=Buffer.from(tiny.png,'base64'),webp=Buffer.from(tiny.webp,'base64');
+ const turned=Buffer.from(tagged(jpeg,6,false));
+ await p.setInputFiles('#picker',[file('PRIVATE-SOURCE.jpg',turned),file('second.png',png,'image/png'),
+   file('third.webp',webp,'image/webp'),file('invalid.jpg',Buffer.alloc(80))]);
+ await p.waitForSelector('#lineup:not([hidden])');await ready(p);
+ a.match(await p.textContent('#alert'),/跳过 1 张/);a.match(await p.textContent('#measure'),/80 × 120/);
+ a.equal(await p.locator('#queue button').count(),3);a.equal(await p.isVisible('#demo'),false);
+ a.equal((await p.textContent('body')).includes('PRIVATE-SOURCE'),false);
+ await p.click('#review');await p.check('#read');await p.click('#approve');await ready(p);
+ a.match(await p.textContent('#description'),/第 2 张/);
+ await p.click('#review');await p.check('#read');await p.click('#approve');await ready(p);
+ a.match(await p.textContent('#description'),/WebP/);
+ await p.click('#zip');a.match(await p.textContent('#dialog'),/跳过 1 张/);
+ const packed=await get(p,'#pack','CampusKit-Photos.zip');
+ a.equal(packed.readUInt16LE(packed.length-12),2);a.ok(packed.includes(Buffer.from('CampusKit-002.png')));
+ a.equal(packed.includes(Buffer.from('CampusKit-003')),false);await save('batch.zip',packed);
+ await p.click('#review');await p.check('#read');await p.click('#approve');a.match(await p.textContent('#summary'),/3 \/ 3/);
+ await p.click('#turn');await ready(p);a.match(await p.textContent('#summary'),/2 \/ 3/);
+ await p.fill('#label','甲');await p.fill('#label','乙');await p.selectOption('#edge','1280');await ready(p);
+ a.match(await p.textContent('#summary'),/0 \/ 3/);a.ok(await p.isDisabled('#zip'));
+ await p.click('#remove');await p.click('#confirm');await ready(p);a.equal(await p.locator('#queue button').count(),2);
+ await p.click('#reset');await p.click('#confirm');a.ok(await p.isVisible('#empty'));
+ a.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
+ await p.click('#sample');await ready(p);
+ const m=await page(320);await m.context().setOffline(true);await m.goto(offline('scrub'));await ready(m);await fits(m);
+ await m.click('#coords');await m.fill('#pos0','90');await m.click('#useBox');a.ok(await m.isVisible('#rangeError'));
+ await m.fill('#pos0','5');await m.click('#useBox');await ready(m);a.match(await m.textContent('#state'),/2 处/);
+ await m.click('#review');await m.waitForSelector('#viewer img');await fits(m);
+ a.equal(await m.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth),true);
+ await m.check('#read');await m.click('#approve');await m.click('#zip');await m.click('#close');
+ await m.click('#help');await fits(m);
+ console.log('Scrub browser passed: output bytes, EXIF rotation, pointer editing, review invalidation, ZIP, offline');
+});

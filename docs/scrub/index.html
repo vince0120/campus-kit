@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="发班群或社团推文前，检查图片中的位置目录等隐藏字段，拖框遮盖、裁剪、添加用途水印，逐张复查后带走副本。">
+<title>发图前 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="scrub.css">
+</head>
+<body data-app="发图前">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1>发图前</h1><span id="demo" class="tag">合成示例</span></div>
+  <p>发到班群或社团推文前，检查隐藏字段，遮住画面里的私人信息。</p></div>
+  <div class="actions"><button id="reset" class="link" hidden>清空</button><button id="zip" disabled>打包已核对 · 0</button><button id="add" class="primary">导入图片</button></div>
+ </section>
+ <input type="file" id="picker" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+ <p id="alert" class="error" role="alert" hidden></p>
+ <section class="card between wrap" id="lineup" hidden>
+  <div class="row wrap grow" id="queue" aria-label="切换图片"></div><button class="link danger" id="remove">移除本张</button>
+ </section>
+ <div id="workspace">
+  <section class="card" id="editor">
+   <div class="between wrap">
+    <div class="actions tools">
+     <div class="mode"><button id="mask" aria-pressed="true">遮盖</button><button id="crop" aria-pressed="false">裁剪</button></div>
+     <button id="turn">旋转</button><button id="undo">撤销</button>
+    </div>
+    <button id="coords" class="link">输入选区</button>
+   </div>
+   <div id="well">
+    <div id="stage" data-ready="no"><canvas id="canvas" width="1" height="1" aria-label="编辑预览，可拖框选择范围，也可用输入选区"></canvas><div id="rubber" hidden></div></div>
+   </div>
+   <div class="between wrap status"><b id="state"></b><small id="measure"></small></div>
+   <div class="between wrap pencil"><span id="hint" class="hint">在图上拖框盖住口令、人脸或学号，四周多留一点。</span><button class="link" id="original">还原画面</button></div>
+  </section>
+  <aside>
+   <section class="card panel">
+    <div class="between"><h2>原图检查</h2><span id="count"></span></div>
+    <p id="description" class="hint"></p>
+    <div id="fields"></div>
+    <p id="scope" class="hint">只识别部分字段类型，不显示具体内容。请另查门牌、反光和可扫描的图码。</p>
+   </section>
+   <section class="card panel">
+    <div class="between"><h2>生成副本</h2><span class="tag">整批共用设置</span></div>
+    <div class="pair">
+     <label class="field">输出格式<select id="format"><option>JPEG</option><option>PNG</option></select></label>
+     <label class="field">长边上限<select id="edge"><option value="1280">1280 px</option><option value="2048" selected>2048 px</option><option value="2560">2560 px</option></select></label>
+    </div>
+    <label class="field">用途水印（选填）<input id="label" placeholder="如 仅供社团报名" maxlength="36" autocomplete="off"></label>
+    <div class="pair" id="water" hidden>
+     <label class="field">文字颜色<select id="tone"><option value="dark">深色</option><option value="light">浅色</option></select></label>
+     <label class="field">不透明度 <span id="alpha"></span><input type="range" id="opacity" min="12" max="60" value="30"></label>
+    </div>
+    <p class="hint" id="explain">透明区域铺白底，小图不放大。重新编码后检查副本，使用统一编号。</p>
+    <button class="primary full" id="review" disabled>生成并复查</button>
+    <div class="hint" id="summary" role="status"></div>
+   </section>
+  </aside>
+ </div>
+ <div id="empty" class="card pad" hidden><h2>导入要分享的图片</h2><p>可直接把静态 JPEG、PNG 或 WebP 拖到这里。</p><div class="actions"><button id="sample">载入示例</button><button id="open" class="primary">选择图片</button></div></div>
+ <p class="hint bottom">支持拖入静态 JPEG、PNG、WebP，最多 24 张。仅在当前页面处理，关闭或刷新前请下载需要的副本。</p>
+</main>
+<footer></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../bind/engine.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="inspect.js"></script>
+<script src="demo.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

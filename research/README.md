@@ -145,3 +145,11 @@
 每门课学分以百分之一学分为整数单位，单选归属不拆分。先计入所有分配中必然满足的部分，再按共用课程划分相关模块。动态规划合并剩余学分与门数缺口相同的状态，按未满足模块数、累计学分缺口、累计门数缺口的顺序最小化。分支过多时限制搜索并标记不确定性。每个汇总行都按课号取并集。
 
 **验收场景**　600 个小型随机方案分别独立枚举三列的全部分配，与动态规划结果对照。另以公开问答中的六门课分值做简化去重检查，三门课分别在两个模块出现，汇总仍为 23 学分。用浏览器下载规则、在断网手机页面重新导入课程表并恢复相同的完整计划。见[算法测试](../tests/credits.test.cjs)与[浏览器测试](../tests/credits.browser.cjs)。
+
+## 17 · 发图前
+
+[周榜](trending-2026-12-27-pm.md)里的 [Immich](https://github.com/immich-app/immich) 展示了个人相册的整理场景。[Apple 的位置元数据指南](https://support.apple.com/zh-cn/guide/personal-safety/ips0d7a5df82/web)提到照片分享时可能带出位置信息。[ExifExodus](https://github.com/dmotz/ExifExodus) 关注移除地理标记。校园场景还需要保留活动通知、遮掉签到口令，并避免把尚未复查的图片混入压缩包。
+
+参照 [ExifTool 标签表](https://exiftool.org/TagNames.pdf#page=12)、[PNG 规范](https://www.w3.org/TR/png-3/)和 [WebP 容器说明](https://developers.google.com/speed/webp/docs/riff_container)检查部分字段类型，不提取或显示具体坐标。依据方向绘制裁剪区，再以实色覆盖选区。用 [Canvas 编码](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)生成新图，去掉附加段，复查并解码供用户检查。已核对的字节直接进入压缩包，后续编辑会取消相应核对。识别范围有限，画面和分享权限仍需人工检查。
+
+**验收场景**　两种字节序、八种方向、截断和多扫描 JPEG、PNG 文本、WebP 元数据和动图拒绝。浏览器测试覆盖拖框、转向、裁剪、复查失效、部分打包与断网小屏操作。另用 Pillow 读取合成样本和浏览器下载的副本，核对位置目录、注释、旋转后的遮盖色块和透明区域白底，并用 Python 标准库核对 ZIP 成员及校验值。见[解析测试](../tests/scrub.test.cjs)和[浏览器测试](../tests/scrub.browser.cjs)。
