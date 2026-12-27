@@ -25,6 +25,9 @@ run(async({page,fits})=>{
      a.ok(files.has(file));
      await p.locator('a[href="'+file+'"]').click();
      await p.waitForSelector('#help');await fits(p);
+     a.ok(await p.isVisible('footer a.mobileRepo'));
+     a.equal(await p.getAttribute('footer a.mobileRepo','href'),'https://github.com/vince0120/campus-kit');
+     a.ok(await p.isVisible('footer a.mobileRepo b[lang="zh-CN"]'));
      a.ok(p.url().endsWith(file));
      await p.click('a.brand');await p.waitForSelector('#find');
      a.equal(p.url(),home);
@@ -35,6 +38,7 @@ run(async({page,fits})=>{
    for(const [slug,query,lang] of [['uncertainty','lang=en','en'],['grade','directory=en','zh-CN']]){
      await p.click('a[href="CampusKit-'+slug+'.html?'+query+'"]');
      await p.waitForSelector('#help');a.equal(await p.getAttribute('html','lang'),lang);
+     a.ok(await p.isVisible('footer a.mobileRepo b[lang="'+lang+'"]'));
      await p.click('.brand');a.equal(p.url(),home+'?lang=en');await p.waitForSelector('#find');
      a.equal(await p.getAttribute('html','lang'),'en');
    }

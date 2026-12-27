@@ -62,6 +62,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Card Poll](https://vince0120.github.io/campus-kit/vote/?lang=en) | Print reusable cards, scan two rounds with a camera or photo and compare choices for the same cards. Separate projector view and aggregate CSV. |
 | [Uncertainty Lab](https://vince0120.github.io/campus-kit/uncertainty/?lang=en#example=ruler) | Propagate paired readings and shared effects through unit-checked formulas, inspect sensitivities and export a variance chart. |
 | [Caption Sync](https://vince0120.github.io/campus-kit/sync/?lang=en) | Retime lecture subtitles across cuts, save a point sheet and export SRT or WebVTT. |
+| [Receipt Match](https://vince0120.github.io/campus-kit/receipt/?lang=en) | Reconcile split CNY expenses, review equal-amount alternatives and archive original documents by group. |
 
 ## Privacy
 

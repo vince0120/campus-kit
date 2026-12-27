@@ -88,6 +88,7 @@
 | [举卡讨论](guides/vote.md) | 学生用纸卡选 A–D，老师分区扫描或手动补录。讨论后只对照两轮都出现的卡号。 | [试试举卡](https://vince0120.github.io/campus-kit/vote/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-vote.html) |
 | [实验不确定度](guides/uncertainty.md) | 把实验读数和公式变成带单位的结果，查看同轮测量和共享来源怎样影响不确定度，导出方差贡献图。 | [试算同尺测距](https://vince0120.github.io/campus-kit/uncertainty/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-uncertainty.html) |
 | [字幕校时](guides/sync.md) | 按真实录课给 SRT、VTT 设校准点，处理逐渐漂移和中途剪切，保留可复用的校准表 | [对齐一段录课](https://vince0120.github.io/campus-kit/sync/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-sync.html) |
+| [报销对票](guides/receipt.md) | 同额和拆分付款逐组复核，把发票、订单和付款截图按组打包 | [核对活动经费](https://vince0120.github.io/campus-kit/receipt/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-receipt.html) |
 
 ## 数据与离线使用
 
@@ -120,4 +121,4 @@ node scripts/check.cjs --browser
 
 ## 许可证
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排和讲义拼印内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印和报销对票内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。

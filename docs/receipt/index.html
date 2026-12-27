@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>报销对票 · CampusKit</title>
+<meta name="description" content="把社团活动的付款、发票、订单截图按组对齐，复核同额匹配后按顺序导出清单和附件。Match expenses with receipts, even across split payments.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="receipt.css">
+</head>
+<body data-app="报销对票">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1 id="title">报销对票</h1><p id="subtitle"></p></div>
+  <div class="actions"><button id="open"></button><button id="save"></button><button class="primary" id="export"></button></div>
+ </section>
+ <section class="overview">
+  <div class="top between wrap">
+   <div class="row grow"><span class="tag" id="demo"></span><h2 id="name"></h2><button id="rename"></button></div>
+   <div class="actions"><button id="relink" hidden></button><button id="start"></button></div>
+  </div>
+  <div id="totals"></div>
+ </section>
+ <div id="missing" class="error" hidden></div>
+ <div class="between bar wrap">
+   <div class="row"><h2 id="workTitle"></h2><span class="hint" id="pending"></span></div>
+   <div class="actions mini"><button id="pasteButton"></button><button id="undo"></button><button id="redo"></button></div>
+ </div>
+ <section class="desk">
+  <div id="small" class="between"><div id="short" class="grow"></div><button class="primary" id="jump"></button></div>
+  <section class="card pile pay" id="payments"></section>
+  <section class="card pile bill" id="invoices"></section>
+  <section class="card pair" id="center">
+   <div class="between"><h2 id="matchTitle"></h2><button class="link" id="clear"></button></div>
+   <div id="slip"></div>
+   <button class="primary full" id="confirm"></button>
+   <div class="between suggestions"><h3 id="choices"></h3><button class="link" id="how"></button></div>
+   <div id="options"></div>
+   <div class="between mini" id="pagination"><button id="back"></button><small id="status"></small><button id="next"></button></div>
+   <p class="hint" id="reason"></p>
+  </section>
+ </section>
+ <section id="fixed">
+  <div class="bar between wrap"><h2 id="fixedTitle"></h2><div class="hint" id="fixedHelp"></div></div>
+  <div id="groups" class="stack"></div>
+ </section>
+ <p class="foot hint" id="disclaimer"></p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="body">
+  <div class="between"><h2 id="dialogTitle"></h2><button class="close" id="close"></button></div>
+  <div id="details"></div>
+  <div class="error" id="err" role="alert" hidden></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../pair/input.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="match.js"></script>
+<script src="records.js"></script>
+<script src="language.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

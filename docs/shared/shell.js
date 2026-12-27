@@ -24,5 +24,13 @@
   const footer=document.querySelector('footer');
   footer.className='shell between';
   footer.innerHTML='<span class="row">'+icon('lock',15)+'数据在本机处理</span><span class="row"><a href="'+repo+'/releases/latest">离线下载</a> · <a href="'+repo+'/issues">反馈问题</a> · MIT</span>';
+  // Compact headers hide the repo link. Keep it reachable after using a tool.
+  if(name){
+    const star=document.createElement('a');
+    star.className='mobileRepo';
+    star.href=repo;star.target='_blank';star.rel='noopener noreferrer';
+    star.innerHTML='<span aria-hidden="true">☆</span> <b lang="zh-CN">到 GitHub 点 Star ↗</b><b lang="en">Star on GitHub ↗</b>';
+    footer.append(star);
+  }
   document.body.insertAdjacentHTML('beforeend','<div id="toast" role="status" hidden></div>');
 })();

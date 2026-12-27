@@ -78,3 +78,10 @@ label{cursor:pointer}
   footer{font-size:12px}footer.between{align-items:flex-start;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+footer .mobileRepo{display:none}
+@media screen and (max-width:700px){
+  footer .mobileRepo{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.45;min-height:38px;padding:5px 12px;border-radius:10px;color:var(--brand);background:var(--tint)}
+  .mobileRepo span{font:20px/1 sans-serif}
+  html[lang="en"] .mobileRepo b[lang="zh-CN"],html:not([lang="en"]) .mobileRepo b[lang="en"]{display:none}
+}
