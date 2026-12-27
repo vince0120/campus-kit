@@ -25,6 +25,7 @@
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) | 约时间 → 排值班 → 分账 → 检查要发的照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind) | 视频取点 → 实验对照 → 核对引文 → 整理图片交件 |
+| [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
 
 也可以[自己配一份](https://vince0120.github.io/campus-kit/)。在首页点「配工具单」，选好 1 到 8 款工具，用上下箭头调整顺序。复制链接直接发给同学。链接只含工具代号，不带搜索词、个人数据或进度。各工具独立运行，按浏览器返回键可继续用这份工具单。
 
@@ -67,6 +68,7 @@
 | [互评补位](guides/peer.md) | 分派课程互评，保住已发的任务，缺人时核对谁能补位 | [试排互评](https://vince0120.github.io/campus-kit/peer/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-peer.html) |
 | [纸笔自测](guides/bubble.md) | 打印专用单选卡，导入照片核对浅涂、空题和多涂，按原题号重练错题 | [试做一张](https://vince0120.github.io/campus-kit/bubble/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bubble.html) |
 | [文献去重](guides/dedupe.md) | 导入多个数据库的书目，核对不同版本，逐字段合并并保留来源清单 | [核对书目](https://vince0120.github.io/campus-kit/dedupe/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dedupe.html) |
+| [双人初筛](guides/screen.md) | 分发两份文献任务，检查漏筛和排除分歧，导出查全文清单与原始判断 | [试着对表](https://vince0120.github.io/campus-kit/screen/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-screen.html) |
 
 ## 数据与离线使用
 

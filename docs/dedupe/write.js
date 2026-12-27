@@ -24,11 +24,11 @@ const BibOutput=(()=>{
          D.label(a.base),a.fields.map(k=>I.fields[k]).join(' / '),a.confirmed?'是':'',r.alerts.join(' / ')];
      })]);
  }
- function ris(output){
+ function ris(output,code=D.label){
    const lines=[];
    const add=(tag,text)=>{if(text)lines.push(tag+'  - '+I.clean(text));};
    for(const {record:r} of output){
-     add('TY',r.type);add('ID',D.label(r.id));add('TI',r.title);
+     add('TY',r.type);add('ID',code(r.id));add('TI',r.title);
      for(const au of r.authors)add('AU',au);
      add('PY',r.year);add('DO',r.doi);
      add(r.type==='JOUR'?'JF':'T2',r.venue);

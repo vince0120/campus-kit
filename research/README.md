@@ -226,3 +226,13 @@
 下载该副本中的 `DBLP2.utf8.csv`、`ACM.csv`、`DBLP-ACM_perfectMapping.csv` 到同一目录。在仓库根目录运行 `node scripts/eval-dedupe.cjs 路径` 即可[重算](../scripts/eval-dedupe.cjs)。另从断网浏览器中导出来源表，用 Python 按候选组和原记录编号核算，结果一致。没有将评测数据或标注打包到应用。
 
 **其他验收**　用 [Crossref 内容协商](https://www.crossref.org/documentation/retrieve-metadata/content-negotiation/)获取 4 篇文献的 12 份 RIS、BibTeX 和 CSL JSON 元数据。合并后用 rispy 0.10.0 核对 4 条输出的 DOI、作者、年份、类型和 12 行来源。浏览器另测 8,000 条合成记录。240 组随机决策验证每条记录只进入一个导出组。见[核心测试](../tests/dedupe.test.cjs)和[浏览器测试](../tests/dedupe.browser.cjs)。
+
+## 24 · 双人初筛
+
+接续[文献去重](../guides/dedupe.md)。[昆士兰大学图书馆](https://guides.library.uq.edu.au/tools-and-techniques/systematic-reviews/select-studies)介绍了分别阅读题名摘要、再核查全文的流程。[ASReview 讨论 #1912](https://github.com/asreview/asreview/discussions/1912)描述了合并独立进度时有些摘要只被一人看过的情形。[Rayyan 的分歧处理](https://help.rayyan.ai/hc/en-us/articles/25316026225041-How-to-Resolve-Screening-Conflicts-in-Rayyan)和 [Covidence 对 Maybe 的说明](https://support.covidence.org/en/help/voting-maybe)提供了不同处理方式。这里采用明确的课堂约定，所有「待讨论」和不同排除理由都进入讨论清单。
+
+两份 JSON 共用批次号、筛选标准和规范化后的逐条题录。两名同学分别保存自己的判断。汇总时先核对批次与完整数据，再核对未判断的记录。缺项清单不含对方的判断或备注。确认表把原始判断和共同决定分开保存。所有数据都在浏览器内计算。明文文件支持人工核查，不提供身份保证。
+
+原始判断的 3×3 计数矩阵按甲为行、乙为列。设总条数为 N，对角线之和为 d，行合计向量与列合计向量的点积为 e。未加权 Cohen κ 为 (Nd − e) / (N² − e)，分母为零时不定义。类别相同仍可能需要讨论，例如双方的排除理由不一致。另用 [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html) 核对 704 组原始判断，矩阵全部一致，2 组未定义，其余最大绝对误差小于 3×10⁻¹⁶。
+
+**验收场景**　用两个隔离的浏览器环境传递甲乙文件，其中一人使用 320 像素宽的断网单页。检查同角色、不同批次、标准错序、书目变化、个人缺项、讨论与撤回。用 Python 解压分发包和两组结果包，借助 rispy 核对导出的查全文 RIS 与 CSV 编号、题名及源编号。另验证 8,000 条合成记录的合并和输出。见[核心测试](../tests/screen.test.cjs)及[浏览器测试](../tests/screen.browser.cjs)。

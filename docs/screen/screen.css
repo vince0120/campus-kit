@@ -1,0 +1,129 @@
+:root{--brand:#106067;--deep:#13484f;--tint:#dff1f1;--ink:#1b3438;--paper:#f5f6f2;--muted:#5d7073}
+#work,.box,.context,.progress,.title,#votes,#conclusion,.body,.vote,.compact{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:13px}
+#work{gap:16px;overflow-wrap:anywhere}
+.box,#brief{padding:20px 23px}
+#brief{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:22px}
+.context{gap:6px;justify-items:start}
+#brief .link,#foot .link,#resultBar .link{padding:3px 0;font-size:13px}
+#criteria{font-size:14px;color:#46595b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.progress{border-left:1px solid var(--line);padding-left:22px;gap:10px}
+#status{font-size:15px}
+.meter{height:9px;border-radius:9px;overflow:hidden;background:#e7eceb}
+#ready{display:block;border-radius:9px;background:#248080;height:100%}
+#numbers{display:flex;gap:7px 13px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+#numbers span{display:flex;gap:5px;align-items:center}
+#numbers span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent,var(--brand))}
+.read,[data-action=read]{--accent:#1c7660;--wash:#e4f5ec;--dark:#135740}
+.exclude,[data-action=exclude]{--accent:#ad5740;--wash:#fcebe5;--dark:#923b25}
+.discuss,[data-action=discuss]{--accent:#94622a;--wash:#fff2d9;--dark:#835017}
+.neutral{--accent:#506a80;--wash:#e9f0f6;--dark:#395368}
+.tag{color:var(--dark,var(--brand));background:var(--wash,var(--tint))}
+#review{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+#reading{gap:17px}
+#reading .row{gap:8px}
+#source{font:600 14px/1.5 Consolas,monospace}
+.title{gap:8px}
+.title h2{font-size:clamp(20px,2.1vw,28px);line-height:1.48}
+.abstract{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:15px}
+#summaryText{font-size:16px;line-height:1.9;white-space:pre-line}
+#summaryText.note{font-size:14px}
+summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600}
+details[open] summary{margin-bottom:10px}
+#extra{display:grid;gap:8px;color:#405458;font-size:14px}
+#extra b{margin-right:10px}
+.pager{padding-top:15px;border-top:1px solid var(--line)}
+.pager button,.box .link,#index,dialog .link{padding:7px 11px;font-size:13px}
+#decision>div:first-child .link,#conclusion .link{padding:3px}
+#votes{gap:9px}
+.vote{border-radius:10px;background:#f6f8f8;padding:11px 14px;gap:6px;border-left:3px solid var(--accent)}
+.vote p{font-size:14px;white-space:pre-wrap;color:#384e50}
+.vote .row{gap:8px;flex-wrap:wrap}
+.vote strong{font-size:14px}
+#conclusion{gap:10px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choices.solo{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices button{padding:10px 5px;gap:7px}
+.choices button:hover{border-color:var(--accent)}
+.choices button b{border-radius:5px;background:var(--wash);font-size:12px;color:var(--dark);min-width:21px;line-height:21px}
+.choices button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#note{font-size:14px;line-height:1.55;padding:9px 11px;min-height:62px}
+#decision select{font-size:14px;text-overflow:ellipsis}
+#keyboard{font-size:12px}
+#resultBar{padding:13px 17px;border:1px solid #dce7e3;border-radius:14px;background:#edf4f1}
+#resultBar p{flex:1 1 240px}
+#foot{margin-top:18px}
+#foot .actions{gap:15px}
+#foot .link{padding:4px}
+#error{margin-bottom:12px}
+dialog{width:min(94vw,590px);overflow-wrap:anywhere}
+dialog .body{gap:14px}
+dialog p,dialog li{font-size:14px}
+dialog ol{padding-left:20px}
+dialog li+li{margin-top:7px}
+dialog .body,dialog label{min-width:0}
+dialog textarea{font-size:15px;line-height:1.5}
+dialog .actions{gap:7px}
+dialog .compact{gap:8px;max-height:40dvh;overflow:auto}
+dialog .compact button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:10px;white-space:normal;font-weight:500;overflow-wrap:anywhere}
+dialog .compact button[aria-current=true]{background:var(--tint);border-color:var(--brand)}
+dialog .compact button b{font:600 13px/1.5 Consolas,monospace;margin-right:6px}
+dialog .scroller{max-height:33dvh;overflow:auto}
+dialog table{width:100%;border-collapse:collapse;font-size:14px}
+dialog td,dialog th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+dialog td:first-child,dialog th:first-child{text-align:left}
+dialog thead{background:var(--tint)}
+dialog .num{text-align:center;font-size:24px;font-weight:700;color:var(--brand)}
+dialog .progress{border:none;padding:0}
+dialog .report{background:#f1f6f4;border-radius:11px;padding:14px;display:grid;gap:8px}
+.dialogInfo{white-space:pre-line}
+#fileLabel{border:1px dashed #93b3b5;color:var(--brand);background:#f1f8f7;border-radius:11px;text-align:center;font-weight:600;padding:13px;display:block}
+#fileLabel:focus-within{outline:2px solid var(--brand)}
+#loader{max-height:120px;overflow:auto}
+#pager button{font-size:13px;padding:6px 12px}
+@media(max-width:1010px){
+ #brief,#review{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+ .box,#brief{padding:17px}
+ .progress{padding-left:14px}
+ .choices button{font-size:13px;gap:5px}
+}
+@media(max-width:810px){
+ #brief,#review{grid-template-columns:minmax(0,1fr)}
+ .progress{border-left:none;border-top:1px solid var(--line);padding:10px 0 0;gap:7px}
+ #brief .context{gap:5px}
+ #work{gap:12px}
+ #reading{gap:13px}
+ #numbers{gap:6px 12px}
+ #decision select,#note{font-size:16px}
+ .pager{padding-top:12px}
+ #summaryText{font-size:15px}
+}
+@media(max-width:515px){
+ .intro .actions{gap:6px}
+ .box,#brief{padding:14px}
+ .vote{padding:10px}
+ #numbers{font-size:12px;gap:7px}
+ #numbers span{gap:4px}
+ #subject{font-size:16px}
+ #criteria{font-size:13px}
+ #brief .link{font-size:12px}
+ .title h2{font-size:20px}
+ #resultBar{padding:13px;gap:8px}
+ #foot .actions{gap:10px}
+ #keyboard{display:none}
+ .choices b{display:none}
+ #foot button,.pager button,.box .link,#index{font-size:12px;padding:6px 9px}
+ dialog .compact button{grid-template-columns:minmax(0,1fr);justify-items:start}
+ dialog th,dialog td{font-size:13px;padding:5px}
+}
+@media(max-width:365px){
+ .crumb{display:none}
+ .intro .actions{gap:5px}
+ .intro button,#resultBar button{font-size:12px;padding:7px 9px}
+ .pager button,#index{font-size:12px;padding:6px}
+ .box,#brief{padding:12px}
+ #decision h2{font-size:17px}
+ #source{font-size:13px}
+ #numbers{gap:5px 8px}
+ #numbers span:before{display:none}
+ dialog .body{padding:14px}
+}

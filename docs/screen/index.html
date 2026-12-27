@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双人初筛 · CampusKit</title>
+<meta name="description" content="两人分别阅读论文题名和摘要，离线交换判断文件，补齐漏筛、核对分歧，导出需要查全文的文献与逐条初筛记录。">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body data-app="双人初筛">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1>双人初筛</h1><span id="demo" class="tag">虚构示例</span></div>
+   <p>两人各读一遍题名和摘要，补齐漏筛，讨论分歧，再列出要查的全文。</p></div>
+  <div class="actions"><button id="create" class="primary">新建任务</button><button id="open">打开进度</button><button id="match">两人对表</button></div>
+ </section>
+ <div id="error" class="error" role="alert" hidden></div>
+ <section id="work">
+  <section class="card" id="brief">
+   <div class="context">
+    <div class="row wrap"><span class="tag" id="role"></span><h2 id="subject"></h2></div>
+    <p id="criteria"></p>
+    <button id="rules" class="link">完整标准与批次</button>
+   </div>
+   <div class="progress">
+    <div class="between"><b id="status"></b><button id="summary" class="link">查看统计</button></div>
+    <div class="meter" aria-hidden="true"><i id="ready"></i></div>
+    <div id="numbers"></div>
+   </div>
+  </section>
+  <section id="assignment" class="card box" hidden></section>
+  <div id="review">
+   <section id="reading" class="card box">
+    <div class="between wrap">
+     <div class="row"><span id="source"></span><span class="tag" id="badge"></span></div>
+     <button class="soft" id="index">目录与搜索</button>
+    </div>
+    <div class="title"><h2 id="title"></h2><p id="citation" class="hint"></p></div>
+    <div class="abstract">
+      <h3>摘要</h3>
+      <p id="summaryText"></p>
+    </div>
+    <details id="more"><summary>原始编号与书目信息</summary><div id="extra"></div></details>
+    <div class="between pager"><button id="prev">上一篇</button><button class="link" id="todo">下一待讨论</button><button id="next">下一篇</button></div>
+   </section>
+   <section id="decision" class="card box">
+    <div class="between wrap"><h2 id="mode"></h2><button id="undo" class="link">撤回上次</button></div>
+    <div id="votes"></div>
+    <div id="conclusion">
+     <div class="between wrap"><h3 id="prompt">共同决定</h3><small id="current"></small></div>
+     <div class="choices">
+      <button data-action="read"><b>1</b>查全文</button>
+      <button data-action="exclude"><b>2</b>排除</button>
+      <button data-action="discuss"><b>3</b>待讨论</button>
+     </div>
+     <label class="field" id="why" hidden>排除理由<select id="reason"></select></label>
+     <label class="field"><span id="noteLabel">共同备注（可选）</span><textarea rows="2" maxlength="280" id="note" placeholder="简要说明判断依据"></textarea></label>
+     <p id="warning" class="error" role="alert" hidden></p>
+     <button class="primary full" id="commit">确认并继续</button>
+     <div class="between wrap"><small id="keyboard">数字键选择，回车确认</small><button class="link" id="remove">清除本条</button></div>
+    </div>
+   </section>
+  </div>
+  <div class="between wrap" id="resultBar">
+   <p class="hint" id="hint"></p>
+   <div class="actions"><button id="save">保存进度</button><button class="soft" id="export">导出初筛结果</button></div>
+  </div>
+ </section>
+ <section class="card box" id="empty" hidden><h2>打开一份初筛任务</h2><p>创建任务后把甲、乙两份文件分别交给两位同学。收到文件后点「打开进度」即可开始。</p></section>
+ <div id="foot" class="between wrap"><p class="hint">在本机处理。请下载进度，刷新后清空。个人文件是可读取的 JSON，按需分发。</p>
+  <div class="actions"><button class="link" id="solo">个人筛选示例</button><button class="link" id="joint">对表示例</button><button class="link" id="clear">清空</button></div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../pair/input.js"></script>
+<script src="../cite/scan.js"></script>
+<script src="../dedupe/read.js"></script>
+<script src="../dedupe/match.js"></script>
+<script src="../dedupe/desk.js"></script>
+<script src="../dedupe/write.js"></script>
+<script src="core.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
