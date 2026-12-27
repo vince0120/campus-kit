@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ cue:['老师第二次讲到这页，是在几分几秒？','同一张讲义在录屏中出现两次，点击时间即可回看'],
  rooms:['换一次教室，能多学 47 分钟？','两间自习室的空闲时段与换场后的学习时间'],
  audit:['都是 28 次课，怎么还漏了一节？','两份总数相同的课表，一次遗漏和一次重复'],
  meet:['全组都有空的时间在哪儿？','一张彩色空闲时间表'],

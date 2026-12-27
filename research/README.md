@@ -399,3 +399,37 @@
 [独立复核脚本](../scripts/eval-rooms.py)使用 Python 和 OR-Tools 9.15.6755 的 CP-SAT，先以分钟集合构造窗口，再独立求解。160 份合成场景 × 4 个换场上限，640 项的可行性、净时长、停靠数、步行和到达时刻全部相符，其中 144 项无解。对有解路线逐段重放并检查时间总和。124 份有单间方案，其中 55 份允许最多三次换场时有提升，这 55 份的提升中位数为 23 分钟。合成案例不能估计真实校园的空座率或节省时间。
 
 [算法测试](../tests/rooms.test.cjs) · [浏览器测试](../tests/rooms.browser.cjs) · [使用指南](../guides/rooms.md)。中英文 1 到 4 段的 8 张路线图用 ZXing-C++ 3.2.2 独立解码，仅含对应语言的公开工具 URL。结束提醒使用 [RFC 5545 的相对触发方式](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.6.3)。
+
+## 38 · 课件定位
+
+[第三次趋势快照](trending-2026-12-28.md)里 [MinerU](https://github.com/opendatalab/MinerU) 排日榜第 6，[Whisper](https://github.com/openai/whisper) 第 8。解析文档和转写音频各有成熟方案。学生拿到 PDF 和记下来的时间轴之后，仍要解决页码与播放位置之间的对应，特别是回翻、课外演示和近乎相同的连续页。
+
+- [LectureTimestampTool](https://github.com/leoxyu/LectureTimestampTool)通过检测变化给出时间点。[lecture-slide-sync](https://github.com/Fingii/lecture-slide-sync)进一步对照 PDF 并组合字幕，项目的说明提到，新增板书或演示可能被归入前一页。我们想保留每次出现的时间，无法判页的片段也要能找到。
+- 本工具按固定选区比较每页和录屏画面。粗排后取前 12 个候选，比较颜色、局部边缘和 48 个分区。弱证据、接近并列和局部色彩变化可能触发复核。转场处用额外采样缩小区间。没有强制按页码前进，也不把所有画面都归给某一页。
+- 画面采用浏览器 [seeked 事件](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/seeked_event)后的播放位置，只估计时间，不报告逐帧 PTS。分段使用 [WebVTT 章节](https://www.w3.org/TR/webvtt1/)格式。[示例生成脚本](../scripts/demo-cue.cjs)用矢量 PDF 和 [WebM](https://www.webmproject.org/docs/container/) 演示[采样与混叠](https://www.dspguide.com/ch3/2.htm)。[双语操作动图](../scripts/preview-cue.cjs)来自离线版真实点击。
+
+### 公开讲义交叉验证
+
+[脚本](../scripts/eval-cue-deck.cjs)读取本机 PDF，以 Poppler 26.11.0 独立渲染长边 1280 像素的画面，对照工具中的 PDF.js。再放进 848 × 480 画面，加入指针后压成 JPEG。另一次从候选库中移除正确页，检查原图是否被误派给别的页。四份课件仅做本地验证，仓库没有附带原件或课件截帧。原课件按照 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用，转换和测试由本项目完成，作者未参与评测。
+
+| 原课件与文件标识 | 页数 | 原图自动定位正确 | 压缩后自动定位正确 | 缺页时误配 |
+|---|---:|---:|---:|---:|
+| [Stefania Marcassa · Environnement et anatomie des données](https://github.com/StefaniaMarcassa/analyse_des_donnees/blob/main/slides/01-intro.pdf) · 31817931d982 | 25 | 25 | 22 | 0 |
+| [Yiqing Xu · The Parametric Approach](https://yiqingxu.org/public/panel-lectures/handout/Xu_1parametric_handout.pdf) · 4e6e205615fb | 52 | 51 | 50 | 0 |
+| [Yiqing Xu · Difference-in-Differences](https://yiqingxu.org/public/panel-lectures/handout/Xu_2did_handout.pdf) · a638c32e3c87 | 47 | 43 | 43 | 0 |
+| [Yiqing Xu · Factorial Difference-in-Differences](https://yiqingxu.org/public/panel-lectures/handout/Xu_3fdid_handout.pdf) · 653c45fd12b7 | 39 | 38 | 39 | 1 |
+
+文件标识为 SHA-256 前 12 位。课件来源与许可见 [Stefania Marcassa 课程仓库](https://github.com/StefaniaMarcassa/analyse_des_donnees)和 [Yiqing Xu 教学说明](https://teaching.yiqingxu.org/panel-lectures/teaching.html)。Poppler 报告 Symbol 与 ArialUnicode 缺少显示字体，测试继续按实际输出图像比对。
+
+总计 163 页。给出原课件时，原图 157 页自动指对，6 页未自动决定。压缩后分别为 154 和 9，均未见自动指错。**主动拿走正确页后，出现 1 次错误指派**。第 4 份原图第 21 页被配到 PDF 第 15 页。故意抽页是压力测试，实际拿到不同版本的 PDF 时也要核实。调试期间发现固定标题栏、模板和图上的细小变化容易导致误判。为此增加了正文区域和区分度检查。这些数据参与过开发复测，不能据此推断任意录屏的错误率。
+
+### 两段独立生成的录屏
+
+[模拟脚本](../scripts/eval-cue.cjs)使用 Playwright、VP8 和两组种子 38171、19642531，每组先构造 84 页课件，每段视频含 36 个连续片段。网页以两秒为间隔抽样并在标签切换处细查。按真实片段中点检查对应页，按最近检测点测量各个真实切换点的偏差。
+
+| 时长 | 指对 / 待确认 / 指错 | 另有课件外片段 | 检出段数 | 35 个边界的中位 / 最大绝对误差 |
+|---|---|---|---:|---|
+| 112.3 秒 | 32 / 1 / 0 | 3 段均未配页 | 36 | 50 / 100 ms |
+| 109.7 秒 | 32 / 1 / 0 | 3 段均未配页 | 36 | 50 / 400 ms |
+
+两组静态压力测试中，右下角覆盖约 7% 时分别指对 46/60 和 43/60，其余交给用户核对。忽略对应角落后两组各 60/60。遮挡范围和位置固定，不代表移动遮挡。短于间隔的画面可能根本未被观测到，[单元测试](../tests/cue.test.cjs)包括这个反例。[浏览器回归](../tests/cue.browser.cjs)还检查了回翻、切换点修订、放大、取消、源文件不匹配、字幕不随默认导出、章节在回听卡里重新打开、320 像素宽度的离线索引恢复。

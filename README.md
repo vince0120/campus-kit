@@ -17,6 +17,15 @@
 
 点「清空遮挡」，再沿着人影外侧拖一个框。切换到「来源」就能看到另一张照片贡献了哪一块。两张都没拍到的部分会留白。
 
+<details>
+<summary>下课后想重听老师圈出波峰的那一段，怎么从讲义跳回录屏？</summary>
+
+[![讲义第 2 页有两个时间戳，板书单列，点 00:24 跳回圈出波峰的地方](research/cue-demo.gif)](https://vince0120.github.io/campus-kit/cue/)
+
+[打开课件定位](https://vince0120.github.io/campus-kit/cue/)，点第 2 页的 **00:24**，再按播放。示例是自制无声录屏。换成自己的 PDF 和视频后，也可以[导出章节给回听卡](guides/cue.md)。
+
+</details>
+
 **同样的三视图，一定能数出相同的方块数吗？** [打开这道题](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) · [Try it in English](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f)
 
 <details>
@@ -54,7 +63,7 @@
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
 | [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) | 资料链接卡 → 三视图练习 → 讨论换组 → 举卡投票 → 补板书 → 取数 → 不确定度 → 查课件变化 |
 | [助教带课](https://vince0120.github.io/campus-kit/#kit=links,handout,mix,vote,board,bubble,collect,peer) | 发链接 → 拼印 → 换组 → 投票 → 整理板书 → 自测 → 核对收件 → 互评 |
-| [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,delta,sync,replay) | 补全板书 → 定位课件 → 更新页码 → 对齐字幕 → 循环回听 |
+| [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,delta,sync,cue,replay) | 补全板书 → 查找课件 → 更新页码 → 对齐字幕 → 按页跳转录屏 → 循环回听 |
 
 给教室里的同学发一份，点开[期末复习投屏卡](https://vince0120.github.io/campus-kit/links/#kit=changes,grade,review,folio,replay,bubble,due)。可直接投屏，也能排成纸卡。扫码后按上表顺序打开工具单。
 
@@ -113,6 +122,7 @@
 | [课件找改动](guides/delta.md) | 匹配两版 PDF 的页码，核对公式和图表，更新笔记引用，按需补印 | [对照新旧版](https://vince0120.github.io/campus-kit/delta/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-delta.html) |
 | [课表查漏](guides/audit.md) | 把学校的课表或另一份 ICS 与课程日历逐次核对，回到原格，只补确认漏掉的课 | [查一节漏课](https://vince0120.github.io/campus-kit/audit/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-audit.html) |
 | [自习接力](guides/rooms.md) | 比较留在一处和中途换教室能学多久，扣除步行和收拾时间，没座时就地重排 | [试换一次教室](https://vince0120.github.io/campus-kit/rooms/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rooms.html) |
+| [课件定位](guides/cue.md) | 从讲义跳到录屏里每次讲解，复核回翻与课外片段，导出章节和按页笔记 | [找第二次讲解](https://vince0120.github.io/campus-kit/cue/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-cue.html) |
 
 ## 数据与离线使用
 
@@ -151,6 +161,6 @@ node scripts/check.cjs --browser
 
 ## 许可证
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票和课件找改动内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印和课件找改动还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动和课件定位内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印和课件找改动还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
 
 课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。自习接力也使用同一份 qrcode-generator。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。

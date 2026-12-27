@@ -409,3 +409,12 @@ html[lang=en] .categories button{font-size:13px}
 .rooms-mini i:before{content:"";display:block;width:49%;border-radius:4px;background:#13735b}
 .rooms-mini div+div i:before{margin-left:auto;background:#84caae}
 .rooms-mini span{position:absolute;bottom:-14px;right:-6px;background:#113e38;color:#dbfb94;border-radius:7px;transform:rotate(8deg);padding:4px 11px;font-size:15px;font-weight:700}
+
+.cue-card{--art:#dce6f3}
+.cue-mini{position:relative;background:#fff;box-shadow:0 7px 15px #1b394319;border-radius:12px;transform:rotate(-4deg);padding:9px 15px}
+.cue-shot{width:145px;display:grid;gap:5px}
+.cue-shot b{color:#165a51;font-size:12px}
+.cue-shot svg{margin:0 5px}
+.cue-times{display:flex;gap:7px;padding-top:8px}
+.cue-times i{display:block;font-style:normal;background:#edf5f0;border-radius:6px;font-size:12px;font-weight:650;color:#13644f;padding:4px 9px}
+.cue-times i+i{background:#174d41;color:#dbfb94;transform:rotate(9deg) translate(9px,3px) scale(1.18)}

@@ -38,7 +38,8 @@ const CampusEnglish=(()=>{
    mix:['Group Rotation','Plan rotating groups, check repeat partners and adjust one absence without changing past rounds.','classroom social golfer people groups teams discussion pair balanced absences attendance',true],
    delta:['Slide Changes','Map old lecture pages to a revised PDF, compare figures and update your notes after checking uncertain matches.','compare pdf differences slide versions lecture reorder insert course material edits notes reprint handout',true],
    audit:['Timetable Audit','Compare a class list or a weekly grid with an exported calendar. Find missing sessions, duplicates and room changes.','excel xlsx csv school ics timetable schedule calendar exceptions missing courses odd even weeks',true],
-   rooms:['Study Stops','Compare one room with a change between classes. Include walking, packing and time to arrive early.','library available rooms study schedule walking campus quiet discussion power XLSX ICS',true]
+   rooms:['Study Stops','Compare one room with a change between classes. Include walking, packing and time to arrive early.','library available rooms study schedule walking campus quiet discussion power XLSX ICS',true],
+   cue:['Slide Finder','Jump to every visit to a PDF slide in a lecture recording. Compare frames and export chapters.','lecture slide recording timestamps MP4 WebM subtitle video SRT VTT captions revisits course',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

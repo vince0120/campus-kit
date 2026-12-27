@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; worker-src blob:; font-src blob: data: 'self'; img-src blob: data: 'self'">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/cue/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/cue/">
+<meta property="og:title" content="课件定位 · Slide Finder | CampusKit">
+<meta property="og:description" content="点一页 PDF，跳到录屏里讲这一页的每个时刻。对照板书和回翻片段。 Jump to every visit to a PDF slide in a lecture recording. Compare frames and export chapters.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/cue.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 课件定位 · Slide Finder。同一张讲义在录屏中出现两次，点击时间即可回看。老师第二次讲到这页，是在几分几秒？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>课件定位 · CampusKit</title>
+<meta name="description" content="在本机把 PDF 讲义对到课程录屏。按页跳转、回看老师翻回同一页的片段。Find slides, revisits and unassigned scenes in a lecture video offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="cue.css">
+</head>
+<body data-app="课件定位">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div>
+    <div class="row"><h1 id="title" data-en="Slide Finder">课件定位</h1><span class="tag" id="demo" data-en="Silent demo" hidden>无声示例</span></div>
+    <p data-en="Jump to every time a slide appears in your recording. Review uncertain matches side by side.">点一页讲义，跳到录屏里讲这页的时刻。老师回翻同一页也能找到。</p>
+  </div>
+  <div class="actions">
+   <button id="reset" data-en="Reset">重置</button>
+   <button id="export" disabled><span data-en="Export">导出索引</span></button>
+   <button id="open" class="primary"><span data-en="Open files">导入录屏和课件</span></button>
+  </div>
+ </section>
+ <p id="notice" class="error" role="alert" hidden></p>
+ <div id="startup" class="card pad"><span id="waiting" data-en="Opening a 36-second example…">正在打开 36 秒示例…</span></div>
+ <div id="workspace" hidden>
+  <div class="topGrid">
+   <section class="player card">
+    <div class="between playHeading">
+     <div class="row wrap"><h2 id="nowTitle"></h2><span id="nowStatus" class="tag"></span></div>
+     <button class="link" id="edit" data-en="Review ↗">核对片段 ↗</button>
+    </div>
+    <div id="stage"></div>
+    <div class="subtitle"><span id="sub"></span></div>
+    <div class="transport">
+     <div id="bar"></div>
+     <div class="between wrap playNav">
+      <div class="row"><button id="prev" class="soft" data-en="‹ Prev">‹ 上一段</button><button id="next" class="soft" data-en="Next ›">下一段 ›</button></div>
+      <label class="row check"><input type="checkbox" id="loop"><span data-en="Repeat segment">循环本段</span></label>
+      <select id="speed">
+        <option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+      </select>
+     </div>
+    </div>
+   </section>
+   <section class="pages card">
+    <div class="pageHead">
+      <div class="between"><h2 data-en="Find a slide">按页回看</h2><span id="hits" class="hint"></span></div>
+      <input type="search" id="search" maxlength="100" autocomplete="off">
+    </div>
+    <div id="pages"></div>
+   </section>
+  </div>
+  <div class="stats" id="stats"></div>
+  <section class="card chapters" id="chapters">
+   <div class="between wrap">
+    <div class="row wrap"><h2 data-en="Timeline">播放顺序</h2><span id="step" class="hint"></span></div>
+    <div class="actions">
+     <button id="undo" class="link" hidden data-en="Undo">撤销</button>
+     <select id="filter">
+       <option value="all" data-en="All segments">全部片段</option><option value="todo" data-en="Needs review">只看待核对</option>
+       <option value="returns" data-en="Revisits">只看回翻</option><option value="hand" data-en="Assigned by hand">手动指定</option>
+     </select>
+     <button id="attach" class="soft" data-en="Captions">更换字幕</button>
+    </div>
+   </div>
+   <div id="lines"></div>
+   <div class="actions" id="pager"></div>
+   <div class="hint" id="explain"></div>
+  </section>
+ </div>
+ <p class="hint disclaimer" data-en="Process only material you may use. Visual matches and times are estimates. Fast cuts and animations can be missed. Media stays on this device. Save an index before reloading.">请仅处理有权使用的课件与录屏。画面匹配和切换时刻均为估计，短暂闪过的页面和动画可能漏掉。文件在本机处理，刷新前请保存索引。</p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dlgTitle">
+ <div class="body">
+   <div class="between"><h2 id="dlgTitle"></h2><button type="button" id="close" class="link close"></button></div>
+   <div class="stack" id="content"></div>
+   <div class="error" id="error" role="alert" hidden></div>
+   <div class="actions" id="buttons"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../replay/transcript.js"></script>
+<script src="match.js"></script>
+<script src="indexer.js"></script>
+<script src="sample.js"></script>
+<script src="input.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
