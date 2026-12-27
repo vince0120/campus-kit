@@ -459,3 +459,13 @@ html[lang=en] .categories button{font-size:13px}
  html[lang=en] #demos a:after{display:none}
 }
 @media(max-width:355px){#demos a{font-size:12px}#demos a:after{display:none}}
+
+.shuttleArt{--art:#ccebe3;--tint:#d7f2e9;--brand:#175f58}
+.littleTransit{background:#104d49;color:white;width:209px;height:98px;border-radius:12px;box-shadow:0 5px 0 #78bbb0,0 16px 21px #19585428;display:flex;gap:10px;align-items:center;justify-content:center;transform:rotate(-5deg);position:relative}
+.littleTransit div{display:grid;gap:4px;justify-items:start}
+.littleTransit b{padding:1px 9px;color:#183f43;background:#ddfa95;font:700 13px/20px "Segoe UI",sans-serif;border-radius:4px}
+.littleTransit div:last-of-type b{background:#b5d8ff}
+.littleTransit u{font:700 21px/25px "Segoe UI",sans-serif;text-decoration:none;letter-spacing:-.03em}
+.littleTransit i{width:40px;border-bottom:2px dashed #9ebab3;align-self:flex-end;margin-bottom:32px;position:relative}
+.littleTransit i:after{content:"";position:absolute;width:6px;height:6px;right:0;top:-3px;transform:rotate(45deg);border-top:2px solid white;border-right:2px solid white}
+.littleTransit svg{position:absolute;right:-11px;top:-29px;transform:rotate(11deg)}

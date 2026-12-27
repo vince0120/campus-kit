@@ -163,6 +163,10 @@ const CampusFind=(()=>{
     '校准曲线|标定曲线|传感器标定|拟合直线|标准曲线|逆预测|反算浓度|inverse prediction|calibration curve|calibrate sensor|linear fit',
     '传感器|电压|位移|标定|校准|标准液|吸光度|标准品|sensor|standard solution|absorbance|calibration',
     '反算|反推|标定|校准|拟合|回归|滞回|读数|测量值|回算|读取|估计|浓度|infer|prediction|predict|estimate|reading|regression|fit|calibrate|inverse'],
+  shuttle:['算出赶校车最晚几点出门','Check the latest start for a campus shuttle',
+    '错过校车|错过班车|赶校车|赶班车|校车换乘|跨区班车|最晚出门|校园巴士|missed shuttle|missed the bus|shuttle schedule|campus bus',
+    '校车|班车|巴士|接驳车|摆渡车|跨校区|公交|shuttle|bus|campus ride',
+    '出门|出发|几点|晚到|晚点|赶上|赶得上|换乘|迟到|误车|末班|转车|下节|早八|错过|多久|最晚|跨区|班次|transfer|connection|late|leave|latest|miss|catch|depart|departure|delay|time'],
   burst:['并排挑连拍，收集同学的选择','Compare similar photos and collect picks',
     '连拍|选片|挑相片|挑照片|照片筛选|照片投票|底片小样|contact sheet|photo culling|burst photo',
     '照片|相片|活动照|多张|摄影|拍照|合照|photo|picture|shot|frame|burst',
@@ -204,6 +208,7 @@ const CampusFind=(()=>{
    if(typeof query!=='string'||query.length>256)return [];
    const q=' '+normalize(query)+' ';
    if(q.trim().length<2||match(unsupported,q))return [];
+   if(/购票|订票|抢票|买票|买车票|预约校车|校车预约|实时位置|\b(?:tickets?|book a bus|reserve a shuttle|live tracking)\b/.test(q))return [];
    if(/(?:预约|预定|预订|租借).{0,10}(?:图书馆|自习|教室|座位)|(?:识别|提取).{0,14}(?:文字|文本)/.test(q))return [];
    const ranked=[];
    for(const {slug,labels,groups} of rules){

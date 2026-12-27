@@ -500,3 +500,15 @@
 初版规则在另外 40 句中漏了 20 句，还给 35 个范围外的问题误推了 4 次，包括把“预约空教室”推荐到只会比较自习时间的工具。修改规则后，Chrome 离线打开目录，首批 80 句和补充 40 句的首项均符合预期，35 个范围外的请求均保留空结果。所有句子都由开发时编写，调规则时已看过这些用例。这些数量只记录回归覆盖，不能推算真实搜索的准确率。遇到复杂表达可改用简短关键词。
 
 [规则测试](../tests/find.test.cjs) · [浏览器、分享与手机测试](../tests/find.browser.cjs) · [离线包导航](../tests/pack.browser.cjs)
+
+## 41 · 赶校车
+
+[第三次榜单](trending-2026-12-28.md)中的 [OR-Tools](https://github.com/google/or-tools) 提供了时间约束求解的思路。[OpenTripPlanner #8397](https://github.com/opentripplanner/OpenTripPlanner/issues/8397) 提出换一班车后重新判断步行和转乘是否来得及。[#7650](https://github.com/opentripplanner/OpenTripPlanner/issues/7650) 记录过一个间隔较长的车次落在搜索窗口外的例子。因此这里检查选定服务日内所有能搭上的首程，不用固定的半小时截断。
+
+[中山大学的信息服务介绍](https://inc.sysu.edu.cn/article/1190)提到统一门户可查校车资讯。[重庆交通大学的一份时刻表](https://jw.cqjtu.edu.cn/gyxx/xcskb.htm)里有周五晚上不发的班次，另一个乘车点也有统一的时间偏移。[亚利桑那州立大学线路说明](https://cfo.asu.edu/maroon-route)提醒通行时间受路况影响。这些通知只用来了解规则类型。页面用虚构数据，班次和时长都由使用者提供。运行日、按日期例外和最短换乘时间参考 [GTFS Schedule](https://gtfs.org/documentation/schedule/reference/) 的概念，只读简化表格。
+
+按换乘站建立发车时间序列，从后向前维护可达的最早到站车次。二分查找第一班能留够步行和候车时间的接驳，再取后缀最早到站方案。首程晚到只会推迟可换车的起点。程序分别选择最早到达和满足到达要求的最晚出门方案。限制为直达或同站换一次，不推断运力和实时位置。
+
+[算法测试](../tests/shuttle.test.cjs)用 240 组随机时刻表逐个枚举可用的班次对。[独立校验脚本](../scripts/eval-shuttle.py)用 OR-Tools 9.15 的 CP-SAT 建立车辆选择、站点平衡和时刻整数约束。在 300 组生成表中比较准点、首程晚到各自的两个目标，1,200 项结果一致，含 386 项不可行。覆盖工作日、日期例外、同站换乘、跨午夜和仅直达。这是对建模和求解逻辑的核对，未评估真实出行误差。
+
+[浏览器测试](../tests/shuttle.browser.cjs)覆盖多工作表、公式拦截、隐藏行、出门提醒、单独的班次表文件、换乘失败和离线手机。另在 Chrome 读入 openpyxl 写出的日期与时间数值，用 icalendar 7.3.3 读回白天和跨午夜的提醒，核对 UTC+8 起止时刻与提前量。

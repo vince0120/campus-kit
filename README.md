@@ -66,7 +66,7 @@
 | 需要做什么 | 按使用顺序打开 |
 |:--|:--|
 | [期末复习](https://vince0120.github.io/campus-kit/#kit=changes,grade,review,folio,replay,bubble,due) | 查考试变更 → 试算成绩 → 倒排复习 → 查页码 → 回听 → 纸笔自测 → 记提醒 |
-| [课间空档](https://vince0120.github.io/campus-kit/#kit=audit,rooms,review) | 核对当天的课 → 找到能坐得久的教室 → 安排复习任务 |
+| [课间空档](https://vince0120.github.io/campus-kit/#kit=audit,shuttle,rooms,review) | 核对当天的课 → 查跨区班车 → 找自习教室 → 安排复习任务 |
 | [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,audit,due) | 查学分缺口 → 比较课表 → 核对日历漏课与重复 → 记选课截止日期 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,burst,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 活动选片 → 检查照片 |
@@ -138,6 +138,7 @@
 | [课件定位](guides/cue.md) | 从讲义跳到录屏里每次讲解，复核回翻与课外片段，导出章节和按页笔记 | [找第二次讲解](https://vince0120.github.io/campus-kit/cue/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-cue.html) |
 | [标定反算](guides/calibrate.md) | 导入重复读数，检查线性失拟和往返差异。用仪器示值反推未知量及单次 95% 区间。 | [反算传感器读数](https://vince0120.github.io/campus-kit/calibrate/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-calibrate.html) |
 | [活动选片](guides/burst.md) | 按相似画面分组，同步放大看细节。给同学一份离线编号小样，汇总推荐，按顺序导出。 | [挑一张封面](https://vince0120.github.io/campus-kit/burst/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-burst.html) |
+| [赶校车](guides/shuttle.md) | 按班次表倒推跨校区出门时间，试算首程晚到后能否接上下一班，导出日历提醒。 | [试试晚 5 分钟](https://vince0120.github.io/campus-kit/shuttle/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-shuttle.html) |
 
 ## 数据与离线使用
 

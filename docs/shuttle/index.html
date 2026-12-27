@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/shuttle/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/shuttle/">
+<meta property="og:title" content="赶校车 · Shuttle Planner | CampusKit">
+<meta property="og:description" content="下节课前最晚几点出门？用班次表倒推，试试首程晚到几分钟会错过哪班车，再查替代方案。 Find the latest time to leave for class. Test a delayed transfer, compare earlier rides and set a reminder.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/shuttle.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 赶校车 · Shuttle Planner。两班校园巴士在同一站换乘，分别于 08:15 和 08:38 发车。首程晚 5 分钟，还能赶上课吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>赶校车 · CampusKit</title>
+<meta name="description" content="填入校车时刻，倒推赶上下一节课最晚何时出门。试算误车、换乘和回程，导出出门提醒。Check a campus shuttle connection and its fallback offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="shuttle.css">
+</head>
+<body data-app="赶校车">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div>
+     <div class="row wrap"><h1 id="title" data-en="Shuttle Planner">赶校车</h1><span class="tag" id="demo" data-en="Sample times">模拟班次</span></div>
+     <p data-en="When do I need to leave? What if my first ride runs late?">下一节课最晚几点出门？首程慢几分钟，还能换上车吗？</p>
+   </div>
+   <div class="actions">
+     <button class="link" id="language" lang="en">English</button>
+     <button class="link" id="undo" hidden data-en="Undo">撤销</button>
+     <button id="timetable"></button>
+     <button id="importData" class="soft" data-en="Use my timetable">换成我的表</button>
+     <button id="export" class="primary" data-en="Export">带走行程</button>
+   </div>
+ </section>
+ <section class="card planner">
+   <div class="trip">
+     <label class="field"><span data-en="Board at">上车站</span><select id="from"></select></label>
+     <button id="reverse" class="soft" aria-label="查回程" title="查回程"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg></button>
+     <label class="field"><span data-en="Get off at">下车站</span><select id="to"></select></label>
+     <label class="field day"><span class="between"><span data-en="Travel date">出行日期</span><small id="weekday"></small></span><input type="date" id="date" min="1900-01-01" max="2199-12-31"></label>
+     <label class="field"><span data-en="Free from">最早能走</span><input type="time" id="after"></label>
+     <label class="field"><span data-en="Arrive by">到达期限</span><input type="time" id="before"></label>
+   </div>
+   <div class="between wrap settings">
+     <div class="flags row wrap">
+       <button class="link" id="today" data-en="Today">今天</button>
+       <label><input type="checkbox" id="tomorrow"><span data-en="Arrive next day">次日到达</span></label>
+       <label><input type="checkbox" id="direct"><span data-en="Direct only">只看直达</span></label>
+     </div>
+     <button id="buffers" class="link"></button>
+   </div>
+ </section>
+ <p id="source"></p>
+ <div id="notice" role="status" class="sr-only"></div>
+ <section id="problem" class="card" hidden></section>
+ <div id="results">
+   <div class="routes">
+     <section class="card ticket" id="ticket" aria-label="行程"></section>
+     <section class="card scenario">
+       <div class="between wrap">
+         <h2 data-en="What if the first ride is late?">首程晚到站</h2><output id="mins" for="delay"></output>
+       </div>
+       <input id="delay" type="range" min="0" max="45" step="1" aria-label="首程晚到几分钟">
+       <div class="between scale" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45</span></div>
+       <div id="impact" aria-live="polite"></div>
+       <div id="backup"></div>
+     </section>
+   </div>
+   <section class="card compare">
+     <div class="between wrap">
+       <div><h2 id="compareTitle" data-en="Other departures">换一班试试</h2><p id="summary" class="hint"></p></div>
+       <div class="actions">
+         <button class="soft" id="lastBus" data-en="Latest start">最晚出门</button>
+         <button class="soft" id="firstBus" data-en="Earliest arrival">最早到达</button>
+         <button id="allBuses" data-en="All options">全部方案</button>
+       </div>
+     </div>
+     <div id="choices"></div>
+   </section>
+ </div>
+ <section class="fine">
+   <p data-en="Your timetable only · UTC+8 · At most one transfer at the same stop. Verify service, seat availability and boarding rules with your school.">按录入时刻计算，采用北京时间，只考虑直达或同站换乘一次。请向学校核对最新班次、座位和乘车条件。</p>
+   <div class="actions">
+     <button class="link" id="saveTable" data-en="Share timetable file">导出班次表</button>
+     <button class="link" id="sample" data-en="Restore sample">恢复示例</button>
+   </div>
+ </section>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="head between"><h2 id="boxTitle"></h2><button id="close" class="close" aria-label="关闭">✕</button></div>
+ <p class="error" role="alert" id="warn" hidden></p>
+ <div class="body" id="pane"></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../changes/workbook.js"></script>
+<script src="routes.js"></script>
+<script src="records.js"></script>
+<script src="sample.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

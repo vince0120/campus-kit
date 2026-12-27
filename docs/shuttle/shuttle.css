@@ -1,0 +1,195 @@
+:root{--teal:#0b6658;--navy:#183e48;--faint:#f1f6f2;--dark:#173c37;--sand:#fff7dd}
+body{background:#f4f6f3}
+p,label,h1,h2,h3,.tag,small,b,span{overflow-wrap:anywhere}
+body,button,input,select,.badge,time{font-variant-numeric:tabular-nums}
+main input,main select,dialog input,dialog select{border-color:#d8e3dc}
+.intro{padding:28px 0 20px}.intro h1{font-size:32px}.intro p{margin-top:6px}
+.intro .actions{gap:8px}#demo{background:#ffecb9;color:#754604}
+.planner{padding:17px 21px 7px}.trip{display:grid;grid-template-columns:minmax(0,1.1fr) 38px minmax(0,1.1fr) 1.1fr 1fr 1fr;align-items:end;gap:13px}
+.trip label.field{min-width:0;font-size:13px;color:#405953}
+.trip .field input,.trip .field select{font-size:15px;height:44px;color:var(--ink);width:100%;min-width:0;font-weight:600;border-radius:11px;background-color:#fafbf9}
+.trip .field select{padding-inline:10px;cursor:pointer;text-overflow:ellipsis}
+#reverse{height:40px;align-self:end;margin-bottom:2px}
+.settings{margin-top:6px;gap:0 12px}
+.flags label{display:flex;gap:5px;align-items:center;font-size:13px;white-space:nowrap}
+.flags{gap:12px}#today{font-size:13px;padding-inline:2px}
+input[type=checkbox]{margin:0}
+#buffers{font-size:13px;text-align:left;white-space:normal;padding:8px 0}
+#source{display:block;font-size:12px;color:var(--muted);padding:10px 4px 12px}
+.routes{display:grid;grid-template-columns:minmax(0,1.59fr) minmax(330px,1fr);gap:18px}
+.card{overflow:hidden}.ticket{display:flex;flex-direction:column}
+.ticketHead{padding:18px 25px 16px;background:linear-gradient(112deg,#10433d,#126554);color:white;position:relative}
+.ticketHead:after,.ticketHead:before{content:"";position:absolute;bottom:-9px;left:-9px;background:var(--paper);border:1px solid var(--line);border-radius:100%;width:17px;height:17px}
+.ticketHead:after{left:auto;right:-9px}
+.badge{display:inline-block;padding:2px 8px;max-width:100%;font-size:12px;line-height:19px;vertical-align:middle;color:#486762;border-radius:6px;background:#ebeeed;overflow-wrap:anywhere;font-weight:650;letter-spacing:.01em}
+.ticketHead .badge{background:var(--lime);color:#153e30;font-size:13px}
+.green{background:#d9f1e6;color:#165f45}.blue.badge{background:#e0ecff;color:#244d84}.gold{background:#ffedc0;color:#83540e}
+.tripDate{font-size:13px;color:#e1f2ea}.journey{display:grid;align-items:center;grid-template-columns:auto minmax(76px,1fr) auto;gap:25px;margin:10px 0 12px}
+.journey>div:nth-child(3){text-align:right}.journey span{display:block;font-size:13px;color:#d5ece0}
+.journey strong{display:block;font-size:clamp(39px,4vw,54px);font-weight:650;line-height:1.08;letter-spacing:-.04em;white-space:nowrap}
+.road{text-align:center;position:relative;margin-top:-2px}.road svg{display:block;margin:0 auto 1px;position:relative;z-index:1}
+.road small{font-size:12px;color:#d5ece0}
+.road:before{content:"";position:absolute;top:29px;left:0;right:0;border-top:1px dashed #c8ebd685}
+.road:after{content:"";position:absolute;top:26px;right:0;width:6px;height:6px;transform:rotate(45deg);border-top:1px solid #fff;border-right:1px solid #fff}
+.ticketEnd{gap:6px;font-size:14px}.ticketEnd b{color:#e2ffa9}.ticketEnd b.late{color:#ffd7b3}
+.stops{display:grid;align-content:space-evenly;flex:1;list-style:none;padding:19px 24px 10px;margin:0}
+.stops li{display:grid;grid-template-columns:72px minmax(0,1fr);position:relative;padding-bottom:13px;line-height:21px}
+.stops li:last-child{padding-bottom:3px}
+.stops time{font-weight:650;font-size:15px;letter-spacing:.01em;max-width:52px}
+.stops li:before{content:"";position:absolute;top:5px;left:54px;bottom:-6px;border-left:2px dashed #c6d7cc}
+.stops li:last-child:before{display:none}
+.stops li:after{content:"";position:absolute;top:6px;left:50px;width:6px;height:6px;border:2px solid #71968d;border-radius:100%;background:white}
+.stops .bus:before{border-left:2px solid #309274}
+.stops .bus:after,.stops .end:after{border-color:#106751;background:#106751}
+.stops .bus.blue:before{border-left-color:#5289c3}.stops .bus.blue:after{border-color:#3461a3;background:#3461a3}
+.stops .hub:after{border-color:#b17921}
+.stops li>div{display:flex;justify-content:space-between;align-items:baseline;gap:1px 10px;flex-wrap:wrap;padding-left:5px;min-width:0}
+.stops b{font-size:14px}.stops small{font-size:13px}
+.ticket .error{margin:0 22px 12px}
+.ticketActions{margin:0 22px;border-top:1px dashed #d7e2dc;padding:10px 0;gap:5px}
+.ticketActions button{font-size:13px;min-height:38px}.ticketActions #alarm{margin-left:auto}
+.scenario{padding:22px 23px;display:flex;flex-direction:column;justify-content:flex-start}
+.scenario h2{font-size:18px}
+output{display:inline-block;font-weight:700;font-size:21px;letter-spacing:-.03em;color:#105c53}
+#delay{width:100%;appearance:none;cursor:pointer;padding:0;margin:7px 0 0;background:transparent;border:none;height:34px;accent-color:var(--brand)}
+#delay::-webkit-slider-runnable-track{background:linear-gradient(to right,#217966 var(--filled),#e8eeee var(--filled));height:7px;border-radius:6px}
+#delay::-webkit-slider-thumb{appearance:none;width:21px;height:21px;background:var(--brand);border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #95bca9,0 2px 4px #295d4e40;margin-top:-7px}
+#delay::-moz-range-track{height:7px;border-radius:6px;background:#d4e7dc}
+.scale{font-size:12px;color:var(--muted);padding:0 2px 0 6px}
+#impact{background:#e6f6ed;color:var(--deep);border-radius:14px;padding:15px 17px;margin-top:15px}
+#impact.loss{background:#fff1e2;color:#8a4015}
+#impact h3{font-size:18px}#impact p,#backup p{font-size:14px;line-height:1.65}
+#impact p{margin-top:4px}
+.newTime{display:flex;gap:9px;align-items:baseline;margin-top:9px;border-top:1px dashed #193f391f;padding-top:8px;flex-wrap:wrap}
+.newTime strong{font-size:27px;line-height:1.3;letter-spacing:-.02em}
+#backup{margin-top:auto;padding-top:15px}
+#backup button{white-space:normal;line-height:1.5;margin-top:11px;min-height:42px;overflow-wrap:anywhere}
+#backup p.hint{font-size:12px;margin-top:10px}
+.compare,#problem{margin-top:18px;padding:19px 22px}
+.compare .actions{gap:8px}.compare h2{font-size:18px}.compare .hint{margin-top:3px}
+.compare .actions button{font-size:13px;padding:8px 12px}
+#choices,#options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:15px}
+.option{display:grid;align-content:start;gap:6px;width:100%;min-width:0;padding:14px;text-align:left;white-space:normal;justify-content:stretch;position:relative;background:#fff;border-radius:13px}
+.option.dim{background:#fcfaf8}.option span{display:block;overflow-wrap:anywhere}.option b{font-size:16px}
+.option[aria-pressed=true]{border-color:var(--teal);background:#effaf3;box-shadow:inset 0 0 0 1px var(--teal)}
+.option .between{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.option .by{color:#395b52;font-size:13px}.option i{font-style:normal;color:var(--brand)}
+.option.dim small{color:#995329}
+#problem p{padding-block:10px 15px}.fine{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:17px 3px 0}
+.fine p,.fine button{font-size:13px}.fine p{color:var(--muted)}
+dialog{width:min(94vw,530px)}
+dialog .head{background:white;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--line);padding:13px 21px}
+dialog .body{gap:14px;padding:18px 22px 23px;min-width:0;grid-template-columns:minmax(0,1fr)}
+dialog .body p{line-height:1.7}dialog .body h3{margin-bottom:3px}
+dialog .guiding p,.guideBox .body p{font-size:14px;color:#465d56}
+dialog.wide{width:min(94vw,820px)}dialog.edit,dialog.guideBox{width:min(94vw,630px)}
+#pane button{white-space:normal;overflow-wrap:anywhere}
+#pane input,#pane select,#pane textarea{min-width:0;width:100%;max-width:100%}
+#pane input[type=checkbox]{width:auto}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#serviceList,#examples{display:grid;gap:9px}
+.service{padding:13px 15px;border-radius:13px;border:1px solid var(--line);min-width:0}
+.service b{font-size:15px}
+.service .badge{margin-inline:4px}
+.service .times{font-weight:600;margin:7px 0;font-size:14px}
+.service button{font-size:13px}#preview h3{margin-bottom:6px}
+#examples{max-height:37dvh;overflow:auto;margin-block:8px}
+#preview .error{margin:5px 0}#preview .hint{margin-bottom:7px}
+#options{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+#pages{display:flex;align-items:center;gap:10px;justify-content:center}
+#paste{font-family:Consolas,monospace;font-size:14px;resize:vertical}
+#expanded,#warn{font-size:13px}
+#box .guide p{font-size:14px;line-height:1.8}
+#box .guide p.hint{font-size:13px}
+
+@media(max-width:1070px){
+ .trip{grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr) 160px 127px 127px;gap:10px}
+ .routes{grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr)}
+ #choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stops li{padding-bottom:8px}
+ .stops{padding-inline:19px}
+ .stops li>div{display:grid}
+ .scenario{padding:19px}.scenario h2{font-size:17px}
+ .journey{gap:16px}
+ .ticketActions{margin-inline:14px}
+}
+@media(max-width:905px){
+ .trip{grid-template-columns:repeat(10,minmax(0,1fr));gap:9px}
+ .trip label{grid-column:span 3}
+ .trip label:first-child,.trip label:nth-child(3),.trip label.day{grid-column:span 4}
+ .trip #reverse{grid-column:span 2;width:48px;justify-self:center}
+ .routes{grid-template-columns:minmax(0,1.25fr) minmax(270px,1fr);gap:12px}
+ .journey strong{font-size:34px}.ticketHead{padding:15px 18px}
+ .stops li{grid-template-columns:63px minmax(0,1fr)}
+ .ticketActions{gap:3px}.ticketActions button{padding:7px}
+ .ticketActions #alarm{margin-left:0}
+ .scenario{padding:15px 16px}
+ .scenario output{font-size:19px}
+}
+@media(max-width:730px){
+ .routes{grid-template-columns:minmax(0,1fr)}
+ .intro{padding:18px 2px 13px;gap:11px}.intro h1{font-size:26px}
+ .intro p{font-size:13px;margin-top:4px}.intro .actions{gap:6px}
+ .intro .actions button{font-size:13px;padding:8px 10px}
+ .intro #language,.intro #undo{padding-inline:4px}
+ .planner{padding:11px 13px 6px}
+ .trip .field select,.trip .field input{font-size:14px;padding:6px;height:40px}
+ .trip #reverse{height:36px;width:36px}
+ .trip .field{gap:4px;font-size:12px}
+ #buffers{font-size:12px;padding:5px 1px;min-height:34px;gap:5px}
+ #source{padding:7px 3px 9px;line-height:16px}
+ .journey{gap:16px;margin:8px 0 11px}
+ .journey strong{font-size:clamp(32px,9.4vw,43px)}
+ .stops li>div{display:flex}.stops{padding:15px 18px 9px}
+ .stops li{padding-bottom:9px}
+ .ticketActions{padding:7px 0}.ticketActions #alarm{margin-left:auto}
+ .compare,#problem{margin-top:13px;padding:16px}
+ .compare .actions{gap:6px}.compare .actions button{padding:7px 9px}
+ #choices,#options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .option{padding:10px;gap:4px}.option b{font-size:15px}.option small,.option .by{font-size:12px}
+ #impact{margin-top:11px}#backup{padding-top:11px}
+ .fine{margin-top:12px;gap:2px}
+ .fine p{padding:1px}
+ .body .field span{font-size:13px}
+ .service{padding:11px}.service .times{font-size:13px}
+ dialog .head{padding:10px 14px}dialog .body{padding:14px;gap:10px}
+ .duo{gap:9px}.duo input{padding-inline:6px}
+}
+@media(max-width:500px){
+ .trip{gap:9px 6px}
+ .trip label.day span{gap:2px}
+ .trip .field input{font-size:13px;padding:5px 2px}
+ .trip .field input::-webkit-calendar-picker-indicator{padding:0;margin-left:0}
+ .flags{gap:11px}#weekday{display:none}
+ .settings{margin-top:3px}
+ .journey{gap:11px;grid-template-columns:auto minmax(49px,1fr) auto}
+ .journey strong{white-space:normal}
+ .stops li>div{display:grid;gap:0}.stops b{font-size:14px}
+ .ticketHead{padding:14px 16px}.ticketEnd{font-size:13px}
+ .stops li{padding-bottom:10px}
+ .stops small{font-size:12px}
+ .stops .badge{font-size:12px}
+ .ticketActions{margin-inline:9px}
+ .ticketActions button{font-size:12px;padding-inline:6px}
+ .ticket .error{margin-inline:12px}
+ #options,#choices{grid-template-columns:minmax(0,1fr)}
+ .option{padding:10px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .option .by{max-width:110px;text-align:right}
+ .option small{grid-column:1/-1}
+ .option .between{justify-content:flex-start;gap:6px}
+ html[lang=en] .intro .actions button{padding-inline:7px}
+}
+@media(max-width:370px){
+ .trip{gap:7px 4px}.planner{padding:10px 9px 4px}.trip .field input{font-size:12px}
+ .trip label.field,.flags label,#today{font-size:12px}
+ .intro .actions button{padding:7px;font-size:12px}
+ #buffers{font-size:11.5px}
+ .journey{gap:7px}.journey strong{font-size:30px}
+ .road svg{width:53px}
+ .stops{padding-inline:12px}
+ .ticketActions #alarm{margin-left:0}
+ .ticketActions button{padding-inline:4px}
+ .option .by{max-width:90px}
+ .compare .actions button{font-size:12px}
+ .duo{grid-template-columns:minmax(0,1fr)}
+}

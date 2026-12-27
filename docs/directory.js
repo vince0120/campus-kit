@@ -11,7 +11,7 @@ const Directory=(()=>{
    ['文献综述',['dedupe','screen','cite','pitch']],
    ['助教上课',['links','handout','mix','vote','board','bubble','collect','peer']],
    ['双语课堂',['links','views','mix','vote','board','plot','uncertainty','delta']],
-   ['课间空档',['audit','rooms','review']],
+   ['课间空档',['audit','shuttle','rooms','review']],
    ['听课补记',['board','folio','delta','sync','cue','replay']]
  ];
  const translations={'期末复习':'Exam week','开学选课':'Registration','小组汇报':'Group talk','社团活动':'Club event','实验报告':'Lab report','文献综述':'Literature review','助教上课':'Teaching','双语课堂':'Bilingual class','听课补记':'Lecture notes','课间空档':'Between classes'};
@@ -30,7 +30,7 @@ const Directory=(()=>{
  function title(list,en=false){
    const legacy={'credits,plan,due':'开学选课','board,folio,sync,replay':'听课补记','board,folio,delta,sync,replay':'听课补记','links,handout,vote,board,bubble,collect,peer':'助教上课',
      'links,views,vote,board,plot,uncertainty':'双语课堂','grade,review,folio,replay,due':'期末复习','meet,rota,share,scrub':'社团活动',
-     'meet,slots,rota,share,receipt,scrub':'社团活动','motion,plot,uncertainty,pair,cite,bind':'实验报告',
+     'audit,rooms,review':'课间空档','meet,slots,rota,share,receipt,scrub':'社团活动','motion,plot,uncertainty,pair,cite,bind':'实验报告',
      'motion,uncertainty,pair,cite,bind':'实验报告','handout,vote,bubble,collect,peer':'助教上课','views,vote,uncertainty':'双语课堂',
      'motion,pair,cite,bind':'实验报告','review,folio,replay,due':'期末复习','grade,review,folio,replay,bubble,due':'期末复习'};
    const label=legacy[list.join(',')]||presets.find(([,items])=>items.join(',')===list.join(','))?.[0];

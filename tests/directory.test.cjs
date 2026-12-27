@@ -39,7 +39,7 @@ test('older kit links keep their titles and original tools',()=>{
  for(const [name,old] of [['Exam week','grade,review,folio,replay,due'],['Exam week','grade,review,folio,replay,bubble,due'],
     ['Lab report','motion,uncertainty,pair,cite,bind'],['Teaching','handout,vote,bubble,collect,peer'],
     ['Lecture notes','board,folio,sync,replay'],['Teaching','links,handout,vote,board,bubble,collect,peer'],
-    ['Bilingual class','links,views,vote,board,plot,uncertainty'],
+    ['Bilingual class','links,views,vote,board,plot,uncertainty'],['Between classes','audit,rooms,review'],
     ['Club event','meet,rota,share,scrub'],['Bilingual class','views,vote,uncertainty']]){
    const decoded=D.decode('#kit='+old,known);
    a.equal(decoded.join(','),old);a.equal(D.title(decoded,true),name+' kit');

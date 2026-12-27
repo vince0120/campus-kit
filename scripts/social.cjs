@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ shuttle:['首程晚 5 分钟，还能赶上课吗？','两班校园巴士在同一站换乘，分别于 08:15 和 08:38 发车'],
  burst:['两张连拍，哪张更清楚？','两张风筝照片，放大对比编号的清晰度'],
  calibrate:['R² 超过 0.999，直线就合适吗？','标定直线旁的残差在两端偏高、中间偏低'],
  cue:['老师第二次讲到这页，是在几分几秒？','同一张讲义在录屏中出现两次，点击时间即可回看'],

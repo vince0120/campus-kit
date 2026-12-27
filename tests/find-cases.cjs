@@ -41,7 +41,8 @@ const questions={
  rooms:['下节课之前去哪间教室能多学会儿','Where can I study until my next class?'],
  cue:['这页课件在录屏第几分钟出现过','When did this slide appear in the lecture recording?'],
  calibrate:['传感器测出电压怎么反算位移','Infer displacement from sensor readings'],
- burst:['活动连拍拍了好多张怎么挑清楚的','Pick the sharpest frame from a burst']
+ burst:['活动连拍拍了好多张怎么挑清楚的','Pick the sharpest frame from a burst'],
+ shuttle:['校车晚点了还能赶上下一班吗','How late can I leave for the next campus shuttle?']
 };
 
 // Extra paraphrases and unsupported requests exposed gaps during development.
