@@ -27,7 +27,8 @@ const CampusEnglish=(()=>{
    dedupe:['Reference Deduplication','Find potential duplicates across paper libraries and decide which fields to keep.','RIS BibTeX CSL Zotero literature'],
    screen:['Two-Reader Screening','Screen abstracts independently, reconcile decisions and export a reading list.','systematic review research paper evidence'],
    vote:['Card Poll','Scan paper cards twice. Compare the same students’ choices before and after discussion.','peer instruction classroom polling teacher camera',true],
-   uncertainty:['Uncertainty Lab','Check units and propagate uncertainty. See what cancels when two readings share a zero point.','physics lab measurement GUM uncertainty',true]
+   uncertainty:['Uncertainty Lab','Check units and propagate uncertainty. See what cancels when two readings share a zero point.','physics lab measurement GUM uncertainty',true],
+   sync:['Caption Sync','Fix drifting lecture subtitles. Start a new section after a cut and keep a reusable timing sheet.','SRT WebVTT video captions retime lecture sync',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

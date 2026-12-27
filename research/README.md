@@ -276,3 +276,11 @@
 三个输出之间的相关系数按 R–X、R–Z、X–Z 顺序为 −0.58843、−0.48526、0.99251。X 的标准不确定度比表 H.3 所列数值大约 0.00058 Ω。按原始数据保留复算值，未推定差异原因。
 
 [单元测试](../tests/uncertainty.test.cjs)包含这个例题、同源抵消、反向影响、配对与独立读数、量纲、零斜率和解析失败。[独立复算脚本](../scripts/eval-uncertainty.py)用 NumPy 样本协方差和复步长导数核对 600 个随机实验。项目根目录运行 `python scripts/eval-uncertainty.py`，需 Node 和 NumPy。本次核对 10800 个数值，最大绝对差约 2.84 × 10⁻¹⁴。[浏览器测试](../tests/uncertainty.browser.cjs)覆盖中英文、导入、复算、CSV、SVG、错误时撤下旧结果和手机断网使用。
+
+## 27 · 字幕校时
+
+[第二次热榜快照](trending-2026-12-27-pm.md)里有 Whisper。[长视频逐渐漂移](https://github.com/openai/whisper/discussions/1811)、[校准点在关闭后丢失](https://github.com/SubtitleEdit/subtitleedit/issues/10670)和[从某一句开始单独平移](https://github.com/SubtitleEdit/subtitleedit/issues/14789)是三个不同的使用情形。已有 [Subtitle Edit 多点同步](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/features/point-sync.md)。这里集中在课堂剪辑后的分段校对、复用无正文的校准表，以及给回听卡生成新字幕。
+
+以原始毫秒数作自变量，片段内部按相邻点分段线性插值，外侧保持最近偏移。插值的乘法和舍入用整数，时间映射应用于起点、终点及 [WebVTT](https://www.w3.org/TR/webvtt1/) 逐字时间。剪切由使用者指定，跨段倒退阻止导出，重叠和显著速度变化需要复核。
+
+[算法测试](../tests/sync.test.cjs)覆盖校准、切段、重叠和损坏输入。[浏览器测试](../tests/sync.browser.cjs)用仓库自制的变帧率 WebM 验证播放、粘贴和导出，也验证断网移动端。[独立参考脚本](../scripts/eval-sync.py)在 300 组合成字幕上用 Python Fraction 核对 28,800 个时间边界，再用 PyAV 解复用两种格式共 768 句，均与参考相符。这些测试验证已知校准点下的计时和格式，不代表能自动找出人声起点。

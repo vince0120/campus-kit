@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字幕校时 · CampusKit</title>
+<meta name="description" content="录课字幕逐渐漂移，或剪掉了课间休息？分段校准 SRT 和 WebVTT，保存校准点。Fix caption drift and cuts locally in your browser.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="sync.css">
+</head>
+<body data-app="字幕校时">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1 id="title">字幕校时</h1><p id="subtitle"></p></div>
+  <div class="actions"><button id="open"></button><button id="save"></button><button id="export" class="primary"></button></div>
+ </section>
+ <div class="workspace">
+  <div class="left">
+   <section class="card player">
+    <div class="between bar">
+     <div class="row grow"><span id="demo" class="tag"></span><strong id="mediaName"></strong></div>
+     <button class="link" id="attach"></button><button id="detach" class="link" hidden></button>
+    </div>
+    <div id="viewer">
+     <video id="media" playsinline preload="metadata"></video>
+     <div id="slide"></div>
+     <div id="caption"><span></span></div>
+    </div>
+    <div class="transport">
+     <input id="scrub" type="range" min="0" step="1" max="120000" value="0">
+     <div class="between controls">
+      <div class="row">
+       <button class="primary" id="play"></button>
+       <button id="back">−0.1</button><button id="forward">+0.1</button>
+       <select id="speed"><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option><option>2×</option></select>
+      </div>
+      <div class="row timer"><strong id="now"></strong><small id="duration"></small></div>
+     </div>
+    </div>
+   </section>
+   <section class="card graph">
+    <div class="between wrap"><h2 id="offsetTitle"></h2><span class="muted" id="stats"></span></div>
+    <div id="plot"></div>
+    <div class="between wrap">
+     <span class="hint" id="offsetHint"></span><button class="link" id="sheet"></button>
+    </div>
+   </section>
+  </div>
+  <div class="right">
+   <section class="card editor">
+    <div class="between wrap">
+     <div class="row"><h2 id="editTitle"></h2><span class="tag" id="delta"></span></div>
+     <div class="row mini"><button id="prev"></button><button id="next"></button></div>
+    </div>
+    <p id="picked" tabindex="-1"></p>
+    <form id="pinForm">
+     <div class="row editLine">
+      <div><label for="target" id="timeLabel"></label><input id="target" type="text" maxlength="16" autocomplete="off"></div>
+      <button id="take" type="button" class="soft"></button>
+      <button class="primary" id="pin" type="submit"></button>
+     </div>
+     <div class="between wrap toggles">
+      <label><input type="checkbox" id="cut"><span id="cutLabel"></span></label>
+      <button id="unpin" type="button" class="link"></button>
+     </div>
+    </form>
+    <div id="pending" class="between wrap" hidden><span id="pendingTip"></span><button class="link" id="cancel"></button></div>
+    <p id="editError" class="error" role="alert" hidden></p>
+    <div class="between wrap audition">
+     <div class="actions"><button id="before"></button><button id="after"></button></div>
+     <button class="link" id="skip"></button>
+    </div>
+   </section>
+   <section class="card transcript">
+    <div class="between wrap">
+     <h2 id="cueTitle"></h2>
+     <div class="row mini"><button id="undo"></button><button id="redo"></button></div>
+    </div>
+    <div class="row find">
+     <input type="search" id="search" maxlength="140" autocomplete="off">
+     <select id="filter"><option value="all"></option><option value="pins"></option><option value="review"></option><option value="skip"></option></select>
+    </div>
+    <div id="rows"></div>
+    <div class="between mini" id="pages"><button id="earlier"></button><small id="page"></small><button id="later"></button></div>
+   </section>
+  </div>
+ </div>
+ <p class="error" id="notice" hidden></p>
+</main>
+<footer></footer>
+<input type="file" accept="video/*,audio/*" id="videoFile" hidden>
+<input type="file" accept=".srt,.vtt,.json,text/vtt,application/json" id="docFile" hidden>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="body">
+ <div class="between"><h2 id="dialogTitle"></h2><button class="close" id="close"></button></div>
+ <div id="details"></div>
+ <div class="error" id="modalError" role="alert" hidden></div>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="timing.js"></script>
+<script src="language.js"></script>
+<script src="visuals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

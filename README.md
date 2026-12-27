@@ -87,6 +87,7 @@
 | [双人初筛](guides/screen.md) | 分发两份文献任务，检查漏筛和排除分歧，导出查全文清单与原始判断 | [试着对表](https://vince0120.github.io/campus-kit/screen/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-screen.html) |
 | [举卡讨论](guides/vote.md) | 学生用纸卡选 A–D，老师分区扫描或手动补录。讨论后只对照两轮都出现的卡号。 | [试试举卡](https://vince0120.github.io/campus-kit/vote/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-vote.html) |
 | [实验不确定度](guides/uncertainty.md) | 把实验读数和公式变成带单位的结果，查看同轮测量和共享来源怎样影响不确定度，导出方差贡献图。 | [试算同尺测距](https://vince0120.github.io/campus-kit/uncertainty/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-uncertainty.html) |
+| [字幕校时](guides/sync.md) | 按真实录课给 SRT、VTT 设校准点，处理逐渐漂移和中途剪切，保留可复用的校准表 | [对齐一段录课](https://vince0120.github.io/campus-kit/sync/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-sync.html) |
 
 ## 数据与离线使用
 
