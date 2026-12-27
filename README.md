@@ -90,6 +90,7 @@
 | [字幕校时](guides/sync.md) | 按真实录课给 SRT、VTT 设校准点，处理逐渐漂移和中途剪切，保留可复用的校准表 | [对齐一段录课](https://vince0120.github.io/campus-kit/sync/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-sync.html) |
 | [报销对票](guides/receipt.md) | 同额和拆分付款逐组复核，把发票、订单和付款截图按组打包 | [核对活动经费](https://vince0120.github.io/campus-kit/receipt/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-receipt.html) |
 | [考表找改动](guides/changes.md) | 两份考表按课程和班级对齐，核对换教室、改时间和新增场次，支持 XLSX。 | [试试考表对照](https://vince0120.github.io/campus-kit/changes/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-changes.html) |
+| [面试排期](guides/slots.md) | 给每人排一场面试，保留已确认时间，模拟加座前后的换场名单。 | [试试调场](https://vince0120.github.io/campus-kit/slots/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-slots.html) |
 
 ## 数据与离线使用
 

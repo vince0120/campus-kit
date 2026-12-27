@@ -355,3 +355,10 @@ html[lang=en] .categories button{font-size:13px}
 .recheck-mini s,.recheck-mini strong{background:#ffebe7;color:#a34c37;border-radius:5px;text-align:center}
 .recheck-mini strong{color:#11654a;background:#ddf5e7}
 .recheck-mini i{background:#e3eae9;height:6px;border-radius:3px}
+
+.slot-card{--art:#f5e9d9}
+.mini-slots{display:grid;grid-template-columns:repeat(3,auto);gap:8px;align-items:center;background:#143f3c;box-shadow:0 10px 16px #45281325;border-radius:12px;transform:rotate(5deg);color:white;font:500 14px/26px ui-monospace,monospace;text-align:center;padding:17px 20px}
+.mini-slots span{font-weight:550;padding-right:8px}
+.mini-slots b,.mini-slots i{font-weight:650;background:#36675e;border-radius:6px;width:47px}
+.mini-slots b:nth-child(3),.mini-slots b:nth-child(5){color:#164e3f;background:var(--lime)}
+.mini-slots i{border:1px dashed #c6ddcd;background:none;font-style:normal;line-height:24px}

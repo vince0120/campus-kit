@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>面试排期 · CampusKit</title>
+<meta name="description" content="给大学社团和志愿活动排面试。收集可选时段，保留已确认的安排，试算哪场加一个名额最有用。Plan student club interviews offline and try an extra seat.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="slots.css">
+</head>
+<body data-app="面试排期">
+<header></header>
+<main class="shell">
+ <div id="board">
+  <section class="intro">
+   <div><div class="row"><h1 id="title">面试排期</h1><span id="demo" class="tag"></span></div><p id="subtitle"></p></div>
+   <div class="actions"><button id="start"></button><button id="files"></button><button class="primary" id="export"></button></div>
+  </section>
+  <section class="card inputs">
+   <button class="stage" id="times"></button>
+   <button class="stage" id="invite"></button>
+   <button class="stage" id="roster"></button>
+   <button class="stage" id="reply"></button>
+  </section>
+  <div id="status" class="note" role="status" hidden></div>
+  <section id="kpis"></section>
+  <div class="board">
+   <section class="card timeline">
+    <div class="between wrap top"><h2 id="scheduleTitle"></h2><div class="actions"><button id="undo" class="link"></button><button id="replan" class="link"></button></div></div>
+    <div class="legend" id="legend"></div>
+    <div id="schedule"></div>
+    <div class="hint foot" id="foot"></div>
+   </section>
+   <aside>
+    <div class="card fix" id="fix"></div>
+    <section class="card applicants">
+     <div class="between wrap"><h2 id="who"></h2><button class="link" id="add"></button></div>
+     <input id="find" type="search" maxlength="30" autocomplete="off">
+     <div id="tabs" class="actions"></div>
+     <div id="list"></div>
+     <div class="between" id="pages"><button id="prev"></button><small id="page"></small><button id="next"></button></div>
+    </section>
+   </aside>
+  </div>
+  <p id="caution" class="hint"></p>
+ </div>
+ <section id="respond" hidden></section>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="body">
+  <div class="between"><h2 id="modalTitle"></h2><button class="close" id="close"></button></div>
+  <div id="details"></div>
+  <p class="error" role="alert" id="error" hidden></p>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../changes/workbook.js"></script>
+<script src="match.js"></script>
+<script src="forms.js"></script>
+<script src="language.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

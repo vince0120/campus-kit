@@ -64,6 +64,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Caption Sync](https://vince0120.github.io/campus-kit/sync/?lang=en) | Retime lecture subtitles across cuts, save a point sheet and export SRT or WebVTT. |
 | [Receipt Match](https://vince0120.github.io/campus-kit/receipt/?lang=en) | Reconcile split CNY expenses, review equal-amount alternatives and archive original documents by group. |
 | [Exam Changes](https://vince0120.github.io/campus-kit/changes/?lang=en) | Compare two XLSX sheets or pasted tables by course and section. Review duplicate keys before exporting the changes. |
+| [Interview Planner](https://vince0120.github.io/campus-kit/slots/?lang=en) | Collect availability, assign one interview per applicant and find which time could help by adding a seat. Keep confirmed appointments fixed. |
 
 ## Privacy
 

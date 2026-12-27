@@ -304,3 +304,11 @@
 本地读取 XLSX 参考微软的[单元格取值](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet)、[两种日期系统](https://support.microsoft.com/en-us/excel/date-systems-in-excel)和[内置数字格式](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/17d11129-219b-4e2c-88db-45844d21e528)。把所选列组合成完整的匹配键，只对两边各唯一的正常记录自动配对。公式仅读缓存，空白、冲突或错误记录保留行号等待复核，匹配失败不按行号猜测。
 
 [算法测试](../tests/changes.test.cjs)包含 800 组调序比较。[浏览器测试](../tests/changes.browser.cjs)覆盖压缩文件、缓存缺失、列映射、手动撤销、筛选导出和断网手机宽度。[独立核验](../scripts/eval-changes.py)用 openpyxl 写入 24 份合成工作簿，交替使用两种日期系统，含合并单元格、隐藏数据、编号前导零和行列重排。离线浏览器读回 8,391 行、41,955 个字段，2,258 项变化的类型、来源行和变化列与生成记录一致。没有使用真实考生数据。
+
+## 30 · 面试排期
+
+[南京邮电大学校庆志愿者面试通知](https://www.njupt.edu.cn/_t44/2011/1103/c72a3539/page.htm)说明了分时分组面试的场景。[得州农工大学的报名指南](https://help.dsasites.tamu.edu/getinvolved/admin/signups/)描述了按场次选位与收集多个可用时间的区别。[Aplio #552](https://github.com/SGAOperations/aplio/issues/552)提出了面试预约和个人通知的需求。[爱丁堡大学项目衍生的排期器](https://github.com/stonneau/cdt-interview-scheduler)已经可以在浏览器中调整面试安排。这里限定面试组与房间事先排好，专注于用匿名代号选时、已确认预约的保留和给哪场增加一席有用。
+
+从[第三次热榜](trending-2026-12-28.md)中的 OR-Tools 延伸阅读[分配与最小费用流](https://developers.google.com/optimization/flow/assignment_min_cost_flow)。本工具用 JavaScript 实现带容量的二分图分配。扣掉锁定预约，增广到最大人数。在同等人数下按优先级最大化保留数、首选数，最后最小化各场次人数平方和。已有安排的权重可在重排时取消。从未排入的人沿可选场次和可移动占座者交替搜索，给每个可达且尚能扩容的场次构造一条可行路径，试排时重算整个分配。
+
+[算法测试](../tests/slots.test.cjs)用 1,000 组小名单逐一枚举全部合法安排，核对四项目标以及每场加座的效果。[独立复核](../scripts/eval-slots.py)将同一问题写成二元指派与人数平方的分段线性约束，使用 SciPy 的混合整数规划分四步求解，160 份合成名单共 640 个目标值一致。[浏览器测试](../tests/slots.browser.cjs)覆盖加座、指定换场、撤销、主办方与断网手机间传回执、日历与私有存档。
