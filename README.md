@@ -50,6 +50,15 @@
 
 </details>
 
+<details>
+<summary>社团拍了两张差不多的照片，哪一张适合做封面？</summary>
+
+[![活动选片的实际操作。对齐两张风筝照片上的字，同步平移，选择 B 作封面。](research/burst-demo.gif)](https://vince0120.github.io/campus-kit/burst/)
+
+[打开活动选片](https://vince0120.github.io/campus-kit/burst/)，点「对齐细节」读风筝上的字。再点「一起选片」，生成同学能在断网时打开的编号小样。演示用图是程序绘制的校园节插画。
+
+</details>
+
 ### 发给同学的工具单
 
 | 需要做什么 | 按使用顺序打开 |
@@ -58,7 +67,7 @@
 | [课间空档](https://vince0120.github.io/campus-kit/#kit=audit,rooms,review) | 核对当天的课 → 找到能坐得久的教室 → 安排复习任务 |
 | [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,audit,due) | 查学分缺口 → 比较课表 → 核对日历漏课与重复 → 记选课截止日期 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
-| [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 检查照片 |
+| [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,burst,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 活动选片 → 检查照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,plot,calibrate,uncertainty,pair,cite,bind) | 视频取点 → 图表读数 → 标定反算 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
 | [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) | 资料链接卡 → 三视图练习 → 讨论换组 → 举卡投票 → 补板书 → 取数 → 不确定度 → 查课件变化 |
@@ -124,6 +133,7 @@
 | [自习接力](guides/rooms.md) | 比较留在一处和中途换教室能学多久，扣除步行和收拾时间，没座时就地重排 | [试换一次教室](https://vince0120.github.io/campus-kit/rooms/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rooms.html) |
 | [课件定位](guides/cue.md) | 从讲义跳到录屏里每次讲解，复核回翻与课外片段，导出章节和按页笔记 | [找第二次讲解](https://vince0120.github.io/campus-kit/cue/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-cue.html) |
 | [标定反算](guides/calibrate.md) | 导入重复读数，检查线性失拟和往返差异。用仪器示值反推未知量及单次 95% 区间。 | [反算传感器读数](https://vince0120.github.io/campus-kit/calibrate/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-calibrate.html) |
+| [活动选片](guides/burst.md) | 按相似画面分组，同步放大看细节。给同学一份离线编号小样，汇总推荐，按顺序导出。 | [挑一张封面](https://vince0120.github.io/campus-kit/burst/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-burst.html) |
 
 ## 数据与离线使用
 

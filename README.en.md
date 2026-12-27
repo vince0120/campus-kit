@@ -43,11 +43,20 @@ Each round collected eleven cards. Ten appeared in both. The count for B rose fr
 
 **Does the same ruler add the same error twice?** [Try Uncertainty Lab](https://vince0120.github.io/campus-kit/uncertainty/?lang=en#example=ruler). The ruler’s zero point affects both positions. Look at the budget, then swap `b - a` for `b + a`. The shared effect changes from 0 to 0.40 mm.
 
+<details>
+<summary>Which shot should be on the cover of the club newsletter?</summary>
+
+[![Match the lettering on two kites, pan in sync and choose the sharper frame in Burst Desk](research/burst-demo-en.gif)](https://vince0120.github.io/campus-kit/burst/?lang=en)
+
+[Open Burst Desk](https://vince0120.github.io/campus-kit/burst/?lang=en) and click **Match detail**. Then try **Team picks** to make a numbered ballot that classmates can open offline. The example uses original campus festival illustrations.
+
+</details>
+
 ## Find tools for a class
 
 Extract the ZIP to one folder and open `index.html`. Choose **English** in the top bar. Use the CampusKit link to return to the local directory.
 
-Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/?lang=en#kit=changes,grade,review,folio,replay,bubble,due), [course selection](https://vince0120.github.io/campus-kit/?lang=en#kit=credits,plan,audit,due), [lecture notes](https://vince0120.github.io/campus-kit/?lang=en#kit=board,folio,delta,sync,cue,replay), [time between classes](https://vince0120.github.io/campus-kit/?lang=en#kit=audit,rooms,review), [group presentations](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,slots,rota,share,receipt,scrub) or [lab reports](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,plot,calibrate,uncertainty,pair,cite,bind). [Project a QR card for an English class](https://vince0120.github.io/campus-kit/links/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) or choose **Build a kit** on the English home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
+Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/?lang=en#kit=changes,grade,review,folio,replay,bubble,due), [course selection](https://vince0120.github.io/campus-kit/?lang=en#kit=credits,plan,audit,due), [lecture notes](https://vince0120.github.io/campus-kit/?lang=en#kit=board,folio,delta,sync,cue,replay), [time between classes](https://vince0120.github.io/campus-kit/?lang=en#kit=audit,rooms,review), [group presentations](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,slots,rota,share,receipt,burst,scrub) or [lab reports](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,plot,calibrate,uncertainty,pair,cite,bind). [Project a QR card for an English class](https://vince0120.github.io/campus-kit/links/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) or choose **Build a kit** on the English home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
 
 Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. If your lecturer posts a revision, [find the new pages](https://vince0120.github.io/campus-kit/delta/?lang=en) and update your notes. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
 
@@ -92,6 +101,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Study Stops](https://vince0120.github.io/campus-kit/rooms/?lang=en) | See when to leave, compare room changes and replan if a room is full. Import access windows and a course calendar at UTC+8. |
 | [Slide Finder](https://vince0120.github.io/campus-kit/cue/?lang=en) | Locate repeated slides in local recordings, flag uncertain scenes and export WebVTT chapters or Markdown notes. |
 | [Calibration Lab](https://vince0120.github.io/campus-kit/calibrate/?lang=en) | Import standards and new readings, test for lack of fit, compare sweeps and invert a single-use 95% prediction band. |
+| [Burst Desk](https://vince0120.github.io/campus-kit/burst/?lang=en) | Compare club photos at full detail, share an offline ballot and export chosen copies in order. |
 
 ## Privacy
 

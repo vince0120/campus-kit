@@ -13,8 +13,8 @@
  const groups={
    study:['选课复习','plan','replay','folio','views','due','cite','pair','review','credits','survey','grade','handout','bubble','dedupe','screen','vote','uncertainty','sync','changes','board','plot','links','mix','delta','audit','rooms','cue','calibrate'],
    lab:['作业实验','bind','motion','views','collect','folio','cite','pair','survey','handout','peer','dedupe','screen','uncertainty','board','plot','calibrate'],
-   team:['组队汇报','meet','pitch','due','share','collect','cite','pair','scrub','survey','peer','dedupe','screen','vote','receipt','slots','links','mix'],
-   life:['校园生活','rota','share','meet','plan','due','review','credits','scrub','grade','receipt','slots','links','rooms']
+   team:['组队汇报','meet','pitch','due','share','collect','cite','pair','scrub','survey','peer','dedupe','screen','vote','receipt','slots','links','mix','burst'],
+   life:['校园生活','rota','share','meet','plan','due','review','credits','scrub','grade','receipt','slots','links','rooms','burst']
  };
  groups.english=['中英双语',...Object.keys(E.cards).filter(E.available)];
  const groupNames={'':'All',study:'Study',lab:'Labs & work',team:'Teams',life:'Campus',english:'English UI'};

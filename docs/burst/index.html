@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/burst/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/burst/">
+<meta property="og:title" content="活动选片 · Burst Desk | CampusKit">
+<meta property="og:description" content="连拍自动分组，双图同步放大。做一份编号小样让同学一起选，按顺序打包入选照。 Group similar event shots and zoom two photos in sync. Collect picks from an offline ballot and export copies in order.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/burst.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 活动选片 · Burst Desk。两张风筝照片，放大对比编号的清晰度。两张连拍，哪张更清楚？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>活动选片 · CampusKit</title>
+<meta name="description" content="社团连拍按相似画面分组，双图同步放大。生成离线小样给同学勾选，汇总反馈，导出选中的 JPEG 副本。Compare bursts in sync and collect picks with a private offline photo ballot.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="burst.css">
+</head>
+<body data-app="活动选片">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1 id="title"></h1><p id="desc"></p></div>
+  <div class="actions"><button id="lang"></button><button id="open" class="primary"></button><button id="ballot"></button><button id="save"></button></div>
+ </section>
+ <section id="progress" class="card pad" role="status" hidden><div class="between wrap"><b id="phase"></b><button id="cancelWork" class="link"></button></div><progress id="bar" max="1" value="0"></progress></section>
+ <p id="notice" class="error" role="alert" hidden></p>
+ <div id="desk" hidden>
+  <section id="tools" class="between wrap"></section>
+  <div class="workspace">
+   <section class="card table">
+    <div class="between wrap toolbar">
+     <div class="actions" id="zoom"></div>
+     <div class="actions" id="coupling"></div>
+    </div>
+    <div class="panes">
+     <article id="frameA" class="frame">
+      <div class="meta" id="metaA"></div>
+      <div class="screen"><canvas id="A" tabindex="0"></canvas><span class="chip">A</span></div>
+      <div class="buttons" id="actionA"></div>
+     </article>
+     <article id="frameB" class="frame">
+      <div class="meta" id="metaB"></div>
+      <div class="screen"><canvas id="B" tabindex="0"></canvas><span class="chip">B</span></div>
+      <div class="buttons" id="actionB"></div>
+     </article>
+    </div>
+    <div class="between wrap compareNote"><p id="guide" class="hint" aria-live="polite"></p><button id="swap" class="link"></button></div>
+    <div class="between wrap portion" id="seriesNav"></div>
+    <div class="strip" id="strip"></div>
+   </section>
+   <aside class="card pad" id="shortlist"></aside>
+  </div>
+  <section class="card pad gallery">
+   <div class="between wrap"><h2 id="allTitle"></h2><div class="actions" id="filters"></div></div>
+   <p class="hint" id="groupHint"></p>
+   <div id="groups"></div>
+  </section>
+  <p id="boundary" class="hint"></p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dlgTitle">
+ <div class="body">
+  <div class="between"><h2 id="dlgTitle"></h2><button id="close" class="link close"></button></div>
+  <div id="content" class="stack"></div>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div class="actions" id="buttons"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../bind/engine.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="../scrub/render.js"></script>
+<script src="group.js"></script>
+<script src="detail.js"></script>
+<script src="choices.js"></script>
+<script src="files.js"></script>
+<script src="ballot.js"></script>
+<script src="demo.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

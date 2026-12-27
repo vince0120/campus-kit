@@ -36,7 +36,10 @@ run(async({base,page,fits})=>{
  await p.click('#clearSet');await p.click('[data-preset="3"]');
  await p.click('#previewSet');a.match(await p.textContent('#setName'),/社团活动/);
  await p.click('.tile[href="meet/"]');a.ok(p.url().endsWith('meet/'));
- await p.goBack();await p.waitForSelector('#setBanner');a.deepEqual(await ordered(p),['meet','slots','rota','share','receipt','scrub']);
+ await p.goBack();await p.waitForSelector('#setBanner');a.deepEqual(await ordered(p),['meet','slots','rota','share','receipt','burst','scrub']);
+ const legacy=['meet','slots','rota','share','receipt','scrub'];
+ await p.goto(base+'#kit='+legacy.join(','));a.match(await p.textContent('#setName'),/社团活动/);
+ a.deepEqual(await ordered(p),legacy);
  await p.goto(base+'#kit=meet,missing');await p.waitForSelector('#badSet');a.deepEqual(await ordered(p),tools);
  a.ok(!await p.isVisible('#setBanner'));
  const q=await page(320);await q.goto(base+new URL(link).hash);await fits(q);

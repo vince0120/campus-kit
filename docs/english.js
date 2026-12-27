@@ -40,7 +40,8 @@ const CampusEnglish=(()=>{
    audit:['Timetable Audit','Compare a class list or a weekly grid with an exported calendar. Find missing sessions, duplicates and room changes.','excel xlsx csv school ics timetable schedule calendar exceptions missing courses odd even weeks',true],
    rooms:['Study Stops','Compare one room with a change between classes. Include walking, packing and time to arrive early.','library available rooms study schedule walking campus quiet discussion power XLSX ICS',true],
    cue:['Slide Finder','Jump to every visit to a PDF slide in a lecture recording. Compare frames and export chapters.','lecture slide recording timestamps MP4 WebM subtitle video SRT VTT captions revisits course',true],
-   calibrate:['Calibration Lab','Check a linear fit with repeated standards, compare sweeps and invert the prediction band for a new reading.','physics sensor residuals inverse prediction interval regression lack of fit XLSX CSV',true]
+   calibrate:['Calibration Lab','Check a linear fit with repeated standards, compare sweeps and invert the prediction band for a new reading.','physics sensor residuals inverse prediction interval regression lack of fit XLSX CSV',true],
+   burst:['Burst Desk','Group similar event shots and zoom two photos in sync. Collect picks from an offline ballot and export copies in order.','club event team photography photo culling contact sheet bursts voting side by side JPEG',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];
