@@ -28,7 +28,7 @@
 
 </details>
 
-**没有学生手机，也能投两次票。** [试一次举卡讨论](https://vince0120.github.io/campus-kit/vote/) · [Try Card Poll in English](https://vince0120.github.io/campus-kit/vote/?lang=en)。点「识别这组卡」即可试用，不需要相机。
+**没有学生手机，也能投两次票。** [试一次举卡讨论](https://vince0120.github.io/campus-kit/vote/) · [Try Card Poll in English](https://vince0120.github.io/campus-kit/vote/?lang=en)。点「识别这组卡」即可试用，不需要相机。两轮投票之间可以[分组讨论](https://vince0120.github.io/campus-kit/mix/#class=32-8-10)。试试 32 人分 8 组，连换 10 轮，每人遇到 30 位不同的搭档。
 
 <details>
 <summary>看看 11 张纸卡怎么变成两轮对照表</summary>
@@ -108,6 +108,7 @@
 | [板书接力](guides/board.md) | 把同一块板书的照片对齐，从其他照片补回被挡住的笔迹，未拍到的地方留白。 | [试试板书接力](https://vince0120.github.io/campus-kit/board/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-board.html) |
 | [图上取数](guides/plot.md) | 斜拍的论文图如何读出误差棒、提取曲线，再和同学独立核对？ | [读一张图](https://vince0120.github.io/campus-kit/plot/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plot.html) |
 | [课堂链接卡](guides/links.md) | 把整组课程网址做成投屏图、可打印纸卡和文字清单，用照片回扫对应卡号。 | [做一组卡](https://vince0120.github.io/campus-kit/links/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-links.html) |
+| [讨论换组](guides/mix.md) | 安排多轮讨论，检查重复搭档。临时缺席只改当轮，可打印个人路线卡 | [试试换组](https://vince0120.github.io/campus-kit/mix/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mix.html) |
 
 ## 数据与离线使用
 

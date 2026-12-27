@@ -34,7 +34,8 @@ const CampusEnglish=(()=>{
    slots:['Interview Planner','Schedule student club interviews. Collect availability, keep confirmed appointments and find where one extra seat would help.','interviews time slots preferences signups students teams scheduling appointments volunteers',true],
    board:['Board Merge','Line up board photos and recover blocked writing from another shot. Keep gaps visible and trace every source.','chalkboard whiteboard blackboard classroom notes scans pictures perspective correction overlays',true],
    plot:['Plot Reader','Read coordinates and error bars from a photographed chart. Trace one color and verify against known grid intersections.','figure graph digitizer digitize axes log scale bars bounds uncertainty chart data perspective curve csv',true],
-   links:['Link Cards','Build QR slides and printable cards in batches. Keep URLs readable and check printed codes from photos.','classroom club events links projection slides sharing code scan labels static batch sheets',true]
+   links:['Link Cards','Build QR slides and printable cards in batches. Keep URLs readable and check printed codes from photos.','classroom club events links projection slides sharing code scan labels static batch sheets',true],
+   mix:['Group Rotation','Plan rotating groups, check repeat partners and adjust one absence without changing past rounds.','classroom social golfer people groups teams discussion pair balanced absences attendance',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

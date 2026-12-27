@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讨论换组 · CampusKit</title>
+<meta name="description" content="粘贴名单，尽量让每轮讨论遇到新搭档。查重复、锁定已完成轮次、缺席时只改一轮，打印个人路线卡。Rotate classroom groups offline, check repeat partners and handle absences.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="mix.css">
+</head>
+<body data-app="讨论换组">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div>
+   <div class="row"><h1 id="title" data-en="Group Rotation">讨论换组</h1><span id="demo" class="tag" data-en="Demo">示例</span></div>
+   <p data-en="Meet new partners each round. Keep past groups intact and adjust today’s attendance.">每轮讨论尽量遇到新搭档。锁住已完成的轮次，有人请假只调这一轮。</p>
+  </div>
+  <div class="actions">
+   <button id="open" data-en="Open JSON">读取存档</button>
+   <input id="file" type="file" accept=".json,application/json" hidden>
+   <button id="exports"><span data-en="Export">打印 / 导出</span></button>
+   <button class="primary" id="new"><span data-en="Set up groups">录入名单</span></button>
+  </div>
+ </section>
+ <div role="alert" id="error" class="error" hidden></div>
+ <div class="layout">
+  <section class="card pad board">
+   <div class="between wrap">
+    <div class="row"><h2 id="heading"></h2><span class="hint" id="attendance"></span></div>
+    <div class="actions">
+     <button class="icon" id="prev">←</button><button class="icon" id="next">→</button>
+     <button id="show" class="soft"><span data-en="Present">投屏</span></button>
+    </div>
+   </div>
+   <div id="rounds"></div>
+   <div id="shortcut" class="between wrap" hidden>
+    <strong class="alias" id="picked"></strong>
+    <div class="actions"><button id="details" data-en="Route ↓">看路线 ↓</button><button id="deselect" data-en="Clear">取消选择</button></div>
+   </div>
+   <div id="grid"></div>
+   <div id="peopleOff" hidden></div>
+   <div class="hint" id="tapHint" data-en="Choose a name for their route. Pick a second name in another group to preview a swap.">点代号看个人路线，再选另一组的同学可预览对调。</div>
+   <div id="person" hidden></div>
+   <div id="repeats" hidden></div>
+   <div class="between actions under">
+    <div class="actions">
+     <button id="adjust" data-en="Attendance">到课调整</button>
+     <button id="lock" class="soft"></button>
+    </div>
+    <div class="actions"><button id="undo" data-en="Undo">撤销</button><button id="redo" data-en="Redo">重做</button></div>
+   </div>
+   <p class="hint" id="lockHint"></p>
+  </section>
+  <aside class="card pad overview">
+   <div class="between wrap"><h2 data-en="Partner map">搭档分布</h2><button class="link" id="audit" data-en="By person →">逐人核对 →</button></div>
+   <div class="metrics">
+    <div><b id="unique"></b><small data-en="Distinct pairs">不同搭档对</small></div>
+    <div><b id="extra"></b><small data-en="Repeats">重复次数</small></div>
+    <div><b id="range"></b><small data-en="Partners each">每人搭档数</small></div>
+   </div>
+   <figure>
+    <canvas width="720" height="720" id="heat"></canvas>
+    <figcaption class="hint" id="cell" role="status"></figcaption>
+   </figure>
+   <div class="keys">
+    <span><i></i><span data-en="Never">未同组</span></span>
+    <span><i></i><span data-en="Once">同组一次</span></span>
+    <span><i></i><span data-en="Repeat">重复</span></span>
+   </div>
+   <details id="proof"><summary id="result"></summary><div class="hint" id="reason"></div></details>
+   <div class="actions" id="searchBar">
+    <button id="improve" class="full" data-en="Try to reduce repeats">继续减少重复</button>
+    <button id="draw" class="full" data-en="Reshuffle future rounds">重新抽取未完成轮次</button>
+   </div>
+  </aside>
+ </div>
+ <section class="card pad bottom between wrap">
+  <div><h3 data-en="Try a larger class">试试整班讨论</h3>
+   <p class="hint" data-en="32 students · 8 groups · 10 rounds. Everyone gets 30 different partners.">32 人分 8 组，连换 10 轮。每人能遇到 30 位不同的搭档。</p></div>
+  <div class="actions">
+   <button id="example16" data-en="16 · Demo">16 人示例</button>
+   <button class="soft" id="example32" data-en="32 · Demo">32 人示例</button>
+   <button id="link" class="link" data-en="Copy demo link ↗">复制示例链接 ↗</button>
+  </div>
+ </section>
+ <p class="hint privacy" data-en="Use aliases when presenting. This page keeps no roster after refresh. Save a private JSON before leaving.">投屏请用代号。刷新后不保留名单，离开前请保存私人存档。</p>
+</main>
+<footer></footer>
+<dialog id="setup">
+ <form id="draft" autocomplete="off">
+  <div class="between"><h2 data-en="Set up groups">新建分组</h2><button type="button" class="close" data-close></button></div>
+  <div class="setupGrid">
+   <section class="setupLeft">
+    <div class="between">
+     <label for="names" data-en="One alias per line">每行一个代号</label>
+     <span class="tag" id="count"></span>
+    </div>
+    <textarea id="names" rows="10" spellcheck="false" maxlength="8000" placeholder="P01&#10;P02&#10;P03&#10;P04"></textarea>
+    <div class="row">
+     <input id="autoN" min="4" max="120" type="number" value="32">
+     <button type="button" id="generate" class="grow" data-en="Use P01, P02…">生成代号</button>
+    </div>
+    <p class="hint" data-en="4–120 unique aliases, 24 characters each.">4 至 120 人，每个代号不重复，最多 24 字。</p>
+   </section>
+   <section class="setupRight">
+    <div class="two">
+     <label class="field"><span data-en="Groups">每轮组数</span><input id="groups" type="number" min="2" max="60" required></label>
+     <label class="field"><span data-en="Rounds">轮数</span><input id="sessions" type="number" min="1" max="16" required></label>
+    </div>
+    <p class="hint" id="sizes"></p>
+    <details open>
+     <summary data-en="Keep apart in every round">始终分开（选填）</summary>
+     <div class="two"><select id="first"></select><select id="second"></select></div>
+     <button type="button" id="exclude" class="full soft" data-en="Add pair">添加一对</button>
+     <div id="rules"></div>
+    </details>
+    <details id="absences">
+     <summary data-en="Planned absences">提前登记缺席</summary>
+     <div class="two"><select id="absRound"></select><select id="absWho"></select></div>
+     <button type="button" id="absAdd" class="full soft" data-en="Mark absent">登记缺席</button>
+     <div id="away"></div>
+    </details>
+    <details><summary data-en="Reproducible draw">复现抽取</summary>
+     <label class="field"><span data-en="Seed">种子</span><input type="number" id="seed" min="0" max="4294967295" required></label>
+    </details>
+   </section>
+  </div>
+  <p class="hint" id="replace" data-en="Starts a new plan, including past rounds. Use Attendance on the board to edit one round only.">新方案会替换所有轮次，含已完成轮次。只改某次出勤请在分组表用「到课调整」。</p>
+  <p class="error" role="alert" id="draftError" hidden></p>
+  <div class="actions end"><button type="button" data-close data-en="Cancel">取消</button><button class="primary" id="create" data-en="Create plan">生成分组表</button></div>
+ </form>
+</dialog>
+<dialog id="action">
+ <div class="body">
+  <div class="between"><h2 id="actionTitle"></h2><button class="close" data-close></button></div>
+  <div id="content"></div>
+  <p id="actionError" class="error" role="alert" hidden></p>
+  <div class="actions end" id="cta"></div>
+ </div>
+</dialog>
+<dialog id="busy">
+ <div class="body"><h2 data-en="Finding new partners…">正在安排搭档…</h2><progress></progress><button id="stop" data-en="Cancel">取消计算</button></div>
+</dialog>
+<dialog id="stage">
+ <div class="between wrap"><h2 id="now"></h2><div class="actions"><button id="back">←</button><button id="forward">→</button><button id="exit" data-en="Exit">退出投屏</button></div></div>
+ <div id="cast"></div>
+ <div class="actions pages" id="pagination" hidden>
+  <button id="earlier" data-en="Previous groups">上一页</button>
+  <span id="counter"></span>
+  <button id="later" data-en="Next groups">下一页</button>
+ </div>
+</dialog>
+<div id="print" aria-hidden="true"></div>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="designs.js"></script>
+<script src="scheduler.js"></script>
+<script src="records.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

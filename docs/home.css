@@ -378,3 +378,7 @@ html[lang=en] .categories button{font-size:13px}
 .mini-links i{display:block;margin-top:8px;height:4px;border-radius:5px;background:#bdd8da}
 .mini-links i:first-of-type{margin-top:14px;height:10px;background:white}
 .mini-links i:last-child{width:74%}
+
+.mix-card{--art:#e5e9f8}
+.mini-mix{padding:6px 9px;background:#f6f8fc;transform:rotate(-4deg);border:1px solid #d5dcee;border-radius:15px;box-shadow:0 9px 16px #2e3d6e1b}
+.mini-mix svg{display:block}

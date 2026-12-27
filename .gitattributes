@@ -7,3 +7,4 @@ docs/folio/sample.js linguist-generated
 docs/handout/vendor/* linguist-vendored
 research/*.gif binary
 docs/links/vendor/* linguist-vendored
+docs/mix/designs.js linguist-generated

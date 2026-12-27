@@ -343,3 +343,12 @@
 - [DENSO WAVE 的留白说明](https://www.qrcode.com/en/howto/code.html)和[纠错等级说明](https://www.qrcode.com/en/about/error_correction.html)。采用 M 级纠错，四边各保留四个模块。静态编码使用 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)，回读用 [jsQR](https://github.com/cozmo/jsQR)。不访问目标地址，不判断网页是否仍然有效。见[离线依赖和许可](../docs/links/vendor/LICENSES.txt)。
 - 用 Playwright、Chromium、NumPy、Pillow、PyMuPDF 和 zxing-cpp 运行 [python scripts/eval-links.py](../scripts/eval-links.py)。在 Chrome 断网环境创建含查询、片段、中文路径和最长 240 字节地址的 32 张卡。ZXing 独立解码投屏 PNG、单码 PNG、SVG 各 32 张，96 张字节全部匹配。A4 每页 4 张得 8 页，每页 8 张得 4 页。两份 PDF 分别提取到完整文字网址 32 条，按 96、150、300 dpi 渲染后，192 次解码全部匹配页内网址集合。这里测的是数字输出，未测实物打印、相机拍摄或教室投影距离。
 - [算法测试](../tests/links.test.cjs)和[浏览器测试](../tests/links.browser.cjs)包括错误行定位、中文序列化、重复链接、凭据拒绝、框选、错卡、投屏翻页、ZIP、恢复和手机断网。首页工具单增加投屏入口，同时保留旧清单标题及成员顺序。
+
+## 34 · 讨论换组 / Group Rotation
+
+[第三次观察](trending-2026-12-28.md)中 OR-Tools 位居日榜第五。已有 [level-group-assignment](https://github.com/polgilf/level-group-assignment) 用 OR-Tools 处理学生分组和重复搭档。[相邻组大小研究](https://www.mdpi.com/2073-8994/13/1/13)也讨论了人数不能整除的教学场景。这里把问题延伸到上课以后，重点是能逐人检查、锁定已经发生的分组和处理迟到请假。工具不依赖求解服务。
+
+- [CSPLib 010](https://www.csplib.org/Problems/prob010/) 和 [MathWorld](https://mathworld.wolfram.com/SocialGolferProblem.html) 介绍经典的 32 人、8 组问题。根据 [Ed Pegg Jr. 的说明](https://www.mathpuzzle.com/MAA/54-Golf%20Tournaments/mathgames_08_14_07.html)实现自生成的互补席位，另用循环平移和交换搜索生成其他规模。[生成器](../scripts/mix-designs.cjs)直接运行即可重建。独立重算 28 套布局、318 轮、21,252 次同组搭档，逐套零重复。实际使用会再验证每轮出勤、组大小和分开要求。
+- [运行 python scripts/eval-mix.py](../scripts/eval-mix.py) 用另一种枚举方式复核 270 个 4 至 8 人样例。33,951 个分组组合中，222 个有解样例的四项排序指标都与最优一致，48 个无解样例均检出。222 例中下限有 188 例达到最优，另 34 例下限偏松。逐一切换出勤后，1,151 次完成最小改动并在同改动数内取得最优分数，26 次需整轮重排，141 次受条件限制无法安排。
+- 另有 48 组模拟，16、23、32、41、72 和 120 人各八组，每轮 0 至 3 人缺席，三对同学要求分开。对照为逐轮均匀洗牌、均衡切分、违反分开要求则重抽。两边锁定完全相同的第一轮。六种人数下累计重复次数分别为 235→29、242→0、1,110→141、1,064→30、2,298→89、1,342→0，共 6,291→289。这些样例只比较重复数，不衡量教学效果。一般大班使用有限搜索，有可行解也可能没找到，非零结果未必最优。
+- 加参数 `--slips`，用 Playwright、Chromium 和 PyMuPDF 从生成的 12 页 A4 文件逐格读回。120 个最长 24 字符的合成代号尾号、1,920 个组号均匹配。未做实物打印。[算法测试](../tests/mix.test.cjs)和[浏览器测试](../tests/mix.browser.cjs)还覆盖分开要求、撤销、投屏、存档、手机断网、CSV 和长代号。

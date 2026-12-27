@@ -19,7 +19,7 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 
 </details>
 
-**How many students changed their minds?** [Try Card Poll](https://vince0120.github.io/campus-kit/vote/?lang=en). Pick **Scan sample**, confirm the cards and repeat after discussion. You can try the whole demo without a camera. In class, students need only a printed card.
+**How many students changed their minds?** [Try Card Poll](https://vince0120.github.io/campus-kit/vote/?lang=en). Pick **Scan sample**, confirm the cards and repeat after discussion. You can try the whole demo without a camera. In class, students need only a printed card. Between polls, [rotate 32 students through 10 rounds](https://vince0120.github.io/campus-kit/mix/?lang=en#class=32-8-10) of four-person discussions. Everyone meets 30 different partners.
 
 <details>
 <summary>See a sample scan and the paired results</summary>
@@ -77,6 +77,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en) | Use a second photo to fill a blocked area. Align writing, compare sources and export a clean PNG or A4 image PDF. |
 | [Plot Reader](https://vince0120.github.io/campus-kit/plot/?lang=en) | Calibrate a photographed graph, pick points and vertical error bars, trace a curve and verify coordinates against other ticks. |
 | [Link Cards](https://vince0120.github.io/campus-kit/links/?lang=en) | Turn a list of URLs into slides, printable QR cards and a plain text list. Check a photo against the expected links offline. |
+| [Group Rotation](https://vince0120.github.io/campus-kit/mix/?lang=en) | Rotate discussion groups, audit repeat partners and handle a late absence without changing other rounds. |
 
 ## Privacy
 
