@@ -31,6 +31,7 @@
 | [分分清](guides/share.md) | 多人垫付、按份分摊、原单退款与最少转账方案 | [整理账本](https://vince0120.github.io/campus-kit/share/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-share.html) |
 | [三视练习台](guides/views.md) | 从三个投影搭方块，核对矛盾、解数和最少最多用量 | [做一道题](https://vince0120.github.io/campus-kit/views/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-views.html) |
 | [选课拼图](guides/plan.md) | 多班选课、单双周与跨校区冲突，导出学期日历 | [比较课表](https://vince0120.github.io/campus-kit/plan/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plan.html) |
+| [答辩彩排](guides/pitch.md) | 分段试讲、独立放映 PDF、比较每位同学的实际用时 | [试讲一轮](https://vince0120.github.io/campus-kit/pitch/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-pitch.html) |
 
 ## 数据与离线使用
 
@@ -59,4 +60,4 @@ node scripts/check.cjs --browser
 
 ## 许可证
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签和答辩彩排内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。

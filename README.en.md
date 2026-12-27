@@ -20,6 +20,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Group Ledger](https://vince0120.github.io/campus-kit/share/) | Handle multiple payers per expense, unequal shares and linked refunds. Minimize transfers for up to 17 nonzero balances. |
 | [Three-View Lab](https://vince0120.github.io/campus-kit/views/) | Reconstruct stacked cubes from silhouettes, compare minimum and maximum solutions and print a worksheet. |
 | [Course Planner](https://vince0120.github.io/campus-kit/plan/) | Compare class sections across alternating weeks, travel time, makeup days and existing calendars. Export the semester to ICS. |
+| [Rehearsal Timer](https://vince0120.github.io/campus-kit/pitch/) | Present a local PDF in a separate slide-only window, time handovers, compare speakers and export chapter timestamps. |
 
 ## Privacy
 

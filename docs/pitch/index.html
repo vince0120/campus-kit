@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在浏览器里用本地 PDF 排练小组答辩，分段计时、独立投屏、比较每位讲者的实际用时，导出复盘和章节字幕。">
+<title>答辩彩排 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="pitch.css">
+</head>
+<body data-app="答辩彩排">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div><div class="row"><h1>答辩彩排</h1><span class="tag" id="demo">示例</span></div><p>试讲一轮，看看哪段超时、下一位什么时候接手。提词和计时只在自己这边显示。</p></div>
+   <div class="actions"><button class="link" id="load">恢复记录</button><button id="save">保存记录</button><button class="primary" id="fresh">＋ 新建彩排</button></div>
+ </section>
+ <input type="file" id="json" accept="application/json,.json" hidden>
+ <input type="file" id="pdf" accept="application/pdf,.pdf" hidden>
+ <input type="file" id="subs" accept=".srt,.vtt,text/vtt" hidden>
+ <div class="error" id="notice" role="alert" hidden></div>
+ <div class="columns">
+  <section class="card stage">
+   <div class="between toolbar wrap">
+     <div class="row"><button id="attach">导入 PDF</button><button class="link" id="detach" hidden>移除</button><small id="doc"></small></div>
+     <div class="actions"><button id="black" hidden>黑屏</button><button id="cast" class="soft">独立投屏 ↗</button></div>
+   </div>
+   <div id="frame"><canvas id="slide" width="1280" height="720" aria-label="当前幻灯片"></canvas><p id="waiting" hidden>正在准备页面…</p></div>
+   <div class="between nav wrap">
+     <div class="row"><button id="back" aria-label="上一页">‹</button><span id="page"></span><button id="forward" aria-label="下一页">›</button></div>
+     <small id="keys">← → 翻页　空格 暂停 / 继续</small>
+   </div>
+   <div class="cue"><div class="between wrap"><h3>我的提词</h3><span id="speaker" class="tag"></span></div><p id="note"></p><div id="handoff"></div></div>
+  </section>
+  <div class="timer">
+   <div class="between wrap"><span id="phase"></span><span id="turn"></span></div>
+   <div class="watch"><strong id="remaining" role="timer"></strong><div><span id="localLabel"></span><b id="local"></b></div></div>
+   <div class="meter"><div id="elapsed"></div><div id="pins"></div></div>
+   <div class="between wrap" id="status"><span id="budget"></span><span id="deadline"></span></div>
+   <div class="actions"><button class="go" id="toggle"></button><button id="advance"></button><button id="reset" aria-label="重新开始" title="重新开始">↺</button></div>
+  </div>
+  <section class="card parts">
+   <div class="between wrap"><h2>汇报安排</h2><button id="edit" class="soft">编辑分段</button></div>
+   <strong id="title"></strong>
+   <p class="hint" id="overview"></p>
+   <div id="order"></div>
+   <div id="orderFoot" class="between wrap"><span id="leftover"></span><button id="undo" class="link">撤销交接</button></div>
+  </section>
+ </div>
+ <section class="card pad review" id="review">
+  <div class="between wrap"><h2>彩排复盘</h2><div class="actions" id="export"><select id="history" aria-label="查看轮次"></select><button id="report">导出记录</button><button id="srt">章节 SRT</button></div></div>
+  <p id="empty" class="hint">完成一轮后，在这里比较各环节和每位讲者的实际用时。可选导入已有字幕，核对交接时讲到哪一句。</p>
+  <div id="result" class="stack" hidden>
+   <div id="metrics"></div>
+   <div class="between wrap"><p id="suggest" class="grow"></p><button class="soft" id="balance">参考本轮重分时间</button></div>
+   <div class="two"><div><h3>逐段用时</h3><div id="segments"></div></div><div><h3>讲者合计</h3><div id="speakers"></div></div></div>
+   <div class="subtitles">
+    <div class="between wrap"><h3>对照录制字幕</h3><div class="actions"><button id="attachSubs">导入 SRT / VTT</button><button id="clearSubs" hidden>清除</button></div></div>
+    <div id="offsetBox" hidden><label>字幕偏移 <input id="offset" type="number" step="0.1" min="-3600" max="3600" value="0"> 秒</label><p class="hint" id="subinfo"></p><div id="captions"></div></div>
+    <p class="hint" id="subhint">字幕应与当前轮次同步，暂停时间需事先剪去。这里不录音，不进行语音识别。</p>
+   </div>
+  </div>
+ </section>
+ <div class="between wrap last"><small>提词、PDF 和字幕保留在当前页面。关闭前请保存记录，PDF 和字幕需另行保管。</small><button id="example" class="link">恢复示例</button></div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../replay/transcript.js"></script>
+<script src="coach.js"></script>
+<script src="screen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
