@@ -11,6 +11,8 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
+在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[挑社团活动照片](https://vince0120.github.io/campus-kit/burst/)。
+
 **两张照片都有人挡住黑板，能拼出完整的公式吗？** [打开板书接力](https://vince0120.github.io/campus-kit/board/) · [Try Board Merge in English](https://vince0120.github.io/campus-kit/board/?lang=en)
 
 [![在 A 图框出人影，B 图里拍到的公式补上空缺，最后切换成白底。示例为自制模拟照片。](research/board-demo.gif)](https://vince0120.github.io/campus-kit/board/)
@@ -92,6 +94,8 @@
 
 ## 选一个场景
 
+记得关键词就搜「打印 双面」。想不起来工具名，可以描述要做的事。没有直接匹配时，目录会按内置规则给出最多三款建议。搜索在本机完成，分享链接不带搜索词。选中分类或工具单后只查当前范围，找不到可以保留原句改查全部工具。
+
 | 工具与使用指南 | 解决的问题 | 在线使用 | 离线文件 |
 |:--|:--|:--|:--|
 | [凑个空](guides/meet.md) | 只分享能参加的时间，找出全组都有空的连续时段 | [发起邀约](https://vince0120.github.io/campus-kit/meet/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meet.html) |
@@ -163,6 +167,8 @@ node scripts/check.cjs --browser
 ```
 
 如已安装 Google Chrome，可设置环境变量 `CHANNEL=chrome` 使用现有浏览器。测试数据均为虚构示例。提交问题时请使用脱敏样例，勿提交真实课表、回执或聊天记录。
+
+给新工具添加[查找规则](docs/find.js)和[中英文问法](tests/find-cases.cjs)。如果改了建议顺序，请同时检查容易混淆的请求。比如「合并板书照片」和「把黑板照片合并成 PDF」的首选工具就不同。
 
 板书接力的两版演示使用内置模拟照片。装好 Playwright、Chromium 和 sharp 后，运行 `node scripts/preview-board.cjs` 可重新录制。
 

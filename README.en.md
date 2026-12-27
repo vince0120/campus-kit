@@ -4,6 +4,8 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
+Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Pick a photo from a burst](https://vince0120.github.io/campus-kit/burst/?lang=en)
+
 **Both photos have someone in the way. Can you recover the whole equation?** [Try Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en). Clear the exclusions and drag around the silhouette. Switch to **Sources** to see what came from the other shot. If no photo covers a spot, it stays blank.
 
 [![Select the obstruction in a simulated classroom photo, see the source map and check the printable notes](research/board-demo-en.gif)](https://vince0120.github.io/campus-kit/board/?lang=en)
@@ -53,6 +55,8 @@ Each round collected eleven cards. Ten appeared in both. The count for B rose fr
 </details>
 
 ## Find tools for a class
+
+Start with keywords or a short question. If keywords find no matches, local rules can suggest up to three tools in your current group or kit. Choose **Search all tools** on an empty result to keep the question and widen the search. The directory keeps your search terms out of shared links.
 
 Extract the ZIP to one folder and open `index.html`. Choose **English** in the top bar. Use the CampusKit link to return to the local directory.
 

@@ -57,6 +57,7 @@ const CampusEnglish=(()=>{
    '#editSet':'Edit kit','#kitCode':'Make QR card','#copySet':'Copy kit link','#previewSet':'Preview','#shareSet':'Create & copy link',
    '#custom>p':'Pick up to eight tools in order. Your link contains only tool IDs.',
    '#clearSet':'Clear','.set-lists>div:last-child>h3':'All tools',
+   '#quickName':'Try a demo','#nextDemo':'More demos','#expand':'Search all tools',
    '.empty h2':'No matching tools','#unfilter':'Show all tools',
    '.about h2':'Your files stay on your device',
    '.about p':'Your browser processes the files. Check what you share. On a shared computer, clear any saved drafts and remove downloads afterwards.',
@@ -77,7 +78,7 @@ const CampusEnglish=(()=>{
    for(const [selector,t] of Object.entries(accessible))capture($(selector),'ariaLabel',t);
    capture($('.set-lists h3').firstChild,'textContent','Selected ');
    capture($('footer span').lastChild,'textContent','Processed on this device');
-   capture($('#find'),'placeholder','Exams, labs, PDF…');
+   capture($('#find'),'placeholder','Try “Where can I study?”');
    capture($('#badSet'),'textContent','This kit could not be loaded. Showing all tools. Update the offline ZIP if a tool is missing.');
    for(const node of document.querySelectorAll('.art *')){
      if(!node.childElementCount&&Object.hasOwn(artwork,node.textContent))capture(node,'textContent',artwork[node.textContent]);

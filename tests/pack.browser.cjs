@@ -15,6 +15,15 @@ run(async({page,fits})=>{
    a.ok(!await p.isVisible('#downloadAll'));
    const links=await p.locator('.tile').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
    a.equal(links.length,files.size-6);
+   await p.fill('#find','从视频测加速度');
+   a.equal(await p.locator('.tile:visible').getAttribute('href'),'CampusKit-motion.html');
+   await p.fill('#find','');
+   for(let i=0;i<4;i++){
+     const demos=await p.locator('#demos a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+     a.equal(demos.length,3);
+     for(const demo of demos)a.ok(files.has(demo.split('#')[0]));
+     await p.click('#nextDemo');
+   }
    await p.click('#buildSet');await p.click('[data-preset="0"]');await p.click('#previewSet');
    const selected=await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
    const exams=['changes','grade','review','folio','replay','bubble','due'];
@@ -30,7 +39,7 @@ run(async({page,fits})=>{
    await p.click('[data-group=""]');a.equal(p.url(),home);
    for(const file of links){
      a.ok(files.has(file));
-     await p.locator('a[href="'+file+'"]').click();
+     await p.locator('.tile[href="'+file+'"]').click();
      await p.waitForSelector('#help');await fits(p);
      a.ok(await p.isVisible('footer a.mobileRepo'));
      a.ok(await p.isVisible('footer .shareTool'));
@@ -46,6 +55,11 @@ run(async({page,fits})=>{
    await p.click('#langHome');
    a.equal(await p.getAttribute('html','lang'),'en');
    a.match(await p.textContent('.lead p'),/Offline/);
+   await p.click('#nextDemo');
+   await p.click('#demos a[title="Three-View Lab"]');
+   await p.waitForSelector('#help');a.equal(await p.getAttribute('html','lang'),'en');
+   a.ok(p.url().endsWith('CampusKit-views.html?lang=en#TV1-2-22-22-f'));
+   await p.click('.brand');await p.waitForSelector('#find');
    for(const [slug,query,lang] of [['uncertainty','lang=en','en'],['grade','directory=en','zh-CN']]){
      await p.click('a[href="CampusKit-'+slug+'.html?'+query+'"]');
      await p.waitForSelector('#help');a.equal(await p.getAttribute('html','lang'),lang);

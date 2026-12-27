@@ -61,28 +61,56 @@
      $('setName').textContent=Directory.title(active,en);
      $('setText').textContent=active.map(slug=>known.get(slug).name).join(' → ');
    }
-   const order=active?.join(',')||'';
-   if(lastOrder!==order){
-     const first=(active||[]).map(slug=>known.get(slug).node);
-     tools.replaceChildren(...first,...ordered().filter(e=>!active?.includes(e.slug)).map(e=>e.node));
-     lastOrder=order;
-   }
+ }
+ // Place the suggested cards first in the document as well as visually.
+ // Clearing the query restores the current kit or language order.
+ function arrange(first){
+   const key=first.join(',');
+   if(key===lastOrder)return;
+   const nodes=first.map(slug=>known.get(slug).node);
+   tools.replaceChildren(...nodes,...ordered().filter(e=>!first.includes(e.slug)).map(e=>e.node));
+   lastOrder=key;
  }
  function filter(){
-   const q=lower($('find').value).trim().split(/\s+/);
+   const query=lower($('find').value).trim(),words=query.split(/\s+/);
    const group=category();
-   let n=0;
    for(const button of bar.children)button.setAttribute('aria-pressed',String(!active&&button.dataset.group===group));
    $('shareHome').textContent=group?t('分享分类','Share group'):t('分享目录','Share');
-   tiles.forEach((t,i)=>{
-     const {slug,text}=index[i];
-     t.hidden=!!(active&&!active.includes(slug))||!!(group&&!groups[group].includes(slug))||!q.every(word=>text.includes(word));
-     if(!t.hidden)n++;
-   });
+   const scope=index.filter(({slug})=>(!active||active.includes(slug))&&(!group||groups[group].includes(slug)));
+   const shown=new Set(scope.filter(({text})=>words.every(w=>text.includes(w))).map(e=>e.slug));
+   const matches=shown.size?[]:CampusFind.suggest(query,new Set(scope.map(e=>e.slug)));
+   const related=matches.map(m=>m.slug);
+   for(const slug of related)shown.add(slug);
+   arrange(matches.length?related:(active||[]));
+   for(const {slug,node} of index)node.hidden=!shown.has(slug);
+   $('quick').hidden=!!(query||active||group);
+   $('suggestion').hidden=!matches.length;
+   $('suggestion').textContent=matches.length?t('按用途推荐 · ','Suggested for this task · ')+matches.map(m=>t(...m.labels)).join(' / '):'';
+   $('expand').hidden=!(group||active);
+   const n=shown.size;
    const total=active?active.length:tiles.length;
-   $('total').textContent=t((n===total?'共 '+n:'找到 '+n+' / '+total)+' 款工具',(n===total?n:n+' of '+total)+' tools');
+   $('total').textContent=matches.length?t('推荐 '+n+' 款工具',n+(n===1?' suggestion':' suggestions')):
+     t((n===total?'共 '+n:'找到 '+n+' / '+total)+' 款工具',(n===total?n:n+' of '+total)+' tools');
    document.querySelector('.empty').hidden=!!n;
  }
+ // Each link opens a built-in, bilingual sample. Reuse the localized tile
+ // address so the exact same actions work in a downloaded offline kit.
+ const samples=[
+   [['board','补全板书','Recover notes'],['cue','定位录屏','Find a slide'],['burst','对比连拍','Pick a shot']],
+   [['views','搭三视图','Build in 3D','#TV1-2-22-22-f'],['mix','轮换分组','Rotate groups','#class=32-8-10'],['vote','举卡投票','Scan cards']],
+   [['plot','曲线取数','Read a plot'],['calibrate','标定反算','Fit a sensor','#curve'],['uncertainty','误差传播','Shared error','#example=gum']],
+   [['delta','对比讲义','Diff slides'],['audit','检查漏课','Check classes'],['rooms','找自习室','Find a room']]
+ ];
+ let demoPage=0;
+ function demoLinks(){
+   $('demos').replaceChildren(...samples[demoPage].map(([slug,zh,eng,hash])=>{
+     const a=document.createElement('a'),item=known.get(slug);
+     a.href=item.node.getAttribute('href')+(hash||'');
+     a.textContent=t(zh,eng);a.title=item.name;
+     return a;
+   }));
+ }
+ $('nextDemo').onclick=()=>{demoPage=(demoPage+1)%samples.length;demoLinks();};
  document.querySelector('.finder').hidden=false;
  $('shareHome').onclick=()=>Kit.copy(linkBase()+(category()?'#'+category():''),t('链接已复制，不含搜索词或个人数据','Copied without search terms or personal data.'));
  function selectGroup(id){
@@ -94,6 +122,7 @@
  }
  bar.onclick=e=>{if(e.target.dataset.group!=null)selectGroup(e.target.dataset.group);};
  $('find').oninput=filter;
+ $('expand').onclick=()=>{selectGroup('');$('find').focus();};
  $('unfilter').onclick=()=>{$('find').value='';selectGroup('');$('find').focus();};
  function refresh(){loadSet();filter();}
  window.addEventListener('pageshow',refresh);
@@ -125,6 +154,7 @@
    }
    $('presets').innerHTML=Directory.presets.map(([label],i)=>'<button data-preset="'+i+'">'+t(label,Directory.translations[label])+'</button>').join('');
    $('inventory').innerHTML=ordered().map(({slug,name})=>'<button data-action="toggle" data-slug="'+slug+'"><span>'+h(name)+'</span><b aria-hidden="true"></b></button>').join('');
+   demoLinks();
    lastOrder=null;
    layout(tools.classList.contains('compact'));refresh();
  }

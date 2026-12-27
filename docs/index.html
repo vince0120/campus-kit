@@ -30,7 +30,7 @@
     <div class="actions"><button id="buildSet" class="soft" hidden>配工具单</button><button id="shareHome">分享目录</button><a id="downloadAll" class="btn primary" href="https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip">整包下载 ↓</a></div>
   </section>
   <section class="finder" aria-label="查找工具" hidden>
-    <label class="findbox"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="find" type="search" aria-label="搜索工具" placeholder="搜 PDF、值日、收作业…" autocomplete="off"></label>
+    <label class="findbox"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="find" type="search" aria-label="搜索工具" placeholder="搜 PDF 或问「哪天都有空」" autocomplete="off" spellcheck="false" maxlength="256"></label>
     <div class="row result-status"><span class="hint" id="total" role="status"></span><button id="mode" class="link" aria-label="切换目录布局"></button></div>
   </section>
   <div class="categories" id="categories" role="group" aria-label="按场景筛选" hidden></div>
@@ -39,6 +39,12 @@
     <div><h2 id="setName"></h2><p class="hint" id="setText"></p></div>
     <div class="actions"><button id="editSet">调整工具单</button><button id="kitCode">制作投屏码</button><button class="primary" id="copySet">复制工具单链接</button></div>
   </section>
+  <section id="quick" aria-labelledby="quickName" hidden>
+    <h2 id="quickName">示例直达</h2>
+    <div id="demos" aria-live="polite"></div>
+    <button id="nextDemo" class="link">换一组</button>
+  </section>
+  <p id="suggestion" role="status" hidden></p>
   <section class="tools" aria-label="校园工具">
     <a class="tile card green" href="meet/">
       <div class="art"><div class="miniweek" aria-hidden="true">
@@ -369,7 +375,7 @@
       </div>
     </a>
   </section>
-  <section class="empty" hidden><h2>没找到匹配的工具</h2><button id="unfilter" class="soft">查看全部工具</button></section>
+  <section class="empty" hidden><h2>没找到匹配的工具</h2><button id="expand" hidden>在全部工具中查找</button><button id="unfilter" class="soft">查看全部工具</button></section>
   <section class="about">
     <h2>资料留在你的设备上</h2>
     <p>工具不用登录。文件在浏览器内处理，分享前可以自己核对内容。在公共电脑使用后，记得清除保存的草稿和下载的文件。</p>
@@ -406,6 +412,7 @@
 <script src="shared/shell.js"></script>
 <script src="directory.js"></script>
 <script src="english.js"></script>
+<script src="find.js"></script>
 <script src="home.js"></script>
 </body>
 </html>
