@@ -36,6 +36,7 @@
 | [引文核对](guides/cite.md) | 对照 BibTeX 与 LaTeX，拆分重名键，逐处修正引用并导出副本 | [核对引文](https://vince0120.github.io/campus-kit/cite/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-cite.html) |
 | [实验对照台](guides/pair.md) | 对齐两组实验，检查漏跑、重复与条件差异，导出配对差值图和明细 | [对照实验](https://vince0120.github.io/campus-kit/pair/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-pair.html) |
 | [复习倒排](guides/review.md) | 多门考试按章排复习，避开课程和考试日，找出补时间有用的日期 | [试排复习](https://vince0120.github.io/campus-kit/review/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-review.html) |
+| [学分盘点](guides/credits.md) | 核对学分、门数和必修课号，模拟在修及拟选通过后的模块缺口 | [试算学分](https://vince0120.github.io/campus-kit/credits/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-credits.html) |
 
 ## 数据与离线使用
 

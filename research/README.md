@@ -135,3 +135,13 @@
 无增广路径时，从剩余网络求出受限的章节集合。该集合每天最多能排的次数为当天剩余容量和可参加章节数中的较小值。将这些上限求和，再和待安排的次数比较，可解释最少缺口。此时能从源点到达的日期若可多提供一个名额，就能再多排一次。
 
 **验收场景**　500 份小日历与独立穷举核对次数和代价，逐日加一个名额验证调整建议。浏览器实际导入选课拼图的课表，并覆盖单日补缺、已完成保留、移动端离线重排、隐名日历与 A4 打印。见[算法测试](../tests/review.test.cjs)和[浏览器测试](../tests/review.browser.cjs)。
+
+## 16 · 学分盘点
+
+日榜 [OR-Tools](https://github.com/google/or-tools) 的[带任务大小的分配问题](https://developers.google.com/optimization/assignment/assignment_cp)提供了把一门课整体归入一类的思路。[YourTJ-Hub #1103](https://github.com/YourTongji/YourTJ-Hub/issues/1103) 讨论总学分无法反映分项缺口、已修与在修应分开的问题。[CourseScheduler #48](https://github.com/wood20q/CourseScheduler/issues/48) 涉及小数学分和重复计入规则。
+
+[上海科技大学的培养方案问答](https://faculty.sist.shanghaitech.edu.cn/office/Academics/Undergraduate/Others/Degree_Program_Concentration_QA.pdf) 展示了子模块共享、上层去重的实际例子。[浙江理工大学的毕业生提示](https://jiangong.zstu.edu.cn/info/1127/3313.htm) 涉及同一课程不同层次的认定限制。具体政策因专业和年级而异，工具只对用户输入的规则试算。
+
+每门课学分以百分之一学分为整数单位，单选归属不拆分。先计入所有分配中必然满足的部分，再按共用课程划分相关模块。动态规划合并剩余学分与门数缺口相同的状态，按未满足模块数、累计学分缺口、累计门数缺口的顺序最小化。分支过多时限制搜索并标记不确定性。每个汇总行都按课号取并集。
+
+**验收场景**　600 个小型随机方案分别独立枚举三列的全部分配，与动态规划结果对照。另以公开问答中的六门课分值做简化去重检查，三门课分别在两个模块出现，汇总仍为 23 学分。用浏览器下载规则、在断网手机页面重新导入课程表并恢复相同的完整计划。见[算法测试](../tests/credits.test.cjs)与[浏览器测试](../tests/credits.browser.cjs)。

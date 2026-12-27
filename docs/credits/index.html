@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="把已修、在修和拟选课分开试算。检查学分、门数和必修课号，支持单选归属、共享要求和跨模块去重。">
+<title>学分盘点 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="credits.css">
+</head>
+<body data-app="学分盘点">
+<header></header>
+<main class="shell">
+  <section class="intro">
+    <div><div class="row"><h1>学分盘点</h1><span id="demo" class="tag">虚构示例</span></div><p>总分够了，模块还差多少？把已通过、在修和拟选分开算。</p></div>
+    <div class="actions"><button id="new">新建方案</button><button id="open">打开文件</button><button id="save" class="soft">保存方案</button><button id="import" class="primary">＋ 导入课程</button></div>
+  </section>
+  <input type="file" id="file" accept=".json" hidden>
+  <input type="file" id="table" accept=".csv,.tsv,.txt" hidden>
+  <div id="message" class="error" role="alert" hidden></div>
+  <section class="between wrap headline">
+    <div class="row wrap"><h2 id="title"></h2><button id="goal" class="link">修改要求</button></div>
+    <div class="actions"><button id="undo" class="link">撤销</button><button id="rules">分享规则</button><button id="report">下载核对单</button></div>
+  </section>
+  <div id="stages" class="stages" role="group" aria-label="试算范围"></div>
+  <section class="note" id="summary" aria-live="polite"></section>
+  <p id="limited" hidden class="error">课程可选归属较多，搜索已达上限。这是一组可行分配，可能还有更合适的方案。请锁定已确认的归属后再试。</p>
+  <div class="layout">
+    <section class="card pad modules">
+      <div class="between wrap"><h2>模块进度</h2><button id="addModule" class="soft">＋ 加模块</button></div>
+      <p class="hint">点模块查看计入的课程。共享或汇总行可能重叠，不能直接相加。</p>
+      <div id="modules"></div>
+      <div id="must"></div>
+    </section>
+    <aside class="side">
+      <section class="card pad candidates">
+        <div class="between wrap"><h2>拟选试算</h2><button id="candidate" class="soft">＋ 拟选课</button></div>
+        <p class="hint">勾选后查看第三列，假设在修和所选课程都通过。</p>
+        <div id="plans"></div>
+        <div id="projection" class="hint" aria-live="polite"></div>
+      </section>
+      <section class="card pad prompts">
+        <div class="between wrap"><h2>归属核对</h2><button id="inspect" class="link">查看详情</button></div>
+        <div id="checks"></div>
+      </section>
+    </aside>
+  </div>
+  <section class="card pad courses">
+    <div class="between wrap"><h2>课程记录</h2><div class="actions"><button id="csv">导出 CSV</button><button id="addCourse" class="soft">＋ 加课程</button></div></div>
+    <div class="between wrap search"><div class="actions" id="filters"></div><input type="search" id="find" placeholder="搜索课号、名称或模块" aria-label="搜索课程记录"></div>
+    <div id="courses"></div>
+    <div class="between wrap"><small id="shown"></small><button class="soft" id="more">再显示 40 门</button></div>
+  </section>
+  <section class="between wrap tail">
+    <p class="hint">只核对你输入的要求，实际认定以所在学校为准。关页前请保存方案。</p>
+    <button id="example" class="link">恢复示例</button>
+  </section>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../pair/input.js"></script>
+<script src="model.js"></script>
+<script src="solve.js"></script>
+<script src="io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -27,6 +27,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Citation Check](https://vince0120.github.io/campus-kit/cite/) | Cross-check BibTeX libraries against LaTeX chapters. Resolve duplicate keys per citation and preview each edit before exporting copies. |
 | [Paired Runs](https://vince0120.github.io/campus-kit/pair/) | Compare two sets of runs by seed or sample. Inspect skipped records, export a difference plot and reuse matching rules. |
 | [Exam Planner](https://vince0120.github.io/campus-kit/review/) | Schedule multiple exams by topic around an ICS timetable. Find useful extra slots and replan missed sessions without losing completed work. |
+| [Credit Planner](https://vince0120.github.io/campus-kit/credits/) | Compare completed, ongoing and planned courses. Check required codes, module quotas and overlapping credits. |
 
 ## Privacy
 
