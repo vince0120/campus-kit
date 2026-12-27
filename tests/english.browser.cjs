@@ -21,15 +21,22 @@ run(async({page,base,fits})=>{
  await p.fill('#find','');
  for(const slug of english){
    await p.click('.tile[href="'+slug+'/?lang=en"]');
+   // The static HTML starts in Chinese. Inspect the page after its scripts run.
+   await p.waitForURL(base+slug+'/?lang=en',{waitUntil:'domcontentloaded'});
    a.equal(await p.getAttribute('html','lang'),'en');
    a.equal(await p.getAttribute('.brand','href'),'../?lang=en');
-   await p.click('.brand');a.equal(await p.getAttribute('html','lang'),'en');
+   await p.click('.brand');
+   await p.waitForURL(base+'?lang=en',{waitUntil:'domcontentloaded'});
+   a.equal(await p.getAttribute('html','lang'),'en');
    await fits(p);
  }
  await p.fill('#find','复习倒排');
  await p.click('.tile:visible');
+ await p.waitForURL(base+'review/?directory=en',{waitUntil:'domcontentloaded'});
  a.ok(p.url().endsWith('review/?directory=en'));a.equal(await p.getAttribute('html','lang'),'zh-CN');
- await p.click('.brand');a.equal(await p.getAttribute('html','lang'),'en');
+ await p.click('.brand');
+ await p.waitForURL(base+'?lang=en',{waitUntil:'domcontentloaded'});
+ a.equal(await p.getAttribute('html','lang'),'en');
  await mock(p);
  await p.click('#buildSet');await p.click('[data-preset="7"]');
  a.ok(await p.locator('#custom').evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight));

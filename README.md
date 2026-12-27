@@ -89,6 +89,7 @@
 | [实验不确定度](guides/uncertainty.md) | 把实验读数和公式变成带单位的结果，查看同轮测量和共享来源怎样影响不确定度，导出方差贡献图。 | [试算同尺测距](https://vince0120.github.io/campus-kit/uncertainty/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-uncertainty.html) |
 | [字幕校时](guides/sync.md) | 按真实录课给 SRT、VTT 设校准点，处理逐渐漂移和中途剪切，保留可复用的校准表 | [对齐一段录课](https://vince0120.github.io/campus-kit/sync/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-sync.html) |
 | [报销对票](guides/receipt.md) | 同额和拆分付款逐组复核，把发票、订单和付款截图按组打包 | [核对活动经费](https://vince0120.github.io/campus-kit/receipt/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-receipt.html) |
+| [考表找改动](guides/changes.md) | 两份考表按课程和班级对齐，核对换教室、改时间和新增场次，支持 XLSX。 | [试试考表对照](https://vince0120.github.io/campus-kit/changes/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-changes.html) |
 
 ## 数据与离线使用
 

@@ -4,6 +4,8 @@
 
 [同日晚间复查](trending-2026-12-27-pm.md)覆盖 48 个榜位、46 个不同项目。38 个也在上一轮样本里，两轮共计 54 个不同项目。
 
+[第三次观察](trending-2026-12-28.md)在 12 月 28 日凌晨完成，47 个榜位、46 个不同项目，三轮累计 55 个不同项目。
+
 ## 01 · 凑个空
 
 日榜第 4 位 [Google OR-Tools](https://github.com/google/or-tools) 展示了调度与约束求解的价值。[学校排程示例的讨论](https://github.com/google/or-tools/issues/1478) 涉及教育场景。与此相关，[Rallly #2513](https://github.com/lukevella/rallly/issues/2513) 描述过长列表难以比较、填报时反复切换到个人日历的困扰。该问题已经关闭，这里仅采用其对使用场景的描述。[时区反馈 #1789](https://github.com/lukevella/rallly/issues/1789) 也提醒我们要验证跨时区显示。
@@ -294,3 +296,11 @@
 以整数分为单位，枚举一对至多三的双向正金额候选。按共享明细划分连通分量，记忆化搜索互不重叠的组合，用最优方案计数判断一组匹配是否在所有最优方案中出现。超出规模上限只展示局部候选。手选支持更多明细和负数，确认后才参与打包。
 
 [算法测试](../tests/receipt.test.cjs)包括 1,600 个小账本的独立子集与划分穷举。[浏览器测试](../tests/receipt.browser.cjs)使用自制 PDF 与两份同名图片，核对批量导入、重连、冲突、ZIP 内原始字节及断网恢复。合成测试不代表真实票据字段识别准确率，也不验证票据真伪。
+
+## 29 · 考表找改动
+
+[第三次热榜](trending-2026-12-28.md)里有 Horizon。[Horizon #180](https://github.com/Thysrael/Horizon/issues/180) 讨论如何辨认同一事件，[changedetection.io #2741](https://github.com/dgtlmoon/changedetection.io/issues/2741) 提出比较表格数据变动的需求。校园里的实际例子有[哈工大的考试教室变更通知](https://hituc.hit.edu.cn/2026/0615/c17860a394112/page.htm)和[东莞理工学院发布的更新版考试安排](https://cs.dgut.edu.cn/info/1075/19468.htm)。这里聚焦拿到两版附件后，如何从调序的行中查出自己那一场。
+
+本地读取 XLSX 参考微软的[单元格取值](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet)、[两种日期系统](https://support.microsoft.com/en-us/excel/date-systems-in-excel)和[内置数字格式](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/17d11129-219b-4e2c-88db-45844d21e528)。把所选列组合成完整的匹配键，只对两边各唯一的正常记录自动配对。公式仅读缓存，空白、冲突或错误记录保留行号等待复核，匹配失败不按行号猜测。
+
+[算法测试](../tests/changes.test.cjs)包含 800 组调序比较。[浏览器测试](../tests/changes.browser.cjs)覆盖压缩文件、缓存缺失、列映射、手动撤销、筛选导出和断网手机宽度。[独立核验](../scripts/eval-changes.py)用 openpyxl 写入 24 份合成工作簿，交替使用两种日期系统，含合并单元格、隐藏数据、编号前导零和行列重排。离线浏览器读回 8,391 行、41,955 个字段，2,258 项变化的类型、来源行和变化列与生成记录一致。没有使用真实考生数据。

@@ -348,3 +348,10 @@ html[lang=en] .categories button{font-size:13px}
 .mini-receipt i{width:87%;height:6px;background:#35745830;border-radius:4px}
 .mini-receipt i+i{width:55%}
 .mini-receipt em{position:absolute;bottom:12px;left:15px;border:2px solid #16805a;border-radius:50%;font:700 18px/23px sans-serif;width:27px;text-align:center;color:#16805a}
+
+.recheck-card{--art:#e4ecf6}
+.recheck-mini{display:grid;gap:10px;background:#fff;padding:17px 18px;transform:rotate(-6deg);border-radius:12px;box-shadow:0 10px 19px #20335827}
+.recheck-mini>div{display:grid;grid-template-columns:58px 61px 61px;gap:9px;align-items:center;font:600 14px/24px ui-monospace,monospace;color:#26485e}
+.recheck-mini s,.recheck-mini strong{background:#ffebe7;color:#a34c37;border-radius:5px;text-align:center}
+.recheck-mini strong{color:#11654a;background:#ddf5e7}
+.recheck-mini i{background:#e3eae9;height:6px;border-radius:3px}

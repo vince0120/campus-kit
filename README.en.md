@@ -63,6 +63,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Uncertainty Lab](https://vince0120.github.io/campus-kit/uncertainty/?lang=en#example=ruler) | Propagate paired readings and shared effects through unit-checked formulas, inspect sensitivities and export a variance chart. |
 | [Caption Sync](https://vince0120.github.io/campus-kit/sync/?lang=en) | Retime lecture subtitles across cuts, save a point sheet and export SRT or WebVTT. |
 | [Receipt Match](https://vince0120.github.io/campus-kit/receipt/?lang=en) | Reconcile split CNY expenses, review equal-amount alternatives and archive original documents by group. |
+| [Exam Changes](https://vince0120.github.io/campus-kit/changes/?lang=en) | Compare two XLSX sheets or pasted tables by course and section. Review duplicate keys before exporting the changes. |
 
 ## Privacy
 

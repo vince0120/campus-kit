@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考表找改动 · CampusKit</title>
+<meta name="description" content="新旧考表对照，标出换教室、改时间和增减的场次。按课程、班级匹配，支持本地 XLSX 和粘贴表格。Compare reordered university exam schedules in your browser.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="changes.css">
+</head>
+<body data-app="考表找改动">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1 id="title">考表找改动</h1><p id="subtitle"></p></div>
+  <div class="actions"><button id="reset"></button><button id="export" class="primary"></button></div>
+ </section>
+ <section class="card sources">
+  <div class="compare">
+   <button id="old" class="source"></button>
+   <button id="swap" class="link"></button>
+   <button id="new" class="source"></button>
+  </div>
+  <div class="between wrap setting">
+   <div id="rule"></div>
+   <button class="link" id="settings"></button>
+  </div>
+ </section>
+ <div id="issue" role="alert" class="error" hidden></div>
+ <div id="warnings" class="note" hidden></div>
+ <section id="report">
+  <div class="between wrap head">
+   <div class="actions"><h2 id="resultTitle"></h2><button id="manual" hidden></button></div>
+   <div class="row finder"><span class="searchIcon" aria-hidden="true"></span><input id="find" type="search" maxlength="100" autocomplete="off"></div>
+  </div>
+  <div class="actions" id="filters"></div>
+  <div class="card results">
+   <div class="columns" id="columns"></div>
+   <div id="list"></div>
+   <div class="between pagination" id="pages" hidden><button id="prev"></button><span class="hint" id="pageNum"></span><button id="next"></button></div>
+  </div>
+  <div class="between wrap" id="summary"><span class="hint" id="count" role="status"></span><button class="link" id="all"></button></div>
+ </section>
+ <p class="hint" id="footnote"></p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="body">
+  <div class="between"><h2 id="dialogTitle"></h2><button class="close" id="close"></button></div>
+  <div id="details"></div>
+  <div id="error" class="error" role="alert" hidden></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="workbook.js"></script>
+<script src="compare.js"></script>
+<script src="examples.js"></script>
+<script src="language.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
