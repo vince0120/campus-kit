@@ -1,0 +1,151 @@
+#grid{display:grid;grid-template-columns:333px minmax(0,1fr);gap:18px;align-items:start}
+.panel,#results,.right{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px}
+.panel{padding:18px 21px}
+aside.panel{gap:12px}
+.panel .link{padding:4px 6px;font-size:13px}
+.panel .actions{gap:5px}
+.panel .field{font-size:13px;gap:5px}
+.panel .field small{font-size:12px;margin-top:-2px}
+textarea{resize:vertical;line-height:1.52}
+.panel textarea{font:14px/1.52 "Cascadia Mono",Consolas,monospace;padding:9px 11px}
+#roster{min-height:108px}
+#rules{min-height:60px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair select,#filters input,#filters select{font-size:14px;padding:8px 11px}
+.checks{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:14px}
+.checks input{margin:0 2px 0 0}
+.checks small{font-size:12px}
+.warn{background:#fff3d9;color:#84450d;font-size:14px;padding:12px 14px;border-radius:12px;line-height:1.65}
+.warn button{color:inherit}
+#editHint{color:#9b4414}
+#empty{padding-block:60px;gap:8px}
+#results[inert]{opacity:.56}
+#summary{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:23px;padding:21px 24px}
+.dial{width:123px;height:123px;padding:10px;border-radius:50%;background:conic-gradient(var(--brand) var(--pct),#e5ede6 0);display:grid}
+.dial>div{border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:12px;color:var(--muted)}
+.dial strong{font-size:27px;color:var(--deep);line-height:1.2}
+.dial strong em{font-size:15px;color:var(--muted);font-style:normal;font-weight:500}
+.meters{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.meters h2{font-size:18px}
+.meters .row{gap:6px}
+.bar{height:13px;border-radius:8px;display:flex;overflow:hidden;background:#ebece8}
+.bar i{display:block}
+.open{--bg:#fcf0d8;--color:#88440e;--stroke:#e8ab52}
+.sent{--bg:#e7effc;--color:#264c89;--stroke:#6894d7}
+.done{--bg:#e4f4eb;--color:#195e48;--stroke:#299675}
+.bar i{background:var(--stroke)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.legend span,.spot{display:flex;align-items:center;gap:7px;font-size:14px}
+.legend b{font-size:19px;font-weight:630;line-height:1.3}
+.legend span:before,.spot:before{content:'';flex:none;display:block;background:var(--stroke);width:9px;height:9px;border-radius:50%}
+.tabs{display:flex;background:#f0f3ef;border-radius:11px;padding:4px;gap:5px}
+.tabs button{flex:1;padding:8px 0;background:none;border-color:transparent;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 1px 4px #264d3921}
+#filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#list{min-width:0;overflow-wrap:anywhere}
+.entry{display:grid;grid-template-columns:minmax(75px,.75fr) minmax(0,2.65fr) 86px;gap:13px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.entry:first-child{border:none;padding-top:2px}
+.entry:last-child{padding-bottom:4px}
+.who{display:grid;gap:2px;font-size:15px}
+.who small{font-size:12px}
+.pieces{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.pieces>button{background:var(--bg);color:var(--color);padding:7px 11px;border:1px solid transparent;border-radius:9px;white-space:normal;overflow-wrap:anywhere;display:flex;gap:9px;font-weight:590;min-width:0}
+.pieces button>span{min-width:0}
+.pieces button em{font-size:12px;font-style:normal;font-weight:500;flex:none}
+.pieces button:hover{border-color:var(--stroke)}
+.openSlot{color:#92400e;background:#fff6e5;border:1px dashed #ddb67a;border-radius:9px;padding:6px 9px;font-size:13px}
+.end{display:grid;justify-items:end;gap:3px;text-align:right}
+.end .link{padding:4px}
+.end small{font-size:12px}
+.end b{font-size:14px}
+.emptymsg{padding:22px 0;color:var(--muted);text-align:center;font-size:14px}
+#change{font-size:13px}
+#alert .link{font-size:13px;padding:2px 6px}
+.review{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.review section{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);background:#f6f8f5;padding:13px 15px;border-radius:12px}
+.review h3{font-size:15px}
+.review p{font-size:14px}
+.review select{width:100%}
+.review aside,.review article{display:grid;gap:9px}
+.review ul{padding-left:1.4em}
+dialog{width:min(94vw,540px)}
+dialog .body{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+dialog p,dialog ol{font-size:14px}
+dialog ol{padding-left:1.4em;display:grid;gap:7px}
+dialog .row label{font-size:13px}
+dialog .field{min-width:0;font-size:13px}
+dialog select{width:100%}
+dialog .actions{gap:8px}
+dialog pre,.scroll{white-space:pre-wrap;overflow:auto;max-height:28dvh;overflow-wrap:anywhere;font-size:14px;line-height:1.65;background:#f4f7f3;border-radius:11px;padding:11px 13px;margin:0}
+dialog pre{font:14px/1.6 "Cascadia Mono",Consolas,monospace}
+.scroll{display:grid;gap:9px;font-size:14px}
+.scroll p{font-size:13px}
+#partyPreview{max-height:24dvh}
+button.selected{border-color:var(--brand);color:var(--deep);background:var(--tint)}
+.link.danger{color:#9d321b}
+dialog .tag{justify-self:start}
+@media(max-width:1000px){
+ #grid{grid-template-columns:300px minmax(0,1fr);gap:13px}
+ .panel{padding:15px}
+ .entry{grid-template-columns:minmax(53px,.7fr) minmax(0,2.2fr) 70px;gap:8px}
+ .pieces>button{padding:6px 8px;gap:6px}
+ #summary{padding:16px;gap:15px}
+ .dial{width:97px;height:97px;padding:8px}
+ .dial strong{font-size:23px}
+ .meters{gap:11px}
+ .legend span{font-size:13px;gap:5px}
+ .legend b{font-size:16px}
+ .legend span:before{width:7px;height:7px}
+}
+@media(max-width:815px){
+ #grid{grid-template-columns:minmax(0,1fr)}
+ #results{gap:12px}
+ #roster{height:139px}
+ #grid:not(.editing) .right{grid-row:1}
+ #grid:not(.editing) aside{grid-row:2}
+ #filters{gap:7px}
+ #filters select{min-width:0;max-width:125px}
+ .intro .actions{gap:6px}
+ .intro button{padding:8px 10px}
+}
+@media(max-width:460px){
+ #summary{padding:13px 12px;gap:10px}
+ .dial{width:78px;height:78px;padding:6px}
+ .dial strong{font-size:19px}
+ .dial strong em{font-size:12px}
+ .dial>div{font-size:10px}
+ .meters{gap:8px}
+ .meters h2{font-size:15px}
+ .legend{gap:5px}
+ .legend span{font-size:11px;gap:3px}
+ .legend span:before{display:none}
+ .legend b{font-size:15px}
+ .bar{height:9px}
+ .entry{grid-template-columns:minmax(45px,.65fr) minmax(0,2fr) 65px;gap:7px}
+ .who{font-size:14px}
+ .pieces{gap:5px}
+ .pieces>button{font-size:13px;padding:6px 7px}
+ .pieces button em{font-size:11px}
+ .panel{padding:13px 12px}
+ .panel .actions{gap:3px}
+ #filters select,#filters input{font-size:13px;padding:8px 7px}
+ .tabs{gap:2px}
+ .tabs button{font-size:13px}
+}
+@media(max-width:365px){
+ .crumb{display:none}
+ .intro button{font-size:12px;padding:7px}
+ .dial{width:65px;height:65px;padding:5px}
+ .dial strong{font-size:16px}
+ .dial strong em{font-size:10px}
+ .meters h2{font-size:14px}
+ .legend b{font-size:14px}
+ .legend span{font-size:11px}
+ .legend{gap:2px}
+ #tasks h2{font-size:16px}
+ #tasks .actions button{font-size:12px;padding:6px}
+ .entry{grid-template-columns:62px minmax(0,1fr) 54px}
+ .end .link{font-size:12px;padding:4px 0}
+ .end small{font-size:11px}
+ .checks small{font-size:11px}
+}

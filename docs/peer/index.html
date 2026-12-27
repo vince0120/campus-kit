@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互评补位 · CampusKit</title>
+<meta name="description" content="为同学分配作业互评，避开自己和同组，保留已发任务，找出缺口和可补位的人。支持个人任务单和离线进度文件。">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="peer.css">
+</head>
+<body data-app="互评补位">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1>互评补位</h1><span id="demo" class="tag">示例班级</span></div>
+   <p>按作品代号分派互评。临时缺人，锁住已发和已完成的任务，单独补缺。</p></div>
+  <div class="actions">
+   <button id="new">新建</button>
+   <button id="restore">恢复进度</button>
+   <button id="save">保存进度</button>
+   <button id="dispatch" class="primary">分发任务单</button>
+  </div>
+ </section>
+ <input type="file" accept=".json,application/json" id="json" hidden>
+ <input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" id="file" hidden>
+ <div id="grid">
+  <aside class="card panel">
+   <div class="between"><h2>班级名单</h2><div class="actions"><button class="link" id="sample">用示例</button><button id="read" class="link">导入名单</button></div></div>
+   <p class="hint">一人一行，只填代号也可以。使用逗号或制表符分列，空项按下方默认值。</p>
+   <label class="field">代号，组别，需收，可评
+    <textarea id="roster" rows="8" maxlength="30000" spellcheck="false" autocomplete="off" placeholder="P01,G1&#10;P02,G1,2,1&#10;P03,G2,0,3"></textarea>
+   </label>
+   <div class="pair">
+    <label class="field">每份需收几条<select id="need"></select></label>
+    <label class="field">每人最多评几份<select id="cap"></select></label>
+   </div>
+   <div class="checks">
+    <label><input type="checkbox" id="groups" checked> 避开同组</label>
+    <small>始终排除自评和重复评阅</small>
+   </div>
+   <label class="field">另需回避的任务 <small>每行写「评阅人 作品」</small>
+    <textarea id="rules" rows="2" maxlength="140000" placeholder="P01 P03" spellcheck="false" autocomplete="off"></textarea>
+   </label>
+   <p class="hint">回避是单向的。未交作品填需收 0，仅接收反馈填可评 0。</p>
+   <div class="error" id="error" role="alert" hidden></div>
+   <p class="hint" id="editHint" hidden></p>
+   <button class="primary full" id="solve">试排补位</button>
+   <div class="between"><button class="link" id="discard" hidden>撤销输入</button><button class="link" id="reshuffle">重抽待发任务</button><button class="link" id="undo">撤销上一步</button></div>
+   <hr class="rule">
+   <p class="hint">建议使用与作品文件对应的代号。名单和进度仅保留在此页，离开前请保存进度。</p>
+  </aside>
+  <div class="right">
+   <div id="empty" class="card panel" hidden><h2>先建立一份互评表</h2><p>粘贴代号，设置需要的反馈数量，点「生成分配」。每人可以交一份作品。</p><p class="hint">已有部分派发记录？生成初版后点「补录已发」，已有任务会优先保留。</p></div>
+   <div id="results">
+    <section class="card panel" id="summary"></section>
+    <div id="change" class="note" role="status" hidden></div>
+    <div class="warn" id="alert" hidden></div>
+    <section class="card panel" id="tasks">
+     <div class="between wrap">
+      <h2>评阅任务</h2>
+      <div class="actions"><button class="link" id="pin">补录已发</button><button id="csv">总表 CSV</button></div>
+     </div>
+     <div class="tabs" aria-label="切换查看方式">
+      <button data-tab="out">按评阅人</button>
+      <button data-tab="incoming">按作品</button>
+      <button data-tab="audit">分配检查</button>
+     </div>
+     <div id="filters"><input type="search" id="find" autocomplete="off" maxlength="40" placeholder="搜索代号或组别" aria-label="搜索代号或组别">
+      <select id="filter" aria-label="按状态筛选"><option value="all">全部进度</option><option value="open">有待发</option><option value="sent">有已发未完成</option><option value="done">有已完成</option><option value="short">作品缺评</option></select>
+     </div>
+     <div id="list"></div>
+     <div id="pager" class="between" hidden><button id="prev">上一页</button><small id="range"></small><button id="next">下一页</button></div>
+     <div id="notice" class="hint"></div>
+    </section>
+   </div>
+  </div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="dialog" aria-labelledby="heading"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="match.js"></script>
+<script src="ledger.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

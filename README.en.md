@@ -36,6 +36,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Survey Scoring](https://vince0120.github.io/campus-kit/survey/) | Review reverse-scored items, missing responses and duplicate IDs. Export score distributions and raw Cronbach’s alpha on one complete sample. |
 | [Final Exam Target](https://vince0120.github.io/campus-kit/grade/) | Find the lowest final mark under both bounds of ungraded work. Account for mixed point totals, protected scores, group drops, exam hurdles and rounding. |
 | [Lecture Handouts](https://vince0120.github.io/campus-kit/handout/) | Select slides across PDFs, add ruled note space, start each packet on a fresh sheet and split front and back passes for manual duplex printing. |
+| [Peer Review Planner](https://vince0120.github.io/campus-kit/peer/) | Allocate reviews outside teams, keep sent tasks fixed, recover a checkpoint and see who can cover a shortfall. Export one private task list per reviewer. |
 
 ## Privacy
 

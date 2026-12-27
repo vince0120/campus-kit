@@ -179,3 +179,13 @@
 先按照资料内部的显式页序分配格子，再区分「下一格」「下一面」「下一张纸」。只有下一份需要从正面开始且前面有奇数面时，才插入无内容的背面。手动双面拆分时另行给末张补齐背面，再按进纸顺序排列。所有坐标以纸张左下角为原点。相交后的裁切框按旋转角等比缩放，反面切换装订边。[pdf-lib 的页面嵌入接口](https://pdf-lib.js.org/docs/api/classes/pdfdocument)、[批注讨论](https://github.com/Hopding/pdf-lib/issues/849)和[裁切讨论](https://github.com/Hopding/pdf-lib/issues/1307)提示了版面复查的必要性。这里同时提供重新绘制为图片的选择。
 
 **验收场景**　1,260 组纸型、布局、换面和边距检查。四种旋转角的裁切样张在两种模式下各核对 16 个位置。另用 PyMuPDF 在 144 dpi 下逐像素核对正面、反面和倒序反面共 6 面，均与整份对应页一致。用 Poppler 看中文和旋转样张。断网导出的中文示例能在讲义页签中搜到「函数的极限」。未实测物理打印机，送纸朝向及跳过空白页设置需先试印。见[算法测试](../tests/handout.test.cjs)、[样张生成](../tests/handout-fixture.cjs)和[浏览器测试](../tests/handout.browser.cjs)。
+
+## 21 · 互评补位
+
+[日榜](trending-2026-12-27-pm.md)中的 OR-Tools 提供了[用最小费用流处理分配的示例](https://developers.google.com/optimization/flow/assignment_min_cost_flow)。[RepoBee #1076](https://github.com/repobee/repobee/issues/1076)描述了一次课堂互评中途失败、重跑后重复派发的问题。[Moodle 的随机分配实现](https://github.com/moodle/moodle/blob/a8cfae9d7aa3eab9c4771e5f667eef0f60c92b2c/public/mod/workshop/allocation/random/lib.php#L164)考虑保留已评分记录和[排除同组](https://github.com/moodle/moodle/blob/a8cfae9d7aa3eab9c4771e5f667eef0f60c92b2c/public/mod/workshop/allocation/random/lib.php#L562)。[波特兰州立大学的互评说明](https://oaiplus.pdx.edu/peer-review-in-canvas/)也提到逾期提交可能需要手工补派。本工具处理名单与已经派出的任务，不连接教学平台。
+
+移除已锁定任务所占的名额后，建立源点、作品、评阅人、汇点四层网络。两人之间每个允许方向只能使用一次。持续沿最短费用增广路送流到没有增广路为止。固定分配数量后，每份作品第一条反馈之后的名额收取最高级费用，以增加覆盖作品数。给新增分配收取次级费用以减少改派。最后使用 1、3、5 等边际费用，使评出数和收到数各自平方的总和最小。每一级权重都大于所有较低级成本之和的上界。重抽只去掉改派费用。
+
+缺口说明来自剩余网络的可达集。除去锁定名额，集合内作品可得到的反馈不超过可达评阅人总余量加上跨出集合的可用关系数。两者之和与需求的差给出缺口。若能到达一个未触及全局上限的评阅人，增加他的一份容量即可增广一单位。每次具体操作前均先展示差异。工具不自动发送任何任务。
+
+**验收场景**　1,200 组小班名单穷举可行分配，对比四级目标并实测推荐补位。另用 SciPy MILP 独立建模，96 个班级中 56 个存在缺口，含 1,476 项锁定任务，分四步共核对 384 个最优值。浏览器实测锁定冲突、进度恢复、跨组回避、断网导入及个人单 ZIP，另用 Python 解包核对 6 份个人单的 10 项任务。见[算法测试](../tests/peer.test.cjs)和[浏览器测试](../tests/peer.browser.cjs)。

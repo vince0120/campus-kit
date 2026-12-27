@@ -6,8 +6,8 @@
  const packed=document.documentElement.hasAttribute('data-pack');
  const groups={
    study:['选课复习','plan','replay','folio','views','due','cite','pair','review','credits','survey','grade','handout'],
-   lab:['作业实验','bind','motion','views','collect','folio','cite','pair','survey','handout'],
-   team:['组队汇报','meet','pitch','due','share','collect','cite','pair','scrub','survey'],
+   lab:['作业实验','bind','motion','views','collect','folio','cite','pair','survey','handout','peer'],
+   team:['组队汇报','meet','pitch','due','share','collect','cite','pair','scrub','survey','peer'],
    life:['校园生活','rota','share','meet','plan','due','review','credits','scrub','grade']
  };
  const category=()=>Object.hasOwn(groups,location.hash.slice(1))?location.hash.slice(1):'';

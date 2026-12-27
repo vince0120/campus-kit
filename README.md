@@ -64,6 +64,7 @@
 | [问卷核分](guides/survey.md) | 核对反向题、缺答与重复编号，用同一批答卷计算内部一致性并导出分布图 | [核对问卷](https://vince0120.github.io/campus-kit/survey/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-survey.html) |
 | [期末要几分](guides/grade.md) | 按待定成绩上下限、分组占比与卷面门槛，倒推期末最低卷面分 | [试算期末](https://vince0120.github.io/campus-kit/grade/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grade.html) |
 | [讲义拼印](guides/handout.md) | 选页拼印，给课件留笔记区，双面补白或拆开正反面 | [打印讲义](https://vince0120.github.io/campus-kit/handout/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-handout.html) |
+| [互评补位](guides/peer.md) | 分派课程互评，保住已发的任务，缺人时核对谁能补位 | [试排互评](https://vince0120.github.io/campus-kit/peer/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-peer.html) |
 
 ## 数据与离线使用
 
