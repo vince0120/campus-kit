@@ -2,15 +2,19 @@
 
 [Open the tools](https://vince0120.github.io/campus-kit/) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
 
+CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Three-View Lab works in English and Simplified Chinese. The other tools currently use Simplified Chinese.
+
+**Can six and eight cubes cast exactly the same three silhouettes?** [Try the puzzle in English](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f). Pick a stack, change its height and drag the model to rotate it. When all three views match, click **Add build**. Can you collect all seven solutions?
+
+[![Two six-cube builds and an eight-cube build with identical silhouettes](research/views-demo-en.gif)](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f)
+
+[Download Three-View Lab](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-views.html) and select **English** at the top. Use **Print sheet** to make a worksheet and an optional answer key. The share link contains the puzzle only.
+
+## Find tools for a class
+
 Extract the complete ZIP to one folder and open `index.html`. Use the CampusKit link to return to the local directory.
 
 Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/#kit=grade,review,folio,replay,due), [course selection](https://vince0120.github.io/campus-kit/#kit=credits,plan,due), [group presentations](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) or [lab reports](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind). Choose **配工具单** on the home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
-
-CampusKit is a collection of small, local-first tools for university students. The interface and examples are in Simplified Chinese. Each tool runs in a browser, includes a sample, and can be downloaded as a single HTML file. No account, API key or backend is required.
-
-**Can six and eight blocks cast exactly the same three silhouettes?** [Open this puzzle](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) to rotate the model, change column heights and see which views match. Try building it with seven blocks. Columns must be solid from the ground up.
-
-[![Three-View Lab showing two six-block solutions and an eight-block solution with identical silhouettes](research/views-demo.gif)](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f)
 
 Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
 
@@ -24,7 +28,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Lecture Index](https://vince0120.github.io/campus-kit/folio/) | Search syllabus terms across local PDF text layers and adjacent pages. Export a printable page index. No OCR. |
 | [Submission Check](https://vince0120.github.io/campus-kit/collect/) | Compare filenames with a roster, resolve ambiguous names and duplicates, then bundle approved copies in a ZIP. |
 | [Group Ledger](https://vince0120.github.io/campus-kit/share/) | Handle multiple payers per expense, unequal shares and linked refunds. Minimize transfers for up to 17 nonzero balances. |
-| [Three-View Lab](https://vince0120.github.io/campus-kit/views/) | Reconstruct stacked cubes from silhouettes, compare minimum and maximum solutions and print a worksheet. |
+| [Three-View Lab](https://vince0120.github.io/campus-kit/views/?lang=en) | Reconstruct stacked cubes from silhouettes, collect distinct builds and print a worksheet. |
 | [Course Planner](https://vince0120.github.io/campus-kit/plan/) | Compare class sections across alternating weeks, travel time, makeup days and existing calendars. Export the semester to ICS. |
 | [Rehearsal Timer](https://vince0120.github.io/campus-kit/pitch/) | Present a local PDF in a separate slide-only window, time handovers, compare speakers and export chapter timestamps. |
 | [Motion Lab](https://vince0120.github.io/campus-kit/motion/) | Calibrate a local video or timed image sequence, mark positions, fit velocity and acceleration, and export CSV and SVG. |

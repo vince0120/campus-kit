@@ -10,11 +10,11 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
-**同样的三视图，一定能数出相同的方块数吗？** [打开这道题](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f)，点格子改列高，或拖动模型转一圈。
+**同样的三视图，一定能数出相同的方块数吗？** [打开这道题](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) · [Try it in English](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f)
 
 [![真实操作演示。两种 6 块模型和一种 8 块模型，正视、右视、俯视轮廓完全相同。](research/views-demo.gif)](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f)
 
-动图只演示了 3 种搭法。每列从地面连续堆起时，这题共有 7 种。你能搭出一种用 7 块的吗？
+动图只演示了 3 种搭法。点高度表改列高，三面都吻合后点「收录搭法」。每列从地面连续堆起时，你能集齐这道题的 [7 种解](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) 吗？
 
 ### 发给同学的工具单
 
@@ -93,7 +93,7 @@ node scripts/check.cjs --browser
 
 如已安装 Google Chrome，可设置环境变量 `CHANNEL=chrome` 使用现有浏览器。测试数据均为虚构示例。提交问题时请使用脱敏样例，勿提交真实课表、回执或聊天记录。
 
-首页动图来自真实练习台。在已安装 Playwright、Chromium 和 sharp 的环境运行 `node scripts/preview-views.cjs` 可重新录制。录制时仅显示模型与投影，添加分步字幕。
+首页动图来自真实练习台。在已安装 Playwright、Chromium 和 sharp 的环境运行 `node scripts/preview-views.cjs` 可重新录制。录制时仅显示模型与投影，添加分步字幕。设置环境变量 `LANG_VIEWS=en` 可录制英文版。`node scripts/views-card.cjs` 使用相同的题目和求解器生成分享预览。
 
 ## 许可证
 

@@ -1,7 +1,7 @@
 'use strict';
 // Orthographic projection of axis-aligned stacks. Coordinates use a bottom front left origin.
 const Projector=(()=>{
- function scene(n,h,yaw=34,tilt=29,selected=-1,marked=[]){
+ function scene(n,h,yaw=34,tilt=29,selected=-1,marked=[],english=false){
    const a=yaw*Math.PI/180,b=tilt*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a);
    const basic=(x,y,z)=>[x*Math.cos(a)+y*Math.sin(a),(x*dx+y*dy)*Math.sin(b)-z*Math.cos(b)];
    const ground=[],faces=[];
@@ -44,8 +44,8 @@ const Projector=(()=>{
      return '<text x="'+cx+'" y="'+(cy+6)+'" fill="#365e79" font-size="17" font-weight="600" text-anchor="middle" stroke="#f6fbff" stroke-width="5" paint-order="stroke" pointer-events="none">'+title+'</text>';
    }
    const gap=27/scale;
-   const text=(dy<-.1?side(n/2,-gap,'前'):dy>.1?side(n/2,n+gap,'后'):'')+
-    (dx>.1?side(n+gap,n/2,'右'):dx<-.1?side(-gap,n/2,'左'):'');
+   const text=(dy<-.1?side(n/2,-gap,english?'Front':'前'):dy>.1?side(n/2,n+gap,english?'Back':'后'):'')+
+    (dx>.1?side(n+gap,n/2,english?'Right':'右'):dx<-.1?side(-gap,n/2,english?'Left':'左'):'');
    return '<g>'+ground.join('')+faces.sort((x,y)=>x.order-y.order).map(f=>f.body).join('')+'</g>'+text;
  }
  return {scene};

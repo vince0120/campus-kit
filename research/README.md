@@ -82,6 +82,8 @@
 
 **验收场景**　穷举所有 1,296 组 2 × 2 投影和所有 262,144 种 3 × 3 高度表，核对投影是否可解、总解数、高度下界和最少最多块数。6 × 6 全满轮廓用独立的容斥公式验证。见[求解测试](../tests/views.test.cjs)与[交互测试](../tests/views.browser.cjs)。
 
+[中英文挑战题回归](../tests/views-language.browser.cjs)独立遍历四列分别取 1 或 2 层的 16 种情况，在浏览器内搭出全部 7 个合法高度表。两种用 6 块，四种用 7 块，一种用 8 块。检查切换语言、重复收录、移除与还原、离线分享题码及中英文打印。分享链接不包含收录的解。
+
 ## 10 · 选课拼图
 
 晚间日榜第 5 位 [OR-Tools](https://github.com/google/or-tools) 提供了约束排程方向。[西安交通大学选课通知](https://jwc.xjtu.edu.cn/info/1093/8561.htm)中，同一门课可有多个教学班志愿。[HIT-A 的已关闭需求 #22](https://github.com/HIT-A/dsh-hita/issues/22) 描述了需要同时看撞课、赶路与日历的问题。[cu-schedule](https://github.com/VincentJiang06/cu-schedule) 展示了针对具体学校的班级配对和上课日排序。

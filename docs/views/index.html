@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="三视图与方块空间练习。拖动旋转模型，编辑三面投影，比较最少、最多方块和不同解，输出可打印练习。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三视练习台 · Three-View Lab">
+<meta property="og:description" content="三个轮廓相同，方块数可以不同。Can you find another build with the same three views?">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/views/challenge.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="6 块与 8 块的两个模型，三面轮廓都是 2 × 2。Two builds with matching silhouettes.">
+<meta name="twitter:card" content="summary_large_image">
 <title>三视练习台 · CampusKit</title>
 <link rel="icon" href="../shared/mark.svg">
 <link rel="stylesheet" href="../shared/kit.css">
@@ -45,6 +53,12 @@
     <div class="between wrap"><h2>有几种搭法？</h2><button class="link" id="reveal">展开分析</button></div>
     <div id="answer"></div>
    </section>
+   <section class="card pad stack" id="shelf">
+    <div class="between wrap"><h2>我的收录</h2><button class="soft" id="remember" disabled>收录搭法</button></div>
+    <p class="hint" id="found" role="status"></p>
+    <div id="builds"></div>
+    <div id="finish" class="actions" hidden><button id="challenge">把题目发给同学</button><a class="link" href="https://github.com/vince0120/campus-kit" target="_blank" rel="noopener">★ GitHub Star ↗</a></div>
+   </section>
    <div class="between wrap tail"><button class="link" id="example">恢复示例</button><span class="hint">只比较轮廓，不含棱线、虚线与孔洞。</span></div>
   </div>
  </div>
@@ -56,6 +70,7 @@
 <script src="../shared/shell.js"></script>
 <script src="solver.js"></script>
 <script src="projector.js"></script>
+<script src="language.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
