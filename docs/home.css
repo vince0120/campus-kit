@@ -114,3 +114,9 @@
 .categories button{border-radius:999px;padding:7px 16px;border-color:var(--line);font-size:14px;background:white}
 .categories button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}
 @media(max-width:640px){.categories{gap:6px;margin-bottom:15px}.categories button{font-size:13px;padding:6px 11px}.lead .actions{gap:7px}}
+
+.citation{--art:#f4e4d1;--brand:#92472a;--tint:#fff0de}
+.bibart{position:relative;display:grid;grid-template-columns:25px 106px;gap:11px 6px;align-items:center;background:#fffdfa;border-radius:9px;color:#a95434;font:700 15px/1.3 Consolas,monospace;transform:rotate(6deg);padding:20px 18px;box-shadow:-6px 7px 0 #dcb68c}
+.bibart i{height:6px;border-radius:4px;background:#ecd1b2;box-shadow:0 8px 0 #f5e9dc;margin:-6px 0 0}
+.bibart i:nth-of-type(2){width:77%}
+.bibart strong{background:#903e26;color:white;position:absolute;bottom:2px;right:-17px;padding:8px 13px;border-radius:8px;font-size:17px;transform:rotate(-12deg)}

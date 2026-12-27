@@ -5,9 +5,9 @@
  const tiles=Array.from(document.querySelectorAll('.tile'));
  const packed=document.documentElement.hasAttribute('data-pack');
  const groups={
-   study:['选课复习','plan','replay','folio','views','due'],
-   lab:['作业实验','bind','motion','views','collect','folio'],
-   team:['组队汇报','meet','pitch','due','share','collect'],
+   study:['选课复习','plan','replay','folio','views','due','cite'],
+   lab:['作业实验','bind','motion','views','collect','folio','cite'],
+   team:['组队汇报','meet','pitch','due','share','collect','cite'],
    life:['校园生活','rota','share','meet','plan','due']
  };
  const category=()=>Object.hasOwn(groups,location.hash.slice(1))?location.hash.slice(1):'';

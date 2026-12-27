@@ -33,6 +33,7 @@
 | [选课拼图](guides/plan.md) | 多班选课、单双周与跨校区冲突，导出学期日历 | [比较课表](https://vince0120.github.io/campus-kit/plan/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plan.html) |
 | [答辩彩排](guides/pitch.md) | 分段试讲、独立放映 PDF、比较每位同学的实际用时 | [试讲一轮](https://vince0120.github.io/campus-kit/pitch/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-pitch.html) |
 | [轨迹尺](guides/motion.md) | 用视频或连续照片取点，拟合运动，导出实验图和数据 | [测一段运动](https://vince0120.github.io/campus-kit/motion/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-motion.html) |
+| [引文核对](guides/cite.md) | 对照 BibTeX 与 LaTeX，拆分重名键，逐处修正引用并导出副本 | [核对引文](https://vince0120.github.io/campus-kit/cite/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-cite.html) |
 
 ## 数据与离线使用
 

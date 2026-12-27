@@ -24,6 +24,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Course Planner](https://vince0120.github.io/campus-kit/plan/) | Compare class sections across alternating weeks, travel time, makeup days and existing calendars. Export the semester to ICS. |
 | [Rehearsal Timer](https://vince0120.github.io/campus-kit/pitch/) | Present a local PDF in a separate slide-only window, time handovers, compare speakers and export chapter timestamps. |
 | [Motion Lab](https://vince0120.github.io/campus-kit/motion/) | Calibrate a local video or timed image sequence, mark positions, fit velocity and acceleration, and export CSV and SVG. |
+| [Citation Check](https://vince0120.github.io/campus-kit/cite/) | Cross-check BibTeX libraries against LaTeX chapters. Resolve duplicate keys per citation and preview each edit before exporting copies. |
 
 ## Privacy
 

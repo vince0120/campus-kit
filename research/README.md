@@ -109,3 +109,11 @@
 按标尺长度与方向，把像素坐标换到二维直角坐标系。对时间居中和缩放，将常量、一次项和二次项正交化，分别拟合两个坐标，再求导。用剩余自由度估计残差方差。只有在各点等方差、独立、时间已知等前提下，加速度的回归标准误才有对应的统计解释。
 
 **验收场景**　生成[两份已知时间戳的小球运动视频](../tests/fixtures/motion/generate.py)，检查显示内容与时间对应关系。覆盖 1,000 个标尺方向、非等间隔取样、同一帧覆盖、排除与撤销、误差估计和无帧回调降级。见[算法测试](../tests/motion.test.cjs)与[浏览器测试](../tests/motion.browser.cjs)。
+
+## 13 · 引文核对
+
+日榜第 1 位 [Horizon](https://github.com/Thysrael/Horizon) 关注多来源信息整理。沿着从收集到写作的过程，[scientific-agent-skills #423](https://github.com/K-Dense-AI/scientific-agent-skills/issues/423) 记录了不同论文同键时去重误删的案例。[Zotero 对重复条目的说明](https://www.zotero.org/support/duplicate_detection)涉及题名、DOI 等多类证据。[Better BibTeX #1221](https://github.com/retorquere/zotero-better-bibtex/issues/1221) 则涉及合并后原有引用键的保留。
+
+把键冲突和相似题录分开。前者以正文上下文为依据逐处改名，后者只有在规范化的 DOI 相同，或缺少 DOI 时题名、作者、年份都相符，才提供人工确认的合并入口。保留每个常规引用在原文中的位置，按不重叠的区间改写副本，重新扫描。沿显式关联键遍历可达题录，避免把引用的父项当作闲置项。宏、别名、动态引用和版本差异仍需人工复核。
+
+**验收场景**　300 组随机选择检查未选文本、注释、BOM 和换行符。浏览器完成拆键、撤销、补引、合并、导出和离线重读。用 Tectonic 编译浏览器导出的虚构示例，四处引用显示为 [2]、[3]、[1]、[2]，文后有三条记录。另用 [VZ Research Studio](https://vince0120.github.io/vz-research-studio/index.html?lang=zh#tab=papers) 导出的三条记录试读。见[算法测试](../tests/cite.test.cjs)与[浏览器测试](../tests/cite.browser.cjs)。

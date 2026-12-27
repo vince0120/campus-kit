@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="核对 BibTeX 与 LaTeX 正文中的重名键、缺失引用和相似题录。按文件与行号预览改动，在本机导出修订副本。">
+<title>引文核对 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="cite.css">
+</head>
+<body data-app="引文核对">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1>引文核对</h1><span class="tag" id="demo">虚构示例</span></div><p>把 BibTeX 文献库和 LaTeX 正文放在一起，看看哪里撞了键、漏了引用。</p></div>
+  <div class="actions"><button id="paste">粘贴文本</button><button id="load" class="primary">＋ 导入文件</button></div>
+ </section>
+ <input type="file" hidden id="input" multiple accept=".bib,.tex">
+ <div class="error" id="problem" role="alert" hidden></div>
+ <section class="card bar">
+   <div class="row wrap"><button id="files" class="soft"></button><span id="scope" class="hint"></span></div>
+   <div class="actions"><button class="link" id="back">撤销</button><button class="link" id="changes"></button><button id="list">核对报告</button><button class="primary" id="export">导出副本 ZIP</button></div>
+ </section>
+ <div class="counts" id="counts" role="group" aria-label="按问题类型筛选"></div>
+ <div class="layout">
+  <section class="card queue">
+    <label class="sr-only" for="find">按键、题名、作者或文件筛选</label>
+    <input id="find" type="search" autocomplete="off" placeholder="搜索引用键、题名或文件">
+    <div class="between wrap heading"><h2 id="category"></h2><button class="link" id="reset">全部</button></div>
+    <div id="items"></div>
+    <button id="more" hidden>再显示 50 项</button>
+  </section>
+  <section class="card details" id="details" aria-live="polite"></section>
+ </div>
+ <section class="between wrap tail"><p class="hint">只检查已导入的文本，不展开自定义宏，不联网核验题录。导出后请先检查差异，再用你的论文工程编译。</p><button id="example" class="link">恢复示例</button></section>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="scan.js"></script>
+<script src="audit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
