@@ -66,6 +66,7 @@
 | [讲义拼印](guides/handout.md) | 选页拼印，给课件留笔记区，双面补白或拆开正反面 | [打印讲义](https://vince0120.github.io/campus-kit/handout/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-handout.html) |
 | [互评补位](guides/peer.md) | 分派课程互评，保住已发的任务，缺人时核对谁能补位 | [试排互评](https://vince0120.github.io/campus-kit/peer/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-peer.html) |
 | [纸笔自测](guides/bubble.md) | 打印专用单选卡，导入照片核对浅涂、空题和多涂，按原题号重练错题 | [试做一张](https://vince0120.github.io/campus-kit/bubble/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bubble.html) |
+| [文献去重](guides/dedupe.md) | 导入多个数据库的书目，核对不同版本，逐字段合并并保留来源清单 | [核对书目](https://vince0120.github.io/campus-kit/dedupe/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dedupe.html) |
 
 ## 数据与离线使用
 

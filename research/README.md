@@ -199,3 +199,30 @@
 模板自带四角嵌套方块、非对称定位条和 80 个行标。根据局部亮度、连通区域和中心点筛选四角，枚举旋转和镜像，用上下定位条验证方向。利用[透视映射](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html)在原图取样，每行再按两侧行标的位移和明暗进行修正。检查圆边、填涂强度、覆盖度及第二处痕迹。只有定位可靠且仅一处明显涂黑时才预选。原图特写供人核对，参考答案不参与定位或识别。没有调用外部视觉库或在线服务。
 
 **验收场景**　[独立合成相机模型](../tests/bubble-fixture.cjs)模拟旋转、镜像、透视、卷曲、渐暗和噪声。[压力测试](../scripts/stress-bubble.cjs)中常规 200 张均成功定位，极端 85 张中 49 张成功、36 张拒读。成功定位的卡中 9,275 道单选被正确预选，另有 35 道单选交给人核对。5,630 道空白、多涂或浅涂均未预选，其中 27 道的提示原因与合成类别有差异。这是合成样本结果，不能代表实拍准确率。另在 Chrome 生成空白、测试填涂两张单页 A4 PDF，用 Poppler 转为图像，核对两张卡的全部 120 行和每张 80 个行标。未实测实体打印机和手机镜头。见[算法测试](../tests/bubble.test.cjs)和[浏览器测试](../tests/bubble.browser.cjs)。
+
+## 23 · 文献去重
+
+[日榜](trending-2026-12-27-pm.md)中的 [Horizon #180](https://github.com/Thysrael/Horizon/issues/180)讨论过短标题和摘要缺少识别线索导致的重复信息。在文献综述场景，[ASReview #2238](https://github.com/asreview/asreview/issues/2238)记录了多库重复筛选的问题，[#2632](https://github.com/asreview/asreview/issues/2632)展示了混合 RIS 导出中 TI / T1、AB / N2 的逐条差异，[#2528](https://github.com/asreview/asreview/issues/2528)提出同名的预印本和正式版可能需要不同决定。这些是用户报告，用于界定场景。另对照 [Zotero 的 RIS 字段映射](https://github.com/zotero/translators/blob/master/RIS.js)、[CSL JSON 结构](https://github.com/citation-style-language/schema/blob/master/schemas/input/csl-data.json)及[同名学位论文和期刊文章的讨论](https://forums.zotero.org/discussion/109637/zotero-mistakenly-identifies-the-identical-doctoral-thesis-and-journal-article-as-duplicate-entries)。
+
+### 匹配规则
+
+以每条源记录为节点。规范化 DOI 相同或非空规范化题名相同的记录建立候选关系。题名跨年至少出现 4 次时，题名本身只能连接相同且非空的年份。缺题名不会被当成相同题名。近似标题限制为规范化后 14 到 450 个 UTF-16 码元，取最多 24 个作者词，在同年及前后一年内比较。同年出现于超过 64 个不同题名的作者词跳过该项查找。使用相邻字符对的多重集 Sørensen–Dice 系数，结合作者词的重合程度和是否包含副标题来筛选。跨年要求更严格。详见[匹配实现](../docs/dedupe/match.js)。
+
+每个连通分量只提供一组候选。组内可以分别保留，或只选择其中几条并逐字段确认。未确认的条目不会丢弃。重复出现的栏目标题、作者缩写、HTML 字符、不同语种和多个版本仍可能产生误配或漏配。
+
+### 公开数据核对
+
+使用[莱比锡大学 DBLP–ACM 书目配对基准](https://pubs.dbs.uni-leipzig.de/research/projects/benchmark-datasets-for-entity-resolution)的[固定版本 UTF-8 副本](https://github.com/terminusdb-labs/acm-dblp/tree/6bd15bf7d9a041bfa25e357697c39d3d4ff7275b)。介绍页的 DBLP 数量为 2,614，该副本实际包含 2,616 条 DBLP 和 2,294 条 ACM，标注 2,224 对。导入时没有 DOI。原始 DBLP 行号从 0 起，除以 5 余 2 的 523 行作为开发部分，调整规则后再统计其余 2,093 行。两部分在同一批候选图中计算，划分针对标注核对，不能视为跨领域独立测试。
+
+把同一候选组里的所有跨库配对都计作候选，包括间接关系。初版使用规范化题名、首位作者和近似题名。根据开发部分中重复栏目名、姓名次序和副标题差异改进。指标仅描述供人核对的**候选对**。
+
+| 部分 | 规则 | 标注对 | 找到 | 多列 | 漏列 | 精确率 | 召回率 |
+|:--|:--|--:|--:|--:|--:|--:|--:|
+| 开发 | 初版 | 453 | 422 | 54 | 31 | 88.66% | 93.16% |
+| 开发 | 当前 | 453 | 452 | 15 | 1 | 96.79% | 99.78% |
+| 留出 | 初版 | 1,771 | 1,654 | 235 | 117 | 87.56% | 93.39% |
+| 留出 | 当前 | 1,771 | 1,750 | 75 | 21 | 95.89% | 98.81% |
+
+下载该副本中的 `DBLP2.utf8.csv`、`ACM.csv`、`DBLP-ACM_perfectMapping.csv` 到同一目录。在仓库根目录运行 `node scripts/eval-dedupe.cjs 路径` 即可[重算](../scripts/eval-dedupe.cjs)。另从断网浏览器中导出来源表，用 Python 按候选组和原记录编号核算，结果一致。没有将评测数据或标注打包到应用。
+
+**其他验收**　用 [Crossref 内容协商](https://www.crossref.org/documentation/retrieve-metadata/content-negotiation/)获取 4 篇文献的 12 份 RIS、BibTeX 和 CSL JSON 元数据。合并后用 rispy 0.10.0 核对 4 条输出的 DOI、作者、年份、类型和 12 行来源。浏览器另测 8,000 条合成记录。240 组随机决策验证每条记录只进入一个导出组。见[核心测试](../tests/dedupe.test.cjs)和[浏览器测试](../tests/dedupe.browser.cjs)。

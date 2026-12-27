@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文献去重 · CampusKit</title>
+<meta name="description" content="同时导入多个数据库的 RIS、BibTeX、CSL JSON 或表格，逐组核对 DOI、相似题名和不同版本，手动选择补充字段并导出来源明细。全程本机处理。">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="dedupe.css">
+</head>
+<body data-app="文献去重">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1>文献去重</h1><span class="tag" id="demo">虚构示例</span></div>
+   <p>合并多份检索结果，逐组核对版本，保留每条记录的来源。</p></div>
+  <div class="actions"><button id="open">导入书目</button><button id="save">保存进度</button><button class="primary" id="export">导出结果</button></div>
+ </section>
+ <p class="error" id="error" role="alert" hidden></p>
+ <div id="workspace">
+  <section class="card summary" aria-label="书目概览">
+   <button id="sources"><span id="totalText">原始记录</span><b id="total"></b></button>
+   <button id="pending"><span>待核对组</span><b id="todo"></b></button>
+   <button id="reviewed"><span>已并入记录</span><b id="folded"></b></button>
+   <button id="output"><span>当前输出</span><b id="kept"></b></button>
+  </section>
+  <div class="between wrap" id="tipbar">
+    <div class="actions">
+     <button id="browse" class="soft">选择记录</button>
+     <button id="issues" class="link"></button>
+    </div>
+    <div class="actions"><button id="link" class="link">手动关联</button><button id="bulk" class="soft"></button></div>
+  </div>
+  <div class="layout" id="layout">
+   <aside class="card">
+    <div id="tools">
+     <div class="tabs"><button id="tabG" aria-pressed="true">候选组</button><button id="tabR" aria-pressed="false">全部记录</button></div>
+     <input type="search" id="search" maxlength="180" aria-label="检索文献" placeholder="题名、作者、DOI 或编号">
+     <select id="filter" aria-label="筛选核对状态"></select>
+    </div>
+    <div id="list" aria-label="核对列表"></div>
+    <div class="between" id="paging"><button id="back" aria-label="上一页">‹</button><small id="pages"></small><button id="more" aria-label="下一页">›</button></div>
+   </aside>
+   <section class="card panel" id="desk" aria-label="比对记录"></section>
+  </div>
+ </div>
+ <section class="card panel" id="empty" hidden><h2>开始核对一份书目</h2>
+  <p>支持 RIS、BibTeX、CSL JSON、CSV、TSV。可以一次选择多份文件，也可恢复进度。</p>
+  <div><button class="primary" id="again">导入书目</button></div>
+ </section>
+ <div id="foot" class="between wrap"><p class="hint">仅处理本机文件。刷新后清空，离开前请保存进度。候选组需要人工判断。</p>
+  <div class="actions"><button class="link" id="example">载入示例</button><button class="link" id="clear">清空</button></div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../pair/input.js"></script>
+<script src="../cite/scan.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="read.js"></script>
+<script src="match.js"></script>
+<script src="desk.js"></script>
+<script src="write.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

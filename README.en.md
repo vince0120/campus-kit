@@ -42,6 +42,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Lecture Handouts](https://vince0120.github.io/campus-kit/handout/) | Select slides across PDFs, add ruled note space, start each packet on a fresh sheet and split front and back passes for manual duplex printing. |
 | [Peer Review Planner](https://vince0120.github.io/campus-kit/peer/) | Allocate reviews outside teams, keep sent tasks fixed, recover a checkpoint and see who can cover a shortfall. Export one private task list per reviewer. |
 | [Paper Quiz](https://vince0120.github.io/campus-kit/bubble/) | Print a CK60 answer sheet, review ambiguous marks from a photo, then retry missed questions by their original numbers. Single-choice practice only. |
+| [Reference Deduplication](https://vince0120.github.io/campus-kit/dedupe/) | Review duplicates across RIS, BibTeX, CSL JSON and CSV. Compare versions, pick fields and keep an audit row for every source record. |
 
 ## Privacy
 

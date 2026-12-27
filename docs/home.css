@@ -268,3 +268,9 @@
 .quizart .ink{background:#174861}
 .quizart .faded{background:#aecdd8}
 .quizart b{position:absolute;right:-15px;bottom:-12px;transform:rotate(-15deg);font:700 22px/38px "Segoe UI",sans-serif;border-radius:50%;width:38px;height:38px;text-align:center;color:#fff;background:#b05719}
+
+.reference-card{--art:#eae2f7;--brand:#654582;--tint:#efe9fa}
+.refpile{display:flex;align-items:center;position:relative;transform:rotate(-6deg)}
+.refpile i{height:103px;width:86px;border-radius:7px;background:linear-gradient(#69528b 0 0) left 12px top 15px/38px 8px no-repeat,repeating-linear-gradient(#c4b8d6 0 3px,transparent 3px 10px) left 12px top 34px/62px 55px no-repeat,#fff;box-shadow:4px 6px 0 #b199cf}
+.refpile i+i{transform:rotate(14deg) translateY(4px);margin-left:-35px}
+.refpile b{position:absolute;z-index:1;bottom:10px;right:-24px;background:#604181;color:#fff;line-height:1.5;font-weight:700;border-radius:9px;transform:rotate(7deg);font-size:19px;padding:4px 11px}
