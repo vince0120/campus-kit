@@ -30,6 +30,7 @@
 | [收齐没](guides/collect.md) | 按名单核对文件，识别重交、同名和错名，统一命名打包 | [核对作业](https://vince0120.github.io/campus-kit/collect/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-collect.html) |
 | [分分清](guides/share.md) | 多人垫付、按份分摊、原单退款与最少转账方案 | [整理账本](https://vince0120.github.io/campus-kit/share/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-share.html) |
 | [三视练习台](guides/views.md) | 从三个投影搭方块，核对矛盾、解数和最少最多用量 | [做一道题](https://vince0120.github.io/campus-kit/views/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-views.html) |
+| [选课拼图](guides/plan.md) | 多班选课、单双周与跨校区冲突，导出学期日历 | [比较课表](https://vince0120.github.io/campus-kit/plan/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plan.html) |
 
 ## 数据与离线使用
 
