@@ -161,3 +161,13 @@
 按[量表计分说明](https://www.personality-project.org/r/psych/help/score.items.html)区分正向、反向和不计分列。使用事先指定的量尺边界。依据 [psych 的 α 说明](https://personality-project.org/r/psych/help/alpha.html)区分原始 α、题间平均相关和去掉本题后的题余相关。本工具统一使用一批完整答卷，不对缺答做插补。重复编号须人工核对，导入规则按完整列名匹配。
 
 **验收场景**　500 组模拟数据与直接中心化计算交叉核对并颠倒题序。另用 NumPy 对照 31 个矩阵的 1,863 个有限值，最大绝对误差小于 10⁻¹⁰。其中 [UCLA 教学示例](https://stats.oarc.ucla.edu/spss/faq/what-does-cronbachs-alpha-mean/)的四题数据共 60 行，实际导入得到原始 α 0.839、题间平均相关 0.567。课堂原始数据不随仓库分发。浏览器验证文字映射、重复组撤销、重排后的规则复用、断网导出和汇总不夹带原始标识。见[算法测试](../tests/survey.test.cjs)和[浏览器测试](../tests/survey.browser.cjs)。
+
+## 19 · 期末要几分
+
+[日榜](trending-2026-12-27-pm.md)里的 [OR-Tools](https://developers.google.com/optimization/cp/cp_solver/) 展示了整数决策与约束求解。[PrairieLearn 的计分设计讨论](https://github.com/PrairieLearn/PrairieLearn/issues/14717)涉及等权与点数权重。[Canvas 的组内规则](https://community.instructure.com/en/en/kb/articles/660670-unknown)说明按总点数时，移除百分比最低的一项未必能让组得分率最高。[Canvas #2299](https://github.com/instructure/canvas-lms/issues/2299)也讨论了去最高与去最低同时使用的复杂性。本工具只实现指定次数的择优保留。[承德医学院曾发布的成绩录入说明](https://jwc.cdmc.edu.cn/art/2024/12/31/art_524_91400.html)展示了卷面另设门槛的场景。实际课程规定需自行确认。
+
+以百分之一分为单位记录输入，用任意精度整数表示分数。各次等权时保留锁定项与其余得分率最高的项目。按总点数时，对试探比率 p/q，按「得分 × q − 满分 × p」排序选择其余保留项。和非负则可达到试探比率。设 D 为本组全部满分之和，两个不同可行比率至少相隔 1/D²。取 q = D² + 1 后二分最大的可行整数 p，即可找到最优组合，再用该组合的精确比率计分。
+
+固定保留组合时，各项分数提升都不会降低组分。取所有可选组合中的最大值仍保持这一性质。因此同时取各项上限和下限可给出对应端点，卷面最低要求也可在允许的步长上二分。仅在课程明确要求时对最终总评四舍五入。
+
+**验收场景**　700 组随机计分规则分别遍历所有允许的组合与卷面档位。另用 Python Fraction 独立核对 300 个多分组案例，覆盖 1,337 个计分组，其中 40 个端点情景无法达到目标。浏览器覆盖端点变化、临界分、卷面门槛、个人文件与不含成绩的模板复用。见[算法测试](../tests/grade.test.cjs)和[浏览器测试](../tests/grade.browser.cjs)。

@@ -5,10 +5,10 @@
  const tiles=Array.from(document.querySelectorAll('.tile'));
  const packed=document.documentElement.hasAttribute('data-pack');
  const groups={
-   study:['选课复习','plan','replay','folio','views','due','cite','pair','review','credits','survey'],
+   study:['选课复习','plan','replay','folio','views','due','cite','pair','review','credits','survey','grade'],
    lab:['作业实验','bind','motion','views','collect','folio','cite','pair','survey'],
    team:['组队汇报','meet','pitch','due','share','collect','cite','pair','scrub','survey'],
-   life:['校园生活','rota','share','meet','plan','due','review','credits','scrub']
+   life:['校园生活','rota','share','meet','plan','due','review','credits','scrub','grade']
  };
  const category=()=>Object.hasOwn(groups,location.hash.slice(1))?location.hash.slice(1):'';
  const choices=[['','全部'],...Object.entries(groups).map(([k,v])=>[k,v[0]])];

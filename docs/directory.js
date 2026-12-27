@@ -3,7 +3,7 @@
 const Directory=(()=>{
  const max=8,base='https://vince0120.github.io/campus-kit/';
  const presets=[
-   ['期末复习',['review','folio','replay','due']],
+   ['期末复习',['grade','review','folio','replay','due']],
    ['开学选课',['credits','plan','due']],
    ['小组汇报',['meet','survey','cite','pitch']],
    ['社团活动',['meet','rota','share','scrub']],
@@ -22,6 +22,7 @@ const Directory=(()=>{
    return list;
  }
  function title(list){
+   if(list.join(',')==='review,folio,replay,due')return '期末复习工具单';
    const label=presets.find(([,items])=>items.join(',')===list.join(','))?.[0];
    return label?label+'工具单':'自选工具单';
  }

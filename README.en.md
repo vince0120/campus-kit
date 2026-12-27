@@ -4,7 +4,7 @@
 
 Extract the complete ZIP to one folder and open `index.html`. Use the CampusKit link to return to the local directory.
 
-Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/#kit=review,folio,replay,due), [course selection](https://vince0120.github.io/campus-kit/#kit=credits,plan,due), [group presentations](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) or [lab reports](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind). Choose **配工具单** on the home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
+Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/#kit=grade,review,folio,replay,due), [course selection](https://vince0120.github.io/campus-kit/#kit=credits,plan,due), [group presentations](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) or [lab reports](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind). Choose **配工具单** on the home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
 
 CampusKit is a collection of small, local-first tools for university students. The interface and examples are in Simplified Chinese. Each tool runs in a browser, includes a sample, and can be downloaded as a single HTML file. No account, API key or backend is required.
 
@@ -34,6 +34,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Credit Planner](https://vince0120.github.io/campus-kit/credits/) | Compare completed, ongoing and planned courses. Check required codes, module quotas and overlapping credits. |
 | [Photo Check](https://vince0120.github.io/campus-kit/scrub/) | Inspect common location and camera fields, cover visible details and export only reviewed copies in a ZIP. |
 | [Survey Scoring](https://vince0120.github.io/campus-kit/survey/) | Review reverse-scored items, missing responses and duplicate IDs. Export score distributions and raw Cronbach’s alpha on one complete sample. |
+| [Final Exam Target](https://vince0120.github.io/campus-kit/grade/) | Find the lowest final mark under both bounds of ungraded work. Account for mixed point totals, protected scores, group drops, exam hurdles and rounding. |
 
 ## Privacy
 

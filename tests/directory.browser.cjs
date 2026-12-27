@@ -12,7 +12,8 @@ run(async({base,page,fits})=>{
  await p.click('#mode');await p.fill('#find','私人信息');
  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async x=>window.copied=x},configurable:true}));
  await p.click('#buildSet');a.ok(await p.isDisabled('#shareSet'));
- await p.click('[data-preset="0"]');await p.click('#picked [data-slug="folio"][data-action="up"]');
+ await p.click('[data-preset="0"]');await p.click('#picked [data-slug="grade"][data-action="toggle"]');
+ await p.click('#picked [data-slug="folio"][data-action="up"]');
  await p.click('#picked [data-slug="due"][data-action="toggle"]');
  await p.click('#inventory [data-slug="plan"]');
  await p.click('#shareSet');

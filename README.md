@@ -20,7 +20,7 @@
 
 | 需要做什么 | 按使用顺序打开 |
 |:--|:--|
-| [期末复习](https://vince0120.github.io/campus-kit/#kit=review,folio,replay,due) | 倒排章节 → 查课件页码 → 回听重点 → 核对考试时间 |
+| [期末复习](https://vince0120.github.io/campus-kit/#kit=grade,review,folio,replay,due) | 试算期末分 → 倒排章节 → 查课件页码 → 回听重点 → 核对考试时间 |
 | [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,due) | 查学分缺口 → 比较课表 → 记选课截止日期 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) | 约时间 → 排值班 → 分账 → 检查要发的照片 |
@@ -62,6 +62,7 @@
 | [学分盘点](guides/credits.md) | 核对学分、门数和必修课号，模拟在修及拟选通过后的模块缺口 | [试算学分](https://vince0120.github.io/campus-kit/credits/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-credits.html) |
 | [发图前](guides/scrub.md) | 检查照片里的隐藏字段，遮住口令、加用途水印，逐张复查后打包副本 | [检查照片](https://vince0120.github.io/campus-kit/scrub/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-scrub.html) |
 | [问卷核分](guides/survey.md) | 核对反向题、缺答与重复编号，用同一批答卷计算内部一致性并导出分布图 | [核对问卷](https://vince0120.github.io/campus-kit/survey/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-survey.html) |
+| [期末要几分](guides/grade.md) | 按待定成绩上下限、分组占比与卷面门槛，倒推期末最低卷面分 | [试算期末](https://vince0120.github.io/campus-kit/grade/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grade.html) |
 
 ## 数据与离线使用
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按课程占比、未公布成绩区间、去掉最低分规则和卷面门槛，倒推达到总评目标的最低期末分。可分享不带分数的模板。">
+<title>期末要几分 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="grade.css">
+</head>
+<body data-app="期末要几分">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row wrap"><h1>期末要几分</h1><span id="demo" class="tag">虚构示例</span></div><p>还有成绩没出？填一个估计范围，看看期末卷面要考到哪里。</p></div>
+  <div class="actions"><button id="new">新建</button><button id="load">打开</button><button id="save" class="soft">保存课程</button><button id="template" class="primary">分享空模板</button></div>
+ </section>
+ <input type="file" id="file" accept=".json,application/json" hidden>
+ <p class="error" id="error" role="alert" hidden></p>
+ <div id="workspace">
+  <aside class="card panel">
+   <a id="peek" href="#outcome"></a>
+   <div class="between"><h2>课程计分</h2><button class="link" id="restore">恢复示例</button></div>
+   <div class="split basics">
+    <label class="field">课程名（选填）<input type="text" id="name" maxlength="60" placeholder="我的课程" autocomplete="off"></label>
+    <label class="field">总评目标 / 100<input type="text" id="target" inputmode="decimal" maxlength="8"></label>
+   </div>
+   <div class="between exam"><b>期末考试</b><span id="weight" class="tag"></span></div>
+   <div class="split">
+    <label class="field">卷面满分<input id="max" inputmode="decimal" maxlength="8"></label>
+    <label class="field">卷面门槛<input id="floor" inputmode="decimal" maxlength="8"></label>
+    <label class="field">卷面最小步长<select id="step"><option value="1">1 分</option><option value="0.5">0.5 分</option><option value="0.25">0.25 分</option><option value="0.1">0.1 分</option><option value="0.01">0.01 分</option></select></label>
+    <label class="field">总评判定<select id="rounding"><option value="none">按未取整总评</option><option value="tenth">四舍五入到一位</option><option value="unit">四舍五入到整数</option></select></label>
+   </div>
+   <p class="hint">门槛填卷面原始分，未设置则填 0。期末占比取平时各组占比之外的剩余部分。</p>
+   <hr class="rule">
+   <div class="between"><h2>平时成绩</h2><button id="syntax" class="link">怎么填分数</button></div>
+   <div id="groups"></div>
+   <button class="full" id="add">＋ 添加分组</button>
+   <p id="mobileError" class="error" hidden></p>
+   <p class="hint">空格分隔各次成绩。满分默认 100，未出用 ?，必保留项前加 !。每组去掉指定次数后，取该组得分率最高的组合。</p>
+  </aside>
+  <div class="right" id="outcome">
+   <div id="bad" class="card panel" hidden><h2>再核对一下计分规则</h2><p class="error" id="why" role="alert"></p><p class="hint">每个成绩都需要明确填写。未公布时可用 ? 表示整段范围。</p></div>
+   <div id="results">
+    <section class="card panel goal" aria-live="polite">
+     <div class="between wrap"><h2 id="heading"></h2><button id="proof">查看验算</button></div>
+     <div id="limits"></div>
+     <div id="resultNote"></div>
+    </section>
+    <section class="card panel" id="whatif">
+     <div class="between wrap"><h2>换个卷面分试试</h2><label class="row" for="score"><input id="score" aria-label="试算卷面分" type="text" inputmode="decimal" maxlength="9"><small id="outOf"></small></label></div>
+     <div class="ruler">
+      <input id="slider" aria-label="拖动试算卷面分" type="range" min="0" step="1" max="100">
+      <div id="marks"></div>
+     </div>
+     <div id="legend" class="actions"></div>
+     <div id="forecast" aria-live="polite"></div>
+    </section>
+    <section class="card panel" id="goals">
+     <div class="between wrap"><h2>不同目标要考几分</h2><button id="export" class="link">下载试算单</button></div>
+     <div id="matrix"></div>
+     <p class="hint">点总评目标切换试算。分数已按卷面最小步长向上取到可达值，横线表示卷面满分仍不够。</p>
+    </section>
+    <section class="card panel" id="breakdown">
+     <div class="between wrap"><h2>平时分怎么算</h2><b id="basis"></b></div>
+     <div id="components"></div>
+     <p class="hint">得分率按百分比展示，贡献折算为总评分数。显示值保留两位小数，判定使用未提前取整的分值。</p>
+    </section>
+   </div>
+  </div>
+ </div>
+ <p class="hint bottom">按你填写的课程规则试算。未考虑加分、曲线调分、补考和出勤资格限制。请以任课教师及学校的实际规定为准。</p>
+</main>
+<footer></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="engine.js"></script>
+<script src="output.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
