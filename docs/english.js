@@ -1,0 +1,81 @@
+'use strict';
+const CampusEnglish=(()=>{
+ // Card copy is deliberately shorter than the long-form README.
+ const cards={
+   meet:['Group Availability','Find a time everyone can attend. Collect replies and check calendars before meeting.','meeting availability scheduling ICS'],
+   due:['Notice to Calendar','Turn dates in Chinese class messages into calendar events. Check conflicts and reschedules.','deadline reminder chat notice ICS'],
+   replay:['Replay Cards','Search lecture captions, loop the tricky part and turn it into a flashcard.','Anki SRT VTT audio video revision'],
+   bind:['Assignment Binder','Crop, mask and arrange photos into a size-limited A4 PDF.','homework photo pdf compress'],
+   rota:['Duty Rota','Share weekend shifts fairly. Respect time off and keep announced duties fixed.','dorm cleaning roster calendar ICS'],
+   folio:['Lecture Index','Find terms across multiple PDFs, check the original pages and print a study index.','slides revision notes course search'],
+   collect:['Submission Check','Compare files with a roster, resolve duplicates and bundle submissions in a ZIP.','class assignment submission student ID'],
+   share:['Group Ledger','Split expenses across friends, apply refunds and settle balances to the cent.','group trip bill split money budget'],
+   views:['Three-View Lab','Build a 3D shape from three silhouettes. Find different solutions and print a worksheet.','cube geometry puzzle isometric blocks',true],
+   plan:['Course Planner','Compare sections across alternating weeks, campus travel and existing events.','schedule timetable class conflict ICS'],
+   pitch:['Rehearsal Timer','Present slides in a separate window. Time handovers and export rehearsal timestamps.','presentation defense PDF team talk'],
+   motion:['Motion Lab','Mark a moving object frame by frame. Calibrate distance and fit velocity and acceleration.','physics experiment tracking video'],
+   cite:['Citation Check','Match LaTeX citations to BibTeX entries and review ambiguous keys before editing a copy.','paper reference writing thesis'],
+   pair:['Paired Runs','Compare experiments on the same samples or seeds. Check missing runs and plot differences.','confidence interval experiment science CSV JSONL'],
+   review:['Exam Planner','Plan backwards from exams and see where the remaining study time falls short.','finals revision calendar ICS schedule'],
+   credits:['Credit Planner','Check graduation credits, module limits and courses counted in two places.','graduation credits requirements'],
+   scrub:['Photo Check','Inspect location tags and cover visible details before sending event photos.','EXIF GPS image privacy photo metadata'],
+   survey:['Survey Scoring','Check reversed questions, missing answers and duplicate IDs. Export scores and reliability.','research questionnaire Cronbach alpha'],
+   grade:['Final Exam Target','See what mark you need on the final under different grading and rounding rules.','score grade calculator weight percent'],
+   handout:['Lecture Handouts','Combine PDF slides, add note space and arrange pages for double-sided printing.','duplex study notes print'],
+   peer:['Peer Review Planner','Assign reviewers outside each team and rebalance tasks when a reviewer drops out.','assignment peer assessment'],
+   bubble:['Paper Quiz','Print a practice sheet, review marks from a photo and retry only missed questions.','OMR exam answer sheet'],
+   dedupe:['Reference Deduplication','Find potential duplicates across paper libraries and decide which fields to keep.','RIS BibTeX CSL Zotero literature'],
+   screen:['Two-Reader Screening','Screen abstracts independently, reconcile decisions and export a reading list.','systematic review research paper evidence'],
+   vote:['Card Poll','Scan paper cards twice. Compare the same students’ choices before and after discussion.','peer instruction classroom polling teacher camera',true],
+   uncertainty:['Uncertainty Lab','Check units and propagate uncertainty. See what cancels when two readings share a zero point.','physics lab measurement GUM uncertainty',true]
+ };
+
+ const available=slug=>!!cards[slug]?.[3];
+ const artwork={
+   '课程通知':'Course news','周五 16:30':'Fri 16:30','林':'M','夏':'A','周':'J','许':'S','换班 ↔':'Swap ↔',
+   '第 3–4 页':'pp. 3–4','核对名单':'Roster','5 人分摊':'5 people','一':'M','二':'T','三':'W','四':'T','五':'F',
+   '学分':'Credits','总评目标':'Target','甲':'A','乙':'B'
+ };
+ const staticText={
+   '.lead h1':'Student tools',
+   '.lead p':'Try a sample in your browser. No account needed.',
+   '#buildSet':'Build a kit','#downloadAll':'Get ZIP ↓','#setTitle':'Build a kit',
+   '#editSet':'Edit kit','#copySet':'Copy kit link','#previewSet':'Preview','#shareSet':'Create & copy link',
+   '#custom>p':'Pick up to eight tools in order. Your link contains only tool IDs.',
+   '#clearSet':'Clear','.set-lists>div:last-child>h3':'All tools',
+   '.empty h2':'No matching tools','#unfilter':'Show all tools',
+   '.about h2':'Your files stay on your device',
+   '.about p':'Your browser processes the files. Check what you share. On a shared computer, clear any saved drafts and remove downloads afterwards.',
+   '.reach h2':'What should we build next?',
+   '.reach p':'Tell us about a task you do by hand. Omit real names, student IDs and schools.',
+   '.reach .actions a:first-child':'Suggest a tool ↗','.reach .actions a:last-child':'☆ Star on GitHub',
+   'footer a:first-child':'Offline kit','footer a:last-of-type':'Feedback'
+ };
+ const accessible={
+   '.finder':'Find a tool','#find':'Search tools','#categories':'Filter by use',
+   '.tools':'Student tools','#presets':'Start with a preset','#closeSet':'Close'
+ };
+ function controls(packed){
+   const entries=[];
+   const $=s=>document.querySelector(s);
+   const capture=(node,key,value)=>entries.push([node,key,node[key],value]);
+   for(const [selector,t] of Object.entries(staticText))capture($(selector),'textContent',t);
+   for(const [selector,t] of Object.entries(accessible))capture($(selector),'ariaLabel',t);
+   capture($('.set-lists h3').firstChild,'textContent','Selected ');
+   capture($('footer span').lastChild,'textContent','Processed on this device');
+   capture($('#find'),'placeholder','Exams, labs, PDF…');
+   capture($('#badSet'),'textContent','This kit could not be loaded. Showing all tools. Update the offline ZIP if a tool is missing.');
+   for(const node of document.querySelectorAll('.art *')){
+     if(!node.childElementCount&&Object.hasOwn(artwork,node.textContent))capture(node,'textContent',artwork[node.textContent]);
+   }
+   const initial=document.title;
+   return en=>{
+     for(const [node,key,cn,eng] of entries)node[key]=en?eng:cn;
+     document.documentElement.lang=en?'en':'zh-CN';
+     document.title=en?'CampusKit · Student tools':initial;
+     if(packed&&en)$('.lead p').textContent='Offline kit. Sharing links and visiting GitHub need a connection.';
+   };
+ }
+ return {cards,available,controls};
+})();
+if(typeof module!=='undefined')module.exports=CampusEnglish;

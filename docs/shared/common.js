@@ -45,6 +45,11 @@ const Kit = (() => {
     catch {
       const dialog = document.createElement('dialog');
       dialog.innerHTML='<form method="dialog"><h2>请手动复制</h2><textarea rows="6" readonly aria-label="可复制内容"></textarea><button class="primary">完成</button></form>';
+      if(document.documentElement.lang==='en'){
+        dialog.querySelector('h2').textContent='Copy this text';
+        dialog.querySelector('textarea').setAttribute('aria-label','Text to copy');
+        dialog.querySelector('button').textContent='Done';
+      }
       dialog.querySelector('textarea').value=s;
       document.body.append(dialog);
       dialog.addEventListener('close',()=>dialog.remove(),{once:true});

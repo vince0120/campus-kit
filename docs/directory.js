@@ -7,8 +7,12 @@ const Directory=(()=>{
    ['开学选课',['credits','plan','due']],
    ['小组汇报',['meet','survey','cite','pitch']],
    ['社团活动',['meet','rota','share','scrub']],
-   ['实验报告',['motion','pair','cite','bind']]
+   ['实验报告',['motion','uncertainty','pair','cite','bind']],
+   ['文献综述',['dedupe','screen','cite','pitch']],
+   ['助教上课',['handout','vote','bubble','collect','peer']],
+   ['双语课堂',['views','vote','uncertainty']]
  ];
+ const translations={'期末复习':'Exam week','开学选课':'Registration','小组汇报':'Group talk','社团活动':'Club event','实验报告':'Lab report','文献综述':'Literature review','助教上课':'Teaching','双语课堂':'Bilingual class'};
  function encode(list,known){
    if(!Array.isArray(list)||!list.length||list.length>max||new Set(list).size!==list.length||
       list.some(slug=>typeof slug!=='string'||!/^[a-z][a-z0-9-]*$/.test(slug)||!known.has(slug)))throw Error('请选择 1 至 8 个不同的工具');
@@ -21,9 +25,10 @@ const Directory=(()=>{
    if(encode(list,known)!==hash)throw Error('未识别的工具单');
    return list;
  }
- function title(list){
-   if(list.join(',')==='review,folio,replay,due')return '期末复习工具单';
-   const label=presets.find(([,items])=>items.join(',')===list.join(','))?.[0];
+ function title(list,en=false){
+   const legacy={'motion,pair,cite,bind':'实验报告','review,folio,replay,due':'期末复习','grade,review,folio,replay,bubble,due':'期末复习'};
+   const label=legacy[list.join(',')]||presets.find(([,items])=>items.join(',')===list.join(','))?.[0];
+   if(en)return label?translations[label]+' kit':'Custom kit';
    return label?label+'工具单':'自选工具单';
  }
  function change(list,slug,op){
@@ -35,6 +40,6 @@ const Directory=(()=>{
    else if(i!==-1&&op==='down'&&i<next.length-1)[next[i],next[i+1]]=[next[i+1],next[i]];
    return next;
  }
- return {base,presets,max,encode,decode,title,change};
+ return {base,presets,max,encode,decode,title,change,translations};
 })();
 if(typeof module!=='undefined')module.exports=Directory;

@@ -4,6 +4,7 @@
 <a href="https://vince0120.github.io/campus-kit/"><strong>打开工具箱</strong></a>　·　
 <a href="https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip">整包下载</a>　·　
 <a href="README.en.md">English</a>　·　
+<a href="https://vince0120.github.io/campus-kit/?lang=en#english">English demos</a>　·　
 <a href="research/README.md">调研与验证</a>　·　
 <a href="https://github.com/vince0120/campus-kit/issues/new/choose">提需求</a>
 </p>
@@ -39,6 +40,7 @@
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) | 约时间 → 排值班 → 分账 → 检查要发的照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,uncertainty,pair,cite,bind) | 视频取点 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
+| [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=views,vote,uncertainty) | 三视图搭建 → 举卡讨论 → 实验不确定度 |
 | [助教带课](https://vince0120.github.io/campus-kit/#kit=handout,vote,bubble,collect,peer) | 拼印讲义 → 举卡讨论 → 纸笔自测 → 核对收件 → 分配互评 |
 
 也可以[自己配一份](https://vince0120.github.io/campus-kit/)。在首页点「配工具单」，选好 1 到 8 款工具，用上下箭头调整顺序。复制链接直接发给同学。链接只含工具代号，不带搜索词、个人数据或进度。各工具独立运行，按浏览器返回键可继续用这份工具单。

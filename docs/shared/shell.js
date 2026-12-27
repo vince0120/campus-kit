@@ -15,6 +15,12 @@
     (name?'<button id="help" class="link">'+icon('info')+'使用说明</button>':'')+
     '<a class="btn '+(name?'hide-sm':'hub')+'" href="'+repo+'" target="_blank" rel="noopener">'+
     (name?'GitHub ↗':'<svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2 3 6.4 7 1-5.1 5 1.2 7L12 18l-6.1 3.4 1.2-7-5.1-5 7-1z"/></svg>GitHub Star ↗')+'</a></nav></div>';
+  if(name){
+    const english=new URL(location.href).searchParams.get('directory')==='en';
+    const apply=()=>document.querySelector('.brand').setAttribute('href',homeLink+((english||document.documentElement.lang==='en')?'?lang=en':''));
+    apply();
+    new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
   const footer=document.querySelector('footer');
   footer.className='shell between';
   footer.innerHTML='<span class="row">'+icon('lock',15)+'数据在本机处理</span><span class="row"><a href="'+repo+'/releases/latest">离线下载</a> · <a href="'+repo+'/issues">反馈问题</a> · MIT</span>';

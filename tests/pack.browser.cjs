@@ -29,6 +29,15 @@ run(async({page,fits})=>{
      await p.click('a.brand');await p.waitForSelector('#find');
      a.equal(p.url(),home);
    }
+   await p.click('#langHome');
+   a.equal(await p.getAttribute('html','lang'),'en');
+   a.match(await p.textContent('.lead p'),/Offline/);
+   for(const [slug,query,lang] of [['uncertainty','lang=en','en'],['grade','directory=en','zh-CN']]){
+     await p.click('a[href="CampusKit-'+slug+'.html?'+query+'"]');
+     await p.waitForSelector('#help');a.equal(await p.getAttribute('html','lang'),lang);
+     await p.click('.brand');a.equal(p.url(),home+'?lang=en');await p.waitForSelector('#find');
+     a.equal(await p.getAttribute('html','lang'),'en');
+   }
    await p.goto(pathToFileURL(path.resolve('docs','index.html')).href);
    await p.fill('#find','选课拼图');await p.locator('.tile:visible').click();
    a.ok(p.url().endsWith('plan/index.html'));await p.click('.brand');a.ok(p.url().endsWith('docs/index.html'));
