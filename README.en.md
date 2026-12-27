@@ -6,9 +6,11 @@ Extract the complete ZIP to one folder and open `index.html`. Use the CampusKit 
 
 CampusKit is a collection of small, local-first tools for university students. The interface and examples are in Simplified Chinese. Each tool runs in a browser, includes a sample, and can be downloaded as a single HTML file. No account, API key or backend is required.
 
-Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
+**Can six and eight blocks cast exactly the same three silhouettes?** [Open this puzzle](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) to rotate the model, change column heights and see which views match. Try building it with seven blocks. Columns must be solid from the ground up.
 
-[![Lecture Index with a multi-PDF syllabus and source page preview](research/folio.png)](https://vince0120.github.io/campus-kit/folio/)
+[![Three-View Lab showing two six-block solutions and an eight-block solution with identical silhouettes](research/views-demo.gif)](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f)
+
+Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
 
 | Tool | Where it helps |
 |:--|:--|
