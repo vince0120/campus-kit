@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在浏览器里对照两组实验，检查种子、样本和运行条件。对齐有效记录，计算配对差值，导出图表、明细和报告。">
+<title>实验对照台 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="pair.css">
+</head>
+<body data-app="实验对照台">
+<header></header>
+<main class="shell">
+  <section class="intro">
+    <div><div class="row"><h1>实验对照台</h1><span class="tag" id="demo">虚构示例</span></div><p>按种子或样本编号对齐两组实验。先检查哪些能配对，再看差了多少。</p></div>
+    <div class="actions"><button id="template" class="link">下载示例</button><button id="paste">粘贴表格</button><button id="load" class="primary">＋ 导入数据</button></div>
+  </section>
+  <input hidden type="file" id="file" accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson">
+  <div class="error" id="issue" role="alert" hidden></div>
+  <section class="work">
+    <div class="card controls">
+      <div class="between wrap"><h2>比较设置</h2><button id="source" class="soft"></button></div>
+      <label class="field">方案列<select id="method"></select></label>
+      <div class="methods">
+        <label class="field">A · 基线<select id="left"></select></label>
+        <button id="swap" class="link" title="交换 A 和 B" aria-label="交换 A 和 B">⇄</button>
+        <label class="field">B · 对比<select id="right"></select></label>
+      </div>
+      <div class="metric">
+        <label class="field">指标列<select id="metric"></select></label>
+        <label class="field">指标方向<select id="dir"><option value="up">越高越好</option><option value="down">越低越好</option></select></label>
+      </div>
+      <hr class="rule">
+      <div class="between"><h3>配对规则</h3><button id="config" class="soft">修改规则</button></div>
+      <div id="rules"></div>
+      <div class="recipes"><button id="saveRule">下载规则</button><button id="loadRule">载入规则</button></div>
+      <input type="file" id="ruleFile" hidden accept=".json">
+      <p class="hint">两个方案各有一条状态入选的记录，且指标有效、核对条件相同，才纳入这一对。</p>
+      <label class="check"><input type="checkbox" id="ci"><span>我确认各对相互独立，且差值近似正态。显示 95% t 置信区间</span></label>
+      <div class="between wrap"><button id="reset" class="link">重置设置</button><button id="example" class="link">恢复示例</button></div>
+    </div>
+    <div class="results">
+      <div id="problem" class="error" role="alert" hidden></div>
+      <section class="card summary" id="summary">
+        <div class="between wrap">
+          <div class="row wrap"><h2 id="paired"></h2><span id="basis" class="hint"></span></div>
+          <button id="unpaired" class="warn"></button>
+        </div>
+        <div class="figures" id="figures" aria-live="polite"></div>
+        <div class="between wrap" id="explain"></div>
+        <p class="note" id="interval" hidden></p>
+      </section>
+      <section class="card plot" id="plot">
+        <div class="between wrap"><h2>逐对差值</h2><div class="actions"><button class="soft" id="svg">导出本页 SVG</button></div></div>
+        <div id="chart"></div>
+        <div class="between wrap">
+          <div id="legend" class="actions"></div>
+          <div id="arrows" class="row"><button id="prev">上一页</button><button id="next">下一页</button></div>
+        </div>
+      </section>
+      <div id="empty" class="card pad" hidden><h2>暂时没有可比较的记录</h2><p class="hint">查看未纳入明细，检查编号、条件、状态和数值。重复完成的实验需要先在原表确认。</p></div>
+    </div>
+  </section>
+  <section id="audit" class="card pad">
+    <div class="between wrap"><h2>核对原表</h2><div class="actions"><button class="soft" id="csv">明细 CSV</button><button class="primary" id="report">报告 Markdown</button></div></div>
+    <p id="coverage"></p>
+    <div class="between wrap"><div id="tabs" class="actions"></div><input type="search" id="find" aria-label="筛选记录" placeholder="查编号、状态或排除原因"></div>
+    <div class="scroll" role="region" tabindex="0" aria-label="当前两组的原表记录"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+    <div class="between wrap"><small id="shown"></small><button id="more" class="soft">再看 50 条</button></div>
+    <p id="extra" class="hint"></p>
+  </section>
+  <p class="tail">只在本机处理，关页后不保存。请核实配对依据和指标单位，排除缺跑可能使结果偏向某一方案。分享前检查编号和报告内容。</p>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="input.js"></script>
+<script src="stats.js"></script>
+<script src="output.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

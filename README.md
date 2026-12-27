@@ -34,6 +34,7 @@
 | [答辩彩排](guides/pitch.md) | 分段试讲、独立放映 PDF、比较每位同学的实际用时 | [试讲一轮](https://vince0120.github.io/campus-kit/pitch/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-pitch.html) |
 | [轨迹尺](guides/motion.md) | 用视频或连续照片取点，拟合运动，导出实验图和数据 | [测一段运动](https://vince0120.github.io/campus-kit/motion/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-motion.html) |
 | [引文核对](guides/cite.md) | 对照 BibTeX 与 LaTeX，拆分重名键，逐处修正引用并导出副本 | [核对引文](https://vince0120.github.io/campus-kit/cite/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-cite.html) |
+| [实验对照台](guides/pair.md) | 对齐两组实验，检查漏跑、重复与条件差异，导出配对差值图和明细 | [对照实验](https://vince0120.github.io/campus-kit/pair/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-pair.html) |
 
 ## 数据与离线使用
 

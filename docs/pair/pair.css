@@ -1,0 +1,70 @@
+:root{--paper:#f3f5f5;--line:#dce6e4;--brand:#156662;--tint:#e2f3ee;--deep:#0f4e48}
+.work{display:grid;grid-template-columns:minmax(275px,320px) minmax(0,1fr);gap:18px;align-items:start}
+.controls,.results,#audit,#rules,.summary{display:grid;gap:16px}
+.controls{padding:22px;gap:17px}
+.controls select,.settings select{width:100%;font-weight:500;padding:9px 8px;text-overflow:ellipsis}
+#source,#config,.plot button,.warn{padding:6px 11px;font-size:13px}
+.methods,.metric{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end}
+.metric{grid-template-columns:minmax(0,1.22fr) minmax(100px,1fr);gap:10px}
+.field,select,.controls,.results,#chart,.summary,#audit,.scroll,.settings,.check,.metric,.methods{min-width:0}
+#swap{font-size:21px;padding:3px 6px;margin-bottom:1px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.check input{flex:none;margin:3px 0}
+.controls .check{border-top:1px solid var(--line);padding-top:15px}
+#rules{gap:11px}
+#rules>div{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:baseline;gap:10px}
+#rules span:not(.tag){color:var(--muted);font-size:13px}
+#rules .tags{display:flex;flex-wrap:wrap;gap:5px}
+#rules .tag{white-space:normal;overflow-wrap:anywhere;background:#f0f4f3;color:#365a57;max-width:100%}
+#issue{margin-bottom:15px}
+.warn{background:#fff0df;color:#944312;border-color:#f8dbc4}
+.warn:disabled{background:#f1f5f3;color:#526e67;border-color:#eaf1ed;opacity:1}
+.summary,.plot{padding:20px 23px}
+.summary h2 b{color:var(--brand)}
+.figures{display:grid;grid-template-columns:minmax(0,1.08fr) repeat(2,minmax(0,1fr));gap:10px}
+.stat{display:grid;grid-template-rows:auto 1fr auto;gap:5px;background:#f3f6f6;border-radius:12px;padding:15px 16px;overflow-wrap:anywhere}
+.stat:first-child{background:#154d49;color:white}
+.stat span{font-weight:550;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.stat:first-child small{color:#c4dfd9}
+.stat strong{align-self:center;font-size:clamp(22px,2.5vw,31px);letter-spacing:-.04em;line-height:1.2}
+.stat strong em{font-size:12px;margin-left:4px;font-style:normal;letter-spacing:0;font-weight:500}
+.stat:first-child strong{color:#e1f997}
+.stat small{font-size:12px}
+#explain{font-size:13px;color:var(--muted);gap:6px}
+#explain b{color:var(--ink)}
+#chart svg{display:block;width:100%;height:auto;margin:15px 0 8px}
+#legend{color:var(--muted);font-size:13px;gap:14px}
+#legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--color);margin-right:6px}
+#audit{margin-top:18px;gap:14px;scroll-margin:20px}
+#coverage{font-size:14px;line-height:1.7;color:#405b56}
+#find{max-width:270px;padding:8px 10px;font-size:14px}
+#tabs{gap:7px}
+#tabs button{font-size:13px;padding:7px 12px;border-radius:22px}
+#tabs button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.scroll{max-width:100%;overflow:auto;max-height:528px;border:1px solid var(--line);border-radius:12px;overscroll-behavior-inline:contain}
+table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:13px;text-align:left;line-height:1.5}
+th,td{padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:220px;text-overflow:ellipsis;overflow:hidden}
+td.reason{white-space:normal;min-width:105px;overflow-wrap:anywhere;color:#964114}
+th{font-weight:550;color:#48635c;background:#f0f5f3;position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8faf9}
+td button.link{padding:0;font-size:13px;text-decoration:underline}
+.tail{font-size:13px;margin:17px 2px 0;color:var(--muted)}
+dialog.wide{width:min(94vw,730px)}
+dialog p,dialog pre,#extra{overflow-wrap:anywhere}
+dialog form>*{min-width:0}
+dialog pre{max-height:340px;overflow:auto;white-space:pre-wrap;margin:0;padding:14px;background:#f0f4f2;border-radius:12px}
+dialog textarea{font:14px/1.5 Consolas,monospace}
+.settings{display:grid;gap:12px}
+.roleRows{display:grid;gap:9px;max-height:280px;overflow:auto}
+.roleRows label{display:grid;grid-template-columns:minmax(0,1fr) minmax(124px,40%);align-items:center;gap:10px;font-size:14px;overflow-wrap:anywhere}
+.statuses{display:flex;gap:10px;align-items:start;flex-wrap:wrap;max-height:130px;overflow:auto}
+.statuses label{padding:5px 10px;border-radius:8px;background:var(--tint)}
+@media(max-width:960px){.work{grid-template-columns:285px minmax(0,1fr);gap:12px}.controls,.plot,.summary{padding:16px}.stat{padding:12px 10px}.figures{gap:6px}.stat strong{font-size:22px}.stat strong em{display:block;margin:5px 0 0}}
+@media(max-width:780px){.work{display:flex;flex-direction:column;gap:14px}.controls,.results{width:100%}.controls{gap:13px}.results{gap:12px}.stat strong em{display:inline;margin-left:4px}#rules>div{grid-template-columns:64px minmax(0,1fr)}#find{max-width:none}.controls>.hint{display:none}.controls .check{padding-top:12px}}
+@media(max-width:530px){.figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat:first-child{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;grid-template-rows:auto auto;gap:4px 8px}.stat:first-child strong{grid-row:1/3;grid-column:2;font-size:26px}.stat{padding:13px}.summary,.plot,#audit{padding:14px}.summary{gap:13px}.summary h2{font-size:16px}#legend{gap:9px;font-size:12px}th,td{padding:10px 11px}#tabs button,#svg{padding:6px 9px;font-size:12px}#basis{display:none}#template{padding:6px 3px}.intro .actions{gap:8px}.warn{font-size:12px}.roleRows label{font-size:13px}.controls select{font-size:15px}}
+@media(max-width:365px){.stat:first-child strong em{display:block;text-align:right}.stat{padding:11px 9px}#tabs{gap:4px}#tabs button{padding:6px}.intro .actions{gap:4px}.controls select{font-size:14px}}
+.recipes{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.recipes button{flex:1;padding:7px 4px;font-size:13px}
+@media(max-width:780px){.results{display:contents}.work>.controls,.work>.results>*{width:100%}.summary{order:-1}#problem{order:-2}}
+@media(max-width:386px){.crumb{display:none}}

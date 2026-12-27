@@ -25,6 +25,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Rehearsal Timer](https://vince0120.github.io/campus-kit/pitch/) | Present a local PDF in a separate slide-only window, time handovers, compare speakers and export chapter timestamps. |
 | [Motion Lab](https://vince0120.github.io/campus-kit/motion/) | Calibrate a local video or timed image sequence, mark positions, fit velocity and acceleration, and export CSV and SVG. |
 | [Citation Check](https://vince0120.github.io/campus-kit/cite/) | Cross-check BibTeX libraries against LaTeX chapters. Resolve duplicate keys per citation and preview each edit before exporting copies. |
+| [Paired Runs](https://vince0120.github.io/campus-kit/pair/) | Compare two sets of runs by seed or sample. Inspect skipped records, export a difference plot and reuse matching rules. |
 
 ## Privacy
 
