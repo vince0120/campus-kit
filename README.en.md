@@ -1,0 +1,32 @@
+# CampusKit
+
+[Open the tools](https://vince0120.github.io/campus-kit/) · [Download offline HTML files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
+
+CampusKit is a collection of small, local-first tools for university students. The interface and examples are in Simplified Chinese. Each tool runs in a browser, includes a sample, and can be downloaded as a single HTML file. No account, API key or backend is required.
+
+Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
+
+[![Lecture Index with a multi-PDF syllabus and source page preview](research/folio.png)](https://vince0120.github.io/campus-kit/folio/)
+
+| Tool | Where it helps |
+|:--|:--|
+| [Group Availability](https://vince0120.github.io/campus-kit/meet/) | Share selected time slots and find a continuous window for a group. Import common ICS patterns locally. |
+| [Notice to Calendar](https://vince0120.github.io/campus-kit/due/) | Review dates in Chinese class announcements, catch reschedules and check calendar conflicts before export. |
+| [Replay Cards](https://vince0120.github.io/campus-kit/replay/) | Search timestamped captions, loop local recordings, make flashcards and export Anki-compatible TSV. |
+| [Assignment Binder](https://vince0120.github.io/campus-kit/bind/) | Turn photos into a size-limited A4 PDF. Reorder pages, crop and mask visible details before saving. |
+| [Duty Rota](https://vince0120.github.io/campus-kit/rota/) | Balance weekend shifts, respect leave, lock announced dates and share changes separately. |
+| [Lecture Index](https://vince0120.github.io/campus-kit/folio/) | Search syllabus terms across local PDF text layers and adjacent pages. Export a printable page index. No OCR. |
+| [Submission Check](https://vince0120.github.io/campus-kit/collect/) | Compare filenames with a roster, resolve ambiguous names and duplicates, then bundle approved copies in a ZIP. |
+| [Group Ledger](https://vince0120.github.io/campus-kit/share/) | Handle multiple payers per expense, unequal shares and linked refunds. Minimize transfers for up to 17 nonzero balances. |
+
+## Privacy
+
+The online site loads static assets from GitHub Pages. The tools process input locally and include no analytics. The invitation link and response codes contain readable event or availability data. Share only with trusted participants. Downloaded project files may contain sensitive content. Clear saved drafts and remove personal downloads when using a shared computer.
+
+## Run locally
+
+Open `docs/index.html` or serve the `docs` directory locally. Run `node scripts/check.cjs` with Node.js 22 or later to build standalone files and run unit tests. For browser tests install Playwright and Chromium, then run `node scripts/check.cjs --browser`. Set `CHANNEL=chrome` to use an installed Chrome browser.
+
+[Report a reproducible bug or suggest a student workflow](https://github.com/vince0120/campus-kit/issues/new/choose). Please use synthetic examples. If this project helps, a star makes it easier to find again.
+
+CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt).

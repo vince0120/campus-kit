@@ -1,8 +1,23 @@
-# CampusKit · 课间工具箱
+[![CampusKit 课间工具箱，查课件、交作业、约同学，点击在线试用](docs/preview.png)](https://vince0120.github.io/campus-kit/)
 
-给大学学习和生活用的开源小工具。中文界面，适配手机和电脑，无需注册、服务器配置或 API Key。
+<p align="center">
+<a href="https://vince0120.github.io/campus-kit/"><strong>打开工具箱</strong></a>　·　
+<a href="https://github.com/vince0120/campus-kit/releases/latest">下载离线版</a>　·　
+<a href="README.en.md">English</a>　·　
+<a href="research/README.md">调研与验证</a>　·　
+<a href="https://github.com/vince0120/campus-kit/issues/new/choose">提需求</a>
+</p>
 
-[打开工具箱](https://vince0120.github.io/campus-kit/) · [离线下载](https://github.com/vince0120/campus-kit/releases/latest) · [调研记录](research/README.md) · [反馈问题](https://github.com/vince0120/campus-kit/issues)
+**CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开下面的示例就能试，不用先交出自己的课表或文件。
+
+| 复习前，知识点散在十几份课件里 | 收作业时，同名、错名、重交混在一起 |
+|:--|:--|
+| [![讲义页签真实界面](research/folio.png)](https://vince0120.github.io/campus-kit/folio/) | [![收齐没真实界面](research/collect.png)](https://vince0120.github.io/campus-kit/collect/) |
+| [试试跨页检索 →](https://vince0120.github.io/campus-kit/folio/) 打开示例，找到跨两页的“牛顿莱布尼茨”，点页码回看原文。 | [核对一次重交 →](https://vince0120.github.io/campus-kit/collect/) 在修订版旁点“核对”，选中要保留的版本。群提醒只列人数。 |
+
+如果它帮你省下了一次手动核对，欢迎点右上角的 **Star**。遇到漏识别的通知、特殊的课表，或想要一个新工具，欢迎[带着脱敏示例来讨论](https://github.com/vince0120/campus-kit/issues/new/choose)。
+
+## 选一个场景
 
 | 工具与使用指南 | 解决的问题 | 在线使用 | 离线文件 |
 |:--|:--|:--|:--|

@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="为大学学习和生活设计的小工具。无需注册，在浏览器里处理课表和学习资料。">
+<meta name="description" content="查课件、交作业、约同学。跨 PDF 反查页码、核对班级收件、找全组空档。无需注册，在本机处理，也可离线用。">
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CampusKit 课间工具箱">
+<meta property="og:description" content="给大学生活用的开源小工具。无需注册，每款都能单独下载，资料留在本机。">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 课间工具箱，查课件、交作业、约同学">
+<meta name="twitter:card" content="summary_large_image">
 <title>CampusKit · 课间工具箱</title>
 <link rel="icon" href="shared/mark.svg">
 <link rel="stylesheet" href="shared/kit.css">
@@ -15,9 +25,9 @@
   <section class="lead">
     <div>
       <h1>课间工具箱</h1>
-      <p>给大学日常用的小工具。打开就能用，也可以下载到电脑离线用。</p>
+      <p>查课件、交作业、约同学。点开就能试，每款都能单独下载。</p>
     </div>
-    <a class="btn" href="https://github.com/vince0120/campus-kit/releases/latest">下载离线版 ↓</a>
+    <div class="actions"><button id="shareHome">复制分享链接</button><a class="btn primary" href="https://github.com/vince0120/campus-kit/releases/latest">下载离线版 ↓</a></div>
   </section>
   <section class="finder" aria-label="查找工具" hidden>
     <label class="findbox"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="find" type="search" aria-label="搜索工具" placeholder="搜工具或需求，如 PDF、值日、收作业" autocomplete="off"></label>
@@ -101,6 +111,10 @@
   <section class="about">
     <h2>资料留在你的设备上</h2>
     <p>工具不用登录。文件在浏览器内处理，分享前可以自己核对内容。在公共电脑使用后，记得清除保存的草稿和下载的文件。</p>
+  </section>
+  <section class="reach">
+    <div><h2>下一个工具，你想解决什么？</h2><p>把你反复手动处理的事告诉我们。举例时请隐去姓名、学号和学校。</p></div>
+    <div class="actions"><a class="btn" href="https://github.com/vince0120/campus-kit/issues/new/choose">提需求 ↗</a><a class="btn soft" href="https://github.com/vince0120/campus-kit">☆ 去 GitHub 点 Star</a></div>
   </section>
 </main>
 <footer></footer>

@@ -66,6 +66,10 @@
 .about{border-block:1px solid var(--line);padding:26px 0;margin-top:54px;display:flex;gap:40px;align-items:center}
 .about h2{font-size:17px;flex:none}
 .about p{font-size:14px}
+.reach{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.reach h2{font-size:18px}.reach p{margin-top:7px;color:var(--muted);font-size:14px;line-height:1.75}
+.hub{font-size:14px}.hub svg{color:#91600e;fill:#ffe794}
+@media(max-width:640px){.reach{padding:23px 4px}.reach .actions{gap:6px}.reach .btn{padding-inline:10px}.hub{font-size:13px}}
 .miniweek{display:grid;grid-template-columns:repeat(7,21px);grid-template-rows:repeat(7,13px);gap:3px;border-radius:15px;background:#fff;padding:18px;position:relative;transform:rotate(-6deg);box-shadow:0 10px 18px #164d3821}
 .miniweek:before{content:"";position:absolute;inset:18px;background:repeating-linear-gradient(90deg,transparent 0 21px,white 21px 24px),repeating-linear-gradient(#eff4ed 0 13px,white 13px 16px);z-index:-1}
 .miniweek i{background:#85cca9;grid-column:var(--i);grid-row:var(--s)/span var(--n);border-radius:5px}

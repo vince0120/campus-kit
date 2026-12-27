@@ -4,6 +4,9 @@ run(async({base,page,fits})=>{
  const tools=fs.readdirSync('docs').filter(f=>fs.existsSync(path.join('docs',f,'index.html'))).map(f=>f+'/').sort();
  a.deepEqual((await p.locator('.tile').evaluateAll(a=>a.map(x=>x.getAttribute('href')))).sort(),tools);
  await p.fill('#find','收作业');a.equal(await p.locator('.tile:visible').count(),1);
+ await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async x=>window.mockCopy=x},configurable:true}));
+ await p.click('#shareHome');a.equal(await p.evaluate(()=>window.mockCopy),'https://vince0120.github.io/campus-kit/');
+ a.equal(await p.locator('a.hub').getAttribute('href'),'https://github.com/vince0120/campus-kit');
  await p.fill('#find','ＰＤＦ 讲义');a.equal(await p.locator('.tile:visible').getAttribute('href'),'folio/');
  await p.fill('#find','不存在的内容');await p.click('#unfilter');
  a.equal(await p.locator('.tile:visible').count(),tools.length);

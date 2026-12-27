@@ -16,6 +16,7 @@
    document.querySelector('.empty').hidden=!!n;
  }
  document.querySelector('.finder').hidden=false;
+ $('shareHome').onclick=()=>Kit.copy('https://vince0120.github.io/campus-kit/','工具箱链接已复制，不含搜索词或个人数据');
  $('find').oninput=filter;
  $('unfilter').onclick=()=>{$('find').value='';filter();$('find').focus();};
  window.addEventListener('pageshow',filter);
