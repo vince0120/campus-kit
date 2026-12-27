@@ -10,16 +10,16 @@ const PairInput=(()=>{
    demand(s.length<=20000&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]/.test(s),'单个值过长或存在控制字符，请检查 UTF-8 编码');
    return s.trim();
  };
- function header(list){
+ function header(list,minimum=3){
    const names=new Set();
    for(const key of list){
      demand(key&&key.length<=140&&!/[\n\r\t]/.test(key),'列名应为 1 至 140 个字符，不能含换行或制表符');
      demand(!names.has(key),'重复列名 '+key+'，请先给它们不同名称');
      names.add(key);
    }
-   demand(list.length>=3,'至少需要方案、配对编号和指标三列，请检查分隔符');
+   demand(list.length>=minimum,minimum===3?'至少需要方案、配对编号和指标三列，请检查分隔符':'至少需要两列，请检查分隔符');
  }
- function csv(s,separator){
+ function csv(s,separator,minimum=3){
    let token='',cells=[],headers=null,line=1,first=1,quoted=false,closed=false;
    const rows=[];
    function field(){
@@ -29,7 +29,7 @@ const PairInput=(()=>{
    function end(){
      field();
      if(cells.length>1||cells[0]){
-       if(!headers){headers=cells;header(headers);}
+       if(!headers){headers=cells;header(headers,minimum);}
        else{
          demand(cells.length===headers.length,'第 '+first+' 行有 '+cells.length+' 列，表头为 '+headers.length+' 列');
          rows.push({line:first,cells});size(rows.length,headers.length);
@@ -107,14 +107,14 @@ const PairInput=(()=>{
    return {headers,rows:blobs.map(({line,fields})=>({line,cells:headers.map(k=>fields.get(k)??'')})),
      format:array?'JSON':'JSONL',unit:array?'条':'行'};
  }
- function parse(source,format='auto'){
-   demand(typeof source==='string'&&source.trim(),'请提供实验记录');
+ function parse(source,format='auto',tableOnly=false){
+   demand(typeof source==='string'&&source.trim(),tableOnly?'请提供带表头的记录':'请提供实验记录');
    demand(source.length<=6000000,'请分批导入不超过 600 万字符的文本');
    const s=source.replace(/^\ufeff/,'');
    let fmt=format;
    if(fmt==='auto'){
      const start=s.trimStart();
-     if(/^[{[]/.test(start))fmt='json';
+     if(!tableOnly&&/^[{[]/.test(start))fmt='json';
      else{
        let quote=false;fmt='csv';
        for(const c of start){
@@ -125,8 +125,9 @@ const PairInput=(()=>{
      }
    }
    demand(['csv','tsv','json','jsonl'].includes(fmt),'请选择 CSV、TSV、JSONL 或 JSON 数组');
-   const data=fmt.startsWith('json')?json(s):csv(s,fmt==='tsv'?'\t':',');
-   demand(data.headers&&data.rows.length,'未找到实验数据，请保留表头和至少一行记录');
+   demand(!tableOnly||['csv','tsv'].includes(fmt),'请选择 CSV 或 TSV');
+   const data=fmt.startsWith('json')?json(s):csv(s,fmt==='tsv'?'\t':',',tableOnly?2:3);
+   demand(data.headers&&data.rows.length,'请保留表头和至少一行数据');
    return data;
  }
  const numeric=/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:e[+-]?\d+)?$/i;
@@ -164,6 +165,7 @@ const PairInput=(()=>{
    const ok=status<0?[]:values(data,status).filter(x=>accepted.includes(x.toLowerCase()));
    return {method,metric,status,ok,left,right,keys,controls,lower:lowerIsBetter(data.headers[metric]||'')};
  }
- return {parse,measure,suggest,values,lowerIsBetter,accepted};
+ const table=(source,format='auto')=>parse(source,format,true);
+ return {parse,table,measure,suggest,values,lowerIsBetter,accepted};
 })();
 if(typeof module!=='undefined')module.exports=PairInput;

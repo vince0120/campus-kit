@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在浏览器中核对一组问卷题目，标记反向题、缺答、重复编号，计算内部一致性和题间相关，导出不带编号的报告与明细。">
+<title>问卷核分 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="survey.css">
+</head>
+<body data-app="问卷核分">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1>问卷核分</h1><span id="demo" class="tag">自习室体验 · 虚构示例</span></div>
+   <p>核对反向题、缺答和重复提交，用同一批完整答卷计算内部一致性。</p>
+  </div>
+  <div class="actions"><button id="reset" class="link" hidden>清空</button><button id="paste">粘贴表格</button><button id="open" class="primary">导入问卷</button></div>
+ </section>
+ <input id="file" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden>
+ <input id="rulesFile" type="file" accept=".json,application/json" hidden>
+ <p class="error" id="error" role="alert" hidden></p>
+ <div id="empty" class="card pad" hidden><h2>选择一份带表头的表格</h2><p>每行一份答卷，每列一道题。建议先删去姓名、联系方式和开放题。</p><div class="actions"><button id="example">载入示例</button><button id="emptyOpen" class="primary">导入问卷</button></div></div>
+ <div id="app">
+  <aside class="card">
+   <div class="between"><h2>计分规则</h2><button class="link" id="config">修改量尺</button></div>
+   <div id="source" class="hint"></div>
+   <div id="range" class="between wrap"></div>
+   <label class="field">查重编号列<select id="identifier"></select></label>
+   <div class="between fields"><h3>选择同一维度的题目</h3><button id="none" class="link">全不选</button></div>
+   <input id="search" type="search" placeholder="筛选题目列" aria-label="筛选题目列" hidden>
+   <div id="pool"></div>
+   <p id="selected" class="hint"></p>
+   <div class="pair actions"><button id="loadRule">读取规则</button><button class="soft" id="saveRule">下载规则</button></div>
+   <small>规则只含列名、计分设置，不含答卷。读入时按完整列名对应。</small>
+  </aside>
+  <div id="main">
+   <p id="invalid" class="error" hidden></p>
+   <div id="results">
+    <section id="stats" aria-label="本次核分概览" aria-live="polite"></section>
+    <section class="card panel" id="chart">
+     <div class="between wrap"><h2>计分后的分布</h2><div class="actions"><button id="plot" class="link">下载图表</button><button class="soft" id="report">导出汇总</button></div></div>
+     <div class="between wrap" id="chartInfo"><small id="cohort"></small><div id="legend"></div></div>
+     <div id="chartBody"></div>
+     <p id="explain" class="hint">点色条看各分值人数。题余相关比较该题与其余题总分。去题 α 使用同一批答卷。横线表示无法计算。</p>
+    </section>
+    <section class="card panel" id="audit">
+     <div class="between wrap"><div class="row"><h2>逐行核对</h2><span id="pending" class="badge"></span></div><button id="detail" class="link">下载明细</button></div>
+     <p class="hint" id="reasons"></p>
+     <div id="auditTabs" class="actions" aria-label="筛选记录"></div>
+     <div id="entries"></div>
+     <div id="pages" class="between" hidden><button id="prev">上一页</button><small id="pageNum"></small><button id="next">下一页</button></div>
+    </section>
+   </div>
+  </div>
+ </div>
+ <p class="hint caution">一次分析一个维度。α 描述当前样本的内部一致性，不能单凭它判断效度、反向计分或决定删题。刷新前请下载需要的结果。</p>
+</main>
+<footer></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../pair/input.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="output.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

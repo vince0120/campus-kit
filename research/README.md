@@ -153,3 +153,11 @@
 参照 [ExifTool 标签表](https://exiftool.org/TagNames.pdf#page=12)、[PNG 规范](https://www.w3.org/TR/png-3/)和 [WebP 容器说明](https://developers.google.com/speed/webp/docs/riff_container)检查部分字段类型，不提取或显示具体坐标。依据方向绘制裁剪区，再以实色覆盖选区。用 [Canvas 编码](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)生成新图，去掉附加段，复查并解码供用户检查。已核对的字节直接进入压缩包，后续编辑会取消相应核对。识别范围有限，画面和分享权限仍需人工检查。
 
 **验收场景**　两种字节序、八种方向、截断和多扫描 JPEG、PNG 文本、WebP 元数据和动图拒绝。浏览器测试覆盖拖框、转向、裁剪、复查失效、部分打包与断网小屏操作。另用 Pillow 读取合成样本和浏览器下载的副本，核对位置目录、注释、旋转后的遮盖色块和透明区域白底，并用 Python 标准库核对 ZIP 成员及校验值。见[解析测试](../tests/scrub.test.cjs)和[浏览器测试](../tests/scrub.browser.cjs)。
+
+## 18 · 问卷核分
+
+[周榜](trending-2026-12-27-pm.md)里的 [MLflow](https://mlflow.org/docs/latest/tracking/index.html) 将实验参数与结果一起记录。课程问卷里同样需要先核对规则和样本。[JASP #3525](https://github.com/jasp-stats/jasp-issues/issues/3525) 曾报告调换题目顺序后负相关提示变化，这条反馈已经关闭。[jamovi #1060](https://github.com/jamovi/jamovi/issues/1060) 提到希望直接查看题间平均相关。
+
+按[量表计分说明](https://www.personality-project.org/r/psych/help/score.items.html)区分正向、反向和不计分列。使用事先指定的量尺边界。依据 [psych 的 α 说明](https://personality-project.org/r/psych/help/alpha.html)区分原始 α、题间平均相关和去掉本题后的题余相关。本工具统一使用一批完整答卷，不对缺答做插补。重复编号须人工核对，导入规则按完整列名匹配。
+
+**验收场景**　500 组模拟数据与直接中心化计算交叉核对并颠倒题序。另用 NumPy 对照 31 个矩阵的 1,863 个有限值，最大绝对误差小于 10⁻¹⁰。其中 [UCLA 教学示例](https://stats.oarc.ucla.edu/spss/faq/what-does-cronbachs-alpha-mean/)的四题数据共 60 行，实际导入得到原始 α 0.839、题间平均相关 0.567。课堂原始数据不随仓库分发。浏览器验证文字映射、重复组撤销、重排后的规则复用、断网导出和汇总不夹带原始标识。见[算法测试](../tests/survey.test.cjs)和[浏览器测试](../tests/survey.browser.cjs)。
