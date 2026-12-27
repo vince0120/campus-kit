@@ -4,11 +4,20 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
+**Both photos have someone in the way. Can you recover the whole equation?** [Try Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en). Clear the exclusions and drag around the silhouette. Switch to **Sources** to see what came from the other shot. If no photo covers a spot, it stays blank.
+
+[![Select the obstruction in a simulated classroom photo, see the source map and check the printable notes](research/board-demo-en.gif)](https://vince0120.github.io/campus-kit/board/?lang=en)
+
 **Can six and eight cubes cast exactly the same three silhouettes?** [Try the puzzle in English](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f). Pick a stack, change its height and drag the model to rotate it. When all three views match, click **Add build**. Can you collect all seven solutions?
+
+<details>
+<summary>See three builds with identical views</summary>
 
 [![Two six-cube builds and an eight-cube build with identical silhouettes](research/views-demo-en.gif)](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f)
 
 [Download Three-View Lab](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-views.html) and select **English** at the top. Use **Print sheet** to make a worksheet and an optional answer key. The share link contains the puzzle only.
+
+</details>
 
 **How many students changed their minds?** [Try Card Poll](https://vince0120.github.io/campus-kit/vote/?lang=en). Pick **Scan sample**, confirm the cards and repeat after discussion. You can try the whole demo without a camera. In class, students need only a printed card.
 
@@ -65,6 +74,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Receipt Match](https://vince0120.github.io/campus-kit/receipt/?lang=en) | Reconcile split CNY expenses, review equal-amount alternatives and archive original documents by group. |
 | [Exam Changes](https://vince0120.github.io/campus-kit/changes/?lang=en) | Compare two XLSX sheets or pasted tables by course and section. Review duplicate keys before exporting the changes. |
 | [Interview Planner](https://vince0120.github.io/campus-kit/slots/?lang=en) | Collect availability, assign one interview per applicant and find which time could help by adding a seat. Keep confirmed appointments fixed. |
+| [Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en) | Use a second photo to fill a blocked area. Align writing, compare sources and export a clean PNG or A4 image PDF. |
 
 ## Privacy
 

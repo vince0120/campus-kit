@@ -31,7 +31,8 @@ const CampusEnglish=(()=>{
    sync:['Caption Sync','Fix drifting lecture subtitles. Start a new section after a cut and keep a reusable timing sheet.','SRT WebVTT video captions retime lecture sync',true],
    receipt:['Receipt Match','Match split payments to invoices and organize a club’s original receipts in one ZIP. CNY only.','expenses reimbursement student clubs receipt split payments invoices attachments',true],
    changes:['Exam Changes','Compare schedules by course and section. Spot room moves or new times even when rows are reordered.','final exams university timetable Excel XLSX CSV TSV diff compare schedule',true],
-   slots:['Interview Planner','Schedule student club interviews. Collect availability, keep confirmed appointments and find where one extra seat would help.','interviews time slots preferences signups students teams scheduling appointments volunteers',true]
+   slots:['Interview Planner','Schedule student club interviews. Collect availability, keep confirmed appointments and find where one extra seat would help.','interviews time slots preferences signups students teams scheduling appointments volunteers',true],
+   board:['Board Merge','Line up board photos and recover blocked writing from another shot. Keep gaps visible and trace every source.','chalkboard whiteboard blackboard classroom notes scans pictures perspective correction overlays',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

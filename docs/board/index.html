@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>板书接力 · CampusKit</title>
+<meta name="description" content="多张同一块板书照片校正透视。框出遮挡，再从其他照片取回可见的笔记，核查每一块的来源。Combine overlapping views of an unchanged classroom board offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body data-app="板书接力">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1 id="title">板书接力</h1><span id="demo" class="tag"></span></div><p id="subtitle"></p></div>
+  <div class="actions"><button id="reset"></button><button id="upload"></button><button class="primary" id="export"></button></div>
+ </section>
+ <input type="file" id="files" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+ <div id="status" class="note between wrap" role="status" hidden></div>
+ <div class="error" id="error" role="alert" hidden></div>
+ <div id="desk">
+  <section class="card strip">
+    <div id="film"></div>
+    <div class="actions order">
+     <button id="prev"></button><button id="next"></button><button id="delete"></button>
+    </div>
+  </section>
+  <section class="workspace">
+   <div class="card panel" id="source">
+    <div class="between wrap top">
+     <h2 id="sourceName"></h2>
+     <div class="seg" id="tools"><button id="corners"></button><button id="mask"></button></div>
+    </div>
+    <div class="stage">
+     <div class="surface" id="canvasBox">
+       <canvas id="sourceCanvas" tabindex="0"></canvas>
+       <canvas id="loupe" width="282" height="282" hidden></canvas>
+     </div>
+    </div>
+    <div class="controls" id="editTools"></div>
+    <p id="tip" class="hint"></p>
+   </div>
+   <div class="card panel" id="result">
+    <div class="between wrap top">
+     <h2 id="resultName"></h2>
+     <div class="seg" id="views"><button id="merged"></button><button id="origin"></button><button id="diff"></button></div>
+    </div>
+    <div class="stage"><div class="surface" id="showBox"><canvas id="output"></canvas></div></div>
+    <div id="credits"></div>
+    <div class="between wrap"><p id="summary" class="hint"></p><button class="link" id="zoom"></button></div>
+   </div>
+  </section>
+  <div id="settings" class="card">
+    <div class="actions">
+     <label><span id="ratioLabel"></span><select id="ratio"></select></label>
+     <label><span id="modeLabel"></span><select id="mode"></select></label>
+    </div>
+    <div class="actions"><button class="link" id="undo"></button><button id="redo" class="link"></button></div>
+  </div>
+  <div id="check" class="note" hidden></div>
+ </div>
+ <div class="card pad" id="blank" hidden><h2 id="dropTitle"></h2><p id="dropTip"></p><button id="add" class="soft"></button></div>
+ <p class="hint" id="privacy"></p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="body">
+  <div class="between"><h2 id="dialogTitle"></h2><button class="close" id="close"></button></div>
+  <div id="details"></div>
+  <p class="error" role="alert" id="warn" hidden></p>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="../scrub/render.js"></script>
+<script src="../bind/engine.js"></script>
+<script src="pixels.js"></script>
+<script src="edges.js"></script>
+<script src="align.js"></script>
+<script src="demo.js"></script>
+<script src="language.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

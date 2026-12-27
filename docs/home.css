@@ -362,3 +362,6 @@ html[lang=en] .categories button{font-size:13px}
 .mini-slots b,.mini-slots i{font-weight:650;background:#36675e;border-radius:6px;width:47px}
 .mini-slots b:nth-child(3),.mini-slots b:nth-child(5){color:#164e3f;background:var(--lime)}
 .mini-slots i{border:1px dashed #c6ddcd;background:none;font-style:normal;line-height:24px}
+
+.board-card{--art:#ece5d8}
+.mini-board{display:grid;place-items:center;transform:rotate(-5deg);width:233px;height:130px;border:6px solid #ac8c66;box-shadow:0 11px 17px #35281326,inset 0 0 0 2px #254540;background:radial-gradient(ellipse at top,#325f56,#153c36);border-radius:9px}

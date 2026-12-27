@@ -312,3 +312,16 @@
 从[第三次热榜](trending-2026-12-28.md)中的 OR-Tools 延伸阅读[分配与最小费用流](https://developers.google.com/optimization/flow/assignment_min_cost_flow)。本工具用 JavaScript 实现带容量的二分图分配。扣掉锁定预约，增广到最大人数。在同等人数下按优先级最大化保留数、首选数，最后最小化各场次人数平方和。已有安排的权重可在重排时取消。从未排入的人沿可选场次和可移动占座者交替搜索，给每个可达且尚能扩容的场次构造一条可行路径，试排时重算整个分配。
 
 [算法测试](../tests/slots.test.cjs)用 1,000 组小名单逐一枚举全部合法安排，核对四项目标以及每场加座的效果。[独立复核](../scripts/eval-slots.py)将同一问题写成二元指派与人数平方的分段线性约束，使用 SciPy 的混合整数规划分四步求解，160 份合成名单共 640 个目标值一致。[浏览器测试](../tests/slots.browser.cjs)覆盖加座、指定换场、撤销、主办方与断网手机间传回执、日历与私有存档。
+
+## 31 · 板书接力
+
+[第三次日榜](trending-2026-12-28.md)中的 [HeyPuter/everything #75](https://github.com/HeyPuter/everything/issues/75) 提出白板拍照、透视校正和增强等需求。[TeXSnap #52](https://github.com/YonahBerthels/TeXSnap/issues/52) 讨论拍下的手写公式。[斯坦福 CS231A 课程项目](https://web.stanford.edu/class/cs231a/prev_projects_2016/RecoveryandReconstructionofBlackboardorWhiteboardimageswithocclusions.pdf)探讨多张照片中的板书遮挡。本工具让用户指定遮挡范围，并查看每个输出区域的照片来源。范围限定为同一平面上内容未变的笔记。
+
+按四角建立[透视映射](https://docs.opencv.org/4.x/da/d54/group__imgproc__transform.html)，从目的点反查源坐标并作双线性采样。自动找框根据长线两侧近、远邻域的色差投票。笔迹微调参考[角点特征](https://docs.opencv.org/4.x/d4/d8c/tutorial_py_shi_tomasi.html)、[归一化模板匹配](https://docs.opencv.org/4.x/df/dfb/group__imgproc__object.html)和[一致性筛选与单应性](https://docs.opencv.org/4.x/d1/de0/tutorial_py_feature_homography.html)。自写 JavaScript 实现不需要下载模型。每个像素由优先顺序和遮挡框决定唯一来源。缺失区域不参与局部对比度计算。
+
+[几何和像素测试](../tests/board.test.cjs)包括 500 组变换、遮挡顺序、空白、同色图和离群点。[浏览器测试](../tests/board.browser.cjs)读入 JPEG、PNG、WebP，重读导出像素，检查图片字段、PDF、来源图和断网手机宽度。
+
+- [找框测试](../scripts/eval-board.cjs)用 `node scripts/eval-board.cjs 281231 500`。按四角最大偏差小于图像对角线 2% 计，普通和低对比局部遮挡两组合成图各 500/500。额外加入墙面线条并扩大透视范围后为 429/500，另有 50 张超出阈值、21 张未给建议。因此每张照片都需要确认四角。
+- [微调测试](../scripts/eval-alignment.cjs)用 `node scripts/eval-alignment.cjs 312812 100`。两组各 100 对初始错位图，四角最大偏差的中位数从 19.61 降至 0.37 像素，局部擦改组从 19.30 降至 0.65 像素。两组合计 200 对均有改善。另测无关笔迹、重复方格、已对齐三组各 100 对，均未给出调整建议。仅衡量几何对齐，不判断哪一版内容正确。
+
+示例为程序绘制，测试全部使用合成输入。没有在真实课堂照片上测量准确率。

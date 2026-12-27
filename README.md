@@ -11,11 +11,22 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
+**两张照片都有人挡住黑板，能拼出完整的公式吗？** [打开板书接力](https://vince0120.github.io/campus-kit/board/) · [Try Board Merge in English](https://vince0120.github.io/campus-kit/board/?lang=en)
+
+[![在 A 图框出人影，B 图里拍到的公式补上空缺，最后切换成白底。示例为自制模拟照片。](research/board-demo.gif)](https://vince0120.github.io/campus-kit/board/)
+
+点「清空遮挡」，再沿着人影外侧拖一个框。切换到「来源」就能看到另一张照片贡献了哪一块。两张都没拍到的部分会留白。
+
 **同样的三视图，一定能数出相同的方块数吗？** [打开这道题](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) · [Try it in English](https://vince0120.github.io/campus-kit/views/?lang=en#TV1-2-22-22-f)
+
+<details>
+<summary>看三种搭法，再试着找全七种</summary>
 
 [![真实操作演示。两种 6 块模型和一种 8 块模型，正视、右视、俯视轮廓完全相同。](research/views-demo.gif)](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f)
 
 动图只演示了 3 种搭法。点高度表改列高，三面都吻合后点「收录搭法」。每列从地面连续堆起时，你能集齐这道题的 [7 种解](https://vince0120.github.io/campus-kit/views/#TV1-2-22-22-f) 吗？
+
+</details>
 
 **没有学生手机，也能投两次票。** [试一次举卡讨论](https://vince0120.github.io/campus-kit/vote/) · [Try Card Poll in English](https://vince0120.github.io/campus-kit/vote/?lang=en)。点「识别这组卡」即可试用，不需要相机。
 
@@ -91,6 +102,7 @@
 | [报销对票](guides/receipt.md) | 同额和拆分付款逐组复核，把发票、订单和付款截图按组打包 | [核对活动经费](https://vince0120.github.io/campus-kit/receipt/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-receipt.html) |
 | [考表找改动](guides/changes.md) | 两份考表按课程和班级对齐，核对换教室、改时间和新增场次，支持 XLSX。 | [试试考表对照](https://vince0120.github.io/campus-kit/changes/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-changes.html) |
 | [面试排期](guides/slots.md) | 给每人排一场面试，保留已确认时间，模拟加座前后的换场名单。 | [试试调场](https://vince0120.github.io/campus-kit/slots/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-slots.html) |
+| [板书接力](guides/board.md) | 把同一块板书的照片对齐，从其他照片补回被挡住的笔迹，未拍到的地方留白。 | [试试板书接力](https://vince0120.github.io/campus-kit/board/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-board.html) |
 
 ## 数据与离线使用
 
@@ -119,7 +131,9 @@ node scripts/check.cjs --browser
 
 如已安装 Google Chrome，可设置环境变量 `CHANNEL=chrome` 使用现有浏览器。测试数据均为虚构示例。提交问题时请使用脱敏样例，勿提交真实课表、回执或聊天记录。
 
-首页动图来自真实练习台。在已安装 Playwright、Chromium 和 sharp 的环境运行 `node scripts/preview-views.cjs` 可重新录制。录制时仅显示模型与投影，添加分步字幕。设置环境变量 `LANG_VIEWS=en` 可录制英文版。`node scripts/views-card.cjs` 使用相同的题目和求解器生成分享预览。
+板书接力的两版演示使用内置模拟照片。装好 Playwright、Chromium 和 sharp 后，运行 `node scripts/preview-board.cjs` 可重新录制。
+
+三视图动图来自真实练习台。在已安装 Playwright、Chromium 和 sharp 的环境运行 `node scripts/preview-views.cjs` 可重新录制。录制时仅显示模型与投影，添加分步字幕。设置环境变量 `LANG_VIEWS=en` 可录制英文版。`node scripts/views-card.cjs` 使用相同的题目和求解器生成分享预览。
 
 ## 许可证
 
