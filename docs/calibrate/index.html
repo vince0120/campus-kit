@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/calibrate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/calibrate/">
+<meta property="og:title" content="标定反算 · Calibration Lab | CampusKit">
+<meta property="og:description" content="用重复读数检查直线是否合适。从仪器示值反算未知量，比较正反行程，查看单次 95% 区间。 Check a linear fit with repeated standards, compare sweeps and invert the prediction band for a new reading.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/calibrate.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 标定反算 · Calibration Lab。标定直线旁的残差在两端偏高、中间偏低。R² 超过 0.999，直线就合适吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>标定反算 · CampusKit</title>
+<meta name="description" content="用重复标定数据检查直线是否合适，再从仪器读数反算未知量。支持残差图、往返行程比较和单次 95% 区间。Fit a line, check lack of fit and invert prediction bands offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body data-app="标定反算">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1 id="title"></h1><p id="subtitle"></p></div>
+  <div class="actions">
+   <button id="lang"></button>
+   <button id="edit" class="primary"></button>
+   <button id="export"></button>
+  </div>
+ </section>
+ <div id="notice" class="error" role="alert" hidden></div>
+ <section id="cases" class="between wrap"></section>
+ <section class="bench">
+  <article class="card plot">
+   <div class="between wrap"><h2 id="heading"></h2><div class="actions" id="series"></div></div>
+   <div class="actions" id="legend"></div>
+   <div id="figure"></div>
+   <div id="level"></div>
+  </article>
+  <aside class="stack">
+   <section class="result card" id="readout"></section>
+   <section class="card diagnostic" id="diagnostic"></section>
+  </aside>
+ </section>
+ <section class="card pad block" id="duet" hidden></section>
+ <section class="card pad block" id="samples"></section>
+ <section class="card pad block" id="model"></section>
+ <details class="card pad block" id="raw"><summary id="rawTitle"></summary><div id="log"></div></details>
+ <details class="card pad block" id="theory"><summary id="methodTitle"></summary><div id="method" class="stack"></div></details>
+ <p id="limits" class="hint"></p>
+</main>
+<footer></footer>
+<article id="paper"></article>
+<dialog id="modal" aria-labelledby="dlgTitle">
+ <div class="body">
+  <div class="between"><h2 id="dlgTitle"></h2><button id="close" class="link close"></button></div>
+  <div id="content" class="stack"></div>
+  <div id="error" class="error" role="alert" hidden></div>
+  <div id="buttons" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../changes/workbook.js"></script>
+<script src="math.js"></script>
+<script src="records.js"></script>
+<script src="copy.js"></script>
+<script src="figure.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
