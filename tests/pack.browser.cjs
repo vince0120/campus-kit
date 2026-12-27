@@ -15,6 +15,12 @@ run(async({page,fits})=>{
    a.ok(!await p.isVisible('#downloadAll'));
    const links=await p.locator('.tile').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
    a.equal(links.length,files.size-4);
+   await p.click('#buildSet');await p.click('[data-preset="0"]');await p.click('#previewSet');
+   const selected=await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
+   a.deepEqual(selected,['review','folio','replay','due'].map(k=>'CampusKit-'+k+'.html'));
+   await p.locator('.tile:visible').first().click();a.ok(p.url().endsWith('CampusKit-review.html'));
+   await p.goBack();await p.waitForSelector('#setBanner');a.equal(await p.locator('.tile:visible').count(),4);
+   await p.click('[data-group=""]');a.equal(p.url(),home);
    for(const file of links){
      a.ok(files.has(file));
      await p.locator('a[href="'+file+'"]').click();

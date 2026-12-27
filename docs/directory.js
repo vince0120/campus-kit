@@ -1,0 +1,39 @@
+'use strict';
+// Only known tool slugs appear in share links. Keep free text out of the URL.
+const Directory=(()=>{
+ const max=8,base='https://vince0120.github.io/campus-kit/';
+ const presets=[
+   ['期末复习',['review','folio','replay','due']],
+   ['开学选课',['credits','plan','due']],
+   ['小组汇报',['meet','survey','cite','pitch']],
+   ['社团活动',['meet','rota','share','scrub']],
+   ['实验报告',['motion','pair','cite','bind']]
+ ];
+ function encode(list,known){
+   if(!Array.isArray(list)||!list.length||list.length>max||new Set(list).size!==list.length||
+      list.some(slug=>typeof slug!=='string'||!/^[a-z][a-z0-9-]*$/.test(slug)||!known.has(slug)))throw Error('请选择 1 至 8 个不同的工具');
+   return '#kit='+list.join(',');
+ }
+ function decode(hash,known){
+   if(!hash.startsWith('#kit='))return null;
+   if(hash.length>260)throw Error('工具单过长');
+   const list=hash.slice(5).split(',');
+   if(encode(list,known)!==hash)throw Error('未识别的工具单');
+   return list;
+ }
+ function title(list){
+   const label=presets.find(([,items])=>items.join(',')===list.join(','))?.[0];
+   return label?label+'工具单':'自选工具单';
+ }
+ function change(list,slug,op){
+   const i=list.indexOf(slug),next=list.slice();
+   if(op==='toggle'){
+     if(i!==-1)next.splice(i,1);
+     else if(next.length<max)next.push(slug);
+   }else if(i!==-1&&op==='up'&&i>0)[next[i-1],next[i]]=[next[i],next[i-1]];
+   else if(i!==-1&&op==='down'&&i<next.length-1)[next[i],next[i+1]]=[next[i+1],next[i]];
+   return next;
+ }
+ return {base,presets,max,encode,decode,title,change};
+})();
+if(typeof module!=='undefined')module.exports=Directory;

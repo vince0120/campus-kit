@@ -161,3 +161,82 @@
 .surveyart i:nth-of-type(2){background:linear-gradient(90deg,#ea9c60 27%,#eadfcd 27% 51%,#8dd1b7 51% 81%,#196959 81%)}
 .surveyart i:nth-of-type(3){background:linear-gradient(90deg,#ea9c60 19%,#eadfcd 19% 42%,#8dd1b7 42% 66%,#196959 66%)}
 .surveyart em{position:absolute;bottom:-14px;right:-10px;background:#205746;color:#edffc2;transform:rotate(-10deg);font:650 18px/1.25 "Segoe UI",sans-serif;border-radius:9px;padding:6px 13px}
+
+/* Compact directory and a shareable, ordered shortlist */
+.finder .result-status{gap:16px;margin-left:auto}
+#mode{font-size:14px;padding:6px 9px}
+#badSet,#setBanner{margin-bottom:20px}
+#setBanner{padding:17px 20px;background:#e3f2e9;border-radius:14px;border:1px solid #d7eade}
+#setBanner>div:first-child{min-width:min(260px,100%);flex:1}
+#setText{color:#386656;line-height:1.85;margin-top:4px}
+#custom[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:13px;padding:20px 22px;width:min(730px,95vw);max-height:92dvh;overflow:hidden}
+#custom h3{font-size:15px}
+#presets{gap:6px}
+#presets button,#clearSet{padding:6px 10px;font-size:13px}
+#presets button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand)}
+.set-lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;min-height:0;overflow:auto;padding:4px 3px}
+.set-lists h3{line-height:34px}
+#picked{padding:0;margin-top:6px}
+#picked li{list-style:none;display:flex;align-items:center;gap:5px;min-height:44px;padding:5px 1px;border-block-end:1px solid var(--line)}
+#picked b{font-size:14px;overflow-wrap:anywhere}
+#picked button{width:32px;height:32px;padding:0}
+#inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:5px;max-height:416px;overflow-y:auto;margin-top:5px;padding:3px}
+#inventory button,#presets button,.categories button{transition:none}
+#inventory button{padding:9px 10px;font-size:13px;justify-content:space-between;gap:5px}
+#inventory button[aria-pressed=true]{background:var(--tint);color:var(--brand);border-color:var(--brand)}
+#actionsSet{justify-content:flex-end;border-top:1px solid var(--line);padding-top:14px}
+#limit{font-size:13px;color:var(--brand)}
+.tools.compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.compact .tile{display:grid;grid-template-columns:121px minmax(0,1fr);align-items:stretch;border-radius:14px}
+.compact .art{display:flex;justify-content:center;align-items:center;height:auto;min-height:108px;width:100%;min-width:0;overflow:hidden}
+.compact .art>*{position:absolute;scale:.46;flex:none;min-width:max-content}
+.compact .caption{padding:14px 17px;align-self:center;min-width:0}
+.compact .caption h2{font-size:19px;gap:4px;margin:0 0 5px}
+.compact .caption p{font-size:14px;line-height:1.65;text-wrap:pretty}
+.compact .caption .tag{display:none}
+@media(max-width:960px){
+ .compact .tile{grid-template-columns:96px minmax(0,1fr)}
+ .compact .art>*{scale:.37}
+ .compact .caption{padding:12px}
+}
+@media(max-width:750px){
+ .tools.compact{grid-template-columns:minmax(0,1fr);gap:11px}
+}
+@media(max-width:640px){
+ .lead{padding:24px 4px 19px;gap:14px}
+ .lead .actions{gap:7px}
+ .lead p{margin-top:9px;font-size:14px}
+ .finder{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
+ .result-status{display:contents}
+ #mode{grid-area:1/2;font-size:13px}
+ #total{grid-row:2;padding-left:4px}
+ #find{font-size:14px}
+ .categories{gap:5px}
+ .categories button{padding-inline:9px}
+ #setBanner{padding:13px;margin-bottom:12px}
+ .compact .caption h2{font-size:17px}
+ .compact .caption p{font-size:13px;line-height:1.6}
+ .compact .art{min-height:95px}
+ #custom[open]{padding:14px 13px;gap:8px}
+ .set-lists{grid-template-columns:minmax(0,1fr);gap:9px}
+ #picked{max-height:25dvh;overflow:auto;padding-inline:2px}
+ #inventory{overflow:visible;max-height:none}
+ #presets{gap:5px}
+ #presets button{padding:5px 7px;font-size:12px}
+ #actionsSet{padding-top:10px}
+ #custom .hint{font-size:12px}
+}
+@media(max-width:365px){
+ .lead .actions{gap:5px}
+ .lead .actions button,.lead .actions a{padding:8px}
+ .compact .tile{grid-template-columns:75px minmax(0,1fr)}
+ .compact .art>*{scale:.30}
+ .compact .caption{padding:11px}
+ .categories button{font-size:12px;padding-inline:8px}
+ #inventory button{font-size:12px;padding-inline:7px}
+}
+@media(max-height:470px){
+ #custom[open]{display:block;overflow:auto}
+ #custom>div,#custom>p{margin-bottom:9px}
+ #picked,#inventory{max-height:none;overflow:visible}
+}

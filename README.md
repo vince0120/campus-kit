@@ -16,7 +16,17 @@
 
 动图只演示了 3 种搭法。每列从地面连续堆起时，这题共有 7 种。你能搭出一种用 7 块的吗？
 
-[期末查课件](https://vince0120.github.io/campus-kit/folio/)　·　[班委收作业](https://vince0120.github.io/campus-kit/collect/)　·　[课程问卷核分](https://vince0120.github.io/campus-kit/survey/)　·　[手机视频做实验](https://vince0120.github.io/campus-kit/motion/)
+### 发给同学的工具单
+
+| 需要做什么 | 按使用顺序打开 |
+|:--|:--|
+| [期末复习](https://vince0120.github.io/campus-kit/#kit=review,folio,replay,due) | 倒排章节 → 查课件页码 → 回听重点 → 核对考试时间 |
+| [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,due) | 查学分缺口 → 比较课表 → 记选课截止日期 |
+| [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
+| [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) | 约时间 → 排值班 → 分账 → 检查要发的照片 |
+| [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind) | 视频取点 → 实验对照 → 核对引文 → 整理图片交件 |
+
+也可以[自己配一份](https://vince0120.github.io/campus-kit/)。在首页点「配工具单」，选好 1 到 8 款工具，用上下箭头调整顺序。复制链接直接发给同学。链接只含工具代号，不带搜索词、个人数据或进度。各工具独立运行，按浏览器返回键可继续用这份工具单。
 
 <details>
 <summary>看看跨页检索和班级收件的真实界面</summary>

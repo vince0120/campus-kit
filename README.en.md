@@ -2,7 +2,9 @@
 
 [Open the tools](https://vince0120.github.io/campus-kit/) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
 
-Extract the complete ZIP to one folder and open `index.html`. Use the CampusKit link to return to the local directory. Share a shortlist for [study](https://vince0120.github.io/campus-kit/#study), [assignments and labs](https://vince0120.github.io/campus-kit/#lab), [group projects](https://vince0120.github.io/campus-kit/#team) or [campus life](https://vince0120.github.io/campus-kit/#life).
+Extract the complete ZIP to one folder and open `index.html`. Use the CampusKit link to return to the local directory.
+
+Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/#kit=review,folio,replay,due), [course selection](https://vince0120.github.io/campus-kit/#kit=credits,plan,due), [group presentations](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) or [lab reports](https://vince0120.github.io/campus-kit/#kit=motion,pair,cite,bind). Choose **配工具单** on the home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
 
 CampusKit is a collection of small, local-first tools for university students. The interface and examples are in Simplified Chinese. Each tool runs in a browser, includes a sample, and can be downloaded as a single HTML file. No account, API key or backend is required.
 
