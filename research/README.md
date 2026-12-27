@@ -125,3 +125,13 @@
 用指定列的原始文本组合作为编号，在两个方案内分别筛选状态。重复完成、单边缺失、无效数值和控制条件不一致时都保留原表位置。按 B − A 计算差值。可选配对 t 区间使用差值样本标准差除以配对数的平方根作为标准误。通过三角换元对 t 密度积分，用余弦幂递推和二分求临界值。配对规则按列名导出，不包含具体样本。原表的独立性、可比性和缺失机制需要用户自行检查。
 
 **验收场景**　500 组模拟表格逐编号独立核对配对、均值、标准差、排除数与方向。另对 110 组、每组 2 至 6,000 个差值与 SciPy 对照，两端点最大绝对差小于 10⁻⁹。浏览器测试实际下载并重读规则、覆盖列重排和状态变化，核对 CSV、Markdown、SVG 以及 320 像素宽的离线 JSONL 操作。见[算法测试](../tests/pair.test.cjs)与[浏览器测试](../tests/pair.browser.cjs)。
+
+## 15 · 复习倒排
+
+[OR-Tools](https://github.com/google/or-tools) 在两次日榜中位于第 4、5 位。[BrainSpace #17](https://github.com/BrainSpace-labs/BrainSpace/issues/17) 提出应考虑考试日期和剩余时间。[hyperpolymath-v2 #400](https://github.com/filippo-fonseca/hyperpolymath-v2/issues/400) 希望以章节为单位复习。[布兰迪斯大学的五天计划](https://www.brandeis.edu/academic-services/peer-support/study-skills/5-day-study-plan.html)讨论拆分资料、分散练习与自测，[宾夕法尼亚大学的期末安排建议](https://weingartencenter.universitylife.upenn.edu/how-to-create-a-finals-week-study-plan/)则考虑多门课的优先级。
+
+先从可用时段中扣掉已有课表与完成记录，按相同时长和最短休息间隔计算每天容量。在浏览器内实现[最小费用流](https://developers.google.com/optimization/flow/mincostflow)。每轮复习连接到对应章节可用的日期，章节到单日的容量为一。先最大化可安排次数，然后最小化轮次与优先级的加权代价，最后按各轮偏离均匀分布目标的平方距离和每日总次数平方计费。优先级和日期权重是产品选择，不代表记忆效果模型。
+
+无增广路径时，从剩余网络求出受限的章节集合。该集合每天最多能排的次数为当天剩余容量和可参加章节数中的较小值。将这些上限求和，再和待安排的次数比较，可解释最少缺口。此时能从源点到达的日期若可多提供一个名额，就能再多排一次。
+
+**验收场景**　500 份小日历与独立穷举核对次数和代价，逐日加一个名额验证调整建议。浏览器实际导入选课拼图的课表，并覆盖单日补缺、已完成保留、移动端离线重排、隐名日历与 A4 打印。见[算法测试](../tests/review.test.cjs)和[浏览器测试](../tests/review.browser.cjs)。

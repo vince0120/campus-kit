@@ -128,3 +128,12 @@
 .pairart i:nth-of-type(3){grid-row:4;width:29px}
 .pairart i:nth-of-type(4){grid-row:5;width:51px}
 .pairart b{background:#184b42;color:#ebffac;font:700 26px/46px "Segoe UI",sans-serif;width:46px;position:absolute;right:-12px;bottom:-14px;border-radius:11px;transform:rotate(12deg)}
+
+.revision{--art:#e7e5fb;--brand:#525894;--tint:#eeedfc}
+.revart{background:white;position:relative;display:grid;grid-template-columns:repeat(4,35px);gap:6px;grid-template-rows:20px 54px;padding:14px;border-radius:14px;box-shadow:6px 6px 0 #b5b8e3;transform:rotate(5deg);text-align:center;font:bold 16px/1.2 "Segoe UI",sans-serif;color:#4d538c}
+.revart i{border-radius:6px;background:#eef0fc;position:relative}
+.revart i:after{content:"";position:absolute;inset:5px 3px auto;height:16px;border-radius:4px;background:#838bd7}
+.revart i:nth-of-type(2):after{top:29px;background:#dd8b44}
+.revart i:nth-of-type(3):after{box-shadow:0 23px #66bc9f}
+.revart i:nth-of-type(4):after{top:15px;background:#d2cef4}
+.revart b{position:absolute;right:-13px;bottom:-12px;background:#404583;color:#e0fd9c;border-radius:50%;width:46px;font:700 27px/46px "Segoe UI",sans-serif;transform:rotate(-8deg)}

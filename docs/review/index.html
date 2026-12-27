@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="把多门考试和待复习的章节放在一起，避开已有课表，按天分散复习。看清时间缺口，导出日历和打印清单。">
+<title>复习倒排 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="review.css">
+</head>
+<body data-app="复习倒排">
+<header></header>
+<main class="shell">
+  <section class="intro">
+    <div><div class="row"><h1>复习倒排</h1><span id="demo" class="tag">虚构示例</span></div><p>几门考试一起排。先扣掉课表，再把每章分散到不同的日子。</p></div>
+    <div class="actions"><button id="new">新建计划</button><button id="restore">打开计划</button><button id="save" class="soft">保存进度</button><button id="ics" class="primary">导出日历</button></div>
+  </section>
+  <input id="json" hidden type="file" accept=".json">
+  <input id="busy" hidden type="file" accept=".ics,text/calendar">
+  <p class="error" id="errorTop" role="alert" hidden></p>
+  <section class="card top">
+    <div class="between wrap">
+      <div id="counts" class="row wrap" aria-live="polite"></div>
+      <div class="actions">
+        <button id="progress" class="link">已完成</button><button id="undo" class="link">撤销</button><button class="soft" id="move">从今天重排</button>
+      </div>
+    </div>
+    <div class="meter" id="meter"></div>
+    <div id="alert"></div>
+    <div id="partial" class="error" hidden>导入的日历有未解析项，排程可能与实际日程冲突，请对照原课表。</div>
+  </section>
+  <div class="work">
+    <section class="card chapters">
+      <div class="between"><h2>复习清单</h2><button id="add" class="soft">＋ 加章节</button></div>
+      <div id="topics"></div>
+    </section>
+    <div class="agenda">
+      <section class="card tools">
+        <div id="basis"></div>
+        <div class="actions"><button id="settings">学习时段</button><button id="import">导入课表</button></div>
+      </section>
+      <section class="card calendar">
+        <div class="between wrap">
+          <h2 id="period"></h2>
+          <div class="actions"><button class="link" id="first">下一次复习</button><button class="icon" aria-label="上一周" id="prev">‹</button><button class="icon" aria-label="下一周" id="next">›</button></div>
+        </div>
+        <div id="strip" role="group" aria-label="选择日期"></div>
+        <div id="day"></div>
+      </section>
+      <div class="between wrap below">
+        <p class="hint">按北京时间安排，一章一天最多一次。</p>
+        <div class="actions"><button id="text">文本清单</button><button id="print">打印计划</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="between wrap bottom"><p class="hint">关页后不会自动保留。请先保存进度，再用“打开计划”继续。</p><button id="example" class="link">恢复示例</button></div>
+</main>
+<section id="paper"></section>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="clock.js"></script>
+<script src="flow.js"></script>
+<script src="output.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
