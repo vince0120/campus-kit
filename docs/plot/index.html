@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图上取数 · CampusKit</title>
+<meta name="description" content="从论文截图、讲义照片读取坐标和误差棒。四角透视标定，线性或对数轴，取色追线，检查已知刻度，导出 CSV。Digitize data points and error bars on a photographed plot offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="plot.css">
+</head>
+<body data-app="图上取数">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1 id="title" data-en="Plot Reader">图上取数</h1><span id="demo" class="tag" data-en="Demo">示例</span></div>
+  <p data-en="Calibrate four grid corners. Read points, trace a curve or measure vertical error bars.">标好四个网格角点，从截图或斜拍的图表里读坐标、曲线和纵向误差棒。</p></div>
+  <div class="actions">
+   <button id="reset" data-en="Reset / demo">重置 / 示例</button>
+   <button id="open"><span data-en="Open image">打开图片</span></button>
+   <button id="export" class="primary"><span data-en="Export">导出数据</span></button>
+  </div>
+ </section>
+ <input type="file" id="image" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+ <input type="file" id="json" accept=".json,application/json" hidden>
+ <input type="file" id="pairFile" accept=".json,application/json" hidden>
+ <div class="error" role="alert" id="error" hidden></div>
+ <div class="workspace">
+  <section class="card chart">
+   <div class="tools">
+    <div id="modes">
+     <button data-mode="cal" data-en="Calibrate">标定</button>
+     <button data-mode="read" data-en="Points">取点</button>
+     <button data-mode="color" data-en="Trace">取色</button>
+     <button data-mode="check" data-en="Check">验点</button>
+    </div>
+    <div class="row zoom">
+     <button id="grid" data-en="Grid">网格</button>
+     <button id="out">−</button><button id="fit">100%</button><button id="in">+</button>
+    </div>
+   </div>
+   <div id="view"><canvas id="pic" tabindex="0" width="1360" height="820"></canvas><canvas id="glass" hidden width="280" height="280"></canvas></div>
+   <div class="between wrap adjustments">
+    <div class="row nudges"><span class="hint" data-en="Nudge">微调</span>
+     <button data-dir="Left">←</button><button data-dir="Right">→</button><button data-dir="Up">↑</button><button data-dir="Down">↓</button>
+    </div>
+    <div class="row history"><button id="undo" data-en="Undo">撤销</button><button id="redo" data-en="Redo">重做</button></div>
+   </div>
+   <p id="guide" class="hint"></p>
+  </section>
+  <aside class="card" id="side"></aside>
+ </div>
+ <section class="card records">
+  <div class="between wrap">
+   <h2><span data-en="Readings">取数记录</span> <span id="n" class="tag"></span></h2>
+   <div class="actions"><button id="compare" class="link" data-en="Compare">双人核对</button><button id="restore" class="link" data-en="Load record">载入记录</button>
+    <button id="copy" data-en="Copy table">复制表格</button><button class="soft" id="csv" data-en="Save CSV">下载 CSV</button></div>
+  </div>
+  <div id="rows"></div>
+  <p class="hint" data-en="Values are estimates from the figure. Check tick marks and the caption, cite the source and prefer the original data when available.">读图只能得到估计值。请核对刻度和图注，注明出处，有原始数据时优先使用原始数据。</p>
+ </section>
+ <p class="hint privacy" data-en="Paste or drop a PNG, JPEG or WebP. Only use figures you have permission to process. Save your record before refreshing.">支持粘贴或拖入 PNG、JPEG、WebP。只处理有权使用的图，刷新前请保存记录。</p>
+</main>
+<footer></footer>
+<dialog id="dialog"><div class="body">
+ <div class="between"><h2 id="heading"></h2><button class="close" id="close"></button></div>
+ <div id="content"></div>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="../scrub/render.js"></script>
+<script src="../board/pixels.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="language.js"></script>
+<script src="surface.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

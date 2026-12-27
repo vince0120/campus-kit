@@ -1,0 +1,118 @@
+.shell{width:min(1240px,94%)}
+main{--soft:#f6f8f4}
+.intro{padding:26px 0 20px}
+.intro .tag{color:#934407;background:#fff0d6}
+.workspace{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(345px,1fr);gap:16px;align-items:start}
+#error:not([hidden]){margin-bottom:14px}
+.chart{padding:16px}
+.tools,.adjustments,.row.zoom,#modes,#parts,.row.nudges,.row.history{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tools,.adjustments{justify-content:space-between}
+.tools{margin-bottom:14px}
+.tools button,.adjustments button,.records .actions button{padding:6px 12px;min-height:36px;font-size:13px}
+#modes,#parts{border-radius:12px;background:#f0f3ef;padding:4px;gap:2px}
+#modes button,#parts button{border:1px solid transparent;background:none;color:#465c56;border-radius:9px}
+#modes button{padding:6px 15px}
+#modes button[aria-pressed=true],#parts button[aria-pressed=true]{background:white;color:var(--brand);box-shadow:0 1px 5px #132c2220}
+#side button[aria-pressed=true]:not(#parts button),#grid[aria-pressed=true]{background:var(--tint);border-color:#76b3a1;color:var(--brand)}
+#out,#in,.nudges button{padding:4px;min-width:36px;font-size:17px}
+#fit{font-family:inherit;width:62px;padding-inline:0}
+#view{border:1px solid #dde4de;border-radius:12px;position:relative;overflow:hidden;background:#edf1ec}
+#pic{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none;user-select:none}
+#pic:focus-visible{outline-offset:-4px}
+#glass{width:min(132px,35%);aspect-ratio:1;position:absolute;top:8px;right:8px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 12px #13241e55;pointer-events:none}
+.adjustments{margin:14px 0 10px}
+#guide{min-height:20px}
+#side,#content{display:grid;grid-template-columns:100%;align-content:start;gap:15px;overflow-wrap:anywhere}
+#side{padding:20px}
+#side button:not(.link){padding:8px 11px}
+#side input,#side select,#content input,#content select{padding:8px 10px;line-height:1.45;font-size:14px}
+#side .link{font-size:13px;padding:4px 6px}
+#side h3{font-size:15px}
+.sideTitle .tag{max-width:100%;white-space:normal}
+.two,.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.values{background:#e8f5ef;border-radius:13px;padding:12px 16px;color:var(--deep)}
+.values>div{display:grid;align-content:start;gap:3px}
+.values>div+div{padding-left:18px;border-left:1px solid #c9e2d7}
+.values span{font-size:13px;font-weight:650}
+.values strong{font-size:clamp(19px,2vw,27px);letter-spacing:-.035em;line-height:1.25}
+.barBlock,.sensitivity,.scale,#stats{display:grid;gap:8px}
+#parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#side #parts button{padding-inline:3px;font-size:13px;white-space:normal;display:grid;gap:2px;min-width:0}
+#parts button b{font-size:15px;font-weight:650}
+.sensitivity{border-block:1px solid var(--line);padding:14px 0;gap:5px}
+.sensitivity div{font-size:13px;font-weight:650;display:flex;gap:12px}
+.sensitivity div span{font-weight:400}
+.baseline{align-items:flex-end;gap:7px}
+.baseline .field{flex:1;min-width:82px}
+.swatch{display:flex;gap:7px;align-items:center;font-family:monospace}
+.swatch i{width:19px;height:19px;border-radius:6px;border:1px solid #1113}
+#stats{padding:13px 15px;background:var(--soft);border-radius:12px}
+#checks{display:grid;gap:10px;font-size:13px;max-height:280px;overflow:auto}
+.check{padding:10px 13px;background:var(--soft);border-radius:10px}
+.offset{color:#a93d1e;font-size:13px}
+.records{margin-top:16px;padding:18px 22px}
+.records h2 .tag{vertical-align:2px}
+#rows{margin:12px 0}
+.sheet{max-height:410px;overflow:auto;border-radius:10px;border:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;white-space:nowrap;text-align:right;font-size:14px;min-width:100%}
+th,td{padding:8px 13px}
+th{color:#4e645e;font-size:13px;position:sticky;top:0;background:var(--soft);font-weight:600;z-index:2}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+td{border-top:1px solid #e8ede9;background:#fff}
+td:first-child,th:first-child{position:sticky;left:0}
+th:first-child{z-index:3}
+tr.active td{background:var(--tint)}
+td button{color:var(--brand);min-height:31px;padding:5px 10px;font-size:13px}
+.privacy{padding:16px 2px 0}
+ol{margin:0;padding-left:22px;font-size:14px}
+li+li{margin-top:9px}
+@media(max-width:960px){
+ .workspace{grid-template-columns:1fr}
+ .chart,.records,#side{padding:15px}
+ #side{gap:12px}
+ .two,.values{gap:9px}
+ #side input,#side select,#content input,#content select{font-size:16px}
+}
+@media(max-width:620px){
+ .intro{padding:18px 1px 15px}
+ .intro .actions{gap:7px}
+ .intro .actions button{padding:8px 10px}
+ .chart,.records,#side{padding:12px}
+ .workspace{gap:12px}
+ .tools{margin-bottom:10px;gap:9px}
+ .tools .zoom{width:100%;justify-content:flex-end}
+ #grid{margin-right:auto}
+ #modes{width:100%}
+ #modes button{flex:1;padding-inline:6px}
+ .records{margin-top:12px}
+ .adjustments{margin:9px 0 6px}
+ .adjustments .hint{display:none}
+ .row.nudges,.row.history{gap:4px}
+ .adjustments button,.records .actions button{padding-inline:8px}
+ .records .actions{gap:5px}
+ .tag{font-size:12px}
+ .baseline button{font-size:12px}
+ .baseline .field{min-width:78px}
+ .baseline{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .intro .actions,.actions{gap:5px}
+ .intro .actions button,#side button:not(.link),.records .actions button{font-size:12px;padding:8px 7px}
+ #modes button{font-size:12px;padding-inline:2px}
+ .adjustments button{font-size:12px;padding-inline:6px}
+ .nudges button{min-width:31px}
+ .adjustments{gap:3px}
+ .two button{white-space:normal}
+ .sheet{max-height:330px}
+}
+
+@media(max-width:380px){.topbar .crumb{display:none}.topbar nav{gap:5px}}
+
+.wideDialog{width:min(94vw,980px)}
+#reviewData{display:grid;grid-template-columns:100%;gap:12px}
+#reviewData .sheet{max-height:min(410px,45vh)}
+#reviewData th,#reviewData td{padding:7px 9px}
+#reviewData td:first-child{max-width:135px;white-space:normal;overflow-wrap:anywhere}
+#reviewData .offset{background:#fff0e8}
+#radius{max-width:135px}
+@media(max-width:390px){.records .actions{row-gap:4px}}

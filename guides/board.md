@@ -1,10 +1,6 @@
-# 板书接力
-
-[在线使用](https://vince0120.github.io/campus-kit/board/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-board.html) · [全部工具](../README.md)
-
 # 板书接力 · Board Merge
 
-[打开示例](https://vince0120.github.io/campus-kit/board/) · [English demo](https://vince0120.github.io/campus-kit/board/?lang=en) · [离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-board.html)
+[打开示例](https://vince0120.github.io/campus-kit/board/) · [English demo](https://vince0120.github.io/campus-kit/board/?lang=en) · [离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-board.html) · [全部工具](../README.md)
 
 ![用同一块板书的两张自制模拟照片，框出人影，查看来源并切换为白底](../research/board-demo.gif)
 

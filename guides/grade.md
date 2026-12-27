@@ -1,10 +1,6 @@
 # 期末要几分
 
-[在线使用](https://vince0120.github.io/campus-kit/grade/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grade.html) · [全部工具](../README.md)
-
-# 期末要几分
-
-[试算一门课](https://vince0120.github.io/campus-kit/grade/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grade.html)
+[试算一门课](https://vince0120.github.io/campus-kit/grade/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grade.html) · [全部工具](../README.md)
 
 ## 试一个还没出实验分的例子
 

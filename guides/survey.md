@@ -1,10 +1,6 @@
 # 问卷核分
 
-[在线使用](https://vince0120.github.io/campus-kit/survey/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-survey.html) · [全部工具](../README.md)
-
-# 问卷核分
-
-[试算自习室问卷](https://vince0120.github.io/campus-kit/survey/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-survey.html)
+[试算自习室问卷](https://vince0120.github.io/campus-kit/survey/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-survey.html) · [全部工具](../README.md)
 
 小组里两个人算出了不同的均分。是某一道题需要反向计分，还是两人保留的答卷不同？先让规则和纳入行对得上。
 

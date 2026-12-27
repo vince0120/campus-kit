@@ -1,10 +1,6 @@
-# 考表找改动
-
-[在线使用](https://vince0120.github.io/campus-kit/changes/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-changes.html) · [全部工具](../README.md)
-
 # 考表找改动 · Exam Changes
 
-[在线比较](https://vince0120.github.io/campus-kit/changes/) · [English demo](https://vince0120.github.io/campus-kit/changes/?lang=en) · [离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-changes.html)
+[在线比较](https://vince0120.github.io/campus-kit/changes/) · [English demo](https://vince0120.github.io/campus-kit/changes/?lang=en) · [离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-changes.html) · [全部工具](../README.md)
 
 ![按课程和班级对齐新旧考表，标出日期、时间及考场的变化](../research/changes.png)
 

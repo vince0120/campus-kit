@@ -1,10 +1,6 @@
 # 发图前
 
-[在线使用](https://vince0120.github.io/campus-kit/scrub/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-scrub.html) · [全部工具](../README.md)
-
-# 发图前
-
-[打开合成示例](https://vince0120.github.io/campus-kit/scrub/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-scrub.html)
+[打开合成示例](https://vince0120.github.io/campus-kit/scrub/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-scrub.html) · [全部工具](../README.md)
 
 社团想发一张活动凭条，日期和地点要保留，签到口令却只给报名者看。照片里还可能带着拍摄位置。发图前把这两件事放在同一页检查。
 

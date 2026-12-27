@@ -1,10 +1,6 @@
-# 面试排期
-
-[在线使用](https://vince0120.github.io/campus-kit/slots/) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-slots.html) · [全部工具](../README.md)
-
 # 面试排期 · Interview Planner
 
-[直接试排](https://vince0120.github.io/campus-kit/slots/) · [English demo](https://vince0120.github.io/campus-kit/slots/?lang=en) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-slots.html)
+[直接试排](https://vince0120.github.io/campus-kit/slots/) · [English demo](https://vince0120.github.io/campus-kit/slots/?lang=en) · [下载离线 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-slots.html) · [全部工具](../README.md)
 
 ![示例有 13 个面试名额和 12 位报名者，仍有一人没排上。右边可预览不同场次加座后的调整。](../research/slots.png)
 

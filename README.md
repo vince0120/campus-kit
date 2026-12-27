@@ -103,6 +103,7 @@
 | [考表找改动](guides/changes.md) | 两份考表按课程和班级对齐，核对换教室、改时间和新增场次，支持 XLSX。 | [试试考表对照](https://vince0120.github.io/campus-kit/changes/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-changes.html) |
 | [面试排期](guides/slots.md) | 给每人排一场面试，保留已确认时间，模拟加座前后的换场名单。 | [试试调场](https://vince0120.github.io/campus-kit/slots/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-slots.html) |
 | [板书接力](guides/board.md) | 把同一块板书的照片对齐，从其他照片补回被挡住的笔迹，未拍到的地方留白。 | [试试板书接力](https://vince0120.github.io/campus-kit/board/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-board.html) |
+| [图上取数](guides/plot.md) | 斜拍的论文图如何读出误差棒、提取曲线，再和同学独立核对？ | [读一张图](https://vince0120.github.io/campus-kit/plot/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plot.html) |
 
 ## 数据与离线使用
 

@@ -75,6 +75,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Exam Changes](https://vince0120.github.io/campus-kit/changes/?lang=en) | Compare two XLSX sheets or pasted tables by course and section. Review duplicate keys before exporting the changes. |
 | [Interview Planner](https://vince0120.github.io/campus-kit/slots/?lang=en) | Collect availability, assign one interview per applicant and find which time could help by adding a seat. Keep confirmed appointments fixed. |
 | [Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en) | Use a second photo to fill a blocked area. Align writing, compare sources and export a clean PNG or A4 image PDF. |
+| [Plot Reader](https://vince0120.github.io/campus-kit/plot/?lang=en) | Calibrate a photographed graph, pick points and vertical error bars, trace a curve and verify coordinates against other ticks. |
 
 ## Privacy
 
