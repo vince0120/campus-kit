@@ -35,6 +35,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Photo Check](https://vince0120.github.io/campus-kit/scrub/) | Inspect common location and camera fields, cover visible details and export only reviewed copies in a ZIP. |
 | [Survey Scoring](https://vince0120.github.io/campus-kit/survey/) | Review reverse-scored items, missing responses and duplicate IDs. Export score distributions and raw Cronbach’s alpha on one complete sample. |
 | [Final Exam Target](https://vince0120.github.io/campus-kit/grade/) | Find the lowest final mark under both bounds of ungraded work. Account for mixed point totals, protected scores, group drops, exam hurdles and rounding. |
+| [Lecture Handouts](https://vince0120.github.io/campus-kit/handout/) | Select slides across PDFs, add ruled note space, start each packet on a fresh sheet and split front and back passes for manual duplex printing. |
 
 ## Privacy
 
@@ -46,4 +47,4 @@ Open `docs/index.html` or serve the `docs` directory locally. Run `node scripts/
 
 [Report a reproducible bug or suggest a student workflow](https://github.com/vince0120/campus-kit/issues/new/choose). Please use synthetic examples. If this project helps, a star makes it easier to find again.
 
-CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt).
+CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts also bundles [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt).

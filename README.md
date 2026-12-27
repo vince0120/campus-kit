@@ -63,6 +63,7 @@
 | [发图前](guides/scrub.md) | 检查照片里的隐藏字段，遮住口令、加用途水印，逐张复查后打包副本 | [检查照片](https://vince0120.github.io/campus-kit/scrub/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-scrub.html) |
 | [问卷核分](guides/survey.md) | 核对反向题、缺答与重复编号，用同一批答卷计算内部一致性并导出分布图 | [核对问卷](https://vince0120.github.io/campus-kit/survey/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-survey.html) |
 | [期末要几分](guides/grade.md) | 按待定成绩上下限、分组占比与卷面门槛，倒推期末最低卷面分 | [试算期末](https://vince0120.github.io/campus-kit/grade/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grade.html) |
+| [讲义拼印](guides/handout.md) | 选页拼印，给课件留笔记区，双面补白或拆开正反面 | [打印讲义](https://vince0120.github.io/campus-kit/handout/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-handout.html) |
 
 ## 数据与离线使用
 
@@ -95,4 +96,4 @@ node scripts/check.cjs --browser
 
 ## 许可证
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签和答辩彩排内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排和讲义拼印内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。

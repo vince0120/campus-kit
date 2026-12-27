@@ -171,3 +171,11 @@
 固定保留组合时，各项分数提升都不会降低组分。取所有可选组合中的最大值仍保持这一性质。因此同时取各项上限和下限可给出对应端点，卷面最低要求也可在允许的步长上二分。仅在课程明确要求时对最终总评四舍五入。
 
 **验收场景**　700 组随机计分规则分别遍历所有允许的组合与卷面档位。另用 Python Fraction 独立核对 300 个多分组案例，覆盖 1,337 个计分组，其中 40 个端点情景无法达到目标。浏览器覆盖端点变化、临界分、卷面门槛、个人文件与不含成绩的模板复用。见[算法测试](../tests/grade.test.cjs)和[浏览器测试](../tests/grade.browser.cjs)。
+
+## 20 · 讲义拼印
+
+[日榜](trending-2026-12-27-pm.md)中的 [MinerU](https://github.com/opendatalab/MinerU)关注文档解析。带着课件去上课，还会遇到选页、书写空间和装订问题。[PowerPoint 打印说明](https://support.microsoft.com/en-us/powerpoint/print-your-handouts-notes-or-slides)展示了三页加笔记线的讲义。[PDF Slides to Handouts](https://github.com/flodlol/PDF-Slides-to-Handouts-Converter)演示了浏览器内多页拼版，[UnitePDF](https://github.com/yasithranusha/unitepdf)考虑了双面合并的补白。这些需求可以串在一起，尤其是只拿到几份 PDF、又想分章装订的场景。
+
+先按照资料内部的显式页序分配格子，再区分「下一格」「下一面」「下一张纸」。只有下一份需要从正面开始且前面有奇数面时，才插入无内容的背面。手动双面拆分时另行给末张补齐背面，再按进纸顺序排列。所有坐标以纸张左下角为原点。相交后的裁切框按旋转角等比缩放，反面切换装订边。[pdf-lib 的页面嵌入接口](https://pdf-lib.js.org/docs/api/classes/pdfdocument)、[批注讨论](https://github.com/Hopding/pdf-lib/issues/849)和[裁切讨论](https://github.com/Hopding/pdf-lib/issues/1307)提示了版面复查的必要性。这里同时提供重新绘制为图片的选择。
+
+**验收场景**　1,260 组纸型、布局、换面和边距检查。四种旋转角的裁切样张在两种模式下各核对 16 个位置。另用 PyMuPDF 在 144 dpi 下逐像素核对正面、反面和倒序反面共 6 面，均与整份对应页一致。用 Poppler 看中文和旋转样张。断网导出的中文示例能在讲义页签中搜到「函数的极限」。未实测物理打印机，送纸朝向及跳过空白页设置需先试印。见[算法测试](../tests/handout.test.cjs)、[样张生成](../tests/handout-fixture.cjs)和[浏览器测试](../tests/handout.browser.cjs)。

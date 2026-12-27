@@ -247,3 +247,9 @@
 .markart small{font-weight:650;font-size:14px;color:#79331c}
 .markart i{width:140px;height:13px;background:linear-gradient(90deg,#f1c798 45%,#e8e3d8 45% 72%,#f1b349 72% 83%,#62b294 83%);border-radius:7px;grid-column:1/-1}
 .markart b{color:#fff;position:absolute;bottom:-18px;right:-16px;background:#8a3f29;transform:rotate(11deg);border-radius:9px;padding:7px 14px;font:700 20px/1.3 "Segoe UI",sans-serif}
+
+.inkpad{--art:#d9ebf8;--brand:#245d85;--tint:#e9f3ff}
+.inkpad-art{background:#fff;position:relative;display:grid;gap:9px;padding:12px 14px 14px;box-shadow:6px 7px 0 #92b5d3;border-radius:5px;transform:rotate(7deg)}
+.inkpad-art i{display:block;width:96px;height:35px;background:linear-gradient(#174771 17%,#cee3f4 17%) left/49px 100% no-repeat,repeating-linear-gradient(0deg,#a4b9d6 0 2px,transparent 2px 8px) right/38px 100% no-repeat}
+.inkpad-art i:nth-child(2){filter:hue-rotate(-45deg)}
+.inkpad-art b{position:absolute;bottom:9px;left:-39px;transform:rotate(-18deg);border-radius:8px;color:white;padding:6px 15px;background:#25547d;font:700 21px/1.3 "Segoe UI",sans-serif}

@@ -14,7 +14,7 @@ run(async({page,fits})=>{
    await fits(p);
    a.ok(!await p.isVisible('#downloadAll'));
    const links=await p.locator('.tile').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
-   a.equal(links.length,files.size-4);
+   a.equal(links.length,files.size-5);
    await p.click('#buildSet');await p.click('[data-preset="0"]');await p.click('#previewSet');
    const selected=await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
    a.deepEqual(selected,['grade','review','folio','replay','due'].map(k=>'CampusKit-'+k+'.html'));
