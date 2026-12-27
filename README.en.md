@@ -38,7 +38,7 @@ Each round collected eleven cards. Ten appeared in both. The count for B rose fr
 
 Extract the ZIP to one folder and open `index.html`. Choose **English** in the top bar. Use the CampusKit link to return to the local directory.
 
-Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/?lang=en#kit=changes,grade,review,folio,replay,bubble,due), [course selection](https://vince0120.github.io/campus-kit/?lang=en#kit=credits,plan,audit,due), [group presentations](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,slots,rota,share,receipt,scrub) or [lab reports](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,plot,uncertainty,pair,cite,bind). [Project a QR card for an English class](https://vince0120.github.io/campus-kit/links/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) or choose **Build a kit** on the English home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
+Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/?lang=en#kit=changes,grade,review,folio,replay,bubble,due), [course selection](https://vince0120.github.io/campus-kit/?lang=en#kit=credits,plan,audit,due), [time between classes](https://vince0120.github.io/campus-kit/?lang=en#kit=audit,rooms,review), [group presentations](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,survey,cite,pitch), [club events](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,slots,rota,share,receipt,scrub) or [lab reports](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,plot,uncertainty,pair,cite,bind). [Project a QR card for an English class](https://vince0120.github.io/campus-kit/links/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) or choose **Build a kit** on the English home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
 
 Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. If your lecturer posts a revision, [find the new pages](https://vince0120.github.io/campus-kit/delta/?lang=en) and update your notes. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
 
@@ -80,6 +80,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Group Rotation](https://vince0120.github.io/campus-kit/mix/?lang=en) | Rotate discussion groups, audit repeat partners and handle a late absence without changing other rounds. |
 | [Slide Changes](https://vince0120.github.io/campus-kit/delta/?lang=en) | Find moved pages and edits in a revised lecture PDF, remap note references and reprint chosen pages. |
 | [Timetable Audit](https://vince0120.github.io/campus-kit/audit/?lang=en) | Catch missing classes and duplicates by checking Excel or ICS against a calendar, then export only verified gaps. Fixed UTC+8. |
+| [Study Stops](https://vince0120.github.io/campus-kit/rooms/?lang=en) | See when to leave, compare room changes and replan if a room is full. Import access windows and a course calendar at UTC+8. |
 
 ## Privacy
 
@@ -95,4 +96,4 @@ After adding a tool to the directory, add its prompt and art description to `scr
 
 [Report a reproducible bug or suggest a student workflow](https://github.com/vince0120/campus-kit/issues/new/choose). Please use synthetic examples. If this project helps, a star makes it easier to find again.
 
-CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts and Slide Changes also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt).
+CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts and Slide Changes also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.

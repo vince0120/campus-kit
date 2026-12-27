@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/rooms/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/rooms/">
+<meta property="og:title" content="自习接力 · Study Stops | CampusKit">
+<meta property="og:description" content="比较留在一处和中途换教室能学多久，算上收拾、步行和提前到课。 Compare one room with a change between classes. Include walking, packing and time to arrive early.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/rooms.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 自习接力 · Study Stops。两间自习室的空闲时段与换场后的学习时间。换一次教室，能多学 47 分钟？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>自习接力 · CampusKit</title>
+<meta name="description" content="从允许自习的时段和教室空闲表规划自习路线。比较换教室能多学几分钟，扣掉步行、收拾和到课缓冲。Plan study stops between classes offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="rooms.css">
+</head>
+<body data-app="自习接力">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div>
+     <div class="row"><h1 id="title" data-en="Study Stops">自习接力</h1><span class="tag" id="demo" data-en="Demo">示例</span></div>
+     <p data-en="Between classes, how much more could you study by changing rooms once? Allow for walking, packing and arriving early.">两节课之间，换一次教室能多学多久？把走路、收拾和提前到课都算上。</p>
+   </div>
+   <div class="actions">
+     <button id="reset" data-en="Reset">重置</button>
+     <button id="export"><span data-en="Export">带走路线</span></button>
+     <button id="load" class="primary"><span data-en="Enter rooms">录入空教室</span></button>
+   </div>
+ </section>
+ <p class="error" id="notice" role="alert" hidden></p>
+ <section class="card itinerary">
+    <div class="inputs">
+      <button id="window" class="pseudo"></button>
+      <button id="gaps" class="soft" data-en="Calendar gaps">从课表找空档</button>
+      <div class="controls">
+       <select id="kind"><option value="quiet" data-en="Quiet study">安静自习</option><option value="talk" data-en="Discussion">小组讨论</option><option value="either" data-en="Any use">用途不限</option></select>
+       <label class="row check"><input type="checkbox" id="power"><span data-en="Power">需电源</span></label>
+       <button id="settings" data-en="Timing">时间设置</button>
+      </div>
+    </div>
+    <div id="budget"></div>
+    <div id="route"></div>
+ </section>
+ <div class="lower">
+   <section class="card inventory">
+    <div class="between wrap">
+      <div class="row"><h2 data-en="Room windows">教室时段</h2><span id="amount" class="hint"></span></div>
+      <div class="actions"><button id="undo" class="link" hidden data-en="Undo">撤销</button><button id="add" class="soft" data-en="+ Room">＋ 加一间</button></div>
+    </div>
+    <div class="legend">
+     <span class="lPlan" data-en="Study">自习</span>
+     <span class="lFree" data-en="Open &amp; free">允许且空闲</span>
+     <span class="lBusy" data-en="Blocked">临时停用</span>
+     <span class="lNone" data-en="Unavailable / unknown">不可用或未知</span>
+    </div>
+    <div id="axis" aria-hidden="true"></div>
+    <div id="rows"></div>
+    <p class="hint" id="hint"></p>
+   </section>
+   <section class="card detail" id="detail" tabindex="-1"></section>
+ </div>
+ <p class="hint disclaimer" data-en="Use a single day of confirmed access and timetable data. No live seat counts or reservations. Check signs and temporary changes on site. Reloading clears the page.">按当天已核对的开放安排和教室空闲表计算。不查实时座位、不预约。请遵守现场告示，临时借用以学校通知为准。刷新即清空。</p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dlgTitle">
+ <div class="body">
+  <div class="between"><h2 id="dlgTitle"></h2><button type="button" id="close" class="link close"></button></div>
+  <div class="stack" id="content"></div>
+  <div class="error" id="error" role="alert" hidden></div>
+  <div class="actions" id="buttons"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../changes/workbook.js"></script>
+<script src="../links/vendor/qrcode.js"></script>
+<script src="routes.js"></script>
+<script src="records.js"></script>
+<script src="sample.js"></script>
+<script src="card.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

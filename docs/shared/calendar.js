@@ -23,6 +23,9 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
       if (Number.isInteger(e.reminder) && e.reminder>=0) {
         lines.push('BEGIN:VALARM','TRIGGER:-PT'+e.reminder+'M','ACTION:DISPLAY','DESCRIPTION:'+escape(e.title),'END:VALARM');
       }
+      if (Number.isInteger(e.beforeEnd) && e.beforeEnd>0 && e.beforeEnd*60000<=e.end-e.start) {
+        lines.push('BEGIN:VALARM','TRIGGER;RELATED=END:-PT'+e.beforeEnd+'M','ACTION:DISPLAY','DESCRIPTION:'+escape(e.alertText||e.title),'END:VALARM');
+      }
       lines.push('END:VEVENT');
     }
     return [...lines,'END:VCALENDAR',''].map(fold).join('\r\n');
@@ -81,7 +84,7 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
   // Most tools only need occupied intervals. Titles and rooms remain opt-in
   // for comparing a timetable to an exported calendar, even for free events.
   const unescapeText=value=>(value||'').replace(/\\([nN,;\\])/g,(_,c)=>/[nN]/.test(c)?'\n':c);
-  function readCalendar(text,from,to,{details=false}={}) {
+  function readCalendar(text,from,to,{details=false,strict=details}={}) {
     if (text.length>3*1024*1024) throw Error('日历超过 3 MB，请导出单独的课程日历');
     if (!(from<to) || to-from>DAY*370) throw Error('日期范围无效');
     const lines=text.replace(/^\uFEFF/,'').replace(/\r\n?|\n/g,'\n').replace(/\n[ \t]/g,'').split('\n');
@@ -90,7 +93,7 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
     let block=null;
     for(const l of lines) {
       if (/^BEGIN:VEVENT\s*$/i.test(l)) {
-        if(block&&details)throw Error('日历不完整');
+        if(block&&strict)throw Error('日历不完整');
         block=[]; continue;
       }
       if (/^END:VEVENT\s*$/i.test(l) && block) {blocks.push(readProps(block)); block=null; continue;}
@@ -113,7 +116,7 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
       const first=k=>p.get(k)?.[0], val=k=>first(k)?.val;
       if ((!details&&val('TRANSP')?.toUpperCase()==='TRANSPARENT') || val('STATUS')?.toUpperCase()==='CANCELLED') continue;
       try {
-        if(details){
+        if(details||strict){
           if((val('SUMMARY')||'').length>512||(val('LOCATION')||'').length>512)throw Error('日历字段过长');
           if(first('RECURRENCE-ID')?.range)throw Error('日历含批量改期');
           if(['DTSTART','DTEND','SUMMARY','LOCATION','DURATION','UID','RECURRENCE-ID'].some(k=>p.get(k)?.length>1)||

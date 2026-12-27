@@ -388,3 +388,14 @@
 | [浏览器测试](../tests/audit.browser.cjs) | 两侧各 28 次，漏课与重复抵消总数，另有改期、时间和地点差异。导出与回读、修订表格、无效工作表、英文、320 像素断网 | 仅补 1 次，整表回读 28 对相符 |
 
 独立读写使用 Python icalendar 7.3.3、recurring-ical-events 3.10.3 及 openpyxl 3.1.5。首次交叉检查发现日历文本尾部空格被截断，已修复并加入回归测试。用例均为生成的模拟数据，不代表任意学校模板或日历软件的成功率。
+
+## 37 · 自习接力
+
+- [第三次趋势快照](trending-2026-12-28.md)中 [OR-Tools](https://github.com/google/or-tools) 排日榜第 5。[时间窗路线模型](https://developers.google.com/optimization/routing/vrptw)提供了把移动、等待和到达时间放在一起计算的思路。自习有另一个选择，停留多长、去哪几间都可以变。
+- [YOURoom](https://github.com/Tale2229/YOURoom) 提供指定节次的空教室筛选。[xjtu-dzhz/dzhz 的空教室建议](https://github.com/xjtu-dzhz/dzhz/issues/1226)提到剩余可用时长和提醒，[另一条建议](https://github.com/xjtu-dzhz/dzhz/issues/374)把课间空档和走路时间联系起来。工具要回答的是留在一处和多走一次究竟差几分钟。
+- [首都经济贸易大学教务处](https://jwc.cueb.edu.cn/jwgg/de2824df4341457785276a2827434283.htm)说明开放范围、排课和临时借用均影响自习。[中山大学教务部](https://jwb.sysu.edu.cn/node/4194)的开放安排区分普通自习和有声研讨。不同学校规则不同。计算时取允许使用和确认空闲的交集，再减临时停用。没有座位实时数据，不从空白格推断可用。
+- 浏览器按整分钟做动态规划。对每个停靠次数、结束楼栋和时刻保留最优前缀。在连续可用段内维护此前学习分钟减本段开始时刻的最大值。每条转移要走得过去、收拾得完，并满足本段学习下限。最后另核到达下一站和提前到课余量。
+
+[独立复核脚本](../scripts/eval-rooms.py)使用 Python 和 OR-Tools 9.15.6755 的 CP-SAT，先以分钟集合构造窗口，再独立求解。160 份合成场景 × 4 个换场上限，640 项的可行性、净时长、停靠数、步行和到达时刻全部相符，其中 144 项无解。对有解路线逐段重放并检查时间总和。124 份有单间方案，其中 55 份允许最多三次换场时有提升，这 55 份的提升中位数为 23 分钟。合成案例不能估计真实校园的空座率或节省时间。
+
+[算法测试](../tests/rooms.test.cjs) · [浏览器测试](../tests/rooms.browser.cjs) · [使用指南](../guides/rooms.md)。中英文 1 到 4 段的 8 张路线图用 ZXing-C++ 3.2.2 独立解码，仅含对应语言的公开工具 URL。结束提醒使用 [RFC 5545 的相对触发方式](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.8.6.3)。

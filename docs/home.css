@@ -400,3 +400,12 @@ html[lang=en] .categories button{font-size:13px}
 .audit-mini div+div i{background:#9bb8dd}
 .audit-mini div:first-child i:first-of-type,.audit-mini div+div i:nth-of-type(3){height:13px;align-self:end;background:#f1aa72}
 .audit-mini strong{position:absolute;right:-12px;bottom:-17px;transform:rotate(8deg);font-size:14px;color:white;padding:4px 11px;border-radius:7px;background:#24634e}
+
+.rooms-card{--art:#d9ecee}
+.rooms-mini{position:relative;background:#fff;box-shadow:0 9px 15px #12363b17;border-radius:13px;padding:12px 14px 23px;color:#124b43;transform:rotate(-4deg)}
+.rooms-mini strong{display:block;font-size:14px;letter-spacing:.035em}
+.rooms-mini div{display:grid;grid-template-columns:43px 118px;align-items:center;margin-top:9px;font-size:11px}
+.rooms-mini i{height:16px;background:#ecf2ef;border-radius:4px;display:flex}
+.rooms-mini i:before{content:"";display:block;width:49%;border-radius:4px;background:#13735b}
+.rooms-mini div+div i:before{margin-left:auto;background:#84caae}
+.rooms-mini span{position:absolute;bottom:-14px;right:-6px;background:#113e38;color:#dbfb94;border-radius:7px;transform:rotate(8deg);padding:4px 11px;font-size:15px;font-weight:700}

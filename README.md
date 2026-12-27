@@ -46,6 +46,7 @@
 | 需要做什么 | 按使用顺序打开 |
 |:--|:--|
 | [期末复习](https://vince0120.github.io/campus-kit/#kit=changes,grade,review,folio,replay,bubble,due) | 查考试变更 → 试算成绩 → 倒排复习 → 查页码 → 回听 → 纸笔自测 → 记提醒 |
+| [课间空档](https://vince0120.github.io/campus-kit/#kit=audit,rooms,review) | 核对当天的课 → 找到能坐得久的教室 → 安排复习任务 |
 | [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,audit,due) | 查学分缺口 → 比较课表 → 核对日历漏课与重复 → 记选课截止日期 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 检查照片 |
@@ -111,6 +112,7 @@
 | [讨论换组](guides/mix.md) | 安排多轮讨论，检查重复搭档。临时缺席只改当轮，可打印个人路线卡 | [试试换组](https://vince0120.github.io/campus-kit/mix/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mix.html) |
 | [课件找改动](guides/delta.md) | 匹配两版 PDF 的页码，核对公式和图表，更新笔记引用，按需补印 | [对照新旧版](https://vince0120.github.io/campus-kit/delta/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-delta.html) |
 | [课表查漏](guides/audit.md) | 把学校的课表或另一份 ICS 与课程日历逐次核对，回到原格，只补确认漏掉的课 | [查一节漏课](https://vince0120.github.io/campus-kit/audit/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-audit.html) |
+| [自习接力](guides/rooms.md) | 比较留在一处和中途换教室能学多久，扣除步行和收拾时间，没座时就地重排 | [试换一次教室](https://vince0120.github.io/campus-kit/rooms/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rooms.html) |
 
 ## 数据与离线使用
 
@@ -151,4 +153,4 @@ node scripts/check.cjs --browser
 
 CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票和课件找改动内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印和课件找改动还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
 
-课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。
+课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。自习接力也使用同一份 qrcode-generator。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。
