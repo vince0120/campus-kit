@@ -82,12 +82,16 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 
 ## Privacy
 
+Use **Copy tool link** in a tool’s footer to share only the public address and optional English language setting. This leaves out invitations, puzzle codes, settings and local paths. Use a dedicated invitation or puzzle button to share a specific activity.
+
 The online site loads static assets from GitHub Pages. The tools process input locally and include no analytics. The invitation link and response codes contain readable event or availability data. Share only with trusted participants. Downloaded project files may contain sensitive content. Clear saved drafts and remove personal downloads when using a shared computer.
 
 ## Run locally
 
 Open `docs/index.html` or serve the `docs` directory locally. Run `node scripts/check.cjs` with Node.js 22 or later to build standalone files and run unit tests. For browser tests install Playwright and Chromium, then run `node scripts/check.cjs --browser`. Set `CHANNEL=chrome` to use an installed Chrome browser.
 
+After adding a tool to the directory, add its prompt and art description to `scripts/social.cjs`. Run `node scripts/social.cjs delta` with the new slug in place of `delta` to update its preview and the [sitemap](docs/sitemap.xml). Three-View Lab keeps its own puzzle artwork.
+
 [Report a reproducible bug or suggest a student workflow](https://github.com/vince0120/campus-kit/issues/new/choose). Please use synthetic examples. If this project helps, a star makes it easier to find again.
 
-CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts also bundles [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt).
+CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts and Slide Changes also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt).

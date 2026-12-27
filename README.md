@@ -113,6 +113,8 @@
 
 ## 数据与离线使用
 
+只想把某个工具推荐给同学，可以点页面底部的「复制工具网址」。它只会复制公开入口和可选的英文界面参数。邀约、题码、分组条件和本地文件路径都不会带上。要分享某次活动或某道题，请用工具里的专用按钮。
+
 想一次带走全部工具，可以[下载离线 ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip)，解压到同一个文件夹，打开 `index.html`。页面左上角的 CampusKit 可以返回本地目录。也可按场景分享[选课复习](https://vince0120.github.io/campus-kit/#study)、[作业实验](https://vince0120.github.io/campus-kit/#lab)、[组队汇报](https://vince0120.github.io/campus-kit/#team)或[校园生活](https://vince0120.github.io/campus-kit/#life)。
 
 - 在 [Releases](https://github.com/vince0120/campus-kit/releases/latest) 下载对应 HTML，直接用现代浏览器打开。离线文件可以独立运行。凑个空生成的邀请指向公开网页版，收件人打开它时需要网络。也可以由发起人离线手动填报。
@@ -142,8 +144,10 @@ node scripts/check.cjs --browser
 
 三视图动图来自真实练习台。在已安装 Playwright、Chromium 和 sharp 的环境运行 `node scripts/preview-views.cjs` 可重新录制。录制时仅显示模型与投影，添加分步字幕。设置环境变量 `LANG_VIEWS=en` 可录制英文版。`node scripts/views-card.cjs` 使用相同的题目和求解器生成分享预览。
 
+在首页加工具后，补上 `scripts/social.cjs` 的介绍语和配图说明，运行 `node scripts/social.cjs delta`（把 `delta` 换成新目录名）更新分享图和[站点地图](docs/sitemap.xml)。脚本使用 Playwright 和 Chromium 从首页插图生成 PNG。不带参数会重建除三视图以外的全部工具预览。
+
 ## 许可证
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印和报销对票内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票和课件找改动内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印和课件找改动还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
 
 课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。

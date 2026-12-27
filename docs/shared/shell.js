@@ -31,6 +31,25 @@
     star.href=repo;star.target='_blank';star.rel='noopener noreferrer';
     star.innerHTML='<span aria-hidden="true">☆</span> <b lang="zh-CN">到 GitHub 点 Star ↗</b><b lang="en">Star on GitHub ↗</b>';
     footer.append(star);
+    // Only share a fixed app route. URLs in the address bar may contain an
+    // invitation, study material, a quiz, or a private path on the device.
+    const canonical=document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    if(canonical?.startsWith(home)&&/^[a-z][a-z0-9-]*\/$/.test(canonical.slice(home.length))){
+      const share=document.createElement('button');
+      share.type='button';share.className='link shareTool';
+      const isEN=()=>document.documentElement.lang==='en';
+      const translate=()=>{
+        share.innerHTML=icon('copy',15)+(isEN()?'Copy tool link':'复制工具网址');
+        share.title=isEN()?'Public tool only, without your data':'只复制公开工具网址，不含你的数据';
+      };
+      translate();
+      new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+      share.addEventListener('click',()=>{
+        const en=isEN();
+        Kit.copy(canonical+(en?'?lang=en':''),en?'Tool link copied without your data':'已复制工具网址，不含你的数据');
+      });
+      footer.insertBefore(share,star);
+    }
   }
   document.body.insertAdjacentHTML('beforeend','<div id="toast" role="status" hidden></div>');
 })();

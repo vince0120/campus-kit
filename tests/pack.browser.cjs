@@ -33,6 +33,10 @@ run(async({page,fits})=>{
      await p.locator('a[href="'+file+'"]').click();
      await p.waitForSelector('#help');await fits(p);
      a.ok(await p.isVisible('footer a.mobileRepo'));
+     a.ok(await p.isVisible('footer .shareTool'));
+     await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.publicLink=s},configurable:true}));
+     await p.click('footer .shareTool');
+     a.equal(await p.evaluate(()=>window.publicLink),'https://vince0120.github.io/campus-kit/'+file.slice('CampusKit-'.length,-5)+'/');
      a.equal(await p.getAttribute('footer a.mobileRepo','href'),'https://github.com/vince0120/campus-kit');
      a.ok(await p.isVisible('footer a.mobileRepo b[lang="zh-CN"]'));
      a.ok(p.url().endsWith(file));
