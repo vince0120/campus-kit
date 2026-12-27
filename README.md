@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://vince0120.github.io/campus-kit/"><strong>打开工具箱</strong></a>　·　
-<a href="https://github.com/vince0120/campus-kit/releases/latest">下载离线版</a>　·　
+<a href="https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip">整包下载</a>　·　
 <a href="README.en.md">English</a>　·　
 <a href="research/README.md">调研与验证</a>　·　
 <a href="https://github.com/vince0120/campus-kit/issues/new/choose">提需求</a>
@@ -32,8 +32,11 @@
 | [三视练习台](guides/views.md) | 从三个投影搭方块，核对矛盾、解数和最少最多用量 | [做一道题](https://vince0120.github.io/campus-kit/views/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-views.html) |
 | [选课拼图](guides/plan.md) | 多班选课、单双周与跨校区冲突，导出学期日历 | [比较课表](https://vince0120.github.io/campus-kit/plan/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plan.html) |
 | [答辩彩排](guides/pitch.md) | 分段试讲、独立放映 PDF、比较每位同学的实际用时 | [试讲一轮](https://vince0120.github.io/campus-kit/pitch/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-pitch.html) |
+| [轨迹尺](guides/motion.md) | 用视频或连续照片取点，拟合运动，导出实验图和数据 | [测一段运动](https://vince0120.github.io/campus-kit/motion/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-motion.html) |
 
 ## 数据与离线使用
+
+想一次带走全部工具，可以[下载离线 ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip)，解压到同一个文件夹，打开 `index.html`。页面左上角的 CampusKit 可以返回本地目录。也可按场景分享[选课复习](https://vince0120.github.io/campus-kit/#study)、[作业实验](https://vince0120.github.io/campus-kit/#lab)、[组队汇报](https://vince0120.github.io/campus-kit/#team)或[校园生活](https://vince0120.github.io/campus-kit/#life)。
 
 - 在 [Releases](https://github.com/vince0120/campus-kit/releases/latest) 下载对应 HTML，直接用现代浏览器打开。离线文件可以独立运行。凑个空生成的邀请指向公开网页版，收件人打开它时需要网络。也可以由发起人离线手动填报。
 - 网页是静态文件。打开在线版会向 GitHub Pages 请求页面资源。工具代码不上传课表和填报内容，不调用第三方分析服务。文件版可断网运行。

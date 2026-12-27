@@ -27,12 +27,13 @@
       <h1>课间工具箱</h1>
       <p>查课件、交作业、约同学。点开就能试，每款都能单独下载。</p>
     </div>
-    <div class="actions"><button id="shareHome">复制分享链接</button><a class="btn primary" href="https://github.com/vince0120/campus-kit/releases/latest">下载离线版 ↓</a></div>
+    <div class="actions"><button id="shareHome">复制分享链接</button><a id="downloadAll" class="btn primary" href="https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip">整包下载 ↓</a></div>
   </section>
   <section class="finder" aria-label="查找工具" hidden>
     <label class="findbox"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="find" type="search" aria-label="搜索工具" placeholder="搜工具或需求，如 PDF、值日、收作业" autocomplete="off"></label>
     <span class="hint" id="total" role="status"></span>
   </section>
+  <div class="categories" id="categories" role="group" aria-label="按场景筛选" hidden></div>
   <section class="tools" aria-label="校园工具">
     <a class="tile card green" href="meet/">
       <div class="art"><div class="miniweek" aria-hidden="true">
@@ -115,7 +116,7 @@
       </div>
     </a>
     <a class="tile card lavender" href="plan/" data-keys="排课 课表 选修 学期 选班 调课 教学班 抢课 通勤 校区 周次 日历 ICS timetable schedule courses planner">
-      <div class="art" aria-hidden="true"><div class="miniweek"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><i></i><i></i><i></i><i></i><i></i><b>✓</b></div></div>
+      <div class="art" aria-hidden="true"><div class="planweek"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><i></i><i></i><i></i><i></i><i></i><b>✓</b></div></div>
       <div class="caption">
         <span class="tag">课程规划</span>
         <h2>选课拼图 <span>↗</span></h2>
@@ -128,6 +129,14 @@
         <span class="tag">课堂展示</span>
         <h2>答辩彩排 <span>↗</span></h2>
         <p>用自己的 PDF 排练小组汇报，控制交接、独立投屏，复盘每个人的用时。</p>
+      </div>
+    </a>
+    <a class="tile card ocean" href="motion/" data-keys="实验报告 物理实验 帧率 运动学 逐帧 速度 加速度 视频测量 标尺 取点 最小二乘 残差 physics kinematics">
+      <div class="art" aria-hidden="true"><div class="orbitlab"><svg width="174" height="100" viewBox="0 0 174 100"><path d="M8 8V91H167" stroke="#82b5cd" stroke-width="2" fill="none"/><path d="M22 72 Q83 -44 153 75" fill="none" stroke="#bfe6f2" stroke-width="2.5" stroke-dasharray="5 5"/><g fill="#79dcea"><circle cx="22" cy="72" r="4"/><circle cx="45" cy="37" r="4"/><circle cx="66" cy="19" r="4"/><circle cx="112" cy="24" r="4"/><circle cx="134" cy="46" r="4"/><circle cx="153" cy="75" r="4"/></g><circle cx="88" cy="15" r="12" fill="#ffc855"/></svg></div></div>
+      <div class="caption">
+        <span class="tag">实验分析</span>
+        <h2>轨迹尺 <span>↗</span></h2>
+        <p>从视频或连续照片取点，校准标尺，拟合速度、加速度，带走数据和图。</p>
       </div>
     </a>
   </section>

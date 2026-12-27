@@ -1,6 +1,8 @@
 # CampusKit
 
-[Open the tools](https://vince0120.github.io/campus-kit/) · [Download offline HTML files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
+[Open the tools](https://vince0120.github.io/campus-kit/) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
+
+Extract the complete ZIP to one folder and open `index.html`. Use the CampusKit link to return to the local directory. Share a shortlist for [study](https://vince0120.github.io/campus-kit/#study), [assignments and labs](https://vince0120.github.io/campus-kit/#lab), [group projects](https://vince0120.github.io/campus-kit/#team) or [campus life](https://vince0120.github.io/campus-kit/#life).
 
 CampusKit is a collection of small, local-first tools for university students. The interface and examples are in Simplified Chinese. Each tool runs in a browser, includes a sample, and can be downloaded as a single HTML file. No account, API key or backend is required.
 
@@ -21,6 +23,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Three-View Lab](https://vince0120.github.io/campus-kit/views/) | Reconstruct stacked cubes from silhouettes, compare minimum and maximum solutions and print a worksheet. |
 | [Course Planner](https://vince0120.github.io/campus-kit/plan/) | Compare class sections across alternating weeks, travel time, makeup days and existing calendars. Export the semester to ICS. |
 | [Rehearsal Timer](https://vince0120.github.io/campus-kit/pitch/) | Present a local PDF in a separate slide-only window, time handovers, compare speakers and export chapter timestamps. |
+| [Motion Lab](https://vince0120.github.io/campus-kit/motion/) | Calibrate a local video or timed image sequence, mark positions, fit velocity and acceleration, and export CSV and SVG. |
 
 ## Privacy
 

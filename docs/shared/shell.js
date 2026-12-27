@@ -4,10 +4,13 @@
   const name=document.body.dataset.app;
   const offline=document.documentElement.hasAttribute('data-offline');
   const home='https://vince0120.github.io/campus-kit/';
+  const packed=document.documentElement.hasAttribute('data-pack');
+  const local=location.protocol==='file:';
+  const homeLink=packed?'index.html':offline?home:(name?'../':'./')+(local?'index.html':'');
   const repo='https://github.com/vince0120/campus-kit';
   const mark='<svg width="36" height="36" fill="none" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="#126752"/><path d="M8 12.5 19 7l11 5.5v6L19 24 8 18.5z" fill="#dcf78c"/><path d="m8 22 11 5.5L30 22v4L19 31.5 8 26z" fill="white"/><path d="m8 13 11 5.5L30 13" stroke="#126752" stroke-width="2"/></svg>';
   document.querySelector('header').innerHTML=
-    '<div class="topbar shell"><div class="row"><a class="brand" href="'+(offline?home:name?'../':'./')+'">'+mark+'CampusKit</a>'+
+    '<div class="topbar shell"><div class="row"><a class="brand" href="'+homeLink+'">'+mark+'CampusKit</a>'+
     (name?'<span class="crumb">'+Kit.h(name)+'</span>':'')+'</div><nav class="row">'+
     (name?'<button id="help" class="link">'+icon('info')+'使用说明</button>':'')+
     '<a class="btn '+(name?'hide-sm':'hub')+'" href="'+repo+'" target="_blank" rel="noopener">'+

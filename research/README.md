@@ -99,3 +99,13 @@
 以手动翻页和交接为分段边界，只累计运行中的单调时钟时间。提词留在主窗口，放映窗口仅显示一块画布。计划时长支持锁定环节，剩余时间按比例分配，先处理低于 5 秒下限的环节，再按余数从大到小分完尾差。复盘按环节和讲者汇总，另可用现有字幕时间区间的并集对齐交接。不录音、不调用语音识别服务。
 
 **验收场景**　2,500 种预算核对整秒分配和锁定，500 轮带随机延迟和暂停的模拟核对计时。浏览器生成四页 PDF，实际检查放映窗口和前后翻页颜色、私用提词隔离、黑屏、误交接撤回、两轮比较、章节导入回听卡和 320 像素宽离线恢复。见[算法测试](../tests/pitch.test.cjs)与[浏览器测试](../tests/pitch.browser.cjs)。
+
+## 12 · 轨迹尺
+
+晚间日榜第 12 位 [NVIDIA Warp](https://github.com/NVIDIA/warp) 提供了物理仿真的方向。[田纳西大学物理实验](https://labs.phys.utk.edu/mbreinig/phys221core/Studio/Session%203.html)要求逐帧记录二维位置，再求速度。[佐治亚理工的 Tracker 指南](https://physicsbook.gatech.edu/How_to_Use_Tracker)说明如何借助已知长度校准画面。[Motion Tracker Lab](https://github.com/JamesOlarve/motiontracker) 已有浏览器取点方案。
+
+[W3C 关于视频跳转精度的讨论](https://github.com/w3c/media-production-workshop/issues/47)提示浏览器跳转位置和实际帧时刻不一定相同。这里重点保留每次的请求时刻、浏览器返回的[帧呈现时间戳](https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback)以及是否为估计。无时间戳的取样点和被手动排除的点均有显式标记。也可以导入已知采集帧率的照片序列。
+
+按标尺长度与方向，把像素坐标换到二维直角坐标系。对时间居中和缩放，将常量、一次项和二次项正交化，分别拟合两个坐标，再求导。用剩余自由度估计残差方差。只有在各点等方差、独立、时间已知等前提下，加速度的回归标准误才有对应的统计解释。
+
+**验收场景**　生成[两份已知时间戳的小球运动视频](../tests/fixtures/motion/generate.py)，检查显示内容与时间对应关系。覆盖 1,000 个标尺方向、非等间隔取样、同一帧覆盖、排除与撤销、误差估计和无帧回调降级。见[算法测试](../tests/motion.test.cjs)与[浏览器测试](../tests/motion.browser.cjs)。

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从本地视频或连续照片手动取点，校准标尺，拟合位置、速度和加速度，导出 CSV 与 SVG。">
+<title>轨迹尺 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body data-app="轨迹尺">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div><div class="row"><h1>轨迹尺</h1><span class="tag" id="demo">模拟数据</span></div><p>在视频上点出小球的位置，看看它的速度怎样变化。也可以导入连续照片。</p></div>
+   <div class="actions"><button class="link" id="restore">恢复记录</button><button id="save">保存记录</button><button id="images">连续照片</button><button class="primary" id="open">打开视频</button></div>
+ </section>
+ <input type="file" id="movie" hidden accept="video/*">
+ <input type="file" id="series" hidden multiple accept="image/png,image/jpeg,image/webp">
+ <input type="file" id="json" hidden accept=".json,application/json">
+ <div class="error" role="alert" id="problem" hidden></div>
+ <div class="work">
+  <section class="card lab">
+    <div class="between wrap tools">
+      <div class="actions" id="tools"><button data-mode="measure">取点</button><button data-mode="scale">标尺</button><button data-mode="origin">原点</button></div>
+      <div class="actions"><button id="undo" class="link">撤销</button><button id="erase">清空点</button></div>
+    </div>
+    <div id="board">
+     <canvas width="960" height="560" id="image" aria-label="实验画面"></canvas>
+     <canvas width="960" height="560" id="overlay" aria-label="取点画布，使用方向键微调光标，回车取点" tabindex="0"></canvas>
+     <canvas width="180" height="180" id="lens" hidden></canvas>
+     <span id="wait" hidden>正在定位…</span>
+    </div>
+    <div class="between scrub">
+     <button id="prev" aria-label="上一步">‹</button><input type="range" min="0" max="800000" step="1" id="time" aria-label="预览时间"><button id="next" aria-label="下一步">›</button>
+     <output id="clock"></output>
+    </div>
+    <div class="between wrap options">
+      <div class="actions"><label id="stride" class="row">步长 <input type="number" min="0.2" max="60000" step="0.1" value="100" id="step"> ms</label><label><input type="checkbox" checked id="auto"> 取点后前进</label></div>
+      <span id="source"></span>
+    </div>
+    <div id="tip" class="note" role="status"></div>
+    <div class="between wrap calibration">
+      <label class="row">标尺长度 <input id="cm" type="number" min="0.0001" max="1000000" step="any" value="100"> cm</label>
+      <label><input type="checkbox" id="tilt"> 沿标尺 A → B 为正 x</label>
+      <span id="scale"></span>
+    </div>
+  </section>
+  <section class="card fit">
+   <div class="between wrap"><h2>运动拟合</h2><select id="degree" aria-label="拟合方式"><option value="2">二次 · 匀加速</option><option value="1">一次 · 匀速</option></select></div>
+   <div class="modes" id="modes"><button data-view="y">纵向 y</button><button data-view="x">横向 x</button><button data-view="xy">轨迹</button><button data-view="dy">y 残差</button></div>
+   <div id="plot"></div>
+   <div class="numbers" id="metrics"></div>
+   <p id="formula"></p>
+   <p class="hint" id="quality"></p>
+   <p class="error" id="estimate" hidden></p>
+   <div class="actions"><button id="svg" class="grow">导出图 SVG</button><button id="csv" class="primary grow">导出 CSV</button></div>
+  </section>
+ </div>
+ <section class="card samples">
+    <div class="between wrap"><div class="row"><h2>取点记录</h2><span class="tag" id="amount"></span></div><div class="actions"><button id="include" class="link">全部纳入</button><button id="sample" class="soft">恢复示例</button></div></div>
+    <p class="hint" id="info"></p>
+    <div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+    <p class="hint">点击时刻回到画面。取消勾选只会排除拟合，导出的 CSV 保留原始点和使用标记。保存记录不会打包视频或照片。</p>
+ </section>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="kinematics.js"></script>
+<script src="chart.js"></script>
+<script src="input.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

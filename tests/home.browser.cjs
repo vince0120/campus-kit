@@ -7,6 +7,19 @@ run(async({base,page,fits})=>{
  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async x=>window.mockCopy=x},configurable:true}));
  await p.click('#shareHome');a.equal(await p.evaluate(()=>window.mockCopy),'https://vince0120.github.io/campus-kit/');
  a.equal(await p.locator('a.hub').getAttribute('href'),'https://github.com/vince0120/campus-kit');
+ a.ok((await p.locator('#downloadAll').getAttribute('href')).endsWith('/CampusKit-offline.zip'));
+ await p.fill('#find','');const listed=new Set();
+ for(const group of ['study','lab','team','life']){
+   await p.click('[data-group="'+group+'"]');
+   a.equal(new URL(p.url()).hash,'#'+group);
+   for(const link of await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(t=>t.getAttribute('href'))))listed.add(link);
+ }
+ a.deepEqual([...listed].sort(),tools);
+ await p.fill('#find','<private>');await p.click('#shareHome');
+ a.equal(await p.evaluate(()=>window.mockCopy),'https://vince0120.github.io/campus-kit/#life');
+ await p.click('#unfilter');await p.goto(base+'#team');
+ a.ok(await p.locator('a[href="pitch/"]').isVisible());a.ok(!await p.locator('a[href="motion/"]').isVisible());
+ await p.click('[data-group=""]');
  await p.fill('#find','ＰＤＦ 讲义');a.equal(await p.locator('.tile:visible').getAttribute('href'),'folio/');
  await p.fill('#find','不存在的内容');await p.click('#unfilter');
  a.equal(await p.locator('.tile:visible').count(),tools.length);
