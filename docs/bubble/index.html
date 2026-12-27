@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸笔自测 · CampusKit</title>
+<meta name="description" content="打印 CK60 单选答题卡，拍照后逐题核对浅涂、多涂或空题，再看结果和重练错题。也支持直接点选作答。照片只在浏览器内处理。">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="bubble.css">
+</head>
+<body data-app="纸笔自测">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1>纸笔自测</h1><span id="demo" class="tag">示例 · 20 题</span></div>
+   <p>用自带的 CK60 卡做单选练习。拍照核对涂点，再单独重练错题。</p></div>
+  <div class="actions"><button id="print">打印空卡</button><button id="manual">直接作答</button><button id="open" class="primary">导入照片</button></div>
+ </section>
+ <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+ <div id="error" class="error" role="alert" hidden></div>
+ <div id="busy" class="note" role="status">正在读取示例…</div>
+ <section id="report" class="card panel" hidden></section>
+ <div id="grid">
+  <section class="card panel" id="photo">
+   <div class="between wrap"><div class="row"><h2>原卡定位</h2><span class="tag" id="aligned"></span></div>
+     <div class="actions"><button class="link" id="manualAlign">手动定位</button><button id="zoom">放大</button></div>
+   </div>
+   <div id="tips" class="note" hidden>
+    <p id="pointHint"></p>
+    <div class="actions"><button id="backPoint">撤销点选</button><button id="restart">重选</button><button id="acceptCorners" class="primary">核对定位</button><button class="link" id="exitAlign">取消</button></div>
+   </div>
+   <div id="photoBox" tabindex="0" aria-label="答题卡照片，可点选行或手动标出定位方块">
+     <canvas id="overview" width="1" height="1" aria-label="原图和识别标记"></canvas>
+   </div>
+   <p class="hint" id="photoHint">蓝框为当前题，橙框需核对。点击照片中的任意一行可跳题。</p>
+  </section>
+  <div class="right">
+   <section id="editor" class="card panel">
+    <div class="between wrap">
+      <div class="row"><h2 id="mode">核对涂点</h2><span class="tag" id="progress"></span></div>
+      <button id="settings" class="link">题数与答案</button>
+      <button id="exitRetry" class="link" hidden>退出重练</button>
+    </div>
+    <div id="inspector">
+     <div class="between wrap"><strong id="which"></strong><span id="state"></span></div>
+     <canvas id="strip" width="615" height="120" aria-label="选项特写，来自原图"></canvas>
+     <div id="answers" class="choices" aria-label="选项"></div>
+     <div class="actions extras"><button id="blank" data-option="-">记为空题</button><button id="invalid" data-option="X">多涂无效</button><button id="reset" class="link">还原</button></div>
+     <p class="hint" id="explain"></p>
+    </div>
+    <div class="between pager"><button id="prev">上一题</button><button id="unsure" class="soft">下一待核对</button><button id="next">下一题</button></div>
+    <div class="between"><h3>题号</h3><small id="keyStatus"></small></div>
+    <div id="items" aria-label="题号导航"></div>
+    <div class="legend"><span>未确认</span><span>已记录</span><span>暂不计分</span></div>
+    <p id="caution" class="note"></p>
+    <button class="primary full" id="finish">核对完毕，查看结果</button>
+   </section>
+   <section class="card panel" id="unreadable" hidden><h2>暂时无法定位</h2><p id="why" class="error"></p><p class="hint">检查是否为本工具打印的 CK60 单选卡。四角的黑色方块与上下两条定位条都要拍全。也可以点顶部「直接作答」录入选项。</p></section>
+  </div>
+ </div>
+ <div id="foot" class="between wrap"><p class="hint">仅供个人自测。识别会受光线和笔迹影响，请逐题核对。刷新后清空，导出的表格不含照片。</p>
+  <div class="actions"><button id="example" class="link">载入示例</button><button id="clear" class="link">清空</button></div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<section id="paper"></section>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="form.js"></script>
+<script src="scan.js"></script>
+<script src="quiz.js"></script>
+<script src="photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

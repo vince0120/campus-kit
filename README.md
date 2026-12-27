@@ -65,6 +65,7 @@
 | [期末要几分](guides/grade.md) | 按待定成绩上下限、分组占比与卷面门槛，倒推期末最低卷面分 | [试算期末](https://vince0120.github.io/campus-kit/grade/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grade.html) |
 | [讲义拼印](guides/handout.md) | 选页拼印，给课件留笔记区，双面补白或拆开正反面 | [打印讲义](https://vince0120.github.io/campus-kit/handout/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-handout.html) |
 | [互评补位](guides/peer.md) | 分派课程互评，保住已发的任务，缺人时核对谁能补位 | [试排互评](https://vince0120.github.io/campus-kit/peer/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-peer.html) |
+| [纸笔自测](guides/bubble.md) | 打印专用单选卡，导入照片核对浅涂、空题和多涂，按原题号重练错题 | [试做一张](https://vince0120.github.io/campus-kit/bubble/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bubble.html) |
 
 ## 数据与离线使用
 

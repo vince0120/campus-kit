@@ -260,3 +260,11 @@
 .peer-art strong{background:#dbf3e6;color:#19533b}
 .peer-art b{font-size:23px;color:#2a5b44}
 .peer-art em{position:absolute;right:-17px;top:-15px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:white;background:#1d664a;font-size:23px;font-style:normal;font-weight:700}
+
+.paperquiz{--art:#d9eef4;--brand:#145c72;--tint:#e3f2f7}
+.quizart{position:relative;display:grid;grid-template-columns:repeat(6,15px);gap:10px;background:white;padding:16px 20px 16px 12px;transform:rotate(5deg);border-radius:8px;box-shadow:6px 7px 0 #87b3c4}
+.quizart i{height:15px;width:15px;border:1.5px solid #28677d;border-radius:50%}
+.quizart span{font:650 13px/15px "Segoe UI",sans-serif;text-align:center;color:#27617b}
+.quizart .ink{background:#174861}
+.quizart .faded{background:#aecdd8}
+.quizart b{position:absolute;right:-15px;bottom:-12px;transform:rotate(-15deg);font:700 22px/38px "Segoe UI",sans-serif;border-radius:50%;width:38px;height:38px;text-align:center;color:#fff;background:#b05719}
