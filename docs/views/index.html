@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="三视图与方块空间练习。拖动旋转模型，编辑三面投影，比较最少、最多方块和不同解，输出可打印练习。">
+<title>三视练习台 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="views.css">
+</head>
+<body data-app="三视练习台">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1>三视练习台</h1><p>看三个方向的轮廓，还原方块模型。每列从地面连续堆起，中间不留空隙。</p></div>
+  <div class="actions"><button id="code">题码</button><button id="print">打印题目</button><select id="size" aria-label="练习网格边长"><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4" selected>4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option></select><button id="another" class="primary">换一题</button></div>
+ </section>
+ <div class="workspace">
+  <div class="stack left">
+   <section class="card model">
+    <div class="between wrap top"><div class="row"><h2>我的搭法</h2><span class="tag" id="amount"></span></div><div class="actions"><button class="link" id="undo">撤销</button><button id="clear" class="link">清空方块</button></div></div>
+    <svg id="stage" aria-label="可旋转的方块模型，可在下方高度表等效操作" viewBox="0 0 560 376"></svg>
+    <div class="between wrap controls"><div class="actions"><button data-yaw="-30" aria-label="向左旋转">↶</button><button id="home">复位视角</button><button data-yaw="30" aria-label="向右旋转">↷</button></div><small>拖动旋转 · 点选一列</small></div>
+   </section>
+   <section class="card pad build">
+    <div class="matrix"><small>后</small><div id="heights"></div><small>前</small></div>
+    <div class="stack">
+     <div><h2>调整列高</h2><p class="hint" id="location"></p></div>
+     <div class="row stepper"><button id="lower" aria-label="减少一块">−</button><strong id="level"></strong><button id="raise" class="primary" aria-label="增加一块">＋</button></div>
+     <div id="levels" class="actions"></div>
+     <p id="explain" class="hint"></p>
+    </div>
+   </section>
+  </div>
+  <div class="stack right">
+   <section class="card pad stack">
+    <div class="between wrap"><h2>目标三视图</h2><button id="design" class="soft" aria-pressed="false">自己出题</button></div>
+    <div class="tiles" id="targets"></div>
+    <div class="actions key"><span>已符合</span><span>还缺</span><span>多出</span></div>
+    <div class="note" id="status" aria-live="polite"></div>
+    <div id="drawing" hidden><p class="hint">正面和右面点格子设置顶高，再点当前最高格减一。俯视图点格子切换有无。</p><div class="actions"><button id="derive">用当前模型出题</button><button id="empty">清空题面</button><button class="primary" id="practice">开始练习</button></div></div>
+   </section>
+   <section class="card pad stack solution">
+    <div class="between wrap"><h2>有几种搭法？</h2><button class="link" id="reveal">展开分析</button></div>
+    <div id="answer"></div>
+   </section>
+   <div class="between wrap tail"><button class="link" id="example">恢复示例</button><span class="hint">只比较轮廓，不含棱线、虚线与孔洞。</span></div>
+  </div>
+ </div>
+ <section id="sheet"></section>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="solver.js"></script>
+<script src="projector.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -29,6 +29,7 @@
 | [讲义页签](guides/folio.md) | 跨 PDF 检索知识点，回到原页，汇总可打印的页码索引 | [查阅讲义](https://vince0120.github.io/campus-kit/folio/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-folio.html) |
 | [收齐没](guides/collect.md) | 按名单核对文件，识别重交、同名和错名，统一命名打包 | [核对作业](https://vince0120.github.io/campus-kit/collect/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-collect.html) |
 | [分分清](guides/share.md) | 多人垫付、按份分摊、原单退款与最少转账方案 | [整理账本](https://vince0120.github.io/campus-kit/share/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-share.html) |
+| [三视练习台](guides/views.md) | 从三个投影搭方块，核对矛盾、解数和最少最多用量 | [做一道题](https://vince0120.github.io/campus-kit/views/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-views.html) |
 
 ## 数据与离线使用
 

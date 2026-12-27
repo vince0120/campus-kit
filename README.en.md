@@ -18,6 +18,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Lecture Index](https://vince0120.github.io/campus-kit/folio/) | Search syllabus terms across local PDF text layers and adjacent pages. Export a printable page index. No OCR. |
 | [Submission Check](https://vince0120.github.io/campus-kit/collect/) | Compare filenames with a roster, resolve ambiguous names and duplicates, then bundle approved copies in a ZIP. |
 | [Group Ledger](https://vince0120.github.io/campus-kit/share/) | Handle multiple payers per expense, unequal shares and linked refunds. Minimize transfers for up to 17 nonzero balances. |
+| [Three-View Lab](https://vince0120.github.io/campus-kit/views/) | Reconstruct stacked cubes from silhouettes, compare minimum and maximum solutions and print a worksheet. |
 
 ## Privacy
 

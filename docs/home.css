@@ -84,3 +84,7 @@
 @media(max-width:640px){.tools:has(.tile:nth-child(2):last-child),.tools:has(.tile:nth-child(4):last-child){grid-template-columns:1fr}}
 @media(max-width:950px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.about{display:block}.about p{margin-top:10px}.lead{padding:38px 0 26px}}
 @media(max-width:640px){.lead{padding:32px 6px 24px}.lead p{font-size:15px;margin-top:12px}.tools{grid-template-columns:1fr;gap:16px}.tile:only-child{display:block}.tile:only-child .art{height:190px}.tile:only-child .miniweek{transform:rotate(-6deg)}.tile:only-child .caption{padding:20px}.tile:only-child h2{font-size:24px}.about{margin-top:28px;padding:20px 4px}.caption{padding:19px}.art{height:175px}}
+
+.ice{--art:#d7edf8;--brand:#235b98;--tint:#e5f3ff}
+.vox{position:relative;transform:rotate(-6deg)}
+.vox b{position:absolute;right:2px;top:9px;padding:4px 14px;border-radius:10px;font-size:19px;background:#214e7f;color:white;transform:rotate(14deg)}
