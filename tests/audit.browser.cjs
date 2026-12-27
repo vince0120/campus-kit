@@ -1,0 +1,112 @@
+'use strict';
+const run=require('./browser.cjs'),a=require('node:assert/strict'),fs=require('node:fs/promises');
+const {zip}=require('./changes-fixture.cjs');
+const D=require('../docs/audit/sample.js'),A=require('../docs/audit/compare.js'),R=require('../docs/audit/rules.js');
+const dataFile=(name,text)=>({name,mimeType:'application/octet-stream',buffer:Buffer.isBuffer(text)?text:Buffer.from(text)});
+const upload=(p,selector,name,text)=>p.setInputFiles(selector,dataFile(name,text));
+const summary=p=>p.locator('.tot').allTextContents();
+const counts=p=>p.locator('#filters span').evaluateAll(nodes=>nodes.map(el=>Number(el.textContent)));
+async function download(p,selector,expected){
+ const [d]=await Promise.all([p.waitForEvent('download'),p.click(selector)]);
+ a.equal(d.suggestedFilename(),'timetable-'+expected);
+ return fs.readFile(await d.path(),'utf8');
+}
+async function fitsDialog(p){
+ a.ok(await p.locator('dialog').evaluate(m=>m.scrollWidth-m.clientWidth<2),'Modal overflow');
+}
+async function demoXLSX(){
+ const type='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+ const root='<worksheet xmlns="'+ns+'"><sheetData>';
+ const row=(i,values)=>'<row r="'+i+'">'+values.map((s,j)=>s?'<c r="'+String.fromCharCode(65+j)+i+'" t="inlineStr"><is><t>'+s+'</t></is></c>':'').join('')+'</row>';
+ const header=row(2,['节次','星期一','星期二','星期三','星期四','星期五']);
+ const cells=row(3,['1','物理 1-4（周）[01-02节] @ L106','英语|1-4(单)|A103;听力|1-4(双)|A104','另行通知'])+
+   row(4,['2'])+row(5,['3','设计|1-2|D101']);
+ const sheet=root+row(1,['Title'])+header+cells+'</sheetData><mergeCells count="3"><mergeCell ref="A1:F1"/><mergeCell ref="B3:B4"/><mergeCell ref="B5:C5"/></mergeCells></worksheet>';
+ const xml='<workbook xmlns="'+ns+'" xmlns:r="'+type+'"><sheets><sheet name="课程" sheetId="1" r:id="a"/><sheet name="Other" sheetId="2" state="hidden" r:id="b"/></sheets></workbook>';
+ const rel='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Type="'+type+'/worksheet" Id="a" Target="worksheets/a.xml"/><Relationship Type="'+type+'/worksheet" Id="b" Target="worksheets/b.xml"/></Relationships>';
+ return Buffer.from(await (await zip({'xl/workbook.xml':xml,'xl/_rels/workbook.xml.rels':rel,'xl/worksheets/a.xml':sheet,'xl/worksheets/b.xml':root+row(1,['No data'])+'</sheetData></worksheet>'})).arrayBuffer());
+}
+
+run(async({base,page,offline,fits})=>{
+ const p=await page(1366);
+ p.setDefaultTimeout(12000);
+ const cfg=R.term(D.demo().input);
+ await p.goto(base+'audit/');await fits(p);
+ a.deepEqual(await summary(p),['28 次','28 次']);
+ a.deepEqual(await counts(p),[5,1,3,1,29,5]);
+ a.match(await p.innerText('#detail'),/高等数学[\s\S]+1, 3, 6/);
+ a.match(await p.innerText('#logic'),/27/);
+ await p.click('[data-week="6"]');a.equal(await p.locator('#list .record').count(),5);
+ await p.click('#allWeeks');await p.click('[data-filter=issues]');
+ await p.click('[data-do=pick]');await p.click('#save');await fitsDialog(p);
+ await p.click('#patch');a.ok(await p.isVisible('#error'));
+ const json=await download(p,'#json','sheet.json');
+ a.doesNotMatch(json,/Mobile\.ics|VEVENT|@campus-kit/);
+ const csv=await download(p,'#csv','check.csv');
+ a.equal(csv.trim().split(/\r?\n/).length,30);
+ a.match(csv,/2027-04-05/);
+ await p.check('#approve');
+ const patch=await download(p,'#patch','add.ics');
+ a.equal(A.calendar(patch,cfg).events.length,1);
+ a.match(patch,/DTSTART:20270405T000000Z/);
+ await p.click('#save');a.ok(await p.isDisabled('#patch'));
+ await p.check('#approve');
+ const whole=await download(p,'#whole','full.ics');a.equal(A.calendar(whole,cfg).events.length,28);
+ await p.click('#load');await upload(p,'#sheetFile','new.ics',whole);
+ await upload(p,'#otherFile','copied.ics',whole);
+ await p.waitForSelector('#use:enabled');await p.fill('#start','2027-03-01');await p.fill('#length','8');
+ await p.click('#use');
+ a.deepEqual(await counts(p),[0,0,0,0,28]);
+ await p.click('#lang');a.equal(await p.getAttribute('html','lang'),'en');
+ a.doesNotMatch(await p.innerText('main'),/未找到|使用说明|学期设置/);
+ await p.click('#settings');await p.click('details:has(#moves) summary');await p.fill('#moves','2027-03-01 | 2027-03-02');
+ await p.click('#showMoves');a.match(await p.innerText('#movePreview'),/3\/2/);
+ await p.click('#update');a.equal((await counts(p))[2],1);
+ await p.click('#load');await upload(p,'#sheetFile','book.json',json);await p.click('#use');
+ a.match(await p.innerText('#actual'),/Choose an/);await p.click('#actual');
+ await upload(p,'#calendarFile','calendar.ics',D.demo().cal);await p.click('#acceptCalendar');
+ a.deepEqual(await counts(p),[5,1,3,1,29,5]);
+ await p.click('#load');await upload(p,'#sheetFile','file.json','{}');await p.waitForSelector('#error');
+ a.ok(await p.isDisabled('#use'));await p.click('#close');a.deepEqual(await counts(p),[5,1,3,1,29,5]);
+ await p.click('#load');await upload(p,'#sheetFile','grid.xlsx',await demoXLSX());await p.waitForSelector('#use:enabled');
+ a.equal(await p.inputValue('#heading'),'1');a.equal(await p.locator('#sheet option').count(),2);
+ await p.selectOption('#sheet','1');await p.waitForSelector('#error');a.ok(await p.isDisabled('#use'));
+ await p.selectOption('#sheet','0');await p.waitForSelector('#use:enabled');
+ await p.click('#use');
+ a.match(await p.innerText('#warnings'),/Review 2/);a.match(await p.innerText('#detail'),/D3/);
+ a.equal((await summary(p))[0],'8 classes');
+ await p.click('[data-do=ignore]');await p.click('#approveIgnore');
+ await p.locator('button.record').filter({hasText:'B5'}).click();
+ await p.click('[data-do=edit]');await fitsDialog(p);
+ await p.fill('[data-field=title]','<img src=x onerror=alert()>');
+ await p.fill('[data-field=weeks]','2,3');await p.fill('[data-field=room]','012');
+ await p.click('#saveEdit');a.equal((await summary(p))[0],'10 classes');
+ a.equal(await p.locator('#detail img').count(),0);
+ await p.click('#save');a.ok(await p.isEnabled('#whole'));await p.click('#finish');
+ await p.click('[data-do=restore]');a.match(await p.innerText('#warnings'),/Review 1/);
+ await p.click('#reset');await p.click('#clear');a.ok(await p.isVisible('#demo'));
+ await p.close();
+
+ const q=await page(320);q.setDefaultTimeout(12000);await q.context().setOffline(true);
+ await q.goto(offline('audit')+'?lang=en');await fits(q);
+ a.doesNotMatch(await q.innerText('main'),/\p{Script=Han}/u);
+ await q.click('#help');await fitsDialog(q);await q.click('#done');
+ await q.click('#settings');await fitsDialog(q);await q.fill('#start','2027-03-02');
+ await q.click('#update');await q.waitForSelector('#error');await q.click('#close');
+ await q.click('#load');await q.click('#pasteBox summary');await q.click('#loadGrid');await fitsDialog(q);
+ await q.fill('#paste',D.demo(true).tsv);a.ok(await q.isDisabled('#use'));a.equal(await q.innerText('#otherInfo'),'');
+ await q.click('#useText');await q.fill('#start','2027-03-01');await q.fill('#length','8');
+ await upload(q,'#otherFile','local.ics',D.demo(true).cal);await q.click('#use');
+ await fits(q);a.ok(await q.isHidden('#demo'));
+ await q.fill('#find','Physics');await q.locator('#list .record').first().click();
+ a.match(await q.innerText('#detail'),/L 106[\s\S]*L 108/);
+ await q.click('[data-do=edit]');await q.click('#addRow');await fitsDialog(q);
+ await q.click('[data-cut="1"]');await q.click('#close');
+ await q.click('#save');await fitsDialog(q);await q.click('#finish');
+ await q.click('#lang');await fits(q);
+ await q.click('#load');await q.click('#pasteBox summary');await q.click('#loadGrid');await q.click('#use');
+ a.deepEqual(await counts(q),[5,1,3,1,29,5]);await fits(q);
+ await q.click('#actual');await q.click('#removeCalendar');await q.click('[data-filter=sources]');await fits(q);
+ console.log('Timetable Audit: mixed weeks, recurring calendars, XLSX grid, review, overlap, backup, repair and offline 320px passed');
+}).catch(e=>{console.error(e);process.exitCode=1;});

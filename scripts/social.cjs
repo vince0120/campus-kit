@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ audit:['都是 28 次课，怎么还漏了一节？','两份总数相同的课表，一次遗漏和一次重复'],
  meet:['全组都有空的时间在哪儿？','一张彩色空闲时间表'],
  due:['从群消息里捞出截止日期','一张带日期的课程通知'],
  replay:['听不清的那一句，再听一次','音频波形与片段时间'],

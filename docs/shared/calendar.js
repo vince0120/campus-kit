@@ -48,7 +48,9 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
       const key=header.split(';')[0].toUpperCase();
       const tz=/;TZID="?([^";]+)"?/i.exec(header)?.[1];
       if (!props.has(key)) props.set(key,[]);
-      props.get(key).push({val:line.slice(colon+1).trim(),tz});
+      const body=line.slice(colon+1);
+      const val=key==='SUMMARY'||key==='LOCATION'?body:body.trim();
+      props.get(key).push({val,tz,range:/;RANGE=/i.test(header)});
     }
     return props;
   }
@@ -76,7 +78,10 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
     }
     return results;
   }
-  function readCalendar(text,from,to) {
+  // Most tools only need occupied intervals. Titles and rooms remain opt-in
+  // for comparing a timetable to an exported calendar, even for free events.
+  const unescapeText=value=>(value||'').replace(/\\([nN,;\\])/g,(_,c)=>/[nN]/.test(c)?'\n':c);
+  function readCalendar(text,from,to,{details=false}={}) {
     if (text.length>3*1024*1024) throw Error('日历超过 3 MB，请导出单独的课程日历');
     if (!(from<to) || to-from>DAY*370) throw Error('日期范围无效');
     const lines=text.replace(/^\uFEFF/,'').replace(/\r\n?|\n/g,'\n').replace(/\n[ \t]/g,'').split('\n');
@@ -84,7 +89,10 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
     const events=[], warnings=new Set(), blocks=[];
     let block=null;
     for(const l of lines) {
-      if (/^BEGIN:VEVENT\s*$/i.test(l)) {block=[]; continue;}
+      if (/^BEGIN:VEVENT\s*$/i.test(l)) {
+        if(block&&details)throw Error('日历不完整');
+        block=[]; continue;
+      }
       if (/^END:VEVENT\s*$/i.test(l) && block) {blocks.push(readProps(block)); block=null; continue;}
       if (block) block.push(l);
     }
@@ -99,11 +107,23 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
         overrides.get(uid).add(parseDate(rec));
       } catch(e) {warnings.add(e.message);}
     }
-    let skipped=0, budget=1000000;
+    let skipped=0, budget=1000000, index=0;
     for(const p of blocks) {
+      index++;
       const first=k=>p.get(k)?.[0], val=k=>first(k)?.val;
-      if (val('TRANSP')?.toUpperCase()==='TRANSPARENT' || val('STATUS')?.toUpperCase()==='CANCELLED') continue;
+      if ((!details&&val('TRANSP')?.toUpperCase()==='TRANSPARENT') || val('STATUS')?.toUpperCase()==='CANCELLED') continue;
       try {
+        if(details){
+          if((val('SUMMARY')||'').length>512||(val('LOCATION')||'').length>512)throw Error('日历字段过长');
+          if(first('RECURRENCE-ID')?.range)throw Error('日历含批量改期');
+          if(['DTSTART','DTEND','SUMMARY','LOCATION','DURATION','UID','RECURRENCE-ID'].some(k=>p.get(k)?.length>1)||
+            (p.has('DTEND')&&p.has('DURATION'))||p.has('RECURRENCE-ID')&&!val('UID'))
+            throw Error('日历字段冲突');
+          if(p.has('RRULE')){
+            const keys=val('RRULE').toUpperCase().split(';').map(x=>x.split('=')[0]);
+            if(new Set(keys).size!==keys.length||keys.includes('UNTIL')&&keys.includes('COUNT'))throw Error('重复规则异常');
+          }
+        }
         if (!first('DTSTART')) throw Error('缺少开始时间');
         const start=parseDate(first('DTSTART'));
         const allDay=val('DTSTART').length===8;
@@ -124,7 +144,9 @@ const Calendar = (({midnight,date,DAY,CST,randomId})=>{
         for(const t of new Set([...occurrences(p,start,to), ...extra('RDATE')])) {
           if (t>=to || t+duration<=from || excluded.has(t)) continue;
           if (events.length>=20000) throw Error('日程数超出上限');
-          events.push({start:t,end:t+duration});
+          const event={start:t,end:t+duration};
+          if(details)Object.assign(event,{title:unescapeText(val('SUMMARY')),location:unescapeText(val('LOCATION')),source:'ICS '+index,allDay});
+          events.push(event);
         }
       } catch(e) {skipped++;warnings.add(e.message);}
     }

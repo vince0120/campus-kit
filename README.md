@@ -46,7 +46,7 @@
 | 需要做什么 | 按使用顺序打开 |
 |:--|:--|
 | [期末复习](https://vince0120.github.io/campus-kit/#kit=changes,grade,review,folio,replay,bubble,due) | 查考试变更 → 试算成绩 → 倒排复习 → 查页码 → 回听 → 纸笔自测 → 记提醒 |
-| [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,due) | 查学分缺口 → 比较课表 → 记选课截止日期 |
+| [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,audit,due) | 查学分缺口 → 比较课表 → 核对日历漏课与重复 → 记选课截止日期 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 检查照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,plot,uncertainty,pair,cite,bind) | 视频取点 → 图表读数 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
@@ -110,6 +110,7 @@
 | [课堂链接卡](guides/links.md) | 把整组课程网址做成投屏图、可打印纸卡和文字清单，用照片回扫对应卡号。 | [做一组卡](https://vince0120.github.io/campus-kit/links/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-links.html) |
 | [讨论换组](guides/mix.md) | 安排多轮讨论，检查重复搭档。临时缺席只改当轮，可打印个人路线卡 | [试试换组](https://vince0120.github.io/campus-kit/mix/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mix.html) |
 | [课件找改动](guides/delta.md) | 匹配两版 PDF 的页码，核对公式和图表，更新笔记引用，按需补印 | [对照新旧版](https://vince0120.github.io/campus-kit/delta/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-delta.html) |
+| [课表查漏](guides/audit.md) | 把学校的课表或另一份 ICS 与课程日历逐次核对，回到原格，只补确认漏掉的课 | [查一节漏课](https://vince0120.github.io/campus-kit/audit/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-audit.html) |
 
 ## 数据与离线使用
 

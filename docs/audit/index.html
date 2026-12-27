@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/audit/">
+<meta property="og:title" content="课表查漏 · Timetable Audit | CampusKit">
+<meta property="og:description" content="都是 28 次课，怎么还是漏了一节？把 Excel 课表和日历按次核对，找出缺课、重复与变动。 Compare a class list or a weekly grid with an exported calendar. Find missing sessions, duplicates and room changes.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/audit.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 课表查漏 · Timetable Audit。两份总数相同的课表，一次遗漏和一次重复。都是 28 次课，怎么还漏了一节？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>课表查漏 · CampusKit</title>
+<meta name="description" content="把 Excel 课表与日历导出的 ICS 文件逐次对照，检查单双周、调休、遗漏、重复和教室变化。Compare a timetable or two iCalendar files on your device.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="audit.css">
+</head>
+<body data-app="课表查漏">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div>
+    <div class="row"><h1 id="title" data-en="Timetable Audit">课表查漏</h1><span class="tag" id="demo" data-en="Demo">示例</span></div>
+    <p id="sub"></p>
+   </div>
+   <div class="actions">
+     <button id="reset"></button>
+     <button id="save"><span data-en="Export">导出清单</span></button>
+     <button id="load" class="primary"><span data-en="Open timetable">导入课表</span></button>
+   </div>
+ </section>
+ <p class="error" role="alert" id="notice" hidden></p>
+ <section class="card overview">
+   <div class="inputs">
+     <button class="source" id="official"></button>
+     <span class="match" aria-hidden="true">⇄</span>
+     <button class="source" id="actual"></button>
+     <button id="settings"></button>
+   </div>
+   <div class="between wrap weekHead">
+     <h2 data-en="By week">逐周核对</h2>
+     <div class="legend" id="key"></div>
+   </div>
+   <div id="weeks"></div>
+   <div id="warnings" hidden></div>
+ </section>
+ <div class="workspace">
+   <section class="card differences">
+     <div class="between wrap"><h2 id="listTitle"></h2><label class="lookup"><input type="search" id="find" maxlength="120" autocomplete="off"></label></div>
+     <div id="filters" class="actions"></div>
+     <div id="list"></div>
+     <p id="logic" class="hint"></p>
+     <div id="pages" class="between"></div>
+   </section>
+   <section class="card inspection" id="detail" tabindex="-1"></section>
+ </div>
+ <p class="hint limits" data-en="Fixed UTC+8. Read-only comparison of exported files. Check official notices for last-minute changes. Reloading clears your inputs.">固定使用北京时间（UTC+8）。工具只读入你选的文件，临时调课请核对教务通知。刷新即清空。</p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dlgTitle"><div class="body">
+ <div class="between"><h2 id="dlgTitle"></h2><button type="button" class="link close" id="close"></button></div>
+ <div id="content" class="stack"></div>
+ <p id="error" role="alert" class="error" hidden></p>
+ <div id="buttons" class="actions"></div>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../changes/workbook.js"></script>
+<script src="rules.js"></script>
+<script src="sheet.js"></script>
+<script src="compare.js"></script>
+<script src="sample.js"></script>
+<script src="project.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+:root{--a:#18775e;--b:#597cb5;--amber:#bd5716}
+main,.workspace>*{min-width:0}
+button{max-width:100%}
+#lang{font-size:13px;min-height:34px;padding:5px 10px}
+.intro h1{font-size:clamp(25px,3.5vw,34px)}
+.intro p{max-width:665px}
+#notice{margin-bottom:14px}
+.overview{padding:18px 22px 19px}
+.inputs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.inputs>button{display:flex;justify-content:flex-start;text-align:left;min-width:0;gap:12px;font-weight:500;border-radius:13px;padding:12px 16px;border:1px solid #e0e6e1;white-space:normal}
+.inputs .source{align-items:center}
+.inputs .source:hover,.inputs #settings:hover{outline:1px solid var(--brand)}
+.source .fileIcon{display:grid;place-items:center;width:37px;height:40px;flex:none;border-radius:10px}
+.source:has(.a){background:#f2faf5;border-color:#dbeee3}
+.source:has(.b){background:#f4f7fc;border-color:#e0e7f3}
+.fileIcon.a{background:#d7f1e2;color:var(--a)}
+.fileIcon.b{background:#dfebfd;color:#375786}
+.fileLabel{display:grid;flex:1;text-align:left;min-width:0}
+.fileLabel b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.fileLabel small{font-size:12px;color:#4c635d}
+.inputs .tot{font-size:16px;line-height:1.2;white-space:nowrap;font-weight:650;color:var(--a)}
+.source:has(.b) .tot{color:#395e95}
+.match{color:#77958a;font-size:23px}
+.inputs #settings{display:grid;gap:1px;color:var(--brand);font-weight:650}
+#settings small{color:#55645d;font-size:12px}
+.weekHead{margin:19px 0 8px}
+.weekHead h2{font-size:16px}
+.legend,.withDot{display:flex;gap:16px;align-items:center;font-size:13px}
+.withDot{gap:6px;color:#55635d}
+.withDot:before{content:"";width:8px;height:8px;border-radius:3px;display:inline-block;background:var(--a)}
+.withDot.blue:before{background:var(--b)}
+.withDot.orange:before{background:#e47733}
+#allWeeks{font-size:13px;padding:4px 9px}
+#weeks{display:flex;overflow-x:auto;gap:5px;padding:4px;margin:-4px;scrollbar-width:thin;overscroll-behavior-inline:contain}
+#weeks button{display:flex;flex:1 0 57px;flex-direction:column;background:#f7f8f5;border:1px solid transparent;border-radius:10px;gap:4px;padding:6px 3px 4px}
+#weeks button[aria-pressed=true],#weeks button:hover{background:var(--tint);border-color:var(--brand)}
+.bars{display:flex;align-items:end;justify-content:center;gap:4px;width:100%;height:38px}
+.bars i{display:block;max-width:22px;width:22%;border-radius:3px 3px 1px 1px}
+.bars .a{background:var(--a)}
+.bars .b{background:var(--b)}
+.wLabel{display:flex;align-items:center;gap:3px;color:#52665d;font-size:12px;font-weight:500;min-height:20px}
+.wLabel b{font-size:11px;min-width:17px;background:#ffe0c3;color:#8d3a04;border-radius:12px;padding:0 4px}
+#warnings{margin-top:14px;padding:12px 14px;border-radius:10px;background:#fff3de;font-size:14px;color:#754213;overflow-wrap:anywhere}
+#warnings button{white-space:normal;padding:3px 2px;text-align:left}
+.workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(335px,1fr);gap:16px;align-items:start;margin:16px 0}
+.workspace>section{padding:20px 22px}
+.lookup input{padding:7px 12px;font-size:14px;background:#f8faf7}
+.lookup{max-width:100%;width:202px}
+#filters{gap:6px;margin:15px 0}
+#filters button{font-size:13px;padding:6px 10px;gap:6px;border-radius:18px}
+#filters span{font-size:12px;font-weight:500}
+#filters button:not(.primary) span{color:#52655e}
+#list{display:grid;gap:5px}
+#logic{font-size:12px;color:#52655d;margin-top:12px}
+@media(min-width:861px){.inspection{position:sticky;top:12px}}
+.record{display:grid;grid-template-columns:88px minmax(0,1fr) auto 11px;width:100%;min-width:0;text-align:left;border:1px solid transparent;border-bottom-color:#e8eee9;gap:14px;border-radius:12px;padding:9px 12px;font-size:14px;white-space:normal}
+.record .when,.record .subject{display:grid;min-width:0;gap:2px}
+.record small,.subject b,.when b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.record .when b{font-size:14px}
+.record small{color:#5b6b65}
+.record .when small{font-size:12px}
+.record[aria-pressed=true]{background:#eef8f0;border-color:var(--a);box-shadow:inset 3px 0 var(--a)}
+.record>span:last-child{color:#789083;font-size:20px;font-weight:400}
+.badge{display:inline-block;border-radius:7px;padding:4px 8px;font-size:12px;font-weight:600;color:var(--deep);background:#def4e6;white-space:nowrap}
+.badge.warn{color:#89450a;background:#fff0d7}
+.badge.miss{color:#a62f22;background:#ffe4db}
+.badge.extra{color:#405992;background:#e7eefd}
+.badge.neutral{color:#46524e;background:#f0f3f1}
+.empty{display:grid;justify-items:center;gap:18px;padding:40px 14px;text-align:center}
+#pages{gap:8px;margin-top:16px;font-size:13px;flex-wrap:wrap}
+#pages>.row{margin-left:auto}
+#pages button{font-size:13px;padding:5px 10px}
+.inspection{display:grid;gap:13px;overflow-wrap:anywhere}
+.sideBySide{display:flex;flex-wrap:wrap;gap:8px}
+.eventTile{flex:1 1 120px;min-width:0;border-radius:11px;padding:13px;display:flex;flex-direction:column;background:#edf8f1;font-size:13px;gap:3px}
+.eventTile.b{background:#f1f5fb}
+.eventTile b{color:var(--brand);font-size:12px}
+.eventTile.b b{color:#395e95}
+.eventTile strong{font-size:15px;margin:3px 0 1px}
+.raw,.original{padding:12px 14px;background:#f6f7f4;border-radius:10px}
+.raw b,.traced b{font-size:13px}
+pre{font:13px/1.6 ui-monospace,Consolas,"Microsoft YaHei",monospace;overflow-wrap:anywhere;white-space:pre-wrap;max-height:146px;overflow:auto;margin:0;color:#435750}
+.raw pre{margin-top:6px}
+.traced{display:grid;gap:8px}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dots span{min-width:26px;border-radius:7px;display:grid;place-items:center;height:27px;font-size:12px;color:#5d726a;background:#f1f3ef}
+.dots .on{color:white;font-weight:650;background:var(--brand)}
+.limits{padding:0 4px}
+.compactOnly{display:none}
+.pickLine{padding:7px 10px;font-size:14px;color:#165e4d;background:var(--tint);border-radius:10px}
+#modal.medium{width:min(670px,95vw)}
+#modal .body{gap:14px}
+#modal .body>*{min-width:0;overflow-wrap:anywhere}
+#modal h3{font-size:15px;margin:0}
+#modal .actions{gap:8px}
+#content{gap:14px}
+#content>*{min-width:0}
+#content .hint{color:#52635b}
+#buttons{justify-content:flex-end}
+#buttons:empty{display:none}
+.file{position:relative;overflow:hidden}
+.file:focus-within{outline:3px solid #eeb642}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+select{width:100%;text-overflow:ellipsis}
+#modal textarea{font-size:14px;padding:9px 11px;line-height:1.55}
+.termfields{display:grid;grid-template-columns:1.6fr .8fr 1fr;gap:10px}
+#modal label{min-width:0}
+#modal input,#modal select{min-width:0;padding:9px;font-size:14px}
+.fold{border:1px solid #dee6df;border-radius:11px;padding:11px 14px}
+.fold summary{cursor:pointer;color:var(--brand);font-size:14px;font-weight:650}
+.fold[open]>*+*{margin-top:10px}
+.miniLog{font-size:13px;overflow:auto;max-height:160px;scrollbar-width:thin}
+.miniLog p{border-bottom:1px solid var(--line);padding:6px 0}
+.help ol{padding-left:19px;font-size:14px}
+.help li+li{margin-top:9px}
+.courseRow{padding:12px;border-radius:12px;background:#f4f7f4}
+.editFields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.editFields label:last-child{grid-column:1/-1}
+.exportBlock{gap:9px;padding:13px 15px;border-radius:12px;background:#f3f6f2}
+.approval{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.approval input{flex:none;margin:3px 0 0}
+@media(max-width:1000px){
+ .inputs>button{gap:8px;padding:10px 12px}
+ .fileIcon{display:none!important}
+ .workspace{gap:12px}
+ .workspace>section{padding:17px}
+ .record{grid-template-columns:70px minmax(0,1fr) auto 9px;gap:10px}
+}
+@media(max-width:860px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .compactOnly{display:inline-flex;justify-self:start}
+ .overview{padding:15px}
+ .record{grid-template-columns:80px minmax(0,1fr) auto 9px}
+ #weeks button{flex-basis:61px}
+}
+@media(max-width:700px){
+ .intro p{margin-top:7px}
+ .intro .actions{gap:7px}
+ .topbar .row{gap:6px}
+ #lang{padding:5px 7px}
+ #help{padding:6px 4px;gap:4px}
+ .inputs{gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .inputs .source{flex-direction:column;align-items:start;gap:4px}
+ .fileLabel{width:100%}
+ .fileLabel b{font-size:14px}
+ .inputs #settings{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;row-gap:3px;padding:8px 11px}
+ .match{display:none}
+ .weekHead{gap:5px;margin:13px 0 7px}
+ .legend{gap:10px;flex-wrap:wrap;font-size:12px}
+ .withDot{gap:4px}
+ .bars{height:28px}
+ .record{grid-template-columns:64px minmax(0,1fr) auto;gap:7px;padding:10px 8px}
+ .record>span:last-child{display:none}
+ .record .when b{font-size:13px}
+ .record small{font-size:12px}
+ .badge{font-size:11px;padding:4px 6px}
+ .workspace>section,.overview{padding:13px}
+ .workspace{margin:12px 0}
+ .lookup{width:155px;flex:1 1 130px;max-width:230px}
+ .lookup input,#modal input,#modal select,#modal textarea{font-size:16px}
+ #filters{margin:12px 0;gap:5px}
+ #filters button{font-size:12px;padding:6px 9px;gap:4px}
+ #modal .body{padding:15px}
+ #modal .actions{gap:6px}
+ #modal .actions button,#modal .btn{white-space:normal;text-align:left}
+ .termfields{grid-template-columns:1fr 1fr}
+ .termfields>label:first-child{grid-column:1/-1}
+ .fold{padding:10px}
+ .editFields{gap:6px}
+ .approval{font-size:13px}
+}
+@media(max-width:475px){
+ html[lang=en] .crumb{display:none}
+ .intro .actions{width:100%;justify-content:space-between}
+ .intro .actions button{padding:9px}
+ .legend{justify-content:space-between;width:100%}
+ .weekHead h2{font-size:15px}
+ html[lang=en] .intro .actions button{font-size:12px}
+}
+@media(max-width:365px){
+ .crumb{display:none}
+ .intro .actions button{padding:8px 7px;gap:4px}
+ .intro .actions button svg{display:none}
+ .subject b{font-size:13px}
+ .workspace h2{font-size:17px}
+ .eventTile{padding:10px}
+ .legend{gap:5px}
+ .workspace>section,.overview{padding:11px}
+ .record{gap:5px}
+ html[lang=en] .record{grid-template-columns:61px minmax(0,1fr) auto}
+ html[lang=en] .record .badge{max-width:71px;white-space:normal}
+ #allWeeks{padding:3px 5px;font-size:12px}
+ .wLabel{font-size:11px}
+}

@@ -4,7 +4,7 @@ const Directory=(()=>{
  const max=8,base='https://vince0120.github.io/campus-kit/';
  const presets=[
    ['期末复习',['changes','grade','review','folio','replay','bubble','due']],
-   ['开学选课',['credits','plan','due']],
+   ['开学选课',['credits','plan','audit','due']],
    ['小组汇报',['meet','survey','cite','pitch']],
    ['社团活动',['meet','slots','rota','share','receipt','scrub']],
    ['实验报告',['motion','plot','uncertainty','pair','cite','bind']],
@@ -27,7 +27,7 @@ const Directory=(()=>{
    return list;
  }
  function title(list,en=false){
-   const legacy={'board,folio,sync,replay':'听课补记','links,handout,vote,board,bubble,collect,peer':'助教上课',
+   const legacy={'credits,plan,due':'开学选课','board,folio,sync,replay':'听课补记','links,handout,vote,board,bubble,collect,peer':'助教上课',
      'links,views,vote,board,plot,uncertainty':'双语课堂','grade,review,folio,replay,due':'期末复习','meet,rota,share,scrub':'社团活动',
      'motion,uncertainty,pair,cite,bind':'实验报告','handout,vote,bubble,collect,peer':'助教上课','views,vote,uncertainty':'双语课堂',
      'motion,pair,cite,bind':'实验报告','review,folio,replay,due':'期末复习','grade,review,folio,replay,bubble,due':'期末复习'};

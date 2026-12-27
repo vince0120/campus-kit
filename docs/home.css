@@ -391,3 +391,12 @@ html[lang=en] .categories button{font-size:13px}
 .delta-mini div:last-child strong{background:#dbeafd;color:#265f93}
 .delta-mini i{display:block;width:100%;height:4px;background:#c7d4ce;margin:6px 0;border-radius:3px}
 .delta-mini i:last-child{width:70%}.delta-mini em{font-size:22px;font-weight:550;font-style:normal}
+
+.audit-card{--art:#e2f0e9}
+.audit-mini{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:172px;transform:rotate(-5deg);position:relative}
+.audit-mini div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;place-items:center;background:white;box-shadow:0 7px 13px #10352b13;border-radius:10px;padding:6px 12px 16px}
+.audit-mini b{grid-column:1/-1;justify-self:start;font-size:21px;color:#285447;margin-bottom:2px}
+.audit-mini i{display:block;width:11px;height:22px;border-radius:3px;background:#9bcdb7}
+.audit-mini div+div i{background:#9bb8dd}
+.audit-mini div:first-child i:first-of-type,.audit-mini div+div i:nth-of-type(3){height:13px;align-self:end;background:#f1aa72}
+.audit-mini strong{position:absolute;right:-12px;bottom:-17px;transform:rotate(8deg);font-size:14px;color:white;padding:4px 11px;border-radius:7px;background:#24634e}

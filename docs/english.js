@@ -36,7 +36,8 @@ const CampusEnglish=(()=>{
    plot:['Plot Reader','Read coordinates and error bars from a photographed chart. Trace one color and verify against known grid intersections.','figure graph digitizer digitize axes log scale bars bounds uncertainty chart data perspective curve csv',true],
    links:['Link Cards','Build QR slides and printable cards in batches. Keep URLs readable and check printed codes from photos.','classroom club events links projection slides sharing code scan labels static batch sheets',true],
    mix:['Group Rotation','Plan rotating groups, check repeat partners and adjust one absence without changing past rounds.','classroom social golfer people groups teams discussion pair balanced absences attendance',true],
-   delta:['Slide Changes','Map old lecture pages to a revised PDF, compare figures and update your notes after checking uncertain matches.','compare pdf differences slide versions lecture reorder insert course material edits notes reprint handout',true]
+   delta:['Slide Changes','Map old lecture pages to a revised PDF, compare figures and update your notes after checking uncertain matches.','compare pdf differences slide versions lecture reorder insert course material edits notes reprint handout',true],
+   audit:['Timetable Audit','Compare a class list or a weekly grid with an exported calendar. Find missing sessions, duplicates and room changes.','excel xlsx csv school ics timetable schedule calendar exceptions missing courses odd even weeks',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

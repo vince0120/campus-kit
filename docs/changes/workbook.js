@@ -188,16 +188,21 @@ const ExamSheet=(()=>{
        rows.push({line,cells});byLine.set(line,cells);
      }
    }
+   const wide=[];
    let span=0;
    for(const range of children(child(root,'mergeCells'),'mergeCell')){
      const [from,to]=(range.getAttribute('ref')||'').split(':');if(!to)continue;
      const a=address(from),b=address(to);
+     if(a.col<b.col&&byLine.get(a.line)?.[a.col]){
+       if(wide.length>=10000)fail('big');
+       wide.push({start:a.line,end:b.line,col:a.col,last:b.col});
+     }
      // Title bands spanning several columns are not reliable row labels.
      if(a.col!==b.col||a.line>=b.line||!byLine.get(a.line)?.[a.col])continue;
      if((span+=b.line-a.line)>CELLS)fail('big');
      merges.push({start:a.line,end:b.line,col:a.col});notes.merged++;
    }
-   return {rows,bad,merges,notes};
+   return {rows,bad,merges,notes,wide};
  }
  async function workbook(file){
    const zip=await archive(file);
