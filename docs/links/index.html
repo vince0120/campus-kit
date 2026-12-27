@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课堂链接卡 · CampusKit</title>
+<meta name="description" content="课程和活动网址批量转成可投屏、打印的二维码卡片，保留完整网址，支持照片回扫核对。Make slides and printable cards with static QR codes and visible URLs offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="links.css">
+</head>
+<body data-app="课堂链接卡">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><div class="row"><h1 id="title" data-en="Link Cards">课堂链接卡</h1><span class="tag" id="demo" data-en="Demo">示例</span></div>
+   <p data-en="Turn course links into slides and printed QR cards. Check each code against its intended URL.">把课程资料和活动网址做成投屏图或纸卡，打印后拍张照片就能核对链接。</p>
+  </div>
+  <div class="actions">
+   <button id="reset" data-en="Reset / demo">重置 / 示例</button>
+   <button id="import"><span data-en="Batch input">批量录入</span></button>
+   <button id="export" class="primary"><span data-en="Export">导出卡片</span></button>
+  </div>
+ </section>
+ <div id="error" role="alert" class="error" hidden></div>
+ <div class="layout">
+  <section class="card preview">
+   <div class="between wrap tools">
+    <div id="modes">
+     <button data-mode="slide" data-en="Slide">投屏图</button>
+     <button data-mode="print" data-en="A4 sheets">A4 排版</button>
+     <button data-mode="scan" data-en="Verify">回扫核对</button>
+    </div>
+    <div id="nav" class="row"><button id="prev">←</button><span id="position"></span><button id="next">→</button></div>
+   </div>
+   <div id="slidePanel">
+    <div id="view"><canvas id="slide" width="1920" height="1080"></canvas></div>
+    <div class="between wrap under">
+     <span class="hint" id="status" role="status"></span>
+     <div class="actions"><button id="png" data-en="Save PNG">下载图片</button><button id="present" class="soft" data-en="Present">全屏投放</button></div>
+    </div>
+   </div>
+   <div id="printPanel" hidden>
+    <div class="actions printTools">
+     <label><span data-en="Per page">每页</span><select id="count"><option value="4">4</option><option value="8">8</option></select></label>
+     <label><span data-en="Copies each">每种份数</span><input id="repeat" type="number" min="1" max="32" step="1" value="1"></label>
+     <button class="primary" id="print" data-en="Print / PDF">打印 / 存 PDF</button>
+    </div>
+    <div id="fitMessage" role="status"></div>
+    <div id="paperWindow"></div>
+    <p class="hint" data-en="Select A4 portrait, 100% scale, no margins or headers. Test one copy at its final size before distributing.">选择 A4 纵向、缩放 100%、无边距，关闭页眉页脚。批量发放前先按实际尺寸试印一份。</p>
+   </div>
+   <div id="scanPanel" hidden>
+    <div class="scanTop">
+     <div><h3 data-en="Check this card">核对当前卡片</h3><p id="expected"></p></div>
+     <button id="photo" class="primary" data-en="Open photo">选择照片</button>
+    </div>
+    <div id="photoBox">
+     <span class="hint" id="emptyPhoto" data-en="Choose a photo of one card or a whole sheet. Drag around one QR code and include its white border.">选择单张卡片照片或整页图。拖框圈住一个码，保留周围白边。</span>
+     <canvas id="scan" hidden></canvas>
+    </div>
+    <div class="between wrap under">
+     <span class="hint" data-en="Checks the encoded address only. No links are opened.">只比对码内的网址，不访问链接。</span>
+     <div class="actions"><button id="erasePhoto" data-en="Clear photo">清除照片</button><button id="full" data-en="Scan whole image">识别整张图</button></div>
+    </div>
+    <div id="result" role="status" hidden></div>
+   </div>
+   <div id="broken" class="error" hidden></div>
+  </section>
+  <aside class="card settings">
+   <div class="between"><h2 data-en="Edit a card">卡片内容</h2><span class="tag" id="badge"></span></div>
+   <label class="field"><span data-en="Course or event · all cards">课程或活动名 · 整组共用</span><input id="course" dir="auto" maxlength="64" autocomplete="off"></label>
+   <label class="field"><span data-en="Title">卡片标题</span><input id="name" dir="auto" maxlength="84" autocomplete="off"></label>
+   <label class="field"><span data-en="Web address">完整网址</span><textarea id="url" rows="3" spellcheck="false" placeholder="https://" autocomplete="off"></textarea></label>
+   <label class="field"><span data-en="Instructions (optional)">操作说明（选填）</span><textarea id="note" rows="2" dir="auto" maxlength="144" autocomplete="off"></textarea></label>
+   <div id="destination"></div>
+   <div class="actions"><button id="copy" data-en="Copy URL">复制网址</button><button id="dupe" data-en="Duplicate">复制此卡</button><button id="delete" class="danger" data-en="Remove">删除</button></div>
+  </aside>
+ </div>
+ <section class="card deck">
+  <div class="between wrap">
+   <h2><span data-en="Cards">卡片列表</span> <span id="n" class="tag"></span></h2>
+   <div class="actions"><button id="undo" data-en="Undo">撤销</button><button id="redo" data-en="Redo">重做</button><button class="soft" id="add" data-en="+ New card">＋ 新建卡片</button></div>
+  </div>
+  <div id="list"></div>
+ </section>
+ <p class="hint privacy" data-en="Check the destination and sharing permissions yourself. Only publish links intended for your audience. Save the project before refreshing.">请自行核对链接是否可用、目标页面和分享权限。只放适合公开给受众的网址，刷新前请保存卡组。</p>
+</main>
+<footer></footer>
+<input id="json" type="file" accept=".json,application/json" hidden>
+<input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+<dialog id="dialog"><div class="body">
+ <div class="between"><h2 id="heading"></h2><button class="close" id="close"></button></div>
+ <div id="content"></div>
+</div></dialog>
+<dialog id="stage">
+ <canvas id="show" width="1920" height="1080"></canvas>
+ <div id="stageNav"><button id="back">←</button><span id="page"></span><button id="forward">→</button><button id="leave" data-en="Exit">退出投屏</button></div>
+</dialog>
+<div id="paperOutput" aria-hidden="true"></div>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../directory.js"></script>
+<script src="../english.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="../scrub/render.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="copy.js"></script>
+<script src="scan.js"></script>
+<script src="paper.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

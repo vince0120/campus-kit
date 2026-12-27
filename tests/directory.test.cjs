@@ -34,3 +34,12 @@ test('Reorder, remove and capacity keep a valid unique sequence',()=>{
  a.equal(selected.length,D.max);
  a.deepEqual(D.decode(D.encode(selected,known),known),selected);
 });
+
+test('older kit links keep their titles and original tools',()=>{
+ for(const [name,old] of [['Exam week','grade,review,folio,replay,due'],['Exam week','grade,review,folio,replay,bubble,due'],
+    ['Lab report','motion,uncertainty,pair,cite,bind'],['Teaching','handout,vote,bubble,collect,peer'],
+    ['Club event','meet,rota,share,scrub'],['Bilingual class','views,vote,uncertainty']]){
+   const decoded=D.decode('#kit='+old,known);
+   a.equal(decoded.join(','),old);a.equal(D.title(decoded,true),name+' kit');
+ }
+});

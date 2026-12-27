@@ -369,3 +369,12 @@ html[lang=en] .categories button{font-size:13px}
 .plot-card{--art:#e6edf8}
 .plot-mini{border-radius:9px;background:#fffefa;transform:rotate(-5deg);box-shadow:0 10px 20px #2d397820;border:1px solid #d5dcde;padding:4px 8px}
 .plot-mini svg{display:block}
+
+.links-card{--art:#dceee9}
+.mini-links{display:flex;gap:17px;align-items:center;padding:17px;width:232px;border-radius:10px;box-shadow:0 11px 20px #11353426;background:#102f39;transform:rotate(-4deg)}
+.mini-links svg{border-radius:8px}
+.mini-links div{width:89px}
+.mini-links b{display:inline-block;background:#d9f889;color:#102f39;font-size:10px;padding:2px 8px;border-radius:20px}
+.mini-links i{display:block;margin-top:8px;height:4px;border-radius:5px;background:#bdd8da}
+.mini-links i:first-of-type{margin-top:14px;height:10px;background:white}
+.mini-links i:last-child{width:74%}

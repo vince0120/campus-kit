@@ -41,11 +41,12 @@ run(async({page,base,fits})=>{
  await p.click('#buildSet');await p.click('[data-preset="7"]');
  a.ok(await p.locator('#custom').evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight));
  await p.click('#picked [data-slug="vote"][data-action="up"]');
- await p.click('#shareSet');a.deepEqual(await slugs(p),['vote','views','uncertainty']);
- a.equal(await p.evaluate(()=>window.copied),'https://vince0120.github.io/campus-kit/?lang=en#kit=vote,views,uncertainty');
+ const picked=['links','vote','views','board','plot','uncertainty'];
+ await p.click('#shareSet');a.deepEqual(await slugs(p),picked);
+ a.equal(await p.evaluate(()=>window.copied),'https://vince0120.github.io/campus-kit/?lang=en#kit='+picked.join(','));
  await p.click('#langHome');a.equal(await p.textContent('#setName'),'自选工具单');
  await p.click('[data-group="team"]');a.ok(await p.isHidden('#setBanner'));
- await p.goBack();await p.waitForSelector('#setBanner');a.deepEqual(await slugs(p),['vote','views','uncertainty']);
+ await p.goBack();await p.waitForSelector('#setBanner');a.deepEqual(await slugs(p),picked);
  const q=await page(390);
  await q.goto(base+'?lang=en#kit=motion,pair,cite,bind');
  a.equal(await q.textContent('#setName'),'Lab report kit');

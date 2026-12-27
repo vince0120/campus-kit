@@ -2,8 +2,12 @@ const fs=require('node:fs'),a=require('node:assert/strict'),test=require('node:t
 test('offline ZIP contains the same self-contained apps, directory and license notices',()=>{
  const files=readPack();
  const tools=fs.readdirSync('docs').filter(name=>fs.existsSync('docs/'+name+'/index.html'));
- a.equal(files.size,tools.length+5);
- for(const file of ['index.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','START-HERE.txt'])a.ok(files.get(file).length>100);
+ a.equal(files.size,tools.length+6);
+ for(const file of ['index.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','QR-NOTICES.txt','START-HERE.txt'])a.ok(files.get(file).length>100);
+ for(const line of ['qrcode-generator 2.0.4','Copyright (c) 2009 Kazuhiko Arase','jsqr 1.4.0','Apache License']){
+   a.ok(files.get('QR-NOTICES.txt').toString().includes(line));
+   a.ok(files.get('CampusKit-links.html').toString().includes(line));
+ }
  a.match(files.get('PDF-LIB-NOTICES.txt').toString(),/^pdf-lib 1\.17\.1/);
  a.match(files.get('index.html').toString(),/<html data-offline data-pack /);
  for(const slug of tools){

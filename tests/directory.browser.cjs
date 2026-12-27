@@ -12,7 +12,11 @@ run(async({base,page,fits})=>{
  await p.click('#mode');await p.fill('#find','私人信息');
  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async x=>window.copied=x},configurable:true}));
  await p.click('#buildSet');a.ok(await p.isDisabled('#shareSet'));
- await p.click('[data-preset="0"]');await p.click('#picked [data-slug="grade"][data-action="toggle"]');
+ await p.click('[data-preset="0"]');
+ a.equal(await p.locator('#picked li').count(),7);
+ await p.click('#picked [data-slug="changes"][data-action="toggle"]');
+ await p.click('#picked [data-slug="bubble"][data-action="toggle"]');
+ await p.click('#picked [data-slug="grade"][data-action="toggle"]');
  await p.click('#picked [data-slug="folio"][data-action="up"]');
  await p.click('#picked [data-slug="due"][data-action="toggle"]');
  await p.click('#inventory [data-slug="plan"]');
@@ -32,7 +36,7 @@ run(async({base,page,fits})=>{
  await p.click('#clearSet');await p.click('[data-preset="3"]');
  await p.click('#previewSet');a.match(await p.textContent('#setName'),/社团活动/);
  await p.click('.tile[href="meet/"]');a.ok(p.url().endsWith('meet/'));
- await p.goBack();await p.waitForSelector('#setBanner');a.deepEqual(await ordered(p),['meet','rota','share','scrub']);
+ await p.goBack();await p.waitForSelector('#setBanner');a.deepEqual(await ordered(p),['meet','slots','rota','share','receipt','scrub']);
  await p.goto(base+'#kit=meet,missing');await p.waitForSelector('#badSet');a.deepEqual(await ordered(p),tools);
  a.ok(!await p.isVisible('#setBanner'));
  const q=await page(320);await q.goto(base+new URL(link).hash);await fits(q);

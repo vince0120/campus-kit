@@ -33,7 +33,8 @@ const CampusEnglish=(()=>{
    changes:['Exam Changes','Compare schedules by course and section. Spot room moves or new times even when rows are reordered.','final exams university timetable Excel XLSX CSV TSV diff compare schedule',true],
    slots:['Interview Planner','Schedule student club interviews. Collect availability, keep confirmed appointments and find where one extra seat would help.','interviews time slots preferences signups students teams scheduling appointments volunteers',true],
    board:['Board Merge','Line up board photos and recover blocked writing from another shot. Keep gaps visible and trace every source.','chalkboard whiteboard blackboard classroom notes scans pictures perspective correction overlays',true],
-   plot:['Plot Reader','Read coordinates and error bars from a photographed chart. Trace one color and verify against known grid intersections.','figure graph digitizer digitize axes log scale bars bounds uncertainty chart data perspective curve csv',true]
+   plot:['Plot Reader','Read coordinates and error bars from a photographed chart. Trace one color and verify against known grid intersections.','figure graph digitizer digitize axes log scale bars bounds uncertainty chart data perspective curve csv',true],
+   links:['Link Cards','Build QR slides and printable cards in batches. Keep URLs readable and check printed codes from photos.','classroom club events links projection slides sharing code scan labels static batch sheets',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];
@@ -46,7 +47,7 @@ const CampusEnglish=(()=>{
    '.lead h1':'Student tools',
    '.lead p':'Try a sample in your browser. No account needed.',
    '#buildSet':'Build a kit','#downloadAll':'Get ZIP ↓','#setTitle':'Build a kit',
-   '#editSet':'Edit kit','#copySet':'Copy kit link','#previewSet':'Preview','#shareSet':'Create & copy link',
+   '#editSet':'Edit kit','#kitCode':'Make QR card','#copySet':'Copy kit link','#previewSet':'Preview','#shareSet':'Create & copy link',
    '#custom>p':'Pick up to eight tools in order. Your link contains only tool IDs.',
    '#clearSet':'Clear','.set-lists>div:last-child>h3':'All tools',
    '.empty h2':'No matching tools','#unfilter':'Show all tools',

@@ -45,14 +45,17 @@
 
 | 需要做什么 | 按使用顺序打开 |
 |:--|:--|
-| [期末复习](https://vince0120.github.io/campus-kit/#kit=grade,review,folio,replay,due) | 试算期末分 → 倒排章节 → 查课件页码 → 回听重点 → 核对考试时间 |
+| [期末复习](https://vince0120.github.io/campus-kit/#kit=changes,grade,review,folio,replay,bubble,due) | 查考试变更 → 试算成绩 → 倒排复习 → 查页码 → 回听 → 纸笔自测 → 记提醒 |
 | [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,due) | 查学分缺口 → 比较课表 → 记选课截止日期 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 |
-| [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,rota,share,scrub) | 约时间 → 排值班 → 分账 → 检查要发的照片 |
-| [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,uncertainty,pair,cite,bind) | 视频取点 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
+| [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 检查照片 |
+| [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,plot,uncertainty,pair,cite,bind) | 视频取点 → 图表读数 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
-| [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=views,vote,uncertainty) | 三视图搭建 → 举卡讨论 → 实验不确定度 |
-| [助教带课](https://vince0120.github.io/campus-kit/#kit=handout,vote,bubble,collect,peer) | 拼印讲义 → 举卡讨论 → 纸笔自测 → 核对收件 → 分配互评 |
+| [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,vote,board,plot,uncertainty) | 资料链接卡 → 三视图练习 → 举卡投票 → 补板书 → 取数 → 不确定度 |
+| [助教带课](https://vince0120.github.io/campus-kit/#kit=links,handout,vote,board,bubble,collect,peer) | 发链接 → 拼印 → 投票 → 整理板书 → 自测 → 核对收件 → 互评 |
+| [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,sync,replay) | 补全板书 → 定位课件 → 对齐字幕 → 循环回听 |
+
+给教室里的同学发一份，点开[期末复习投屏卡](https://vince0120.github.io/campus-kit/links/#kit=changes,grade,review,folio,replay,bubble,due)。可直接投屏，也能排成纸卡。扫码后按上表顺序打开工具单。
 
 也可以[自己配一份](https://vince0120.github.io/campus-kit/)。在首页点「配工具单」，选好 1 到 8 款工具，用上下箭头调整顺序。复制链接直接发给同学。链接只含工具代号，不带搜索词、个人数据或进度。各工具独立运行，按浏览器返回键可继续用这份工具单。
 
@@ -104,6 +107,7 @@
 | [面试排期](guides/slots.md) | 给每人排一场面试，保留已确认时间，模拟加座前后的换场名单。 | [试试调场](https://vince0120.github.io/campus-kit/slots/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-slots.html) |
 | [板书接力](guides/board.md) | 把同一块板书的照片对齐，从其他照片补回被挡住的笔迹，未拍到的地方留白。 | [试试板书接力](https://vince0120.github.io/campus-kit/board/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-board.html) |
 | [图上取数](guides/plot.md) | 斜拍的论文图如何读出误差棒、提取曲线，再和同学独立核对？ | [读一张图](https://vince0120.github.io/campus-kit/plot/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-plot.html) |
+| [课堂链接卡](guides/links.md) | 把整组课程网址做成投屏图、可打印纸卡和文字清单，用照片回扫对应卡号。 | [做一组卡](https://vince0120.github.io/campus-kit/links/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-links.html) |
 
 ## 数据与离线使用
 
@@ -139,3 +143,5 @@ node scripts/check.cjs --browser
 ## 许可证
 
 CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印和报销对票内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
+
+课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。

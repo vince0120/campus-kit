@@ -335,3 +335,11 @@
 - [几何核对脚本](../scripts/eval-plot.py)可用 NumPy 和 Node 运行 `python scripts/eval-plot.py 281232 1600`。独立求解八个线性方程构造投影，16 种对数、线性和方向组合共 1,600 张模拟图的参数。6,400 个中心及端点坐标的最大绝对误差除以 max(1, |参考值|) 后为 5.68 × 10⁻¹⁴。沿横向偏离纵线的端点，投影吸附距离最大误差 1.73 × 10⁻¹² 像素。固定标定后 102,400 个方框内随机点的读数均被计算出的范围覆盖。这只验证几何换算。
 - [取色基准](../scripts/eval-trace.cjs)可用 sharp 执行 `node scripts/eval-trace.cjs 281233 100`。每组 100 张 640 × 400 合成曲线，已知准确角点与曲线中部取色位置。取每张 61 列中去掉两个端点后的 59 列。4 像素 PNG 线得到 5,551 / 5,900 个候选，位置误差中位数 0.176 像素，95 分位数 0.523。相同图形经过质量 72 JPEG 编码后为 5,422 / 5,900、0.193、0.636，最大 3.103。1.5 像素 JPEG 细线为 5,066 / 5,900、0.223、0.676。另 100 张有断口和双分支的图，预设的 1,800 个负例列都跳过，剩余 4,100 列产生 3,673 个候选。误差只统计候选，覆盖不足与误读均可能发生。真实图例、照片模糊和人为选错刻度未覆盖。
 - [算法测试](../tests/plot.test.cjs)和[浏览器测试](../tests/plot.browser.cjs)覆盖对数反向轴、单端误差棒、斜投影、超界、候选歧义、同尺寸异图、CSV 文字保护、手机断网与双人核对。示例自制，曲线和误差棒不来自实验。
+
+## 33 · 课堂链接卡 / Link Cards
+
+从[日榜](trending-2026-12-28.md)的文档整理项目转向教室分发。学生能得到链接的前提是看得清、扫得到，也知道去哪里。已有 [QR-NINJA 批量导出请求](https://github.com/AadiXC0DE/QR-NINJA/issues/30)和 [eLabFTW 实验室纸质标签讨论](https://github.com/elabftw/elabftw/issues/3840)。[华盛顿大学 Bothell 校区指南](https://www.uwb.edu/marketing-communications/website/accessibility/qr-codes)提到在码旁保留可读目标地址。因而这里同时输出完整文字网址、可独立使用的图片和纯文本列表，并能从纸卡照片核对卡号。
+
+- [DENSO WAVE 的留白说明](https://www.qrcode.com/en/howto/code.html)和[纠错等级说明](https://www.qrcode.com/en/about/error_correction.html)。采用 M 级纠错，四边各保留四个模块。静态编码使用 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)，回读用 [jsQR](https://github.com/cozmo/jsQR)。不访问目标地址，不判断网页是否仍然有效。见[离线依赖和许可](../docs/links/vendor/LICENSES.txt)。
+- 用 Playwright、Chromium、NumPy、Pillow、PyMuPDF 和 zxing-cpp 运行 [python scripts/eval-links.py](../scripts/eval-links.py)。在 Chrome 断网环境创建含查询、片段、中文路径和最长 240 字节地址的 32 张卡。ZXing 独立解码投屏 PNG、单码 PNG、SVG 各 32 张，96 张字节全部匹配。A4 每页 4 张得 8 页，每页 8 张得 4 页。两份 PDF 分别提取到完整文字网址 32 条，按 96、150、300 dpi 渲染后，192 次解码全部匹配页内网址集合。这里测的是数字输出，未测实物打印、相机拍摄或教室投影距离。
+- [算法测试](../tests/links.test.cjs)和[浏览器测试](../tests/links.browser.cjs)包括错误行定位、中文序列化、重复链接、凭据拒绝、框选、错卡、投屏翻页、ZIP、恢复和手机断网。首页工具单增加投屏入口，同时保留旧清单标题及成员顺序。

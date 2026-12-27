@@ -1,0 +1,76 @@
+'use strict';
+const run=require('./browser.cjs'),a=require('node:assert/strict'),fs=require('node:fs/promises');
+const text=(p,s)=>p.locator(s).innerText();
+async function download(p,id){
+ const [d]=await Promise.all([p.waitForEvent('download'),p.click(id)]);
+ return fs.readFile(await d.path());
+}
+const image=(p,data)=>p.setInputFiles('#file',{name:'card.png',mimeType:'image/png',buffer:data});
+const sheet=(p,content)=>p.setInputFiles('#json',{name:'deck.json',mimeType:'application/json',buffer:content});
+run(async({base,page,offline,fits})=>{
+ const p=await page(1366);p.setDefaultTimeout(14000);
+ await p.goto(base+'links/');
+ await fits(p);a.match(await text(p,'#status'),/已回读/);
+ await p.click('#present');await p.keyboard.press('ArrowRight');a.equal(await text(p,'#page'),'02 / 03');
+ await p.click('#leave');await p.click('#prev');
+ const png=await download(p,'#png');
+ a.equal(png.readUInt32BE(16),1920);a.equal(png.readUInt32BE(20),1080);
+ await p.click('[data-mode=scan]');await image(p,png);await p.waitForSelector('#result:not([hidden])');
+ a.match(await text(p,'#result'),/逐字节一致/);
+ await p.click('#next');a.match(await text(p,'#result'),/不匹配.*01/);
+ const file=await p.locator('#scan').boundingBox();
+ await p.mouse.move(file.x+file.width*.55,file.y+file.height*.08);await p.mouse.down();
+ await p.mouse.move(file.x+file.width*.975,file.y+file.height*.85,{steps:6});await p.mouse.up();
+ a.match(await text(p,'#result'),/不匹配.*01/);await p.click('#prev');
+ a.match(await text(p,'#result'),/逐字节一致/);
+ await p.click('[data-mode=print]');
+ await p.fill('#repeat','3');await p.selectOption('#count','8');
+ a.equal(await p.locator('#paperOutput .paper').count(),2);a.equal(await p.locator('#paperOutput .printCard').count(),9);
+ a.ok(await p.isEnabled('#print'));await p.click('#next');a.equal(await text(p,'#position'),'2 / 2');
+ await p.fill('#repeat','33');a.ok(await p.isDisabled('#print'));await p.fill('#repeat','1');
+ await p.click('[data-mode=slide]');
+ await p.click('#lang');a.equal(await p.getAttribute('html','lang'),'en');
+ await p.click('#import');await p.fill('#batch','https://example.org\ninvalid');await p.click('#replace');
+ a.match(await text(p,'#modalError'),/Line 2/);
+ await p.fill('#batch','<b>Title</b>\thttps://example.org/讲义?q=a&x=4\tRead before class.\nhttps://example.org/ref#step');
+ await p.click('#replace');
+ a.equal(await p.inputValue('#name'),'<b>Title</b>');
+ a.equal(await p.locator('#list b b').count(),0);
+ a.equal(await text(p,'#n'),'2 / 32');
+ a.ok((await text(p,'#destination')).includes('%E8'));
+ await p.click('#dupe');a.match(await text(p,'#destination'),/Same address/);
+ await p.click('#undo');a.equal(await text(p,'#n'),'2 / 32');
+ await p.fill('#url','javascript:void(0)');await p.waitForSelector('#broken');
+ a.ok(await p.isDisabled('#export'));a.ok(!await p.isVisible('#slide'));
+ await p.click('#undo');await p.waitForSelector('#slide');
+ await p.click('#list [data-index="0"][data-offset="1"]');
+ a.equal(await text(p,'#position'),'2 / 2');
+ await p.click('#export');const record=await download(p,'#save');
+ a.equal(JSON.parse(record.toString()).cards[0].url,'https://example.org/ref#step');
+ await p.click('#export');const zip=await download(p,'#zip');a.equal(zip.readUInt16LE(zip.length-12),8);
+ await p.click('#export');const txt=(await download(p,'#allText')).toString();
+ a.ok(txt.includes('https://example.org/%E8%AE%B2%E4%B9%89?q=a&x=4'));
+ await p.click('#export');const vec=(await download(p,'#markSVG')).toString();
+ a.ok(vec.startsWith('<svg'));a.ok(!vec.includes('example.org'));
+
+ const q=await page(320);q.setDefaultTimeout(12000);
+ await q.context().setOffline(true);await q.goto(offline('links')+'?lang=en');
+ await q.click('#import');await sheet(q,record);await q.waitForSelector('#dialog',{state:'hidden'});
+ a.equal(await q.inputValue('#name'),'example.org');
+ for(const m of ['slide','print','scan']){
+   await q.click('[data-mode='+m+']');await fits(q);
+ }
+ await image(q,png);await q.waitForSelector('#result:not([hidden])');
+ a.match(await text(q,'#result'),/does not match/);
+ await q.click('#erasePhoto');a.ok(await q.isHidden('#scan'));a.ok(await q.isHidden('#result'));
+ await q.click('#lang');await q.click('#export');await fits(q);await q.click('#close');
+ await q.click('[data-mode=slide]');await q.click('#add');await q.fill('#name','Demo');
+ await q.fill('#url','https://example.org/demo');await q.waitForSelector('#slide');
+ await q.click('#delete');await fits(q);
+ await p.goto(base+'?lang=en#kit=plot,board,uncertainty');
+ await p.fill('#find','unshared phrase');await p.click('#kitCode');await p.waitForSelector('#url');
+ a.ok(p.url().endsWith('links/?lang=en#kit=plot,board,uncertainty'));
+ a.equal(await p.inputValue('#url'),'https://vince0120.github.io/campus-kit/?lang=en#kit=plot,board,uncertainty');
+ await p.goto(base+'links/#kit=unknown');a.ok(await p.isVisible('#error'));a.equal(await text(p,'#n'),'3 / 32');
+ console.log('Link Cards: projection, photos, crops, mismatches, batches, ZIP, A4, private kits and offline mobile passed');
+});
