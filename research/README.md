@@ -51,3 +51,11 @@
 复习时可以反过来，从多个知识点同时找出处。程序读取现有 PDF 文字层，为讲义集生成索引。通常会尝试跳过至少出现三次且覆盖六成页面的重复首尾行，同时保留原文件供本地预览。跨页匹配只看同一文件相邻页。导出索引包含文件名、页码、知识点和自填备注，默认不抄录课件段落。
 
 **验收场景**　中文讲义里的“牛顿”和“莱布尼茨”分两页时应命中两页。重复课名不应该让每页都命中。纯图页面应提示文字不足。参见[检索用例](../tests/folio.test.cjs)和[浏览器用例](../tests/folio.browser.cjs)。
+
+## 07 · 收齐没
+
+日榜第 8 位 [Open Code Review](https://github.com/alibaba/open-code-review) 提供了一个切入点，把能明确判断的异常先交给规则检查，剩下的交给人确认。在校园里，[上海电力大学自动化工程学院的通知](https://zdhxy.shiep.edu.cn/0c/92/c4936a265362/page.htm)要求按班级、学号、姓名和项目命名，再由班委收齐、打包。
+
+已有 [submission-fix](https://github.com/weeks001/submission-fix) 处理批量作业下载，[gradescope-submissions-rename](https://github.com/aghitza/gradescope-submissions-rename) 处理 Gradescope 导出文件的重命名。这里关注从群聊、网盘等不同渠道收齐文件的场景。每个学号与材料类别组成一个位置。只有学号、姓名、类别相符才自动匹配。文件名冲突、同名、零字节和重交需要复核。群提醒只给人数，原文件内容只在确认打包时读取。
+
+**验收场景**　学号 001 不会匹配 1001。同名者只交姓名时均列待核，重交时禁止自动采用最后一版。核对后归档应保留原始内容和中文文件名。参见[匹配和 ZIP 测试](../tests/collect.test.cjs)及[浏览器测试](../tests/collect.browser.cjs)。

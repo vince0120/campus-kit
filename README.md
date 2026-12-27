@@ -4,92 +4,15 @@
 
 [打开工具箱](https://vince0120.github.io/campus-kit/) · [离线下载](https://github.com/vince0120/campus-kit/releases/latest) · [调研记录](research/README.md) · [反馈问题](https://github.com/vince0120/campus-kit/issues)
 
-| 工具 | 解决的问题 | 在线使用 | 离线文件 |
+| 工具与使用指南 | 解决的问题 | 在线使用 | 离线文件 |
 |:--|:--|:--|:--|
-| 凑个空 | 只分享能参加的时间，找出全组都有空的连续时段 | [发起邀约](https://vince0120.github.io/campus-kit/meet/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meet.html) |
-| 通知钉 | 从班群通知核对作业截止、活动改期与课表冲突 | [整理通知](https://vince0120.github.io/campus-kit/due/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-due.html) |
-| 回听卡 | 关键词跨字幕检索，定位录课、挖空自测和导出 Anki | [打开录课工作区](https://vince0120.github.io/campus-kit/replay/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-replay.html) |
-| 交件夹 | 多张照片合并成一份限大小的 A4 PDF，手动遮盖、检查页序 | [整理作业](https://vince0120.github.io/campus-kit/bind/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bind.html) |
-| 轮到谁 | 宿舍与社团值日，处理请假、轮换、周末分配和变更通知 | [排值日表](https://vince0120.github.io/campus-kit/rota/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rota.html) |
-| 讲义页签 | 跨 PDF 检索知识点，回到原页，汇总可打印的页码索引 | [查阅讲义](https://vince0120.github.io/campus-kit/folio/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-folio.html) |
-
-## 凑个空
-
-周五要彩排，五个人的课表各不相同。把大家能来的时间放到同一张周表里，选出能从头到尾参加人数最多的时段。
-
-1. 发起人新建邀约，选择起始日和时长，复制邀请到群里。
-2. 同学打开邀请，点按或拖动涂出可用时间。也可用本地的 `.ics` 课表扣除忙碌时间，预留课前后路程，再手动核对。
-3. 每人把 `CK1.` 开头的回执私发给发起人。发起人在原浏览器粘贴汇总，可一次导入多条。遇到同名会询问是否更新。
-4. 勾选必须到场的人，选择推荐时间或点周表上的格子。复制群通知，或把选定的活动存入日历。
-
-![凑个空的示例邀约，展示周表、连续时段和参与人](research/meet.png)
-
-每次覆盖连续 7 天，每天 08:00 到 23:00，以北京时间计算。时长 30–180 分钟，步长 30 分钟。推荐优先考虑必到人员，然后按全程可参加人数降序、开始时间升序排列。首页只列最多三个互不重叠的推荐，点按其他格子可查看详情。超过 100 人请分组。
-
-支持常见的全天、按天、按周、单双周、排除日期、额外日期和单次调整。支持 UTC、北京时间、部分东八区标识及按北京时间解释的浮动时间。暂不支持完整的时区转换和复杂重复规则。导入结果只作草稿，务必与原课表核对。变化后需要重新发送回执。
-
-## 通知钉
-
-每行粘贴一条通知，选消息发送日。不同日期的消息可以分别加上方括号日期。下面这两条可以直接试。
-
-```text
-[2026-12-27 18:20] 【数学】明晚八点半前提交第三次作业
-[2026-12-28] 【英语】小组展示原定周三 14:00，改为周五 16:30
-```
-
-1. 核对原文中标出的日期、时间，编辑事项标题和时长。只有日期没有时刻的通知需要手填。
-2. 可选取本地 ICS 课表，查看冲突。改期、取消、同主题变更和重复项会提示核对。旧通知需自行点“忽略”。
-3. 点击“确认加入”，再预览导出。日历文件可带提前提醒，Markdown 文件是按时间排序的清单。未确认项、课表内容和群消息原文不会作为附注写入。标题取自原文，分享之前请核对并删去个人信息。
-
-![通知钉展示相对日期和改期核对](research/due.png)
-
-规则解析，支持常见中文日期、星期、钟点、同日时间段和部分改期表述。每周从周一开始，裸星期按发送日当天或之后最近的该星期解读，数字短日期按月/日解读。多个事项应拆行。复杂语境、跨时区和递归安排需自行确认。每批最多 120 条，每行最多 800 字。单个截止时刻以 1 分钟日程表示，提醒由导入日历的客户端执行。仅在当前页面暂存。
-
-## 回听卡
-
-1. 导入自己有权使用的 SRT、WebVTT 字幕，或粘贴每行以 `[00:12]`、`[01:23:45]` 等时间码开头的文本。需要已有字幕或转写稿。
-2. 搜索一句笔记。检索时忽略空格、大小写和标点，可以找到拆在相邻字幕中的原句。字幕间隔超过 10 秒时停止跨行匹配。公式、特殊符号请对照原文。
-3. 可选关联本地音视频，点“回听片段”播放，调整提前量、字幕偏移、倍速或循环。正偏移让回听位置延后。仅支持浏览器本身能播放的媒体。
-4. 选中片段里的关键词挖空，或自己写问答，加入卡组后自测。翻面能看到原文和时间码，没记住的卡可以再练一轮。
-5. 关闭前保存 JSON 项目。下次从“导入字幕”恢复，再重新关联媒体。项目含完整字幕及卡片，不含音视频。笔记可导出 Markdown。导入 Anki 时使用基本问答模板，TSV 的两列分别对应正面和背面。
-
-![回听卡将字幕原文、挖空题和卡组并排展示](research/replay.png)
-
-字幕上限 3 MB、30000 条，文本格式会根据下一条开始时间估算结束时间。单项目最多 500 张卡、16 MB。项目保存在你选择下载的文件里。导出 Markdown 和 TSV 前请核对原文授权范围。
-
-## 交件夹
-
-1. 选择、拖入或粘贴作业照片。第一次加入会替换示例页。使用缩略图排序，或通过前移、后移调整位置。
-2. 可旋转、裁剪和框选要遮盖的区域。工具不自动识别隐私信息，遮盖请多留边缘，核对是否符合交件要求。
-3. 输入文件名和允许的 MB 数，选择页面方向、灰度和页码。每图一页，保持原比例。点击“生成并检查”，放大查看嵌入的压缩图片。
-4. 仅当最终 PDF 总字节数符合上限才提供下载。1 MB 按一百万字节计算。若在最低画质仍超出限制，可裁掉空白、拆分或调高上限。
-
-![交件夹支持页序调整、手动遮盖和目标大小](research/bind.png)
-
-支持 JPG、PNG 和 WebP，每次最多 32 页、单张最多 25 MB 和 5000 万像素，手机处理高分辨率照片时建议少量分批。支持 0.05–50 MB 的文件上限。每页经重新编码，输出为图片型 PDF，有画质损失。没有文本识别、原件签名保留或自动提交功能。编辑只在当前页面有效。
-
-## 轮到谁
-
-每天一人，支持 1–16 人、连续 1–42 天。可以打印、复制群通知、导出全员或个人日历。
-
-1. 新建班表，填成员、起始日期和时间。点击成员设置固定不可用的星期和本轮之前的值日次数。
-2. 点日期登记临时请假、设置休息日、锁定人选或与另一天对调。请假与锁定冲突、全员请假时会留空待补，补齐后才能导出班表。
-3. 通知大家之后点“记为已通知版本”。下次有人换班，点“只复制变更”即可。已经值过的日期可以点“锁住过往”固定。
-4. 点击“保存班表”下载包含请假安排和历史次数的 JSON，留在自己的设备。重新打开可继续编辑。发群用的文本和日历不附请假名单。
-
-![轮到谁展示四人值日表、周末次数和临时调班](research/rota.png)
-
-均分模式先均衡历史与本轮的累计次数，再均衡本轮周末次数，最后减少改动。记录原表后默认优先少改日期。仅在前三项目标不受影响时尝试错开连续值日，无法保证没有连班。周末指周六和周日，调休日需手动设置。提醒按北京时间生成，每次 30 分钟。
-
-## 讲义页签
-
-添加多份 PDF，每行输入一个知识点。可以用 `可导 | 可微` 这样的写法同时匹配几种表述。点开索引里的知识点，在结果中取消无关页面，或直接查看原页。写下备注后可以打印页码表或导出 Markdown。
-
-![讲义页签跨文件检索和知识点页码索引](research/folio.png)
-
-数字从 PDF 的第一张物理页算起，封面也计入。跨页检索只拼接同一文件的相邻两页。普通检索默认略过重复页眉和页脚，可关掉。图片页、特殊字体、加密文档、多栏排版和公式可能无法读取或出现错位。没有 OCR，未命中不等于资料中不存在。索引仅在当前页面，下载的笔记包含文件名、知识点、页码与自填备注。
-
-支持现代浏览器，最多同时打开 16 份文件、共 2000 页、1000 万字，单份 60 MB 以内，合计 160 MB 以内。文件较多时建议在电脑上分批操作。离线文件约 3.3 MB，包含本地 PDF 解析和字符映射资源。刷新前请导出笔记。
+| [凑个空](guides/meet.md) | 只分享能参加的时间，找出全组都有空的连续时段 | [发起邀约](https://vince0120.github.io/campus-kit/meet/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meet.html) |
+| [通知钉](guides/due.md) | 从班群通知核对作业截止、活动改期与课表冲突 | [整理通知](https://vince0120.github.io/campus-kit/due/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-due.html) |
+| [回听卡](guides/replay.md) | 关键词跨字幕检索，定位录课、挖空自测和导出 Anki | [打开录课工作区](https://vince0120.github.io/campus-kit/replay/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-replay.html) |
+| [交件夹](guides/bind.md) | 多张照片合并成一份限大小的 A4 PDF，手动遮盖、检查页序 | [整理作业](https://vince0120.github.io/campus-kit/bind/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-bind.html) |
+| [轮到谁](guides/rota.md) | 宿舍与社团值日，处理请假、轮换、周末分配和变更通知 | [排值日表](https://vince0120.github.io/campus-kit/rota/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rota.html) |
+| [讲义页签](guides/folio.md) | 跨 PDF 检索知识点，回到原页，汇总可打印的页码索引 | [查阅讲义](https://vince0120.github.io/campus-kit/folio/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-folio.html) |
+| [收齐没](guides/collect.md) | 按名单核对文件，识别重交、同名和错名，统一命名打包 | [核对作业](https://vince0120.github.io/campus-kit/collect/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-collect.html) |
 
 ## 数据与离线使用
 

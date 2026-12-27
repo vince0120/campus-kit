@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="本机核对班级材料。对照花名册，检查重交、文件格式和学号姓名冲突，确认后统一命名打包。">
+<title>收齐没 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="collect.css">
+</head>
+<body data-app="收齐没">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1>收齐没</h1><p>核对班级作业，挑出重交和错名的文件，再统一命名打包。</p></div>
+  <div class="actions"><button class="link" id="reset">载入示例</button><button class="primary" id="new">＋ 新建核对</button></div>
+ </section>
+ <div class="workspace">
+  <aside class="stack">
+   <section class="card pad stack">
+    <div class="between"><h2 id="classTitle">核对范围</h2><span class="tag" id="demo">示例</span></div>
+    <div id="brief"></div>
+    <button class="full" id="edit">编辑名单与材料要求</button>
+    <div id="drop" class="stack">
+     <strong id="number"></strong>
+     <div class="actions"><button class="primary" id="choose">选择文件</button><button id="folder">选文件夹</button></div>
+     <button id="paste" class="link">或粘贴文件名</button>
+    </div>
+    <input type="file" id="pick" multiple hidden>
+    <input type="file" id="directory" multiple webkitdirectory hidden>
+    <p class="hint">只用文件名和大小核对。点击打包时才读取文件内容，原文件保持不变。</p>
+   </section>
+   <section class="card pad stack">
+    <h2>核对结果</h2>
+    <button id="group" class="soft">复制进度给班群</button>
+    <div class="actions"><button class="grow" id="audit">核对表 CSV</button><button class="grow" id="pack">整理 ZIP</button></div>
+    <p id="why" class="hint"></p>
+   </section>
+  </aside>
+  <section class="stack desk">
+   <div class="score card" aria-live="polite" id="counts"></div>
+   <section class="card board">
+    <div class="between wrap bar">
+     <div id="tabs" class="actions">
+      <button data-tab="issues">待核文件</button><button data-tab="students">名单</button><button data-tab="all">全部文件</button>
+     </div>
+     <input id="search" type="search" placeholder="姓名、学号或文件名" aria-label="搜索当前列表" autocomplete="off">
+    </div>
+    <div class="row" id="caption"></div>
+    <div id="list"></div>
+    <div id="pager" class="between"></div>
+   </section>
+  </section>
+ </div>
+</main>
+<footer></footer>
+<dialog id="dialog"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="check.js"></script>
+<script src="zip.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
