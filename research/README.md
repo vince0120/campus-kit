@@ -646,3 +646,11 @@
 [随页笔记](../guides/notes.md)把讲者备注和本人笔记分栏编辑，按文字把逐页 PDF 配回课件。重复、缺失或省略隐藏页时，可以逐张核对。支持 Word、打印和 Markdown。浏览器不渲染 PPTX 版式，需要逐页 PDF 才能输出课件图。
 
 [验证记录](notes-study.md)比较了 94 份 PPTX 的备注，又用 1 组同名文件和追加的 66 组课件检查页序变化与选错 PDF 的影响。另用自制文件在 Word 和 Chrome 验证分页。[算法测试](../tests/notes.test.cjs) · [浏览器测试](../tests/notes.browser.cjs) · [演示生成器](../scripts/preview-notes.cjs)
+
+## 53 · 换班试排
+
+[12 月 28 日午间榜](trending-2026-12-28-noon.md)日榜第 5 位是 [OR-Tools](https://github.com/google/or-tools)。它的[指派示例](https://developers.google.com/optimization/assignment/assignment_example)适合处理单项分配。可学生换班时，一个可行选择可能牵涉多门课。[NIAEFEUP/tts #976](https://github.com/NIAEFEUP/tts/issues/976) 记录了两门课要么一起换、要么都保留的需求。[NUS Computing](https://www.comp.nus.edu.sg/cug/mrm/) 的说明也提醒学生区分同类活动和正式申请渠道。
+
+[换班试排](../guides/swap.md)把一整份组合当作一个选择。它先核对所填的课时与忙时，找出互换或多人轮换，再把需要一起征得同意的人连起来。退出一位同学后，仍换到同一个班的人也可能要换搭档。应用前展示变化，按组重新确认。所有结果都是协商草案。
+
+[公开课时验证](swap-study.md)用了 113 个真实班次、100 张模拟志愿表。两种规则下的 200 个目标值均与独立 OR-Tools 模型一致。另列出大规模合成输入的搜索上限。[算法测试](../tests/swap.test.cjs) · [浏览器测试](../tests/swap.browser.cjs)

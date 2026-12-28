@@ -53,7 +53,8 @@ const CampusEnglish=(()=>{
    mask:['Recall Sheet','Cover PDF highlights or diagram labels. Reveal one prompt at a time and retry what you missed.','image occlusion active recall masks exam revision study notes highlights flashcards practice answer key',true],
    stack:['Flashcard Pack','Build an Anki deck from a spreadsheet. Check pictures, missing answers and duplicate IDs.','apkg anki deck flashcards csv tsv xlsx excel picture questions answers recall sheet',true],
    duo:['Parallel Captions','Pair two existing subtitle tracks, hide a side for dictation and export bilingual notes.','captions listening practice worksheet dual subtitles srt vtt shadowing',true],
-   notes:['Slide Notes','Put PowerPoint speaker notes and your own questions in an editable Word handout. Add a PDF for pictures.','pptx speaker notes two slides per page lecture notes docx print',true]
+   notes:['Slide Notes','Put PowerPoint speaker notes and your own questions in an editable Word handout. Add a PDF for pictures.','pptx speaker notes two slides per page lecture notes docx print',true],
+   swap:['Section Swap','Find reciprocal swaps or rotations for linked classes. Preview who is affected if someone withdraws.','tutorial lab course section change swap class exchange switch timetable rotation',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

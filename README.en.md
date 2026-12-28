@@ -131,6 +131,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Flashcard Pack](https://vince0120.github.io/campus-kit/stack/?lang=en) | Import spreadsheet pictures or covered diagrams. Check each side before saving an Anki deck. |
 | [Parallel Captions](https://vince0120.github.io/campus-kit/duo/?lang=en) | Pair two existing subtitle tracks. Hide a side for dictation and export bilingual notes, worksheets or flashcards. |
 | [Slide Notes](https://vince0120.github.io/campus-kit/notes/?lang=en) | Match PPTX speaker notes with PDF slides, add personal questions and export an editable Word handout. |
+| [Section Swap](https://vince0120.github.io/campus-kit/swap/?lang=en) | Match linked section swaps, check clashes and preview withdrawals before classmates agree. |
 
 ## Privacy
 
@@ -153,5 +154,7 @@ CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [s
 Scan Finder and Timetable Lens bundle Tesseract.js-core 7.0.0 and Simplified Chinese and English tessdata_fast models. See [sources and notices](docs/ocr/vendor/LICENSES.txt). To rebuild, use `python scripts/vendor-ocr.py` and `python scripts/layer-font.py` (FontTools for the invisible search layer). This software is based in part on the work of the Independent JPEG Group.
 
 Flashcard Pack runs sql.js 1.17.0 in memory. The [MIT license and source details](docs/stack/vendor/LICENSES.txt) ship with it. Rebuild from the pinned archive with `python scripts/vendor-stack.py`.
+
+Section Swap uses HiGHS 1.16.1 locally. Its [MIT notice and sources](docs/swap/vendor/LICENSES.txt) ship with the runtime. Verify and rebuild the WebAssembly bundle with `python scripts/vendor-swap.py`.
 
 Notebook Pack includes the Lezer Python parser. [Versions, sources and MIT licenses](docs/notebook/vendor/LICENSES.txt) are bundled offline. Run `python scripts/vendor-notebook.py` to rebuild it from the pinned archives with SHA-512 checks.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; media-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="多门课一起换班，查撞课，找两人互换或多人轮换，预演有人退出后的变化。Check linked class section swaps, timetable clashes and withdrawals before you agree.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/swap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/swap/">
+<meta property="og:title" content="换班试排 · Section Swap | CampusKit">
+<meta property="og:description" content="几门课要一起换？按志愿找互换搭档，预演有人退出后的变化。 Find reciprocal swaps or rotations for linked classes. Preview who is affected if someone withdraws.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/swap.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 换班试排 · Section Swap。上排绿色 A、B、C 三个教学班接力轮换，下排橙色 1、2 两个班互换。两门课要一起换，谁能和我调班？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>换班试排 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="swap.css">
+</head>
+<body data-app="换班试排">
+<header></header>
+<main class="shell">
+ <div class="intro">
+   <div><h1 data-en="Section Swap">换班试排</h1>
+    <p data-en="Find classmates who can swap sections with you, even across several courses.">几门课一起换，看看谁能和你调到合适的班。</p>
+   </div>
+   <div class="actions tools">
+    <button class="link" id="drafts" data-en="Drafts">存取草稿</button>
+    <button id="export" data-en="Export plan">导出方案</button>
+    <button class="primary" id="edit" data-en="Enter requests">填写志愿</button>
+   </div>
+ </div>
+ <div id="notice" class="error" role="alert" hidden></div>
+ <section class="card summary">
+   <div class="score" id="score" aria-live="polite"></div>
+   <div id="rules">
+     <div class="between wrap"><h2 data-en="Allowed swaps">换班规则</h2><button id="audit" class="link" data-en="Check seats">核对班额</button></div>
+     <div id="modes" class="row">
+       <button id="cycle" data-en="Allow rotations">可多人轮换</button>
+       <button id="pair" data-en="Pairs only">只两人互换</button>
+     </div>
+     <p class="hint" id="limits"></p>
+   </div>
+ </section>
+ <div id="checks"></div>
+ <div id="desk">
+   <div id="left">
+     <section class="card" id="map">
+       <div id="groups"></div>
+       <div id="flow"></div>
+       <div id="respond"></div>
+     </section>
+     <section class="card" id="person" tabindex="-1"></section>
+   </div>
+   <section id="roster" class="card" tabindex="-1">
+     <div class="between"><h2 data-en="Requests">全班志愿</h2><button class="link" id="vary" data-en="Try another plan">试另一方案</button></div>
+     <div class="row filters">
+       <input id="search" type="search" autocomplete="off" maxlength="40" aria-label="搜索代号" data-aria="Search code">
+       <select id="filter" aria-label="筛选" data-aria="Filter"></select>
+     </div>
+     <div id="people"></div>
+     <div id="paging" class="between"><button id="prev" aria-label="上一页" data-aria="Previous page">←</button>
+       <span id="hits" class="hint"></span><button id="next" aria-label="下一页" data-aria="Next page">→</button></div>
+   </section>
+ </div>
+ <div class="between wrap" id="fine">
+   <p data-en="Proposals only. Check other classes, consent and university rules. No connection to registration systems.">仅供协商。请核对其他课程、本人意向与学校规定。工具不连接教务系统。</p>
+   <button class="link" id="method" data-en="How it works">怎么算的</button>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="heading">
+ <div class="body">
+   <div class="between"><h2 id="heading"></h2><button id="close" class="close" aria-label="关闭" data-aria="Close">×</button></div>
+   <div id="panel" class="stack"></div>
+   <div class="error" id="warning" role="alert" hidden></div>
+   <div class="actions" id="controls"></div>
+ </div>
+</dialog>
+<dialog id="working" aria-labelledby="progress"><div class="body">
+ <h2 id="progress" role="status"></h2><progress></progress>
+ <p class="hint" data-en="Solving on your device. Cancelling preserves the current plan.">正在本机试排。取消会保留当前方案。</p>
+ <button id="cancel" data-en="Cancel">取消</button>
+</div></dialog>
+<section id="paper"></section>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../changes/workbook.js"></script>
+<script src="../delta/match.js"></script>
+<script src="vendor/highs.js"></script>
+<script src="input.js"></script>
+<script src="solve.js"></script>
+<script src="mip.js"></script>
+<script src="engine.js"></script>
+<script src="plan.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

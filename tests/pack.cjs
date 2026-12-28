@@ -7,7 +7,7 @@ function readPack(){
    const flags=zip.readUInt16LE(i+6),method=zip.readUInt16LE(i+8),size=zip.readUInt32LE(i+18);
    const nameSize=zip.readUInt16LE(i+26),extra=zip.readUInt16LE(i+28),crc=zip.readUInt32LE(i+14);
    const name=zip.toString('utf8',i+30,i+30+nameSize);
-   a.match(name,/^(?:index\.html|tour\.html|(?:START-HERE|LICENSE|PDFJS-NOTICES|PDF-LIB-NOTICES|QR-NOTICES|LEZER-NOTICES|OCR-NOTICES|SQLJS-NOTICES)\.txt|CampusKit-[a-z0-9-]+\.html)$/);
+   a.match(name,/^(?:index\.html|tour\.html|(?:START-HERE|LICENSE|PDFJS-NOTICES|PDF-LIB-NOTICES|QR-NOTICES|LEZER-NOTICES|OCR-NOTICES|SQLJS-NOTICES|HIGHS-NOTICES)\.txt|CampusKit-[a-z0-9-]+\.html)$/);
    a.ok(!files.has(name));a.equal(flags,2048);a.equal(method,0);
    i+=30+nameSize+extra;
    const data=zip.subarray(i,i+size);

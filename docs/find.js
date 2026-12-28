@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  swap:['按完整志愿找换班搭档','Match linked requests for section swaps',
+    '换班|互换班|换教学班|换实验班|对换课|班级互换|调班|换课搭档|section swap|swap sections|swap class|swap tutorial|switch tutorial|lab swap|swap lab|exchange sections',
+    '班级|课程|实验课|实验班|教学班|习题课|课表|class|course|section|tutorial|lab',
+    '换班|互换|对调|换到|一起换|调换|换课|换个班|swap|switch with|exchange with'],
   notes:['让讲者备注和课件一起进 Word','Place speaker notes beside slides in Word',
     '演讲者备注|讲者备注|课件备注|ppt备注|幻灯片备注|导出备注|演示文稿备注|speaker notes|presenter notes|powerpoint notes',
     '课件|ppt|pptx|幻灯片|讲稿|演示文稿|powerpoint|slide|deck',

@@ -560,3 +560,12 @@ html[lang=en] .categories button{font-size:13px}
 .sideMini div:nth-of-type(2) i+i{width:97%}
 .sideMini span{display:block;background:repeating-linear-gradient(#8ba19d 0 3px,transparent 3px 11px);height:36px;border-radius:2px}
 .sideMini b{position:absolute;right:-12px;bottom:-13px;width:48px;height:46px;background:#2e57a0;border-radius:10px;font:700 26px/46px Georgia,serif;text-align:center;color:white;transform:rotate(11deg);box-shadow:0 3px #1f3877}
+
+.swapArt{--art:#d6edeb;--brand:#1b605a;--tint:#eaf5f2}
+.swapMini{display:grid;justify-items:center;gap:10px;position:relative;transform:rotate(-5deg);font:700 21px/1 system-ui,sans-serif}
+.swapMini>div{display:flex;align-items:center;justify-content:center;padding:12px 16px 25px;background:#fffef8;color:#187258;gap:7px;border-radius:15px;position:relative;box-shadow:0 4px #9dbeb1,0 11px 20px #184a4120}
+.swapMini>div+div{color:#bd5825;padding:10px 14px;transform:translateX(28px) rotate(10deg);box-shadow:0 4px #d5ae92,0 12px 20px #184a4120}
+.swapMini svg{position:absolute;bottom:5px}
+.swapMini b{border-radius:9px;width:41px;height:36px;display:grid;place-items:center;background:#187258;color:#fff}
+.swapMini>div+div b{background:#c96a3b}
+.swapMini i{font-style:normal;font-size:23px;line-height:1;width:23px;text-align:center}

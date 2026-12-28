@@ -165,6 +165,7 @@
 | [口袋卡包](guides/stack.md) | 把带图表格和遮挡题导成 Anki 卡包，先核对缺图和重复题号。 | [翻开波长卡](https://vince0120.github.io/campus-kit/stack/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-stack.html) |
 | [双语对读](guides/duo.md) | 两份字幕配成双语笔记，逐句听写、核对和导出闪卡 | [试试测树高](https://vince0120.github.io/campus-kit/duo/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-duo.html) |
 | [随页笔记](guides/notes.md) | 把 PPTX 讲者备注和自己的疑问排在课件旁，配 PDF 原图后导出 Word | [试试排讲义](https://vince0120.github.io/campus-kit/notes/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notes.html) |
+| [换班试排](guides/swap.md) | 几门课一起换，找互换搭档或多人轮换，先看有人退出会怎样 | [试试换班](https://vince0120.github.io/campus-kit/swap/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-swap.html) |
 
 ## 数据与离线使用
 
@@ -214,5 +215,7 @@ CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩�
 扫页找词和课表取格内嵌 Tesseract.js-core 7.0.0 和 tessdata_fast 简体中文与英文模型。引擎、模型及依赖的[来源和许可](docs/ocr/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-ocr.py` 校验并打包。用 FontTools 运行 `python scripts/layer-font.py` 生成搜索层的空白字体。This software is based in part on the work of the Independent JPEG Group.
 
 口袋卡包使用 sql.js 1.17.0 在内存中生成 Anki 交换数据库。内嵌 [MIT 许可与来源](docs/stack/vendor/LICENSES.txt)，用 `python scripts/vendor-stack.py` 验证固定的 SHA-512 后重建。
+
+换班试排在本机运行 HiGHS 1.16.1。参见 [MIT 许可与来源](docs/swap/vendor/LICENSES.txt)，用 `python scripts/vendor-swap.py` 核验并重建内嵌的 WebAssembly 版本。
 
 重跑包使用 Lezer 的 Python 语法解析器。四个 MIT 组件的[版本、出处与许可](docs/notebook/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-notebook.py` 从固定版本重新生成，脚本核对每个压缩包的 SHA-512。
