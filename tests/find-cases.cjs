@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ circuit:['物理实验课每组都要轮流用一遍仪器','How can each group visit all the lab stations?'],
  fit:['我的模型放不下打印机平台怎么办','Will my STL fit if I turn it diagonally?'],
  meet:['我们几个哪天都有空开会','When can the entire team meet?'],
  due:['把群里说的作业截止日期加进日历','Put deadlines from a class message on my calendar'],

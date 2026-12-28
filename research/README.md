@@ -549,3 +549,19 @@
 [自动测试](../tests/fit.test.cjs)覆盖双格式、畸形文件、断边、重复面、翻面、不同底面、读回和 48 组逐角度对照。[浏览器测试](../tests/fit.browser.cjs)覆盖回车确认、手机选面、抽样提示、完整导出、清单和断网。安装 NumPy、SciPy 和 trimesh 后运行 python scripts/eval-fit.py，可复核 [500 组确定性合成点集和两个模型](../scripts/eval-fit.py)。一半水平，一半随机朝上。[SciPy 凸包](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.ConvexHull.html)配合 1,440 个方向和局部数值搜索，最大占用比绝对差约 3.37 × 10⁻⁸。196 组在宽深高约束内。用 [trimesh](https://trimesh.org/trimesh.html)独立读取两个导出文件，面数分别为 1,080 和 10，开边为 0 和 4，最低点均为零。比较的是几何与数值计算，未做实体打印测试。
 
 [使用说明与动图](../guides/fit.md) · [中英文录制脚本](../scripts/preview-fit.cjs)
+
+## 45 · 实验转站 Lab Circuit
+
+[12 月 28 日快照](trending-2026-12-28.md)里 [OR-Tools](https://github.com/google/or-tools) 排在日榜第 5 位。[宾州州立大学机械实验讲义第 3 页](https://www.me.psu.edu/cimbala/me345/Lectures/Labs/Mechanical/Mechanical_lab.pdf#page=3)要求每组在一节课内走完七站，站点顺序不限。[常州大学的实验安排](https://phylab.cczu.edu.cn/2022/0303/c4989a283616/page.htm)也包含分组轮换。[OR-Tools 历史讨论](https://github.com/google/or-tools/issues/823)中设备只在特定时段可用的约束启发了逐轮容量编辑。和「讨论换组」的区别在于，这次小组保持不变，目标是每组去齐全部工位。
+
+**开课前**。构造[最大流](https://developers.google.com/optimization/flow/maxflow)。每个工位需要 G 次访问，工位到轮次的边按实际容量限流，每轮总接待量最多 G。若存在缺口，残量网络给出一组工位。逐轮将它们的容量总和与 G 取较小值，再求和，便得到这些工位的可用名额上界。若总轮数至少等于工位数，可以在缺额工位与空闲轮次间逐个补位。每增加一个名额最多补一次访问，脚本会验证总缺额。
+
+流量够时，对每轮允许的最大负载做二分，得到能排完的最低峰值。在峰值约束下，按增加一个名额的边际代价，进一步降低各站各轮占用数平方和及每轮总占用数平方和。工位和轮次形成二分多重图，平行边表示同一站同一轮可接待多组。加入虚拟边后得到 G 正则图，将它[分成 G 个完美匹配](https://mathweb.ucsd.edu/~gptesler/154/slides/154_graphcoloring_20-handout.pdf#page=16)，每个匹配对应一个小组。去掉虚拟边就得到每组路线，因而该模型下排满也充分。
+
+**开课后**。锁定的组已去过不同站点。若各轮容量足以支持固定数量的平行设备，就分配到设备并按轮次做边着色。其他情况按剩余小组、工位和轮次的可行选项搜索。这里优先求可行解，不承诺把未来改动最小化。工作量超过上限时单列为未确定，不输出未经复核的表。
+
+[单元测试](../tests/circuit.test.cjs)含 70 组小规模穷举比较。设置 LAB_CIRCUIT_STRESS=1 后运行 node --test tests/circuit.test.cjs 可复核 3,500 个随机配置，包括 1,294 个可按建议补位的例子。另用 [CP-SAT](https://developers.google.com/optimization/scheduling/employee_scheduling) 对每个组、站、轮建布尔变量，运行 [独立脚本](../scripts/eval-circuit.py) 的 480 例。无锁定可行 125 例、不可行 115 例，锁定可行 152 例、不可行 88 例。两种求解方式全部一致。另有 42 个修正方案独立复算通过。
+
+[浏览器测试](../tests/circuit.browser.cjs)覆盖停机、修复、冻结、断网、别名、二维码链接、打印与 CSV。额外用 ZXing-C++ 解读投屏示例和最大班表的导出二维码，两者与原链接一致。Chrome 打印样例为 1 页 A4，48 组、16 站、24 轮长标签测试为 28 页，抽查渲染并检查全部文字边界。以上是合成与软件验证，未在真实课堂试点。
+
+[使用说明与学生端示例](../guides/circuit.md)

@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ circuit:['一台仪器停用，怎么换站？','三个小组依次前往 A、B、C 工位，右下角标有完成记号'],
  fit:['模型太长，斜着放得下吗？','九槽理线梳旋转 45 度，斜放在方形打印平台内'],
  notebook:['助教解压后，读得到数据吗？','Python 笔记本里运行编号从 5 退回 3，旁边有待打包的 CSV'],
  deck:['换到教室电脑，视频还能播放吗？','PPTX 文档连向单独的 MP4 视频，虚线上有一个感叹号'],

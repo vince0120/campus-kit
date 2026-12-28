@@ -45,7 +45,8 @@ const CampusEnglish=(()=>{
    shuttle:['Shuttle Planner','Find the latest time to leave for class. Test a delayed transfer, compare earlier rides and set a reminder.','bus transfer timetable commute shuttle campus late missed departure bus stop schedule transport XLSX ICS return',true],
    deck:['Deck Check','Find linked media in a PPTX and embed your local video, audio and images in a new copy.','slides presentation powerpoint file video audio images broken media links classroom offline fonts transfer',true],
    notebook:['Notebook Pack','Check Python paths, bundle selected inputs with the notebook and spot cells that may need a fresh run.','jupyter ipynb data python file paths broken notebook zip missing input assignment run all csv homework',true],
-   fit:['Bed Fit','Test an STL at full size, turn it on a printer bed, flag open edges and save a positioned copy.','STL 3d printer model mesh maker rotation margin dimensions print bed diagonal',true]
+   fit:['Bed Fit','Test an STL at full size, turn it on a printer bed, flag open edges and save a positioned copy.','STL 3d printer model mesh maker rotation margin dimensions print bed diagonal',true],
+   circuit:['Lab Circuit','Rotate teams through lab stations, freeze completed rounds and share routes by QR when equipment goes offline.','station rotation lab teams equipment capacity visits schedule timetable',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

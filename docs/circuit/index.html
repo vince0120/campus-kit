@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/circuit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/circuit/">
+<meta property="og:title" content="实验转站 · Lab Circuit | CampusKit">
+<meta property="og:description" content="每组走完所有工位。仪器停用时锁定已上轮次，重排后扫码查路线。 Rotate teams through lab stations, freeze completed rounds and share routes by QR when equipment goes offline.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/circuit.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 实验转站 · Lab Circuit。三个小组依次前往 A、B、C 工位，右下角标有完成记号。一台仪器停用，怎么换站？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>实验转站 · CampusKit</title>
+<meta name="description" content="大学实验课分组轮转表，按仪器和轮次排站，锁定已上课时，导出容量与路线，扫码看本组安排。Offline lab station scheduler with capacity checks, frozen rounds and shareable team routes.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="circuit.css">
+</head>
+<body data-app="实验转站">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div>
+     <div class="row wrap"><h1 id="title" data-en="Lab Circuit">实验转站</h1><span class="tag" id="demo" data-en="Demo">示例班级</span></div>
+     <p id="lead" data-en="Visit every station once. See who goes where, even when a rig is unavailable.">每组每站做一次。哪台仪器这一轮不能用，点一下就能重排。</p>
+   </div>
+   <div class="actions">
+     <button class="link" id="language" lang="en">English</button>
+     <button id="reset" data-en="Example">看示例</button>
+     <button id="files" data-en="Save / open">存取方案</button>
+     <button class="primary" id="edit" data-en="Set up class">设置班级</button>
+     <button class="primary" id="create" data-en="Plan a class" hidden>自己排一份</button>
+   </div>
+ </section>
+ <input type="file" accept=".json" id="file" hidden>
+ <p class="error" id="error" role="alert" hidden></p>
+ <section id="routes" hidden></section>
+ <div id="planner">
+  <div id="banner" class="card"></div>
+  <div class="layout">
+   <section class="card capacity">
+     <div class="between wrap">
+       <h2 data-en="Station capacity">工位容量</h2>
+       <button id="undo" class="link" data-en="Undo">撤销</button>
+     </div>
+     <p class="hint" data-en="Groups per round. Select a cell to change it.">每一轮能接待几组，点格子修改。</p>
+     <div id="devices" class="scroll"></div>
+     <div id="limits"></div>
+     <div class="lock">
+       <label for="freeze" data-en="Rounds completed">锁定已完成轮次</label>
+       <select id="freeze"></select>
+     </div>
+     <p class="hint" id="locked"></p>
+   </section>
+   <section class="card result">
+     <div id="bar" class="between wrap">
+       <div class="actions tabs">
+         <button id="teams" aria-pressed="true" data-en="Teams">按小组</button>
+         <button id="stations" aria-pressed="false" data-en="Stations">按工位</button>
+       </div>
+       <span id="flag" role="status"></span>
+     </div>
+     <div id="schedule" class="scroll" tabindex="0"></div>
+     <div id="issue" hidden></div>
+     <div id="actions" class="between wrap">
+       <button id="project" class="soft" data-en="Project">课堂投屏</button>
+       <div class="actions">
+         <button id="export" data-en="Export / print">导出与打印</button>
+         <button id="qr" class="primary" data-en="Share routes">扫码查路线</button>
+       </div>
+     </div>
+   </section>
+  </div>
+  <p class="fine" data-en="Equal rounds, one station per team at a time. Empty slots are breaks. Verify station limits and travel time with the instructor. Save a plan before leaving.">所有轮次等长，每组同一轮最多去一站。空档可以整理记录。请和老师核对场地、容量和换站时间。离开前记得保存方案。</p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="head between"><h2 id="boxTitle"></h2><button class="close" id="close" aria-label="关闭">✕</button></div>
+ <div class="body" id="pane"></div>
+ <p id="notice" class="error" hidden role="alert"></p>
+</dialog>
+<section id="paper"></section>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../links/vendor/qrcode.js"></script>
+<script src="rotation.js"></script>
+<script src="plan.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

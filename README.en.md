@@ -110,6 +110,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Deck Check](https://vince0120.github.io/campus-kit/deck/?lang=en) | Find slide links to local files, embed your media into a PPTX copy and take a checklist to the classroom. |
 | [Notebook Pack](https://vince0120.github.io/campus-kit/notebook/?lang=en) | Check Python notebook paths and saved execution order. Include selected inputs in a ZIP for a clean rerun. |
 | [Bed Fit](https://vince0120.github.io/campus-kit/fit/?lang=en) | Turn an STL on a rectangular bed, flag open edges and save a positioned copy in mm. [See the 45° example](guides/fit.md#bed-fit). |
+| [Lab Circuit](https://vince0120.github.io/campus-kit/circuit/?lang=en) | Rotate teams across lab stations. Freeze finished rounds, check capacity and [open a team route](https://vince0120.github.io/campus-kit/circuit/?lang=en#route=AQYEBAH-DwPpNgBEMQwBEAIxgCIYRAAIYQ). |
 
 ## Privacy
 
