@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ grid:['课表只有截图，怎么加到日历？','五列彩色课表里圈出周一的课，右下角标出 08:00 的上课时间'],
  ocr:['整份讲义都是图片，怎么搜词？','书页中一行标成黄色，下方放大镜圈出需要核对的词'],
  spread:['课本两页合扫，手机怎么看？','书本的第 12、13 页沿着书脊分成两页，分割线可以拖动'],
  circuit:['一台仪器停用，怎么换站？','三个小组依次前往 A、B、C 工位，右下角标有完成记号'],

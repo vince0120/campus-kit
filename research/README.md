@@ -600,3 +600,13 @@
 用 [OmniDocBench](https://huggingface.co/datasets/opendatalab/OmniDocBench/tree/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec) 的 64 个留出页面做小规模检验。默认中英混合、整页单栏，每页取正文中间八个字符作查询。精确定位 52 页，允许一次编辑时 55 页。已知段落边界时，11,163 个归一化原文字符对应 784 次编辑。两种任务的输入不同，见[分组结果和复现步骤](ocr-study.md)。
 
 [使用指南](../guides/ocr.md) · [算法测试](../tests/ocr.test.cjs) · [浏览器测试](../tests/ocr.browser.cjs) · [评测脚本](../scripts/eval-ocr.py) · [操作演示生成器](../scripts/preview-ocr.cjs)
+
+## 48 · 课表取格
+
+[12 月 28 日的日榜](trending-2026-12-28.md)中 [MinerU](https://github.com/opendatalab/MinerU) 把复杂文档变成可用资料。在课表上，单靠识字还缺两样信息，分别是网格对应的节次和学校的真实上下课时间。[Recess #7](https://github.com/jiangkaiqi2005/Recess/issues/7) 记录了课表与提醒采用两套钟点的问题。[fkwakeup #47](https://github.com/Leng-CS/fkwakeup/issues/47) 记录了网格外的课程易漏和信息不完整时需要预览纠偏的场景。两条记录都已关闭，这里用它们提炼需求。
+
+[AirCourse](https://github.com/Lounwb/AirCourse/blob/main/README_zh.md) 等已有课表图片转换方案。CampusKit 采用无需账号和 API 密钥的本地方案。用课块边界与左侧节次标记建立位置候选，保留原图逐门核对。知道完整开课周次时再扩展到学期，停调课按原日期执行一次，采用 [iCalendar](https://datatracker.ietf.org/doc/html/rfc5545) 导出。可把规则 CSV 和导出的 ICS 交给[课表查漏](../guides/audit.md)继续对照。
+
+8 张公开示例覆盖 4 套安排，参与了开发。共 83 个课块位置对上，81 个可比教室编号中首选读法对了 73 个。钟点起止成对正确 53 / 64。另用三组各 60 种模拟布局检查压缩与午休留白，独立日历库核对 12 个时区的 2,808 次课。详见[样本出处、条件与复现方法](grid-study.md)。
+
+[使用指南](../guides/grid.md) · [算法测试](../tests/grid.test.cjs) · [浏览器测试](../tests/grid.browser.cjs) · [演示生成器](../scripts/preview-grid.cjs)

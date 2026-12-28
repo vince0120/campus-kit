@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src blob:; base-uri 'none'; font-src 'self' blob: data:; img-src 'self' blob: data:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/grid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/grid/">
+<meta property="og:title" content="课表取格 · Timetable Lens | CampusKit">
+<meta property="og:description" content="从周课表截图圈出课程，核对教室和作息，再把上课提醒导入日历。 Read a timetable screenshot, check rooms and bell times, and save a class calendar with reminders.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/grid.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 课表取格 · Timetable Lens。五列彩色课表里圈出周一的课，右下角标出 08:00 的上课时间。课表只有截图，怎么加到日历？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>课表取格 · CampusKit</title>
+<meta name="description" content="从课表截图圈出课程，核对教室、周次与学校作息。可离线导出 ICS 日历。Check a weekly timetable screenshot and export reviewed classes as an ICS calendar.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="grid.css">
+</head>
+<body data-app="课表取格">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div>
+     <div class="row wrap"><h1 id="name" data-en="Timetable Lens">课表取格</h1><span id="demo" class="tag" data-en="Example">示例</span></div>
+     <p data-en="Turn a timetable screenshot into a calendar. Check the classes and times first.">把课表截图放进手机日历。先对照原图核课，再确认学校的上下课时间。</p>
+   </div>
+   <div id="actions" class="actions">
+     <button id="language" class="link">English</button>
+     <button id="sample" data-en="Load example">看示例</button>
+     <button id="choose" class="primary" data-en="Open screenshot">选课表截图</button>
+   </div>
+   <input type="file" id="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+ </section>
+ <p class="error" role="alert" id="error" hidden></p>
+ <section id="busy" class="card between" role="status" hidden>
+   <div><span id="status"></span><progress id="progress"></progress></div>
+   <button id="stop" data-en="Stop">停止</button>
+ </section>
+ <div id="desk" hidden>
+    <nav id="steps"></nav>
+    <section class="workspace">
+      <div class="left">
+       <div class="card shot">
+         <div class="tools between wrap">
+           <b id="shotTitle"></b>
+           <div class="actions tight">
+              <button id="zoom">1×</button>
+              <button id="map" data-en="Align">校准</button>
+              <button id="addBox"></button>
+           </div>
+         </div>
+         <p id="drawing" role="status" hidden></p>
+         <div id="surface">
+           <div id="mat">
+              <div id="paper"><div id="original"></div><div id="targets"></div><div id="rubber" hidden></div></div>
+           </div>
+         </div>
+         <div class="between wrap caption">
+           <div class="legend"><span data-en="To review">待核</span><span data-en="Checked">已核</span><span data-en="Skipped">已略过</span></div>
+           <button id="plain" class="link"></button>
+         </div>
+       </div>
+       <div class="additions between wrap">
+         <button class="link" id="allCards"></button>
+         <div class="actions tight">
+           <button id="rescan" class="link" data-en="OCR settings">识别设置</button>
+           <button id="manual" data-en="+ Add manually">＋ 手动补课</button>
+         </div>
+       </div>
+      </div>
+      <div id="panel" class="card"></div>
+    </section>
+    <p class="fine hint" data-en="Check missing or overlapping classes, day labels and room numbers. One screenshot can show only part of a week. Save your work before leaving.">注意核对星期、跨节课程和教室号。截图可能只拍到一周的一部分，别漏掉网格外的课。页面不存草稿，离开前记得导出。</p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="between head"><h2 id="boxTitle"></h2><button id="close">✕</button></div>
+ <p id="notice" class="error" role="alert" hidden></p><div id="pane" class="body"></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/calendar.js"></script>
+<script src="../audit/rules.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="../ocr/vendor/tess.js"></script>
+<script src="../ocr/engine.js"></script>
+<script src="../ocr/indexer.js"></script>
+<script src="../ocr/geometry.js"></script>
+<script src="../ocr/scan.js"></script>
+<script src="detect.js"></script>
+<script src="read.js"></script>
+<script src="model.js"></script>
+<script src="sample.js"></script>
+<script src="bells.js"></script>
+<script src="bell-panel.js"></script>
+<script src="language.js"></script>
+<script src="review.js"></script>
+<script src="calendar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

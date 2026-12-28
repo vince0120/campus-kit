@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ grid:['学校只发了课表截图，怎样加到日历','Import a photo of my class schedule as a calendar'],
  ocr:['怎么在扫描的教材里查关键词','Find a word in my scanned textbook'],
  spread:['扫描版教材能不能一页一页在手机上看','I want single pages from a scanned textbook'],
  circuit:['物理实验课每组都要轮流用一遍仪器','How can each group visit all the lab stations?'],

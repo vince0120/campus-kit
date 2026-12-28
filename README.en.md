@@ -122,6 +122,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Lab Circuit](https://vince0120.github.io/campus-kit/circuit/?lang=en) | Rotate teams across lab stations. Freeze finished rounds, check capacity and [open a team route](https://vince0120.github.io/campus-kit/circuit/?lang=en#route=AQYEBAH-DwPpNgBEMQwBEAIxgCIYRAAIYQ). |
 | [Spread Reader](https://vince0120.github.io/campus-kit/spread/?lang=en) | Read two-page PDF scans on your phone, keep covers and panoramas whole, and export individual pages in either reading order. |
 | [Scan Finder](https://vince0120.github.io/campus-kit/ocr/?lang=en) | Search printed Chinese and English in scans. Check a line against the photo and save a searchable PDF or page notes. [Guide](guides/ocr.md#scan-finder) |
+| [Timetable Lens](https://vince0120.github.io/campus-kit/grid/?lang=en) | Review classes, rooms and bell times from a timetable screenshot. Save one week or a term to ICS. [Guide](guides/grid.md#timetable-lens) |
 
 ## Privacy
 
@@ -141,6 +142,6 @@ The [Japanese book evaluation table](research/spread-checks.json) is licensed un
 
 CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts, Slide Changes, Spread Reader and Scan Finder also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.
 
-Scan Finder bundles Tesseract.js-core 7.0.0 and Simplified Chinese and English tessdata_fast models. See [sources and notices](docs/ocr/vendor/LICENSES.txt). To rebuild, use `python scripts/vendor-ocr.py` and `python scripts/layer-font.py` (FontTools for the invisible search layer). This software is based in part on the work of the Independent JPEG Group.
+Scan Finder and Timetable Lens bundle Tesseract.js-core 7.0.0 and Simplified Chinese and English tessdata_fast models. See [sources and notices](docs/ocr/vendor/LICENSES.txt). To rebuild, use `python scripts/vendor-ocr.py` and `python scripts/layer-font.py` (FontTools for the invisible search layer). This software is based in part on the work of the Independent JPEG Group.
 
 Notebook Pack includes the Lezer Python parser. [Versions, sources and MIT licenses](docs/notebook/vendor/LICENSES.txt) are bundled offline. Run `python scripts/vendor-notebook.py` to rebuild it from the pinned archives with SHA-512 checks.

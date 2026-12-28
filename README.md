@@ -154,6 +154,7 @@
 | [实验转站](guides/circuit.md) | 每组走完全部工位，停机时锁定过去的轮次，扫码查本组路线 | [试试少一台](https://vince0120.github.io/campus-kit/circuit/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-circuit.html) |
 | [分开读](guides/spread.md) | 扫描书两页合一，试着沿书脊拆成手机单页，保留全景图 | [试拆课本](https://vince0120.github.io/campus-kit/spread/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-spread.html) |
 | [扫页找词](guides/ocr.md) | 在扫描讲义里搜字，低分行对照照片再读，导出可搜 PDF 或带页码摘录 | [找一找焦距](https://vince0120.github.io/campus-kit/ocr/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-ocr.html) |
+| [课表取格](guides/grid.md) | 核对课表截图里的课名、教室和作息，按实际周次导出 ICS 日历 | [核对线性代数](https://vince0120.github.io/campus-kit/grid/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grid.html) |
 
 ## 数据与离线使用
 
@@ -200,6 +201,6 @@ CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩�
 
 课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。自习接力也使用同一份 qrcode-generator。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。
 
-扫页找词内嵌 Tesseract.js-core 7.0.0 和 tessdata_fast 简体中文与英文模型。引擎、模型及依赖的[来源和许可](docs/ocr/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-ocr.py` 校验并打包。用 FontTools 运行 `python scripts/layer-font.py` 生成搜索层的空白字体。This software is based in part on the work of the Independent JPEG Group.
+扫页找词和课表取格内嵌 Tesseract.js-core 7.0.0 和 tessdata_fast 简体中文与英文模型。引擎、模型及依赖的[来源和许可](docs/ocr/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-ocr.py` 校验并打包。用 FontTools 运行 `python scripts/layer-font.py` 生成搜索层的空白字体。This software is based in part on the work of the Independent JPEG Group.
 
 重跑包使用 Lezer 的 Python 语法解析器。四个 MIT 组件的[版本、出处与许可](docs/notebook/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-notebook.py` 从固定版本重新生成，脚本核对每个压缩包的 SHA-512。

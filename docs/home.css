@@ -516,3 +516,13 @@ html[lang=en] .categories button{font-size:13px}
 .searchLeaf b{position:relative;display:inline-block;background:#ffe19c;color:#233857;padding:0 3px;border-radius:4px;font:italic 700 19px/26px Georgia,serif}
 .searchLeaf span{display:block;position:absolute;right:-6px;top:27px;transform:rotate(44deg);width:67px;height:67px;border:6px solid #254478;border-radius:100%;background:radial-gradient(ellipse at 29% 25%,#fff9 0 9%,#e8f8ff2b 10%);box-shadow:0 2px 5px #10395633}
 .searchLeaf span:after{position:absolute;content:"";height:15px;width:43px;background:#254478;left:59px;top:19px;border-radius:3px 9px 9px 3px;box-shadow:inset -6px 0 #1a345b}
+
+.timetableArt{--art:#f6e2d0;--brand:#8f442a;--tint:#fff1e6}
+.weekMini{position:relative;color:#294b63;background:#fffefa;width:188px;display:grid;gap:8px;padding:12px 13px 16px;border-radius:13px;box-shadow:0 5px #d78f70,0 13px 17px #8752302b;transform:rotate(-6deg)}
+.weekMini div{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:4px;font:600 13px/1.3 system-ui}
+.weekMini i{border-radius:5px;background:#edece8;height:32px;line-height:32px;font-style:normal}
+.weekMini i:nth-child(1),.weekMini i:nth-child(9){background:#9ee1ce;color:#164139}
+.weekMini i:nth-child(3),.weekMini i:nth-child(7){background:#c9d9fc;color:#223f72}
+.weekMini i:nth-child(5){background:#f6bda5;color:#75331f}
+.weekMini i:nth-child(1){outline:2px dashed #115547;outline-offset:1px}
+.weekMini span{position:absolute;right:-13px;bottom:-5px;background:#164238;color:#f1ffce;padding:4px 14px;border-radius:22px;font:700 16px/24px Consolas,monospace;box-shadow:0 3px #648c79;transform:rotate(9deg)}

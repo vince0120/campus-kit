@@ -163,6 +163,11 @@ const CampusFind=(()=>{
     '校准曲线|标定曲线|传感器标定|拟合直线|标准曲线|逆预测|反算浓度|inverse prediction|calibration curve|calibrate sensor|linear fit',
     '传感器|电压|位移|标定|校准|标准液|吸光度|标准品|sensor|standard solution|absorbance|calibration',
     '反算|反推|标定|校准|拟合|回归|滞回|读数|测量值|回算|读取|估计|浓度|infer|prediction|predict|estimate|reading|regression|fit|calibrate|inverse'],
+  grid:['把课表截图整理成日历','Convert a timetable screenshot to a calendar',
+    '截图转课表|课表截图|课表图片|图片课表|截图课表|截图转日历|课程表截图|timetable screenshot|timetable image|photo of my timetable|schedule screenshot',
+    '课表|课程表|我的课程|上课时间表|timetable|class schedule|course schedule',
+    '截图|图片|照片|作息|截图里|screenshot|photo|image|picture',
+    '导入|日历|ics|import|calendar|reminder'],
   ocr:['在扫描图片和 PDF 里搜字','Search text in scans and images',
     'ocr|照片转文字|图片转文字|识别图片文字|提取图片文字|扫描件搜|扫描版搜|双层pdf|搜索扫描|搜扫描|文字层|searchable pdf|extract text from a scan|text recognition|image to text',
     '扫描|影印|拍照|拍的|照片|图片|印刷|scan|scanned|picture|photo|image|image only',
@@ -245,6 +250,7 @@ const CampusFind=(()=>{
        if(span)clues.push(span);
      }
      if(!phrase&&clues.length<2)continue;
+     if(slug==='grid'&&!phrase&&(!match(groups[1],q)||!match(groups[2],q)))continue;
      // Binder accepts images. It cannot compress a PDF already on disk.
      if(slug==='bind'&&!phrase){
        if(!match(groups[1],q))continue;

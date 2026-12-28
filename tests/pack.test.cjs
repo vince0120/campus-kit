@@ -8,6 +8,7 @@ test('offline ZIP contains the same self-contained apps, directory and license n
  for(const notice of ['tesseract.js-core 7.0.0','tessdata_fast','Independent JPEG Group','Apache License']){
    a.ok(files.get('OCR-NOTICES.txt').toString().includes(notice));
    a.ok(files.get('CampusKit-ocr.html').toString().includes(notice));
+   a.ok(files.get('CampusKit-grid.html').toString().includes(notice));
  }
  for(const key of ['common','lr','highlight','python']){
    const notice='@lezer/'+key+' ';
