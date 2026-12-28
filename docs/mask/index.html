@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="把 PDF 高亮变成遮挡自测，在图片上手动圈题。逐题揭开、重练错题、分别导出空白卷和答案。Turn highlighted PDFs and images into local recall exercises.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/mask/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/mask/">
+<meta property="og:title" content="遮住再想 · Recall Sheet | CampusKit">
+<meta property="og:description" content="把 PDF 高亮变成自测题，逐个揭开答案，错题再练一轮。 Cover PDF highlights or diagram labels. Reveal one prompt at a time and retry what you missed.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/mask.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 遮住再想 · Recall Sheet。神经元示意图上遮住两处标注，深绿色框标着当前题号 1。讲义画满高亮，怎么考自己？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>遮住再想 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="mask.css">
+</head>
+<body data-app="遮住再想">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div><h1 data-en="Recall Sheet">遮住再想</h1>
+    <p data-en="Quiz yourself on PDF highlights or cover a label in a photo.">把 PDF 高亮变成自测题，也可以在照片上框住答案。</p>
+  </div>
+  <div class="actions" id="tools">
+    <button class="link" id="sample" hidden data-en="Try sample">换回示例</button>
+    <button id="save"><span data-en="Save &amp; print">保存与打印</span></button>
+    <button id="choose" class="primary"><span data-en="Open PDF or image">打开 PDF 或图片</span></button>
+  </div>
+  <input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" hidden>
+  <input type="file" id="mapFile" accept=".json,application/json" hidden>
+ </section>
+ <div id="alert" class="error" role="alert" hidden></div>
+ <div id="workspace" aria-busy="true">
+  <section class="card work" aria-label="练习页" data-aria="Study page">
+   <div class="bar between">
+     <div class="row origin"><span id="badge" class="tag" data-en="Sample">示例</span><b id="filename"></b></div>
+     <div class="row zoom">
+       <button id="minus" aria-label="缩小" data-aria="Zoom out">−</button>
+       <button id="fit" aria-label="适应页面" data-aria="Fit page">100%</button>
+       <button id="plus" aria-label="放大" data-aria="Zoom in">+</button>
+     </div>
+   </div>
+   <div id="desk">
+    <div id="viewport">
+      <div id="paper" hidden><canvas id="sheet" width="1" height="1" tabindex="0" aria-label="题目图" data-aria="Exercise"></canvas></div>
+    </div>
+    <div id="waiting" role="status">
+      <span id="busyText" data-en="Preparing example…">加载示例中…</span>
+      <button id="cancel" hidden data-en="Cancel">取消</button>
+    </div>
+    <div id="drop" hidden data-en="Drop a PDF or image here">松开以打开 PDF 或图片</div>
+   </div>
+   <div class="bottom between">
+    <div class="row editing" id="editTools" hidden>
+     <button id="pen" class="link" aria-pressed="true" data-en="Draw">画框</button>
+     <button id="pan" class="link" aria-pressed="false" data-en="Pan">移动纸张</button>
+     <button id="undo" class="link" data-en="Undo">撤销</button>
+    </div>
+    <div class="row legend" id="legend">
+      <span><i></i><span id="legendNow" data-en="Current">本题</span></span>
+      <span><i></i><span data-en="Other answers">其他答案</span></span>
+    </div>
+    <div id="pager" class="row">
+      <button id="prev" aria-label="上一页" data-aria="Previous page" hidden>‹</button>
+      <label id="pageControl" hidden><input type="number" inputmode="numeric" min="1" id="jump" aria-label="跳到页码" data-aria="Go to page"><span id="pageCount"></span></label>
+      <button id="next" aria-label="下一页" data-aria="Next page" hidden>›</button>
+      <span id="pageLabel"></span>
+    </div>
+   </div>
+  </section>
+  <div class="side" id="side">
+   <section class="card quiz" id="quiz">
+    <div class="between kicker">
+       <b id="round" data-en="Practice">逐题自测</b>
+       <span id="count"></span>
+    </div>
+    <progress id="meter" aria-label="作答进度" data-aria="Progress" max="1" value="0"></progress>
+    <div id="prompt" aria-live="polite" aria-atomic="true"><h2 id="ask"></h2><p id="instruction"></p></div>
+    <div id="detail" hidden></div>
+    <div id="grade" hidden>
+      <button id="miss" data-en="Again">没记住</button>
+      <button id="know" class="primary" data-en="Got it">记住了</button>
+    </div>
+    <button id="reveal" class="primary full" data-en="Reveal answer">揭开答案</button>
+    <div id="finished" hidden>
+     <button id="retry" class="primary full"></button>
+     <button id="restart" class="full" data-en="Practice all again">全部再练一轮</button>
+    </div>
+    <p id="keys" class="fine"></p>
+    <div class="row verdict" id="score"><span id="known"></span><span id="again"></span></div>
+   </section>
+   <section class="card settings" id="switcher">
+    <div class="between">
+      <h2 data-en="Practice set">本套练习</h2>
+      <button class="link" id="edit" data-en="Edit masks">编辑遮挡</button>
+    </div>
+    <p class="fine" id="overview"></p>
+    <div id="dots" aria-hidden="true"></div>
+   </section>
+   <section class="card settings" id="editor" hidden>
+     <div class="between"><h2 data-en="Edit masks">编辑遮挡</h2><span id="markCount" class="tag"></span></div>
+     <p id="tip" class="fine"></p>
+     <div class="row" id="selection">
+      <label class="grow"><select class="full" id="select" aria-label="本页标记" data-aria="This page’s masks"></select></label>
+      <button id="remove" class="danger" data-en="Delete">删除</button>
+     </div>
+     <label id="attachRow" class="check"><input type="checkbox" id="attach"><span data-en="Add next box to selection">下个框并入所选题</span></label>
+     <button class="soft full" id="split" hidden data-en="Split selected mark into boxes">把这条多行标记拆成单框</button>
+     <div id="filter">
+      <h3 data-en="Cover these colors">遮住哪些颜色</h3>
+      <div id="colors"></div>
+      <p class="fine" id="filterNote"></p>
+     </div>
+     <div class="between lineControl">
+      <label for="padding" data-en="Extra margin">向外扩框</label>
+      <select id="padding"><option>0%</option><option selected>5%</option><option>10%</option><option>15%</option><option>20%</option><option>25%</option></select>
+     </div>
+     <div id="scope">
+       <label class="check"><input type="checkbox" id="only"><span data-en="This page only">只练本页</span></label>
+       <label class="check"><input type="checkbox" id="shuffle"><span data-en="Shuffle">打乱顺序</span></label>
+     </div>
+     <p id="merge" class="fine" hidden></p>
+     <button class="primary full" id="start"></button>
+     <button class="link full" id="restore" data-en="Load saved masks">读取遮挡文件</button>
+   </section>
+  </div>
+ </div>
+ <div id="note" class="fine"></div>
+ <noscript>请启用 JavaScript。Please enable JavaScript.</noscript>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="between head"><h2 id="title"></h2><button id="close" class="close" aria-label="关闭" data-aria="Close">✕</button></div>
+ <div id="body" class="body"></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../handout/vendor/pdf-lib.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="recall.js"></script>
+<script src="sheets.js"></script>
+<script src="sample.js"></script>
+<script src="editor.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

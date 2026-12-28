@@ -4,6 +4,11 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  mask:['遮住 PDF 高亮或图片标签再自测','Turn PDF highlights or covered image labels into a quiz',
+    '遮住答案|遮挡自测|遮挡练习|高亮出题|遮挡卡|隐藏答案|image occlusion|hide answers|mask labels|quiz my highlights',
+    '高亮|荧光笔|标注|划线|注释|标签|highlight|highlighted|annotation|label',
+    '考考|复习|自测|抽背|背图|挡住|遮住|盖住|闪卡|填空|quiz|test|practice|cover|hide|recall|flashcard',
+    'pdf|讲义|解剖图|笔记|示意图|人体图|diagram|anatomy|lecture notes'],
   meet:['找大家都有空的时间','Find a time everyone can meet',
     '都有空|共同空档|共同空闲|凑时间|约个时间|everyone free|common availability|freebusy',
     '组会|聚会|碰面|开会|约饭|meet|meeting|gather',
@@ -251,6 +256,7 @@ const CampusFind=(()=>{
      }
      if(!phrase&&clues.length<2)continue;
      if(slug==='grid'&&!phrase&&(!match(groups[1],q)||!match(groups[2],q)))continue;
+     if(slug==='mask'&&!phrase&&(!match(groups[1],q)||!match(groups[2],q)))continue;
      // Binder accepts images. It cannot compress a PDF already on disk.
      if(slug==='bind'&&!phrase){
        if(!match(groups[1],q))continue;

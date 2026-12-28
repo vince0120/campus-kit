@@ -58,7 +58,12 @@ run(async({base,page,offline,fits})=>{
  await p.click('#attach');
  const sub='1\n00:00:00,010 --> 00:00:06,000\nPrivate Lecture A\n\n2\n00:00:25,000 --> 00:00:27,500\nSecret term';
  await p.setInputFiles('#newSub',{name:'lecture.srt',mimeType:'text/plain',buffer:Buffer.from(sub)});
- await p.click('#setSub');await p.fill('#search','secret term');
+ await p.click('#setSub');
+ // File.text() resolves asynchronously. Wait for the same dialog closure
+ // a person sees before interacting with the underlying search input.
+ await p.waitForSelector('#modal',{state:'hidden'});
+ await p.fill('#search','secret term');
+ assert.equal(await p.inputValue('#search'),'secret term');
  assert.equal(await p.locator('.segment').count(),1);
  assert.equal(await p.locator('.slide').getAttribute('data-page'),'2');
  await p.click('#export');

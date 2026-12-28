@@ -610,3 +610,13 @@
 8 张公开示例覆盖 4 套安排，参与了开发。共 83 个课块位置对上，81 个可比教室编号中首选读法对了 73 个。钟点起止成对正确 53 / 64。另用三组各 60 种模拟布局检查压缩与午休留白，独立日历库核对 12 个时区的 2,808 次课。详见[样本出处、条件与复现方法](grid-study.md)。
 
 [使用指南](../guides/grid.md) · [算法测试](../tests/grid.test.cjs) · [浏览器测试](../tests/grid.browser.cjs) · [演示生成器](../scripts/preview-grid.cjs)
+
+## 49 · 遮住再想
+
+[本期趋势里的 MinerU](trending-2026-12-28.md) 关注文档解析。复习图表时，学生还需要保留标注在纸面上的位置。[Anki 用户讨论](https://forums.ankiweb.net/t/native-pdf-import-live-sync-for-image-occlusion/69254)提到逐页截图的繁琐步骤，[Image Occlusion Enhanced #117](https://github.com/glutanimate/image-occlusion-enhanced/issues/117)直接提出从 PDF 批注生成遮挡卡的需求。[思源 #21733](https://github.com/siyuan-note/siyuan/issues/21733)记录了半透明复习背景露出原文的体验。
+
+[Anki 的图片遮挡](https://docs.ankiweb.net/manual/editing)、[AnkiPDF](https://github.com/Andr3wGustavo/AnkiPDF) 和 [PDF Occlusion](https://github.com/bananasrlowkeygood/anki-pdf-occlusion) 已经能解决部分问题。这里选的是浏览器里的短练习。保留高亮原位置，允许按颜色筛选、合并或拆开多行，遮住其他答案再自评。无需安装 Anki。把空白卷、答案 PDF 与可复用的遮挡位置分别导出。
+
+用五个 Mozilla 测试文件复核 10 条标准高亮、146 个区域。另造两份答案不同的 24 页模拟讲义，经离线浏览器导出。空白练习页图像 24 对相同，答案页图像 24 对不同。这里只检查明确框定的内容，实际讲义仍需逐页核对。
+
+[使用指南](../guides/mask.md) · [验证与边界](mask-study.md) · [算法测试](../tests/mask.test.cjs) · [浏览器测试](../tests/mask.browser.cjs) · [演示生成器](../scripts/preview-mask.cjs)

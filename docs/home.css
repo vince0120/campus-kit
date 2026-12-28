@@ -531,3 +531,7 @@ html[lang=en] .categories button{font-size:13px}
 .weekMini i:nth-child(5){background:#f6bda5;color:#75331f}
 .weekMini i:nth-child(1){outline:2px dashed #115547;outline-offset:1px}
 .weekMini span{position:absolute;right:-13px;bottom:-5px;background:#164238;color:#f1ffce;padding:4px 14px;border-radius:22px;font:700 16px/24px Consolas,monospace;box-shadow:0 3px #648c79;transform:rotate(9deg)}
+.recallArt{--art:#e5e0fa;--brand:#544382;--tint:#eeeaf9}
+.recallPage{position:relative;padding:9px 11px 11px;background:#fffefc;transform:rotate(-5deg);border-radius:12px;box-shadow:0 5px #afa2cf,0 14px 24px #47307625}
+.recallPage b,.recallPage i{position:absolute;width:48px;height:26px;border-radius:5px;color:#eeffe4;background:#155d4e;left:72px;top:5px;display:grid;place-items:center;font:700 17px/1 system-ui,sans-serif}
+.recallPage i{background:#eeeaf8;color:#5a4d7e;left:77px;top:88px}

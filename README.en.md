@@ -4,7 +4,7 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
-Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Pick a photo from a burst](https://vince0120.github.io/campus-kit/burst/?lang=en)
+Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Quiz yourself on PDF highlights](https://vince0120.github.io/campus-kit/mask/?lang=en)
 
 **Both photos have someone in the way. Can you recover the whole equation?** [Drag to compare](https://vince0120.github.io/campus-kit/tour.html?lang=en#board/compare) or [try Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en). Clear the exclusions and drag around the silhouette. Switch to **Sources** to see what came from the other shot. If no photo covers a spot, it stays blank.
 
@@ -125,6 +125,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Spread Reader](https://vince0120.github.io/campus-kit/spread/?lang=en) | Read two-page PDF scans on your phone, keep covers and panoramas whole, and export individual pages in either reading order. |
 | [Scan Finder](https://vince0120.github.io/campus-kit/ocr/?lang=en) | Search printed Chinese and English in scans. Check a line against the photo and save a searchable PDF or page notes. [Guide](guides/ocr.md#scan-finder) |
 | [Timetable Lens](https://vince0120.github.io/campus-kit/grid/?lang=en) | Review classes, rooms and bell times from a timetable screenshot. Save one week or a term to ICS. [Guide](guides/grid.md#timetable-lens) |
+| [Recall Sheet](https://vince0120.github.io/campus-kit/mask/?lang=en) | Cover PDF highlights or image labels. Retry missed prompts and print separate practice and answer PDFs. |
 
 ## Privacy
 
@@ -142,7 +143,7 @@ After adding a tool to the directory, add its prompt and art description to `scr
 
 The [Japanese book evaluation table](research/spread-checks.json) is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with attribution to [NIJL and CODH](https://codh.rois.ac.jp/pmjt/). Source images are not bundled.
 
-CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts, Slide Changes, Spread Reader and Scan Finder also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.
+CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts, Slide Changes, Spread Reader, Scan Finder and Recall Sheet also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.
 
 Scan Finder and Timetable Lens bundle Tesseract.js-core 7.0.0 and Simplified Chinese and English tessdata_fast models. See [sources and notices](docs/ocr/vendor/LICENSES.txt). To rebuild, use `python scripts/vendor-ocr.py` and `python scripts/layer-font.py` (FontTools for the invisible search layer). This software is based in part on the work of the Independent JPEG Group.
 
