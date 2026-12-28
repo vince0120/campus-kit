@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  stack:['把带图表格做成 Anki 卡包','Turn a table and pictures into an Anki deck',
+    'anki|apkg|表格制卡|带图闪卡|做成闪卡|背单词卡|flashcard|flashcard deck',
+    '表格|题库|错题|单词表|词表|配图|图片|csv|excel|tsv|spreadsheet|picture|vocabulary',
+    '记忆卡|复习卡|背诵卡|做卡|制卡|闪卡|做成卡片|flashcard|study deck|study card'],
   mask:['遮住 PDF 高亮或图片标签再自测','Turn PDF highlights or covered image labels into a quiz',
     '遮住答案|遮挡自测|遮挡练习|高亮出题|遮挡卡|隐藏答案|image occlusion|hide answers|mask labels|quiz my highlights',
     '高亮|荧光笔|标注|划线|注释|标签|highlight|highlighted|annotation|label',

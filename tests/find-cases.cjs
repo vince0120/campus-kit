@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ stack:['错题表格和配图能不能一起做成复习卡','How do I turn a spreadsheet with pictures into flashcards?'],
  mask:['上课划的高亮能不能拿来考考我','Can I use highlighted lines in a PDF to quiz myself?'],
  grid:['学校只发了课表截图，怎样加到日历','Import a photo of my class schedule as a calendar'],
  ocr:['怎么在扫描的教材里查关键词','Find a word in my scanned textbook'],

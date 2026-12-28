@@ -9,9 +9,9 @@ const ExamSheet=(()=>{
  function decode(bytes){
    try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{fail('encoding');}
  }
- async function archive(file){
+ async function archive(file,limitMiB=24){
    if(!file||file.size<22)fail('zip');
-   if(file.size>24*MiB)fail('big');
+   if(!Number.isInteger(limitMiB)||limitMiB<1||limitMiB>96||file.size>limitMiB*MiB)fail('big');
    const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);
    const u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
    let end=bytes.length-22;
@@ -32,7 +32,7 @@ const ExamSheet=(()=>{
      dir.set(name,{method,size,raw,local,check});at+=len;
    }
    if(at!==end)fail('zip');
-   async function read(name){
+   async function bytesOf(name){
      const rec=dir.get(name);if(!rec)fail('part');
      const {method,size,raw,local,check}=rec;
      if(raw>14*MiB)fail('big');
@@ -61,9 +61,9 @@ const ExamSheet=(()=>{
        if(n!==raw)fail('zip');
      }else fail('zip');
      if(await PacketReader.crc(new Blob([result]))!==check)fail('zip');
-     return decode(result);
+     return result;
    }
-   return {has:name=>dir.has(name),read};
+   return {has:name=>dir.has(name),bytes:bytesOf,read:async name=>decode(await bytesOf(name))};
  }
  const pad=(n,k=2)=>String(n).padStart(k,'0');
  function numberKind(id,format=''){
@@ -142,15 +142,19 @@ const ExamSheet=(()=>{
  }
 
  function worksheet(root,strings,styles,is1904){
-   const rows=[],byLine=new Map(),merges=[];
+   const rows=[],byLine=new Map(),merges=[],richCells=[];
    const notes={hidden:0,hiddenCols:0,formulas:0,unread:0,large:0,merged:0};
-   const bad=new Map();
+   const bad=new Map(),hiddenRows=new Set(),hiddenCols=new Set(),formulaCols=new Map();
    let n=0,last=0,max=0,total=0;
-   for(const col of children(child(root,'cols'),'col'))if(yes(col.getAttribute('hidden')))notes.hiddenCols++;
+   for(const col of children(child(root,'cols'),'col'))if(yes(col.getAttribute('hidden'))||col.hasAttribute('width')&&Number(col.getAttribute('width'))===0){
+     notes.hiddenCols++;
+     for(let i=Math.max(1,+col.getAttribute('min'));i<=Math.min(COLS,+col.getAttribute('max'));i++)hiddenCols.add(i-1);
+   }
    for(const node of children(child(root,'sheetData'),'row')){
      const line=node.hasAttribute('r')?Number(node.getAttribute('r')):last+1;
      if(!Number.isInteger(line)||line<=last||line>1048576)fail('part');
      last=line;
+     if(yes(node.getAttribute('hidden'))||node.hasAttribute('ht')&&Number(node.getAttribute('ht'))===0)hiddenRows.add(line);
      const cells=[];
      let prev=-1;
      for(const cell of children(node,'c')){
@@ -159,9 +163,14 @@ const ExamSheet=(()=>{
        if(pos.line!==line||c<=prev)fail('part');
        prev=c;
        const type=cell.getAttribute('t')||'n',formula=!!child(cell,'f'),value=child(cell,'v')?.textContent||'';
+       if(type==='e'&&!formula&&cell.hasAttribute('vm'))richCells.push({line,col:c,vm:cell.getAttribute('vm')});
        if(!value&&!formula&&type!=='inlineStr'&&type!=='e')continue;
        if(++n>CELLS||c>=COLS)fail('big');
-       if(formula)notes.formulas++;
+       if(formula){
+         notes.formulas++;
+         if(!formulaCols.has(line))formulaCols.set(line,[]);
+         formulaCols.get(line).push(c);
+       }
        let v=value;
        if(type==='e'||formula&&!value){
          if(!bad.has(line))bad.set(line,[]);
@@ -183,7 +192,7 @@ const ExamSheet=(()=>{
        cells[c]=v.trim();max=Math.max(max,c+1);
      }
      if(cells.length){
-       if(yes(node.getAttribute('hidden')))notes.hidden++;
+       if(hiddenRows.has(line))notes.hidden++;
        if(rows.length>=ROWS||max*(rows.length+1)>CELLS)fail('big');
        rows.push({line,cells});byLine.set(line,cells);
      }
@@ -202,7 +211,8 @@ const ExamSheet=(()=>{
      if((span+=b.line-a.line)>CELLS)fail('big');
      merges.push({start:a.line,end:b.line,col:a.col});notes.merged++;
    }
-   return {rows,bad,merges,notes,wide};
+   const drawings=children(root,'drawing').map(d=>[...d.attributes].find(a=>a.localName==='id')?.value);
+   return {rows,bad,merges,notes,wide,hiddenRows,hiddenCols,formulaCols,drawings,richCells};
  }
  async function workbook(file){
    const zip=await archive(file);
@@ -226,7 +236,7 @@ const ExamSheet=(()=>{
    const is1904=yes(child(info,'workbookPr')?.getAttribute('date1904'));
    const strings=zip.has(sst)?children(xml(await zip.read(sst),'sst'),'si').map(rich):[];
    const kinds=zip.has(styles)?readStyles(xml(await zip.read(styles),'styleSheet')):[];
-   return {sheets,is1904,read:async i=>{
+   return {sheets,is1904,zip,read:async i=>{
      if(!sheets[i])fail('part');
      return worksheet(xml(await zip.read(sheets[i].path),'worksheet'),strings,kinds,is1904);
    }};
@@ -290,6 +300,6 @@ const ExamSheet=(()=>{
    }
    return {names,rows,headerLine:head.line,notes:{...raw.notes,filled}};
  }
- return {fail,decode,archive,colName,address,serial,numberKind,workbook,delimited,layout};
+ return {fail,decode,archive,colName,address,serial,numberKind,workbook,delimited,layout,xml};
 })();
 if(typeof module!=='undefined')module.exports=ExamSheet;

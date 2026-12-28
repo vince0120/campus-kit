@@ -275,7 +275,8 @@
       '<p class="hint">已保存的 '+cards.length+' 张卡片。项目包含完整字幕、卡片、掌握记录和偏移量，不包含录音或视频。下次从“导入字幕”打开。</p>'+
       '<button class="primary" id="project">'+icon('download')+'保存项目 .json</button>'+
       '<hr class="rule"><p class="hint">Markdown 带原文和时间码。Anki 文件包含题面、答案、课程名和时间码，按制表符分隔。分享前请检查内容。</p>'+
-      '<div class="actions"><button id="notes">Markdown 笔记</button><button id="anki">Anki 卡片 .tsv</button></div>');
+      '<div class="actions"><button id="notes">Markdown 笔记</button><button id="anki">Anki 卡片 .tsv</button></div>'+
+      '<p class="hint">用<a id="toStack" target="_blank" rel="noopener noreferrer" href="'+Kit.toolLink('stack')+'">口袋卡包 ↗</a>打开 TSV，给题目配图后可打包成 Anki .apkg。</p>');
     $('notes').disabled=$('anki').disabled=!cards.length;
     $('project').onclick=()=>{
       try{

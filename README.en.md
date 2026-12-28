@@ -4,7 +4,7 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
-Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Quiz yourself on PDF highlights](https://vince0120.github.io/campus-kit/mask/?lang=en)
+Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Turn Excel pictures into Anki cards](https://vince0120.github.io/campus-kit/stack/?lang=en) · [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Quiz yourself on PDF highlights](https://vince0120.github.io/campus-kit/mask/?lang=en)
 
 **Both photos have someone in the way. Can you recover the whole equation?** [Drag to compare](https://vince0120.github.io/campus-kit/tour.html?lang=en#board/compare) or [try Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en). Clear the exclusions and drag around the silhouette. Switch to **Sources** to see what came from the other shot. If no photo covers a spot, it stays blank.
 
@@ -126,6 +126,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Scan Finder](https://vince0120.github.io/campus-kit/ocr/?lang=en) | Search printed Chinese and English in scans. Check a line against the photo and save a searchable PDF or page notes. [Guide](guides/ocr.md#scan-finder) |
 | [Timetable Lens](https://vince0120.github.io/campus-kit/grid/?lang=en) | Review classes, rooms and bell times from a timetable screenshot. Save one week or a term to ICS. [Guide](guides/grid.md#timetable-lens) |
 | [Recall Sheet](https://vince0120.github.io/campus-kit/mask/?lang=en) | Cover PDF highlights or image labels. Retry missed prompts and print separate practice and answer PDFs. |
+| [Flashcard Pack](https://vince0120.github.io/campus-kit/stack/?lang=en) | Import spreadsheet pictures or covered diagrams. Check each side before saving an Anki deck. |
 
 ## Privacy
 
@@ -146,5 +147,7 @@ The [Japanese book evaluation table](research/spread-checks.json) is licensed un
 CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts, Slide Changes, Spread Reader, Scan Finder and Recall Sheet also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.
 
 Scan Finder and Timetable Lens bundle Tesseract.js-core 7.0.0 and Simplified Chinese and English tessdata_fast models. See [sources and notices](docs/ocr/vendor/LICENSES.txt). To rebuild, use `python scripts/vendor-ocr.py` and `python scripts/layer-font.py` (FontTools for the invisible search layer). This software is based in part on the work of the Independent JPEG Group.
+
+Flashcard Pack runs sql.js 1.17.0 in memory. The [MIT license and source details](docs/stack/vendor/LICENSES.txt) ship with it. Rebuild from the pinned archive with `python scripts/vendor-stack.py`.
 
 Notebook Pack includes the Lezer Python parser. [Versions, sources and MIT licenses](docs/notebook/vendor/LICENSES.txt) are bundled offline. Run `python scripts/vendor-notebook.py` to rebuild it from the pinned archives with SHA-512 checks.

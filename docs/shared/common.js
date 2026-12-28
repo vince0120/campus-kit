@@ -60,6 +60,15 @@ const Kit = (() => {
   function randomId() {
     return Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
   }
+  // Internal navigation between tools never forwards the current URL.
+  function toolLink(slug,en=false) {
+    if(!/^[a-z][a-z0-9-]*$/.test(slug))throw Error('Tool');
+    const root=document.documentElement;
+    const href=root.hasAttribute('data-pack')?'CampusKit-'+slug+'.html':
+      root.hasAttribute('data-offline')?'https://vince0120.github.io/campus-kit/'+slug+'/':
+      '../'+slug+'/'+(location.protocol==='file:'?'index.html':'');
+    return href+(en?'?lang=en':'');
+  }
   const paths = {
     plus:'M12 5v14M5 12h14',
     left:'M15 6l-6 6 6 6',
@@ -82,6 +91,6 @@ const Kit = (() => {
     grids:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
   };
   const icon = (k,size=17)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
-  return {$,h,pad,DAY,CST,date,midnight,addDay,weekday,week,shortDate,time,encode,decode,download,toast,copy,randomId,icon};
+  return {$,h,pad,DAY,CST,date,midnight,addDay,weekday,week,shortDate,time,encode,decode,download,toast,copy,randomId,icon,toolLink};
 })();
 if (typeof module!=='undefined') module.exports=Kit;

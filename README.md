@@ -12,7 +12,7 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
-在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[把讲义高亮变成自测题](https://vince0120.github.io/campus-kit/mask/)、[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[给扫描件加可搜索文字层](guides/ocr.md)。
+在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[把带图表格打包成 Anki 卡片](https://vince0120.github.io/campus-kit/stack/)、[把讲义高亮变成自测题](https://vince0120.github.io/campus-kit/mask/)、[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[给扫描件加可搜索文字层](guides/ocr.md)。
 
 **两张照片都有人挡住黑板，能拼出完整的公式吗？** [拖动看前后对比](https://vince0120.github.io/campus-kit/tour.html#board/compare) · [打开板书接力](https://vince0120.github.io/campus-kit/board/)
 
@@ -159,6 +159,7 @@
 | [扫页找词](guides/ocr.md) | 在扫描讲义里搜字，低分行对照照片再读，导出可搜 PDF 或带页码摘录 | [找一找焦距](https://vince0120.github.io/campus-kit/ocr/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-ocr.html) |
 | [课表取格](guides/grid.md) | 核对课表截图里的课名、教室和作息，按实际周次导出 ICS 日历 | [核对线性代数](https://vince0120.github.io/campus-kit/grid/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grid.html) |
 | [遮住再想](guides/mask.md) | 把 PDF 高亮和图片标注做成遮挡题，逐个揭晓、重练错题，分别打印空白卷和答案 | [认一认神经元](https://vince0120.github.io/campus-kit/mask/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mask.html) |
+| [口袋卡包](guides/stack.md) | 把带图表格和遮挡题导成 Anki 卡包，先核对缺图和重复题号。 | [翻开波长卡](https://vince0120.github.io/campus-kit/stack/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-stack.html) |
 
 ## 数据与离线使用
 
@@ -201,10 +202,12 @@ node scripts/check.cjs --browser
 
 [古籍书页复查表](research/spread-checks.json) 的数据来源和 CC BY-SA 4.0 许可见[调研记录](research/README.md#46--分开读)。
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动、课件定位、分开读、扫页找词和遮住再想内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印、课件找改动、分开读、扫页找词和遮住再想还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动、课件定位、分开读、扫页找词、遮住再想和口袋卡包内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印、课件找改动、分开读、扫页找词和遮住再想还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
 
 课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。自习接力也使用同一份 qrcode-generator。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。
 
 扫页找词和课表取格内嵌 Tesseract.js-core 7.0.0 和 tessdata_fast 简体中文与英文模型。引擎、模型及依赖的[来源和许可](docs/ocr/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-ocr.py` 校验并打包。用 FontTools 运行 `python scripts/layer-font.py` 生成搜索层的空白字体。This software is based in part on the work of the Independent JPEG Group.
+
+口袋卡包使用 sql.js 1.17.0 在内存中生成 Anki 交换数据库。内嵌 [MIT 许可与来源](docs/stack/vendor/LICENSES.txt)，用 `python scripts/vendor-stack.py` 验证固定的 SHA-512 后重建。
 
 重跑包使用 Lezer 的 Python 语法解析器。四个 MIT 组件的[版本、出处与许可](docs/notebook/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-notebook.py` 从固定版本重新生成，脚本核对每个压缩包的 SHA-512。

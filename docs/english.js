@@ -50,7 +50,8 @@ const CampusEnglish=(()=>{
    spread:['Spread Reader','Split two-page scans for your phone. Adjust the binding, keep covers and panoramas whole, then export a new PDF.','book scans split double pages pdf crop reading gutter right to left rtl textbook',true],
    ocr:['Scan Finder','Find terms in scanned handouts, compare the text with the original and save page notes or a searchable PDF.','offline optical character recognition OCR select copy text layer image scan photo extract Chinese English PDF',true],
    grid:['Timetable Lens','Read a timetable screenshot, check rooms and bell times, and save a class calendar with reminders.','weekly timetable screenshot class schedule bell time calendar image OCR import ICS room lectures',true],
-   mask:['Recall Sheet','Cover PDF highlights or diagram labels. Reveal one prompt at a time and retry what you missed.','image occlusion active recall masks exam revision study notes highlights flashcards practice answer key',true]
+   mask:['Recall Sheet','Cover PDF highlights or diagram labels. Reveal one prompt at a time and retry what you missed.','image occlusion active recall masks exam revision study notes highlights flashcards practice answer key',true],
+   stack:['Flashcard Pack','Build an Anki deck from a spreadsheet. Check pictures, missing answers and duplicate IDs.','apkg anki deck flashcards csv tsv xlsx excel picture questions answers recall sheet',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

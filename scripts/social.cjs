@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ stack:['表格里有图，怎么一起带进 Anki？','叠起的复习卡上画着波形和波长符号，右下角写着 .apkg'],
  mask:['讲义画满高亮，怎么考自己？','神经元示意图上遮住两处标注，深绿色框标着当前题号 1'],
  grid:['课表只有截图，怎么加到日历？','五列彩色课表里圈出周一的课，右下角标出 08:00 的上课时间'],
  ocr:['整份讲义都是图片，怎么搜词？','书页中一行标成黄色，下方放大镜圈出需要核对的词'],

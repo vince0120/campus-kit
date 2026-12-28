@@ -620,3 +620,13 @@
 用五个 Mozilla 测试文件复核 10 条标准高亮、146 个区域。另造两份答案不同的 24 页模拟讲义，经离线浏览器导出。空白练习页图像 24 对相同，答案页图像 24 对不同。这里只检查明确框定的内容，实际讲义仍需逐页核对。
 
 [使用指南](../guides/mask.md) · [验证与边界](mask-study.md) · [算法测试](../tests/mask.test.cjs) · [浏览器测试](../tests/mask.browser.cjs) · [演示生成器](../scripts/preview-mask.cjs)
+
+## 50 · 口袋卡包
+
+[午间 GitHub 榜单](trending-2026-12-28-noon.md)中 [MinerU](https://github.com/opendatalab/MinerU) 与 [Whisper](https://github.com/openai/whisper) 分别提示文档和语音资料如何进入复习流程。[DeepTutor #3373](https://github.com/HKUDS/DeepTutor/issues/3373) 提到筛选错题后导出到 Anki，[Anki 论坛的 Excel 用户](https://forums.ankiweb.net/t/import-pictures-from-excel-to-anki/33234)则遇到了文字能导入、图片跟不过去的问题。
+
+[Anki 文本导入](https://docs.ankiweb.net/importing/text-files.html)已有媒体目录与字段映射流程，[2anki/csv-to-apkg](https://github.com/2anki/csv-to-apkg) 和 [genanki](https://github.com/kerrickstaley/genanki) 提供转换方案。这里把容易出错的步骤放在下载前。逐题显示 Excel 配图、重复题号和缺失答案，可改图或排除。另接入回听卡的 TSV 和遮住再想的 JSON 与原件。生成的 Anki 卡包和可编辑草稿分开保存。
+
+30 份公开测试文件中检查 26 处单元格内图片与 38 处浮动图片。用 Anki 26.11 在临时收藏中答了 3 张卡，再重新导入改过的题，核对了卡片编号、复习日志和调度字段。证据与限制见[专项验证](stack-study.md)。
+
+[使用指南](../guides/stack.md) · [算法测试](../tests/stack.test.cjs) · [浏览器测试](../tests/stack.browser.cjs) · [演示生成器](../scripts/preview-stack.cjs)

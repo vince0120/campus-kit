@@ -466,7 +466,11 @@
     '<div class="group"><h3>'+t('下次接着用','Reuse your masks')+'</h3><p>'+t('JSON 保存所有页的框、筛选和原文件校验值。下次先打开完全相同的资料，再读取 JSON。','The JSON keeps boxes for all pages, color settings and a file digest. Reopen the exact original before loading it.')+'</p>'+
     action('saveMap',t('保存遮挡文件','Save masks as JSON'),'soft',!!source.key)+action('loadMap',t('读取遮挡文件','Load saved masks'),'',!!source.key)+
     (!source.key?'<p class="sub">'+h(W.message('save'))+'</p>':'')+
-    (demo?action('getSample',t('下载示例 PDF','Download sample PDF'),'link'):'')+'</div>');
+    (demo?action('getSample',t('下载示例 PDF','Download sample PDF'),'link'):'')+'</div>'+
+    '<div class="group"><h3>'+t('放进 Anki','Use in Anki')+'</h3><p>'+
+     t('保存遮挡文件后，在口袋卡包里选「导入遮挡题」，再选同一份原资料和 JSON。','Save masks as JSON. In Flashcard Pack choose Recall Sheet, then load the same original and the JSON.')+'</p>'+
+     '<a id="toStack" target="_blank" rel="noopener noreferrer" href="'+Kit.toolLink('stack',document.documentElement.lang==='en')+'">'+
+     t('打开口袋卡包','Open Flashcard Pack')+' ↗</a></div>');
    $('practicePDF').onclick=()=>exportPDF(false);
    $('answerPDF').onclick=()=>exportPDF(true);
    $('saveMap').onclick=saveLayout;

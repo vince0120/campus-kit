@@ -535,3 +535,8 @@ html[lang=en] .categories button{font-size:13px}
 .recallPage{position:relative;padding:9px 11px 11px;background:#fffefc;transform:rotate(-5deg);border-radius:12px;box-shadow:0 5px #afa2cf,0 14px 24px #47307625}
 .recallPage b,.recallPage i{position:absolute;width:48px;height:26px;border-radius:5px;color:#eeffe4;background:#155d4e;left:72px;top:5px;display:grid;place-items:center;font:700 17px/1 system-ui,sans-serif}
 .recallPage i{background:#eeeaf8;color:#5a4d7e;left:77px;top:88px}
+
+.apkgArt{--art:#dfebfa;--brand:#2d5194;--tint:#e8f0ff}
+.waveDeck{position:relative;transform:rotate(-6deg);padding:12px 14px;background:#fffefa;border-radius:13px;box-shadow:0 5px #b6c8e5,0 9px #fffefa,0 13px #a4badd,0 20px 25px #25377128}
+.waveDeck i{position:absolute;right:-10px;bottom:-10px;transform:rotate(8deg);background:#164a40;color:#e8ffba;font:700 18px/1.55 Consolas,monospace;padding:2px 12px;border-radius:9px}
+.waveDeck b{position:absolute;left:74px;top:5px;text-align:center;background:#fffefa;color:#bd4b2d;font:italic 700 23px/1.2 Georgia,serif;width:24px}
