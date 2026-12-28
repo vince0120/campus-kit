@@ -11,7 +11,7 @@ test('The sitemap lists each canonical route once, without state or language par
  const xml=read('sitemap.xml');
  a.equal(xml,sitemap());
  const urls=Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g),m=>m[1]);
- a.deepEqual(urls,[site,...tools.map(s=>site+s+'/')]);
+ a.deepEqual(urls,[site,site+'tour.html',...tools.map(s=>site+s+'/')]);
  a.deepEqual(Object.keys(hooks).sort(),tools.filter(s=>s!=='views'));
 });
 

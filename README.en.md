@@ -1,14 +1,16 @@
 # CampusKit
 
-[English demos](https://vince0120.github.io/campus-kit/?lang=en#english) · [Browse all tools](https://vince0120.github.io/campus-kit/?lang=en) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
+[**8 interactive examples**](https://vince0120.github.io/campus-kit/tour.html?lang=en) · [English tools](https://vince0120.github.io/campus-kit/?lang=en#english) · [Browse all tools](https://vince0120.github.io/campus-kit/?lang=en) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
 Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Pick a photo from a burst](https://vince0120.github.io/campus-kit/burst/?lang=en)
 
-**Both photos have someone in the way. Can you recover the whole equation?** [Try Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en). Clear the exclusions and drag around the silhouette. Switch to **Sources** to see what came from the other shot. If no photo covers a spot, it stays blank.
+**Both photos have someone in the way. Can you recover the whole equation?** [Drag to compare](https://vince0120.github.io/campus-kit/tour.html?lang=en#board/compare) or [try Board Merge](https://vince0120.github.io/campus-kit/board/?lang=en). Clear the exclusions and drag around the silhouette. Switch to **Sources** to see what came from the other shot. If no photo covers a spot, it stays blank.
 
 [![Select the obstruction in a simulated classroom photo, see the source map and check the printable notes](research/board-demo-en.gif)](https://vince0120.github.io/campus-kit/board/?lang=en)
+
+[Turn a timetable screenshot into a calendar](https://vince0120.github.io/campus-kit/tour.html?lang=en#grid) · [Compare two shots up close](https://vince0120.github.io/campus-kit/tour.html?lang=en#burst/compare) · [Split a scan at the binding](https://vince0120.github.io/campus-kit/tour.html?lang=en#spread/compare). All examples work offline in the ZIP’s `tour.html`.
 
 <details>
 <summary>Two pages in one scan? See how four scans become six pages on a phone.</summary>

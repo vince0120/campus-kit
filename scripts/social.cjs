@@ -80,7 +80,7 @@ function tags(slug,name,desc){
  ].join('\n');
 }
 function sitemap(){
- const urls=[site,...Object.keys(cards).sort().map(s=>site+s+'/')];
+ const urls=[site,site+'tour.html',...Object.keys(cards).sort().map(s=>site+s+'/')];
  return ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
    ...urls.map(url=>'  <url><loc>'+url+'</loc></url>'),'</urlset>',''].join('\n');
 }

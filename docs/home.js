@@ -141,6 +141,8 @@
  function translate(){
    applyLabels(en);
    brand.setAttribute('href',originalHome+(en?'?lang=en':''));
+   $('tourLink').setAttribute('href','tour.html'+(en?'?lang=en':''));
+   $('tourLink').textContent=t('看操作图解','See examples');
    switcher.textContent=t('English','中文');switcher.lang=t('en','zh-CN');
    bar.innerHTML=choices.map(([k,label])=>'<button data-group="'+k+'">'+t(label,groupNames[k])+'</button>').join('');
    for(const item of index){

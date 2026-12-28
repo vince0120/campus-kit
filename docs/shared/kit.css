@@ -82,6 +82,12 @@ label{cursor:pointer}
 footer .mobileRepo{display:none}
 footer .shareTool{font-size:13px;min-height:38px;gap:5px}
 @media print{footer .shareTool{display:none}}
+@media(max-width:359px){
+  header .topbar>.row:first-child{gap:6px}
+  header .crumb{margin-left:0;padding-left:7px;text-wrap:balance}
+  header #help{padding-inline:4px}
+  header #help svg{display:none}
+}
 @media screen and (min-width:701px){footer .shareTool{order:-1}footer>span:first-child{order:-2}}
 @media screen and (max-width:700px){
   footer .mobileRepo{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.45;min-height:38px;padding:5px 12px;border-radius:10px;color:var(--brand);background:var(--tint)}

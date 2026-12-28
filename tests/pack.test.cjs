@@ -2,7 +2,7 @@ const fs=require('node:fs'),a=require('node:assert/strict'),test=require('node:t
 test('offline ZIP contains the same self-contained apps, directory and license notices',()=>{
  const files=readPack();
  const tools=fs.readdirSync('docs').filter(name=>fs.existsSync('docs/'+name+'/index.html'));
- const extra=['index.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','QR-NOTICES.txt','LEZER-NOTICES.txt','OCR-NOTICES.txt','START-HERE.txt'];
+ const extra=['index.html','tour.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','QR-NOTICES.txt','LEZER-NOTICES.txt','OCR-NOTICES.txt','START-HERE.txt'];
  a.equal(files.size,tools.length+extra.length);
  for(const file of extra)a.ok(files.get(file).length>100);
  for(const notice of ['tesseract.js-core 7.0.0','tessdata_fast','Independent JPEG Group','Apache License']){
@@ -21,6 +21,11 @@ test('offline ZIP contains the same self-contained apps, directory and license n
  }
  a.match(files.get('PDF-LIB-NOTICES.txt').toString(),/^pdf-lib 1\.17\.1/);
  a.match(files.get('index.html').toString(),/<html data-offline data-pack /);
+ const tour=files.get('tour.html').toString();
+ a.match(tour,/<html data-offline data-pack /);
+ a.doesNotMatch(tour,/<(?:script src|link rel="stylesheet" href)=/);
+ a.equal((tour.match(/data:image\/webp;base64,/g)||[]).length,require('../docs/tour/examples.js').files.length);
+ a.doesNotMatch(files.get('index.html').toString(),/data:image\/webp/);
  for(const slug of tools){
    const name='CampusKit-'+slug+'.html';
    const src=files.get(name).toString();

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data:">
+<title>看工具怎么用 · CampusKit</title>
+<meta name="description" content="看 8 个真实操作示例，拖动对比板书、课件和照片，再自己动手试。Eight interactive examples from CampusKit.">
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/tour.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CampusKit · 看工具怎么用">
+<meta property="og:description" content="两张照片都有人挡，能找回黑板上的公式吗？拖动查看原图与结果，亲手试试 8 个校园例子。">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/tour.html">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/tour/cover.png">
+<meta property="og:image:alt" content="左右对照黑板照片，右侧能看清被遮挡的积分结果">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="shared/mark.svg">
+<link rel="stylesheet" href="shared/kit.css">
+<link rel="stylesheet" href="tour/style.css">
+</head>
+<body>
+<header></header>
+<main class="shell">
+ <div class="trail between">
+  <div class="row"><a id="back" href="./">全部工具</a><span aria-hidden="true">/</span><b id="current">使用示例</b></div>
+  <div class="row cycle"><span id="progress"></span><button id="prev" type="button" aria-label="上一个例子">‹</button><button id="next" type="button" aria-label="下一个例子">›</button></div>
+ </div>
+ <section id="feature" aria-labelledby="question">
+  <div id="headline">
+   <div class="row eyebrow"><span class="dot"></span><strong id="tool"></strong><span id="category"></span></div>
+   <h1 id="question">两张照片都有人挡，能拼全板书吗？</h1>
+  </div>
+  <figure id="demo">
+   <div id="display">
+    <div id="viewer">
+     <div class="stage" id="stage">
+      <div id="frame">
+       <img id="after" alt="" draggable="false">
+       <img id="before" alt="" draggable="false" hidden>
+       <div id="divider" aria-hidden="true" hidden><span>‹&nbsp;›</span></div>
+       <input id="wipe" type="range" min="0" max="100" step="1" value="65" hidden aria-label="拖动分界线比较两幅图">
+      </div>
+      <div id="fallback" hidden></div>
+     </div>
+     <div class="frameBar between">
+      <div id="imageStatus"></div>
+      <button type="button" id="zoom" class="link"></button>
+     </div>
+    </div>
+   </div>
+  </figure>
+  <div id="details">
+   <div id="choices" role="group" aria-label="切换演示画面"></div>
+   <p id="story" aria-live="polite" aria-atomic="true"></p>
+   <div class="row call">
+    <a id="openTool" class="btn primary"></a>
+    <button id="copyTour" class="link" type="button"></button>
+   </div>
+   <p id="tip"></p>
+  </div>
+ </section>
+ <section id="topics" aria-labelledby="more">
+  <div class="between wrap"><h2 id="more">选个例子</h2><span class="hint" id="note">自制示例 · 可离线查看</span></div>
+  <div id="menu"></div>
+ </section>
+ <div class="between wrap" id="finish"><p id="support"></p><div class="row">
+   <a id="all" href="./">工具目录 →</a><a id="repo" href="https://github.com/vince0120/campus-kit" target="_blank" rel="noopener noreferrer">☆ GitHub</a>
+ </div></div>
+ <noscript>请启用 JavaScript 查看操作示例。Enable JavaScript to explore the examples. <a href="./">CampusKit</a></noscript>
+</main>
+<dialog id="lightbox" aria-label="放大画面"><div id="big"></div></dialog>
+<footer></footer>
+<script src="shared/common.js"></script>
+<script src="shared/shell.js"></script>
+<script src="tour/examples.js"></script>
+<script src="tour/player.js"></script>
+</body>
+</html>

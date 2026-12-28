@@ -2,9 +2,10 @@
 
 <p align="center">
 <a href="https://vince0120.github.io/campus-kit/"><strong>打开工具箱</strong></a>　·　
+<a href="https://vince0120.github.io/campus-kit/tour.html"><strong>看 8 个操作示例</strong></a>　·　
 <a href="https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip">整包下载</a>　·　
 <a href="README.en.md">English</a>　·　
-<a href="https://vince0120.github.io/campus-kit/?lang=en#english">English demos</a>　·　
+<a href="https://vince0120.github.io/campus-kit/tour.html?lang=en">English demos</a>　·　
 <a href="research/README.md">调研与验证</a>　·　
 <a href="https://github.com/vince0120/campus-kit/issues/new/choose">提需求</a>
 </p>
@@ -13,11 +14,13 @@
 
 在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)、[给扫描件加可搜索文字层](guides/ocr.md)或[挑社团活动照片](https://vince0120.github.io/campus-kit/burst/)。
 
-**两张照片都有人挡住黑板，能拼出完整的公式吗？** [打开板书接力](https://vince0120.github.io/campus-kit/board/) · [Try Board Merge in English](https://vince0120.github.io/campus-kit/board/?lang=en)
+**两张照片都有人挡住黑板，能拼出完整的公式吗？** [拖动看前后对比](https://vince0120.github.io/campus-kit/tour.html#board/compare) · [打开板书接力](https://vince0120.github.io/campus-kit/board/)
 
 [![在 A 图框出人影，B 图里拍到的公式补上空缺，最后切换成白底。示例为自制模拟照片。](research/board-demo.gif)](https://vince0120.github.io/campus-kit/board/)
 
 点「清空遮挡」，再沿着人影外侧拖一个框。切换到「来源」就能看到另一张照片贡献了哪一块。两张都没拍到的部分会留白。
+
+换个场景试试 [从课表截图生成日历](https://vince0120.github.io/campus-kit/tour.html#grid) · [对比连拍照片的同一处细节](https://vince0120.github.io/campus-kit/tour.html#burst/compare) · [把合扫课本拆成单页](https://vince0120.github.io/campus-kit/tour.html#spread/compare)。示例都能在离线包的 `tour.html` 里打开。
 
 <details>
 <summary>课本两页合扫，在手机上怎么翻？看 4 张扫描图变成 6 页</summary>

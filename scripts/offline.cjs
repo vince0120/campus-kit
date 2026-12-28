@@ -6,7 +6,7 @@ const out=path.resolve(__dirname,'..','dist');
 const utf8=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
 function standalone(file){
  const read=s=>utf8(path.resolve(path.dirname(file),s));
- return read('index.html').replace('<html ','<html data-offline ')
+ return read(path.basename(file)).replace('<html ','<html data-offline ')
   .replace(/<link rel="icon" href="([^"]+)">/,(_,f)=>'<link rel="icon" href="data:image/svg+xml;base64,'+Buffer.from(read(f)).toString('base64')+'">')
   .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>'<style>\n'+read(f)+'\n</style>')
   .replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>\n'+read(f).replace(/<\/script/gi,'<\\/script')+'\n</script>');
@@ -17,6 +17,17 @@ async function build(){
  const add=(name,body)=>packed.push({name,file:new Blob([body])});
  const asPart=html=>html.replace('<html data-offline ','<html data-offline data-pack ');
  add('index.html',asPart(standalone(path.join(root,'index.html'))));
+ // The tour is kept separate so the directory can open without loading
+ // any of the examples. The archive stays flat and works under file://.
+ const {files}=require('../docs/tour/examples.js');
+ const assets=Object.fromEntries(files.map(name=>{
+   if(!/^[a-z]+-(?:en-)?(?:[0-2]|thumb)\.webp$/.test(name))throw Error('Unknown tour file');
+   return [name,'data:image/webp;base64,'+fs.readFileSync(path.join(root,'tour',name)).toString('base64')];
+ }));
+ const tour=standalone(path.join(root,'tour.html'));
+ const placeholder='/* packed previews */null';
+ if(!tour.includes(placeholder))throw Error('Preview list missing');
+ add('tour.html',asPart(tour.replace(placeholder,()=>JSON.stringify(assets))));
  add('START-HERE.txt','CampusKit 课间工具箱\r\n\r\n请先解压整个文件夹，再打开 index.html。点左上角的 CampusKit 返回离线目录。\r\n'+
    '反馈、查看 GitHub 和打开分享的在线链接需要网络。请自行保存下载的个人记录。\r\n\r\n'+
    'Extract all files into one folder. Open index.html to start. Use the CampusKit link to return to the local directory.\r\n'+

@@ -437,6 +437,9 @@ html[lang=en] .categories button{font-size:13px}
 #quick,#suggestion{margin:0 0 20px;border-radius:14px;background:#e5f1e9;color:var(--deep)}
 #quick{display:flex;align-items:center;gap:18px;padding:5px 10px 5px 19px}
 #quickName{font-size:14px;letter-spacing:.02em}
+#tourLink{font-size:13px;font-weight:630;padding:8px 12px;color:#124c3e;border-radius:9px;background:#ffffffcc;white-space:nowrap;border:1px solid #aacabc}
+#tourLink:before{content:'⇆';margin-right:6px}
+#tourLink:hover{color:#fff;background:var(--brand);border-color:var(--brand);text-decoration:none}
 #demos{display:flex;align-items:center;gap:10px;flex:1}
 #demos a{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 12px;font-size:14px;font-weight:600;border-radius:10px;color:var(--deep)}
 #demos a:hover,#nextDemo:hover{background:#fff;text-decoration:none}
@@ -449,7 +452,9 @@ html[lang=en] .categories button{font-size:13px}
  #demos{gap:2px}#demos a{padding-inline:6px;font-size:13px}
 }
 @media(max-width:685px){
- #quick{display:grid;grid-template-columns:1fr auto;gap:0;padding:2px 7px 6px;margin-bottom:12px}
+ #quick{display:grid;grid-template-columns:1fr auto auto;gap:3px;padding:4px 7px 6px;margin-bottom:12px}
+ #tourLink{font-size:12px;padding:6px 8px}
+ #tourLink:before{margin-right:4px}
  #quickName{font-size:13px;padding-left:7px}
  #demos{grid-area:2/1/3/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  #demos a{font-size:13px;padding:7px 2px;min-height:38px;border-radius:9px;gap:3px;background:#ffffffbd;text-align:center;line-height:1.25;text-wrap:balance}
