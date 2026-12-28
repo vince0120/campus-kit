@@ -630,3 +630,11 @@
 30 份公开测试文件中检查 26 处单元格内图片与 38 处浮动图片。用 Anki 26.11 在临时收藏中答了 3 张卡，再重新导入改过的题，核对了卡片编号、复习日志和调度字段。证据与限制见[专项验证](stack-study.md)。
 
 [使用指南](../guides/stack.md) · [算法测试](../tests/stack.test.cjs) · [浏览器测试](../tests/stack.browser.cjs) · [演示生成器](../scripts/preview-stack.cjs)
+
+## 51 · 双语对读
+
+[午间榜单](trending-2026-12-28-noon.md)里的 [Whisper](https://github.com/openai/whisper) 引出一个听课问题。两种语言各有一份字幕，能否顺着讲课节奏练听写？[CaptionCut #117](https://github.com/zhyzx35607/captioncut/issues/117) 提到了分句、缺句，[Subtitle Edit #17483](https://github.com/SubtitleEdit/subtitleedit/issues/17483) 记录了同时打开两轨时的错位和上游修复。近邻时间和行号都可能在分段处失效。
+
+[双语对读](../guides/duo.md)按时间或句长给原句分组，留出单边句，可以手动校时、合并再拆开。遮住一边听写，核对后直接生成练习纸、双语字幕或星标闪卡。全程在浏览器里运行，需要现成的两份字幕，不生成译文。
+
+[验证记录](duo-study.md)比较了 35 节数学课中的原句边界，另列追加的 11 节和删句、时间扰动结果。独立 Anki 临时牌库核对了两个方向的 20 张卡片。[算法测试](../tests/duo.test.cjs) · [浏览器测试](../tests/duo.browser.cjs) · [测量脚本](../scripts/eval-duo.cjs)

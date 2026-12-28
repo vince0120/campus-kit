@@ -1,0 +1,361 @@
+{
+  "sha": "9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9",
+  "paths": [
+    "english/captions.srt",
+    "chinese/auto_generated.srt",
+    "chinese/sentence_translations.json",
+    "chinese/china_community.srt"
+  ],
+  "samples": [
+    {
+      "clip": "2016/3d-transformations",
+      "split": "dev",
+      "sha256": [
+        "da6e2867bd10b6688488cc5d19130b49dd76d0205174ef8dec2765262717541b",
+        "18985cab76b00ed4f0868772d523f8fbd1188f6c1c91d2fb1b411ea305c04ae4",
+        "d17fcf1d557adda5da2841c69047fa3e0314308461f822d49332cb2ef61008c0",
+        "cabb0ada97bc0741eee7ab3cbe3f490a9355e6120db2438e41cd2d3736fd9ed4"
+      ]
+    },
+    {
+      "clip": "2016/determinant",
+      "split": "dev",
+      "sha256": [
+        "b2e4e4266088853da9fa9dde98ce7bf4799d7603b90fcf01dbaf119e92995350",
+        "841207939cbfa62867c64607cfc9645ac0392b6eee425beef97673b2740befe8",
+        "be5376797da19b8257b326b66f85bc2f4ef239c13e6bca23c0d28389726eb8ea",
+        "4bedaf855dc7076814f4aff8ca3befa1b14a273488c395d7a5028a16e0cb549a"
+      ]
+    },
+    {
+      "clip": "2016/dot-products",
+      "split": "dev",
+      "sha256": [
+        "e22e40343fb13546d509abb5052fbc793a585e86459b1ef0f81b0a63ffe167da",
+        "43b3b3f016d367c4c818de2b8dab4ce3e80f0100e93efe9bd3393fd2b8f767dd",
+        "91ca249fb5e25e9c61a4176e41678ba35e6765c018ba2522e99cc94bcd1852bd",
+        "42e07a8c5205a1e0dc92afa23ed3e14911b8cd04ce5b2517b36b225ceb3ea156"
+      ]
+    },
+    {
+      "clip": "2016/eigenvalues",
+      "split": "dev",
+      "sha256": [
+        "8ac14833780e8fa3010abf7463e51756872e9656f3d92d04d1529d900b45e10d",
+        "70d0a2b8237a9382e30907c0e6bff56fdf2e25eb16aa3f82c9359ebbf66539b8",
+        "f6b1f2f05fd2861e1a39decf160cf80329df4e067093d1a37291d198fb7bf3e7",
+        "da8cb460933c10fd479eefbe49e7044fb361f1b76889b795dab04c85ee7ba1fa"
+      ]
+    },
+    {
+      "clip": "2016/linear-transformations",
+      "split": "dev",
+      "sha256": [
+        "41fe4e77d42dbed6d2d3597e04a8842427727367b2db02f1430615b3f745278f",
+        "c7fe004727709cf367c109724a0c5cb9e2980d8d4484e0d590b8e2dac2286368",
+        "ad3d84333188d0ceca5a54f250f2bf320075262c58d40b107b81d26db841559a",
+        "f7d10593a6726835b14771df410b95a3f5f23079dd9026348ab0f80885dbb1a1"
+      ]
+    },
+    {
+      "clip": "2016/matrix-multiplication",
+      "split": "dev",
+      "sha256": [
+        "9d3af16d0bc2b878248404549931d076309a0e77d048e41ac73d34b7f4ce0ff3",
+        "b6c3eed04db666710b84b0a6fde5bb7f61346f8d31de7c8d84d0104ba8e61b7f",
+        "b56370c55f72aee8981e5ff1282286463df7eba6295fbb99d0aa6939277bf957",
+        "f879cc071300fbaea57c8cee670a0bc1087bbe51cbbc66f18787a118e885610d"
+      ]
+    },
+    {
+      "clip": "2016/span",
+      "split": "dev",
+      "sha256": [
+        "e1b10383308ca2dffafa22a0fe7acdd2a0e7a05f67d2846111dba0c8f878361b",
+        "4dc2768c3e2c17551c7f62f2e866afb2ec589d267342e14780084d467f643081",
+        "2ad77ffedbd943948dbdc6220eb7ce733430198b8fb9959e5d67aa373c4ffffc",
+        "30feaacb477a7739031722082e062d3d0ddeef24dc397f0d4d4f552e80d051dc"
+      ]
+    },
+    {
+      "clip": "2016/vectors",
+      "split": "dev",
+      "sha256": [
+        "90621a69a8a17318357de7f27ef74a6cee23940c6f0fbac6458acc52ac83e360",
+        "1473ae9476f398ea64381eb2b8896c96099d8ec60ae5e5991cfb2126bb88483b",
+        "05ba0ba270483d371436a667356c8144fe413ac25a48db3c1d25d576aee35108",
+        "b62e81bb62ea9db5678c476cebbd79dc0227928559460d5f573924bd82ffc847"
+      ]
+    },
+    {
+      "clip": "2016/abstract-vector-spaces",
+      "split": "check",
+      "sha256": [
+        "b51f53236f166b79a6390048be9701b0503bcd68115675be9f4c66c31112fe47",
+        "bf416d8e326ab0c30226e9d1f3b1cb35f1d31a4fba567fd6842240cf7f63c15d",
+        "096cd321a7f5c80eeff691982ec8e1001b8a854050cfae8be7d2d6d652e89dc6",
+        "1ce80c9cdf00cef6637b8cb6250316af04d0703395065b68ce32ec3e72b3a954"
+      ]
+    },
+    {
+      "clip": "2016/change-of-basis",
+      "split": "check",
+      "sha256": [
+        "88684432590472b90b4d89d4d042086076c6394c0e94a5417203aa1485bae646",
+        "e688ca63ad05dccc66bd034e05f7914828655f5b516647a497f596d071e0ab8f",
+        "f038412e811269bae512e7b6bf1ac65db3ac2f506c98f50c9b2dcdb0b5718bba",
+        "09ba56a453b54a92a5485c8ee703256634269ce0f7b4473266609801afd08a4a"
+      ]
+    },
+    {
+      "clip": "2016/cross-products-extended",
+      "split": "check",
+      "sha256": [
+        "07eddf64a48961bd6c61b046a3bbb17e4c97a6ae263dfb11b21cd418e692a66b",
+        "ec6ad486dc4b84aa46b6a9c5cdddf4ac8b961b1c0ab7c11b3bc9e539ed367e95",
+        "fabe3f68a8c45dfd102718c7c533ee0b6f16ca51c8ebc9f0d271ff2b14a61c7f",
+        "00c1a245fedc32a72f7a50704cb3ed0e2f1125f71a33ad71af6c4fe805beaef4"
+      ]
+    },
+    {
+      "clip": "2016/cross-products",
+      "split": "check",
+      "sha256": [
+        "dd6bb2dca10a30f1e0d1979f1f8f06fc5527a2f5d9716818c3a87fa728eb89d2",
+        "769b4dc1950dfd49f6e79e345ed68c885d350f60fd6b075f8f1f0faa8eb92f74",
+        "fc90cf841de12f09d118d7f59db326fa7dd4b3f245b87372f4d0144f8787a1ad",
+        "6cc9cd62f8f598afa8974375cd7c7d483a797e32fe8a157272316370dc25e741"
+      ]
+    },
+    {
+      "clip": "2016/inverse-matrices",
+      "split": "check",
+      "sha256": [
+        "33cd280b5e534333ea9cdde035147a6add6f9137717f3c1693b009e2f6a87774",
+        "ea77179bdb6aa35cd1d3fda0e24ce1f0a7eac99df3a50ff6cfe7162584d6616f",
+        "4910d41c91f559dd9e609c799bc4e6d99dbe6806c84cc4e1fc9358daa4a328a3",
+        "a84e94d76305b4d815628df174258899b83ace87e559eabb840284312365d1a2"
+      ]
+    },
+    {
+      "clip": "2016/nonsquare-matrices",
+      "split": "check",
+      "sha256": [
+        "1a60e897585bf7c638a1a8399a71a22f1bb896f09042c295a5c24c39064cc435",
+        "7416cd67680a941999edd57e3a0f2de778283c094e7ab928e18387a9dbe874c8",
+        "5ed093a31ded5e99fad579a8bd12db526ad5615984173ae9f93530c9f317d951",
+        "f9d831f64c2408cd35e614326125d7533f0b5d1f49e0735fe8be8cb8c93b7154"
+      ]
+    },
+    {
+      "clip": "2017/backpropagation-calculus",
+      "split": "check",
+      "sha256": [
+        "72ec278abd93241097ab8012766d72db321c69d7a9b1a295116881cdfeaf5e7b",
+        "e12328624b60bd0e1629eb9e0bbcbda241aaf1bd45f6f79464a0a97afeb2aaf8",
+        "49c375abb75f765346404c172c17ab8a1eef75754f740dc32bfe5bd399e070a8",
+        "ba483f66824af8484e4178a4e0058210e99136b81543a89c75c8dd90b995c0be"
+      ]
+    },
+    {
+      "clip": "2017/backpropagation",
+      "split": "check",
+      "sha256": [
+        "14c94a6aaa0c4c4c06a5f8642cedff48720ac48e7a59decd8408aa023804ccb8",
+        "108ff9a46c87c1e62c56d71a74722a34daaed05dbd9d9a3f0a399fda75867a5e",
+        "3c4982aa85f72ac089e366a67255db8b7bb5fa84d7bd32a94606b089f9a036c2",
+        "2a3b19d82049feedb141563aef9e183e2ee9b073c3a902539a3e5359d01f055c"
+      ]
+    },
+    {
+      "clip": "2017/chain-rule-and-product-rule",
+      "split": "check",
+      "sha256": [
+        "265dfacfbb22c4857474bbfa4f51927337f0d6f688ff3d0f6a6a9e532facaa04",
+        "dd8844aa861b3aaba16513bcd6d79b5fd460ff3581729e664efaeb2bf03bf74e",
+        "23e8f7d6d9d615da98e873fd2f24babb222dba4ece2030278980617dc722ce0c",
+        "69570f014990201397e7534b7717716e15fbcc72ec56e7335063e2dba836e5f7"
+      ]
+    },
+    {
+      "clip": "2017/derivative-formulas-geometrically",
+      "split": "check",
+      "sha256": [
+        "8f75c5dd25a4783effe624d52bc2ebbcb417b76329585f15141a7a571ad444b2",
+        "a522326fe1276591da080a7377201359964f72581c84a9a4206e252acd5380ee",
+        "60590c53aa53b1a1ee40f929b6120dd0f89653e3b9bc5890bc768560e192e08d",
+        "8fd2ada39f52e588fe7cafeb5b239dacee86f7d78df64a299f3f81a9eb38338e"
+      ]
+    },
+    {
+      "clip": "2017/fractal-dimension",
+      "split": "check",
+      "sha256": [
+        "5783c09e214b32d48bde5fbcbe2daddba67fc322e447a40e54b3c5d033ce623c",
+        "e21b97d6c4609a38a80fce09530e68b713027b04df3cf49939766ccb2111b093",
+        "045e47923e1ffcdcfe0a936ce757c52593f53bcb038f98266abc054cd35892d8",
+        "e6025227b5065838b731484dfa0361272deedf5afdbcfc912cdbe6c3d15e751e"
+      ]
+    },
+    {
+      "clip": "2017/higher-dimensions",
+      "split": "check",
+      "sha256": [
+        "5b122c4f002facb95ccb2b6381a2999a728308be9969cc659d8e30e6ae4f2281",
+        "bf6a910ca19001809c07b7fce1105edac13a08f27564ab98cbcb41dbd405b175",
+        "02c88d3b40521afad12e362f08909840dc5ad8aca606d35ca4a955def7d620aa",
+        "50f6e43dd7de1a1e5dd5f6bf20830b4a459e62bf4c574e528985de1fa44ce3fb"
+      ]
+    },
+    {
+      "clip": "2017/implicit-differentiation",
+      "split": "check",
+      "sha256": [
+        "ea5540fd9c482f489bb16deded3aee40f39ad2a08639ff1d5bbf442913ec2f51",
+        "24a2506691b12173a4a480f006dd9ca508176d3cc04a11aeb3642067eec02308",
+        "573a67965b84282fd3c9f3fa745f65e6390757f3c5a85be40bc371841bd52358",
+        "fdc44bd3acc6dfe8343f01171333280922ca06b3d164b9309b2a9039043792ab"
+      ]
+    },
+    {
+      "clip": "2017/leibniz-formula",
+      "split": "check",
+      "sha256": [
+        "f3c1c4167c1d9a43d084dda60f8777365cba08f844211a59b783983644bb03ae",
+        "816892c638ff273b7adf1fe12f601243ff055218fe55eecebad6956e835b12ee",
+        "e134bc67b45034d18eea87f83364a9dcb54a49ef861d10a2a04c4f6c4cd63067",
+        "9a9a8b3a48e8a3d023b60adc108c9573922d962d87214c46b2e46efa8f2c9202"
+      ]
+    },
+    {
+      "clip": "2017/limits",
+      "split": "check",
+      "sha256": [
+        "ba86d32f9e04bfae0a358c133cda1c93851378ef0c28c83d8ced4d5513d3d276",
+        "56bae685fc998d35fb5e940a297893f684493fa57727d8e078669cada0ed8c1f",
+        "b85a9eee75cfddbe96a7288825f24f5dfde145f42cc3555382a18cc25467cd0d",
+        "6dd5be50955d8969784fcb76b0df11c30cc0ef57cf5958169c96bb1268614380"
+      ]
+    },
+    {
+      "clip": "2017/neural-networks",
+      "split": "check",
+      "sha256": [
+        "d51e7cf90094189267054e3c4462c16acbd693025b65bfb2a0503e98ec0a607b",
+        "0cb1fca1bc6eccf53c02fdd8849dea9ad86bedb1518834a2a2de0ddec386f726",
+        "1aa7fdddf490255035afba08588f996f1a7dae33654db471abd03a2a7d3e1e08",
+        "4eadb8672403131626dfee38c2f48e6a4f9521604ace5d77858d39b514c342ac"
+      ]
+    },
+    {
+      "clip": "2018/basel-problem",
+      "split": "extra",
+      "sha256": [
+        "ec390e7f455b4429d1cd065e965ab063fece6fb43cddd2173db1cc17e772bc37",
+        "3f6f0ec34534037ee5ae87189fba10a1978f2d41364597f3977f8a9062a8506c",
+        "2735cc796ac84800f14548c420066e11a81fd48d00bf2d749fe4585ff9ebab69",
+        "e539a90e6854420f6d5e564b1499ddd083e4f14d93b8e094cbef6ea4ee24f4fa"
+      ]
+    },
+    {
+      "clip": "2018/derivatives-and-transforms",
+      "split": "extra",
+      "sha256": [
+        "f797146a4741ec68081463032ad1365937f7affc7c5324abd0d9a7babf7a5cc6",
+        "2fc591b5107b84d79621c93e6d9d82b48d4565bb969d20096efa1bd3adc5257b",
+        "6d805baced457e52e8307aef3a9405fcf65ce1d69c3f2261a6dd7dbacaf76121",
+        "2196f95b92ce3e140402ce3741c27f8202ee8b25c8628a4a558e60003f9ca09e"
+      ]
+    },
+    {
+      "clip": "2018/feynmans-lost-lecture",
+      "split": "extra",
+      "sha256": [
+        "791ab2f4e1ed0915eaa082e97c861e602aa9b1af176f232218941021e8293ba8",
+        "98d839ae40a5ef8264b90ebabf28f0ca47bd28f99b88e454be6bf5dd2a6151ed",
+        "a4bdb55bae8285a62fe1af1801bf8b831f38c9c1ee6b47050838dd2223e6f2df",
+        "f930adc5225158d427889f290f3c6f92d0a06f868a48ddcd3dc7023b2f69e0eb"
+      ]
+    },
+    {
+      "clip": "2018/fourier-transforms",
+      "split": "extra",
+      "sha256": [
+        "41f02495725f96aad561b7ed031cfdc89cb37462c58c81e0cbb6a895db050921",
+        "a88b05e0ac8071194e699ec3e368d088f1c241febc602350e52b20c60abb7e7f",
+        "3791d6948124de21b2da5688cd62a81c0e5d9f0e1a48d09bcc365eaf205d9efe",
+        "6a6bf6483d3565dd9c39be12f83194ac24b2a238d80b7aa64527aad67d3b08a1"
+      ]
+    },
+    {
+      "clip": "2018/quaternions-and-3d-rotation",
+      "split": "extra",
+      "sha256": [
+        "8ecc587c4d2d82e5572b0d9df17018734aabc5afb38d5b1aed718a4ef9fcbda0",
+        "cc5a42d4df2cb084e8243d6105ea93f3913d2ff9d9c00723795a51c533d4cfa2",
+        "a35a8dd82016f5d040a38c4767a2df5b7b1b7ac4dfaf67ca1fea607f882c9c2e",
+        "e5725f19989fc1fdebec427d07ee8e5ae5fe7d396d17a5daa98ab2bd656bc087"
+      ]
+    },
+    {
+      "clip": "2018/turbulence",
+      "split": "extra",
+      "sha256": [
+        "08b2c11128756797495f9b22b5282bbcd25c86879d5c4cbbbf9a77b0a353a226",
+        "aadbb8c216bcbc3583d20fa2d72053e178613cc6acc2ed57979c1e9f34d6c31d",
+        "b130f159bf8f19c1f18d753edaeb125638387176b3cdf456baa856a2d3760393",
+        "d1e66d336d8a7ab7e86dd3ea28d2a57fccf14e8f4afda7d31ff371cb0fba40c3"
+      ]
+    },
+    {
+      "clip": "2018/uncertainty-principle",
+      "split": "extra",
+      "sha256": [
+        "ea476897bf59cadd1ed38ab069d63dc2b637145a90dbd4fe31dde88816a89a98",
+        "320e9bca9f5e6143b8808bb16fc176165920599c2cc9178a60b9e524efc0cd87",
+        "3431c94ab778d580e86ede685e5ba6ec928ad0cd05737f5347cf84c91f7a1a45",
+        "4591a9bcffe2c4856aad52958186eed2a975383e0855de35281cde80908f8efe"
+      ]
+    },
+    {
+      "clip": "2018/wallis-product",
+      "split": "extra",
+      "sha256": [
+        "9a35205fc79f882b9fae1983670213328737495f4a1d17ec80b01260db6e6a85",
+        "0dc469486b276971a67bee72c003b7e930cddb6622064ab5b72b8ab0b284990a",
+        "25d06732e5039777d9fce4c40be2580ae7b172a6be0c91011c5ae4a7912f3fbc",
+        "64d0d7261a74b60d03e1d58f6301f8e406e36e3e7a8693a7bb297c0ce2a69146"
+      ]
+    },
+    {
+      "clip": "2019/clacks-solution",
+      "split": "extra",
+      "sha256": [
+        "d577ea2677a622bfeac1310e27d371b90b86760654ec93ba7ef81697076484b2",
+        "07d470f380a45acaf4a2da747b27183d1a9589927c2ebb6c9d6e103ca3b80be8",
+        "72944a7385d5258ef2aae2210f125482867943274e609d48f0de35f0f6fa6cf1",
+        "1cfb2e6191900f5f960e2c60f8f878da8f3d95124270e82dc5d0aee49cda42a6"
+      ]
+    },
+    {
+      "clip": "2019/eulers-formula-dynamically",
+      "split": "extra",
+      "sha256": [
+        "8fa04156034dd1dc190377382aac5f784b1ae19cb5aea727b97e6635ba368ce6",
+        "eb13fc7e5963629006a296907170c2aaaf5d7bcb0f7cbad9d7f65c96b4f6a5c6",
+        "0b17f785a643135b748a1e2c6abdf1d2654b37ea5df02834939dfd243aa88107",
+        "7cc9196980a9c09fdce0cdd4967dd4ce9d8b4547cf05637737644836e4c81f78"
+      ]
+    },
+    {
+      "clip": "2019/windmills",
+      "split": "extra",
+      "sha256": [
+        "a8ebc374d6d609d8bfbd6a07c95f3364626988d58ad7d55eb40d75c805e26266",
+        "112865d16216cc9cd2a8ef65f2052cc7ad1b3025c11101d87a55b0e21f671530",
+        "1f26f7ecbb5ce6cfa83dbe2a2072f8e8f7c08ed19be55b8e9032b7eea1603578",
+        "ba4996b9c4e03933e5b2b81233389f1902873df7dd23d5e3a69bc65508b382b7"
+      ]
+    }
+  ]
+}

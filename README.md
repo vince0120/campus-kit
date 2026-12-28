@@ -160,6 +160,7 @@
 | [课表取格](guides/grid.md) | 核对课表截图里的课名、教室和作息，按实际周次导出 ICS 日历 | [核对线性代数](https://vince0120.github.io/campus-kit/grid/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-grid.html) |
 | [遮住再想](guides/mask.md) | 把 PDF 高亮和图片标注做成遮挡题，逐个揭晓、重练错题，分别打印空白卷和答案 | [认一认神经元](https://vince0120.github.io/campus-kit/mask/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mask.html) |
 | [口袋卡包](guides/stack.md) | 把带图表格和遮挡题导成 Anki 卡包，先核对缺图和重复题号。 | [翻开波长卡](https://vince0120.github.io/campus-kit/stack/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-stack.html) |
+| [双语对读](guides/duo.md) | 两份字幕配成双语笔记，逐句听写、核对和导出闪卡 | [试试测树高](https://vince0120.github.io/campus-kit/duo/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-duo.html) |
 
 ## 数据与离线使用
 

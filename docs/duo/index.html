@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src blob:; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="把两份已有的 SRT 或 VTT 字幕对齐成双语笔记，逐句听写、对读和导出闪卡。Align two existing caption tracks locally for listening practice, notes and flashcards.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/duo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/duo/">
+<meta property="og:title" content="双语对读 · Parallel Captions | CampusKit">
+<meta property="og:description" content="两份字幕分行不同？配对后逐句跟读、遮住一栏听写，导出双语笔记。 Pair two existing subtitle tracks, hide a side for dictation and export bilingual notes.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/duo.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 双语对读 · Parallel Captions。上方英文 measure a shadow 分成两段，下方中文量一量影子对应一段紫色色条。两份字幕，分句对不上？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>双语对读 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="duo.css">
+</head>
+<body data-app="双语对读">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Parallel Captions">双语对读</h1>
+   <p data-en="Pair two existing subtitle files. Hide one side, listen again and make flashcards.">把两份已有字幕配成双语笔记，遮住一栏练听力，再把重点带进闪卡。</p></div>
+  <div class="actions tools">
+   <button id="drafts" data-en="Drafts">存取草稿</button>
+   <button id="output" data-en="Export">导出</button>
+   <button id="open" class="primary" data-en="Open captions">打开两份字幕</button>
+  </div>
+ </div>
+ <div class="error" role="alert" id="notice" hidden></div>
+ <section id="overview" class="card">
+  <div class="actions">
+   <span id="demo" class="tag" data-en="Sample · Tree height">示例 · 测树高</span>
+   <span id="summary" role="status"></span>
+  </div>
+  <div class="actions">
+   <span id="method" class="hint"></span>
+   <button id="settings" class="soft" data-en="Adjust pairing">调整配对</button>
+  </div>
+ </section>
+ <div id="caution" class="note" hidden></div>
+ <div id="work">
+  <section class="card" id="groups">
+   <div class="between wrap">
+    <h2 data-en="Transcript">句组目录</h2>
+    <button class="link" id="locate" data-en="Find current">定位当前句</button>
+   </div>
+   <div class="row filters">
+    <input type="search" id="search" maxlength="150" autocomplete="off" aria-label="查找字幕" data-aria="Search captions">
+    <select id="filter" aria-label="查看范围" data-aria="Show groups"></select>
+   </div>
+   <div id="list"></div>
+   <div class="between" id="paging">
+    <button id="prevSet" data-aria="Previous page" aria-label="上一页">←</button>
+    <span class="hint" id="hits" role="status"></span>
+    <button id="nextSet" data-aria="Next page" aria-label="下一页">→</button>
+   </div>
+  </section>
+  <section id="study" class="card">
+   <div class="between wrap nav">
+    <div class="row">
+     <button id="prev" data-aria="Previous group" aria-label="上一组">←</button>
+     <h2 id="position"></h2>
+     <button id="next" data-aria="Next group" aria-label="下一组">→</button>
+     <button class="mark" id="star" aria-pressed="false"></button>
+    </div>
+    <div class="row">
+     <button id="jump" class="link" data-en="Transcript ↓">看目录 ↓</button>
+     <select id="blind" data-aria="Practice mode" aria-label="练习模式">
+      <option value="both" data-en="Show both">双语对照</option>
+      <option value="A" data-en="Hide A">遮住 A</option>
+      <option value="B" data-en="Hide B">遮住 B</option>
+      <option value="all" data-en="Hide both">全部遮住</option>
+     </select>
+    </div>
+   </div>
+   <div class="lines" id="reading" aria-live="polite"></div>
+   <div id="exercise" hidden>
+    <div class="between wrap"><label for="attempt" class="hint" data-en="Type from memory · cleared on group change">试着默写 · 切换句组会清空</label>
+     <button class="link" id="reveal"></button></div>
+    <textarea id="attempt" rows="2" maxlength="4000" autocomplete="off" spellcheck="false"></textarea>
+    <div id="match" class="hint"></div>
+   </div>
+   <div id="track"></div>
+   <div class="media between wrap">
+    <span id="interval"></span>
+    <button class="link" id="attach" data-en="Add audio or video">添加音视频</button>
+    <input id="media" type="file" accept="audio/*,video/*" hidden>
+   </div>
+   <div id="playback" hidden>
+    <video id="player" preload="metadata" playsinline controls disablepictureinpicture disableremoteplayback></video>
+    <div class="between wrap">
+     <button class="soft" id="play" data-en="▶ Play group">▶ 播放本句</button>
+     <label><input id="loop" type="checkbox"> <span data-en="Repeat">循环</span></label>
+     <select id="speed" aria-label="播放速度" data-aria="Playback speed">
+      <option>0.6×</option><option>0.8×</option><option selected>1×</option><option>1.2×</option><option>1.5×</option>
+     </select>
+     <button class="link" id="detach" data-en="Remove">移除</button>
+    </div>
+    <div class="error" role="alert" id="playerError" hidden></div>
+   </div>
+   <div id="flags" class="actions"></div>
+   <div class="actions groupEdit">
+    <button id="edit" data-en="Edit">校对原句</button>
+    <button id="split" data-en="Split">拆开</button>
+    <button id="merge" data-en="Join next">合并下一组</button>
+    <button id="undo" class="link" data-en="Undo">撤销</button>
+    <button id="confirm" class="soft"></button>
+   </div>
+  </section>
+ </div>
+ <p id="footnote" class="hint"></p>
+</main>
+<footer></footer>
+<article id="print" hidden></article>
+<dialog id="modal" aria-labelledby="heading">
+ <div class="between cap"><h2 id="heading"></h2><button class="close" id="close" aria-label="关闭" data-aria="Close">✕</button></div>
+ <div class="body" id="body"></div>
+ <div id="warning" class="error" hidden role="alert"></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../sync/timing.js"></script>
+<script src="parallel.js"></script>
+<script src="example.js"></script>
+<script src="words.js"></script>
+<script src="practice.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

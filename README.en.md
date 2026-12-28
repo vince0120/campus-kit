@@ -127,6 +127,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Timetable Lens](https://vince0120.github.io/campus-kit/grid/?lang=en) | Review classes, rooms and bell times from a timetable screenshot. Save one week or a term to ICS. [Guide](guides/grid.md#timetable-lens) |
 | [Recall Sheet](https://vince0120.github.io/campus-kit/mask/?lang=en) | Cover PDF highlights or image labels. Retry missed prompts and print separate practice and answer PDFs. |
 | [Flashcard Pack](https://vince0120.github.io/campus-kit/stack/?lang=en) | Import spreadsheet pictures or covered diagrams. Check each side before saving an Anki deck. |
+| [Parallel Captions](https://vince0120.github.io/campus-kit/duo/?lang=en) | Pair two existing subtitle tracks. Hide a side for dictation and export bilingual notes, worksheets or flashcards. |
 
 ## Privacy
 

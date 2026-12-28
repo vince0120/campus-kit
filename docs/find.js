@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  duo:['配对两份字幕，跟读或听写','Pair two subtitle tracks for listening practice',
+    '中英字幕|双语字幕|双字幕|两份字幕|两条字幕|两套字幕|字幕对读|字幕听写|字幕合并|dual subtitles|bilingual captions|dual captions|parallel captions|two subtitle|two captions',
+    '字幕|srt|vtt|subtitle|caption',
+    '双语|中英|两份|合并|两条|配对|听写|对读|跟读|分句|bilingual|merge|pair|combine|shadowing|dictation|dual|parallel'],
   stack:['把带图表格做成 Anki 卡包','Turn a table and pictures into an Anki deck',
     'anki|apkg|表格制卡|带图闪卡|做成闪卡|背单词卡|flashcard|flashcard deck',
     '表格|题库|错题|单词表|词表|配图|图片|csv|excel|tsv|spreadsheet|picture|vocabulary',

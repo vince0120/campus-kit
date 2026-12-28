@@ -540,3 +540,12 @@ html[lang=en] .categories button{font-size:13px}
 .waveDeck{position:relative;transform:rotate(-6deg);padding:12px 14px;background:#fffefa;border-radius:13px;box-shadow:0 5px #b6c8e5,0 9px #fffefa,0 13px #a4badd,0 20px 25px #25377128}
 .waveDeck i{position:absolute;right:-10px;bottom:-10px;transform:rotate(8deg);background:#164a40;color:#e8ffba;font:700 18px/1.55 Consolas,monospace;padding:2px 12px;border-radius:9px}
 .waveDeck b{position:absolute;left:74px;top:5px;text-align:center;background:#fffefa;color:#bd4b2d;font:italic 700 23px/1.2 Georgia,serif;width:24px}
+
+.duoArt{--art:#e2f2e7;--brand:#225c51;--tint:#e8f5ef}
+.duoMini{position:relative;transform:rotate(-5deg);padding:13px 14px 14px;color:#173d34;background:#fffefa;border-radius:13px;box-shadow:0 5px #9bc8b9,0 14px 20px #16483f28;display:grid;gap:6px;width:224px;font:600 17px/1.2 Georgia,'Microsoft YaHei',sans-serif}
+.duoMini div{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:8px;background:#dff2e9}
+.duoMini div+div{color:#493d81;background:#eeeafa}
+.duoMini b{display:grid;place-items:center;border-radius:6px;font:700 15px/23px system-ui,sans-serif;background:#196e56;width:22px;color:white}
+.duoMini div+div b{background:#63549f}
+.duoMini span,.duoMini i{height:9px;border-radius:4px;background:linear-gradient(90deg,#3e9f7e 42%,transparent 42% 44%,#3e9f7e 44%)}
+.duoMini i{background:#9182d7;width:97%;margin-left:3%}

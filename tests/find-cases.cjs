@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ duo:['两份字幕分句不同，怎么做成听写练习','Can I pair two subtitle files for dictation?'],
  stack:['错题表格和配图能不能一起做成复习卡','How do I turn a spreadsheet with pictures into flashcards?'],
  mask:['上课划的高亮能不能拿来考考我','Can I use highlighted lines in a PDF to quiz myself?'],
  grid:['学校只发了课表截图，怎样加到日历','Import a photo of my class schedule as a calendar'],
