@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ notes:['想把讲者备注印在课件旁边？','两张带绿色和橙色条形图的课件图，右边对应两栏备注文字，右下角写着 W'],
  duo:['两份字幕，分句对不上？','上方英文 measure a shadow 分成两段，下方中文量一量影子对应一段紫色色条'],
  stack:['表格里有图，怎么一起带进 Anki？','叠起的复习卡上画着波形和波长符号，右下角写着 .apkg'],
  mask:['讲义画满高亮，怎么考自己？','神经元示意图上遮住两处标注，深绿色框标着当前题号 1'],

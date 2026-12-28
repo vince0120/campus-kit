@@ -128,6 +128,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Recall Sheet](https://vince0120.github.io/campus-kit/mask/?lang=en) | Cover PDF highlights or image labels. Retry missed prompts and print separate practice and answer PDFs. |
 | [Flashcard Pack](https://vince0120.github.io/campus-kit/stack/?lang=en) | Import spreadsheet pictures or covered diagrams. Check each side before saving an Anki deck. |
 | [Parallel Captions](https://vince0120.github.io/campus-kit/duo/?lang=en) | Pair two existing subtitle tracks. Hide a side for dictation and export bilingual notes, worksheets or flashcards. |
+| [Slide Notes](https://vince0120.github.io/campus-kit/notes/?lang=en) | Match PPTX speaker notes with PDF slides, add personal questions and export an editable Word handout. |
 
 ## Privacy
 

@@ -1,0 +1,402 @@
+{
+  "scanny/python-pptx": {
+    "sha": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+    "files": [
+      [
+        "features/steps/test_files/prs-add-slide.pptx",
+        "a4159b1d184bf06d4aeb0864cceb14efad5fb9b8448fccf7fcb71c930f0d128c"
+      ],
+      [
+        "features/steps/test_files/prs-notes.pptx",
+        "664dc13965c7ea24688256d1ecd869936ca51a2e94d2aefe0f614bb8554976ea"
+      ],
+      [
+        "features/steps/test_files/prs-properties.pptx",
+        "fa33b35e5d433ed89144e93d69ca017fe8d17bc83162823fadda786c5158a986"
+      ],
+      [
+        "features/steps/test_files/prs-slide-masters.pptx",
+        "6f2a9083194f537179b582ba962c9fc324bba76fd18f50e8446e7760ffb5d7eb"
+      ],
+      [
+        "features/steps/test_files/shp-access-chart.pptx",
+        "578c330e6fe606074e197d193bc5859c3b7fc31b3de8c217b32212b5cf54b9cc"
+      ],
+      [
+        "features/steps/test_files/shp-access-ole-object.pptx",
+        "a448dc27c4d1212ad23f680c040f8a918ef7cbb6c41c9ad57f33d1d59a8f9bb4"
+      ],
+      [
+        "features/steps/test_files/shp-autoshape-adjustments.pptx",
+        "18a574b263de41798126aa2c2e9ecba873e3fd2b634bee143a19120228a71614"
+      ],
+      [
+        "features/steps/test_files/shp-autoshape-props.pptx",
+        "e375b141eba8ab0aaebef4ba983851747743f4d67e0ca5598c5a19f1ab2518ea"
+      ],
+      [
+        "features/steps/test_files/shp-common-props.pptx",
+        "3227a1f000a4d1a2785794947bf9637b9aeae3d2eccaf8ec4fb83390691f1ae0"
+      ],
+      [
+        "features/steps/test_files/shp-connector-props.pptx",
+        "07342c67908b5800b21cc4e035a9914fae7442cbfb406c7bc96d312b2c5e85f1"
+      ],
+      [
+        "features/steps/test_files/shp-embedded-pptx.pptx",
+        "9b2bf20e4769a9af86eb9a23814af696eb97ddc68d982efbcfdb6cada2dc43b2"
+      ],
+      [
+        "features/steps/test_files/shp-freeform.pptx",
+        "ccb5272fcfb17908550bbfa28f83061b09af1d2e0bf5537750b673dab22047bc"
+      ],
+      [
+        "features/steps/test_files/shp-groupshape.pptx",
+        "37c9a0bd919f9fc4e89600939cbaf798e79c6aaf96406aee5bba2828cea3e3a6"
+      ],
+      [
+        "features/steps/test_files/shp-picture.pptx",
+        "20b6295563e217804af81f8b5fee5e5cef9e766ac401d825d536ffe6d674edd0"
+      ],
+      [
+        "features/steps/test_files/shp-pos-and-size.pptx",
+        "37190c51eaaac91ab7299dd2eddf794defb42af858e2c32b9e87d232751cc44d"
+      ],
+      [
+        "features/steps/test_files/shp-shapes.pptx",
+        "302dc642b791f49da6057b69a7ef2a0804f61d9469e7e49e9e734ae3305951cc"
+      ],
+      [
+        "features/steps/test_files/sld-background.pptx",
+        "978f1467210c82d11879434294dd3cf3d4305d3fd1f1cd146f6cfd7fd9cb99cb"
+      ],
+      [
+        "features/steps/test_files/sld-blank.pptx",
+        "657dbb1f96965bf9cbfc50ac2063d6851c517710729345f4a1fa1c3cb6473130"
+      ],
+      [
+        "features/steps/test_files/sld-notes.pptx",
+        "9a83da2e319161c1e2993de878f65b57ec10e14e3ef418b46354c48350866856"
+      ],
+      [
+        "features/steps/test_files/sld-slide.pptx",
+        "814896c180506fc644c0f5c98babf287cd55b4da75d0ad9b984d212d615f68b0"
+      ],
+      [
+        "features/steps/test_files/sld-slides.pptx",
+        "7742ae6663ec5a12b85e0f987ae05b47cf0cb72b7ab303d0c05770aef1276004"
+      ],
+      [
+        "features/steps/test_files/txt-fit-text.pptx",
+        "3a4854e2cdb734fe78da59cdb505a295cbbad3df69acd03976b92bfc30cd31b1"
+      ],
+      [
+        "features/steps/test_files/txt-font-props.pptx",
+        "38899c8b02e1925d3a69c7803c7cf17899938ab240ad739abf14a722f5675f15"
+      ],
+      [
+        "features/steps/test_files/txt-font-typeface.pptx",
+        "c1127c3fc5ca34bcca630dafdb1d78352c77ff6ed6c182679ef629bc028784c2"
+      ],
+      [
+        "features/steps/test_files/txt-paragraph-spacing.pptx",
+        "99d25f1822fd3afd84352fbc8f95bfa116edf96c40abb9568bced8fc996818ea"
+      ],
+      [
+        "features/steps/test_files/txt-text-frame.pptx",
+        "0e6c42acc88eca14236a10438055a8d22c63aabed36a6c0a40dba12db62316aa"
+      ],
+      [
+        "features/steps/test_files/txt-text.pptx",
+        "cef8bba88769e3799cab29299860bffdf598bab178d3efb8666ac83686614c68"
+      ]
+    ]
+  },
+  "Ratio1/DS101-2025": {
+    "sha": "5c719eba80633c70a507a1d6825f6f76bb4b0dea",
+    "files": [
+      [
+        "DS101 Lecture #1.pptx",
+        "28ded98df975a9f3f6fd9b1febd67ec311340bcdd46b5646a82b758bdca0fd2b"
+      ],
+      [
+        "DS101 Lecture #2.pptx",
+        "8c88de4316e65773d9762ae43387a67570c30d4449329ac27be583d91f171d09"
+      ],
+      [
+        "DS101 Lecture #3.pptx",
+        "cd5ea006ffa2129fb3409a243dfd8b4a27bf0d76eb6f02bd7eedf07fe23f6e3d"
+      ],
+      [
+        "DS101 Lecture #4.pptx",
+        "ddcd53f83de1fbb623f6db633ae3bbadb2949b35419e27b5ea4050535fa74f64"
+      ],
+      [
+        "DS101 Lecture #5 - 2025-11-24.pptx",
+        "98a4b8456de3b9cc6b246ae4e7edc60287fbae19d016411250804b3200303186"
+      ],
+      [
+        "DS101 Lecture #6 - 2025-12-08.pptx",
+        "8ccd24e7e00a3f8f312b1cd7d974c69c08119f631093cc97664c6df4355bd6c4"
+      ],
+      [
+        "DS101 Lecture #7 - Demand forecasting 101.pptx",
+        "596dbbe12138bfd68bf8d5395210149a39c2deb1d6bea4d1d65a867fb9510ef6"
+      ],
+      [
+        "DS101 Lecture #8.pptx",
+        "40e6c5343e04610503d5754353251651e1e86eddb836c947edadfdd07bf86080"
+      ]
+    ]
+  },
+  "microsoft/Generative-AI-for-beginners": {
+    "sha": "899f0de456385848e639b37ec639ad6ea097f97a",
+    "files": [
+      [
+        "presentations/GenerativeAIBootcamp-Presentation.pdf",
+        "404709f3717989ddea450462ab389325d017cde31dd155db8b3547b6a806e7fc"
+      ],
+      [
+        "presentations/GenerativeAIBootcamp-Presentation.pptx",
+        "4a0e0db0c5dcd6e1e9914efe257a9b7c2de0a199fcef9e4b65f11019d34208c1"
+      ]
+    ]
+  },
+  "MSPSL/computerscience": {
+    "sha": "e04262b8fd9b8d6030e67b5fad9bec976cc667dd",
+    "files": [
+      [
+        "Educator Resources/Complimentary Course Content/Module1/Lessons/Module1_Lesson1 Introduction to Cloud Computing.pptx",
+        "a5808738226889da48140747382b6d6886884f046b6869782b9baf52f1ae532e"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module1/Lessons/Module1_Lesson2 Introduction to Cloud Services.pptx",
+        "42238aa297e9020b885956deae2c99e6865a58f1e15db74ba5d41470343b5ef8"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module1/Lessons/Module1_Lesson3 Services in Azure.pptx",
+        "dcd30b6ad6f3084beec1f51cd1b9d77f04af18cf96d84ff3e92e6f8158b35d87"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module1/Lessons/Module1_Lesson4 How to start Azure.pptx",
+        "88a6fc7d70da2f5b28f079f97561e6e3bc36c6f624b856daa1f789f0a34a390f"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson1 JS Primer.pptx",
+        "1001d01d67caa45da6ad8dc8ce97b50c1c6e052b53ab34e9be132c934d5aa57f"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson2 Getting Started with Node.js.pptx",
+        "4bc8b6f6a33a08da3c02d80368683495064bc0c00936e0c98db8f2eeef2c8575"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson3 Azure Websites.pptx",
+        "67b85cd77e4dfc44886e4a48a561496c91ada3c6288ec2e02456fa77b43c032d"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson4 Building a Web Application Server with Express.pptx",
+        "3ff52b27e3bd7d41454200a8552401a25eb82180e0a1e6073deb60bb70d320c1"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson5 Building REST Services with Express.pptx",
+        "1b4b1f292b9738b1cdc909c6b319c4c8381157cb129905952fd26cf7622d543a"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson6 Working with Node.js and Azure Table Storage.pptx",
+        "eea5da3b934a56e7b311043a62b0034ddd8ea8833389e973a1115bdfe0a7e5e4"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson7 Building a Web Application Client with React.pptx",
+        "df628204fd28c7169752ffff449670d663a61b5d10afc834d043b5f42790ab10"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson8 Deploying Node.js Web Applications to Azure.pptx",
+        "bc7476d6671817c990020dd98ee878486c003959a28aa912c9fd9c71281ceeab"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module2/Lessons/Module2_Lesson9 Serverless Computing with Azure Functions.pptx",
+        "88eada5154f062f2c57807ac29daa627cce6c4c8cbe928197a38cab749c970de"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson01 Mobile Development Survey.pptx",
+        "86ea96b526a6318f8d1af22b3909016083ff7dda58d6da7192aa563696841dc1"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson02 Understanding Xamarin.pptx",
+        "1ebfb70074074aaff74205328d8dde696caadad0b65f1ee3fcd551db0d924959"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson03 C# Fundamentals.pptx",
+        "30cdf50b796c07a6a10fc640a68a72605b12af3559fa864c9d27efee626328d3"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson04 Developing Android Apps with Xamarin.pptx",
+        "cf59e77dd94c7eaad4e89b7e1a8e1d9b40bfb718d66ac9e74a866ac338d4772a"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson05 Developing Android Apps with Xamarin (Part 2).pptx",
+        "dd50d75fbf19a0b1013d80456ea4f59f4917332be5a4f7962d29002be42f46f7"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson06 Developing iOS Apps with Xamarin.pptx",
+        "7e0eaa8150bdf9a7a722155d78f003bc082b93c709d64ffd1670990c7e135a11"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson07 Maximizing Code Reuse with Xamarin.pptx",
+        "e776b764e5829100bdc1d68a078d2ecc626fa110680dfef1f7e597bfd55c36d1"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson08 Cross-Platform User Interfaces with Xamarin.Forms.pptx",
+        "5755a72789ab8849e60cb84c2e0f47d63857d95cc663e99bb82563815049dce6"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson09 Cross-Platform User Interfaces with Xamarin.Forms (Part 2).pptx",
+        "0b94f6221df6e0179173f9f203e1fda96fddf95239fee3739a80f3a49e1cd81d"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson10 Developing UWP Apps with Xamarin.pptx",
+        "a21d407db73ce6f0844adca94188d5424bfef2f9ca99baf4ee34e198310796a4"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson11 Debugging and Testing Xamarin Apps.pptx",
+        "033bf730eef92b6d3a5ef720ae497ca695f3d1d7fae22d2a097751fd8a62f7d3"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson12 Microsoft Azure App Service.pptx",
+        "4985e773e8789d4356c4d88ff5c3c9f7051e1f65a8b0cae5f83acf0e9b2f23e1"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson13 Data Access with Azure.pptx",
+        "da1d26ea78dec1e278ea43b7a6ae24951a58c5e5663647ba283dd80a5366a92a"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module3/Lessons/Module3_Lesson14 Getting Your Apps into the App Store.pptx",
+        "a4ec7145314950774ab0a32aba3f8832f200e4236e9045ad3dc7416d5fce43e5"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson01 Big Data and Hadoop.pptx",
+        "95b94b0bc9f05d4fef633c11b312e6e84cc53ac4b2645bfe07532dbdcc527db5"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson02 Getting started with Hadoop cluster on Azure.pptx",
+        "2968151508cfd2abf6d003523da6ea753b8f43920aafacd96c5a6f756b8532fe"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson03 Getting started with HDInsight.pptx",
+        "b4f070033040bb59eb9a92612f99dbf4f035f0d48637d802dd52df36102a997c"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson04 Hive Overview.pptx",
+        "88e9eda95d49bd8ed30d7c7624cf36f227767072abbb59ec5c89839413dadd51"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson05 Hive Data Types and File Formats.pptx",
+        "d361c97115da8d9f741b5ae2c063c6d1336d8da9a098350fe07fd977385f53ec"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson06 Hive Databases and Tables.pptx",
+        "d8200646824a72f0d8260fb0b96431e8eb97cdc14bd3aa5e1b869bbda910d3ba"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson07 Working with Hive Tables.pptx",
+        "b0997b191c492cdf908c6b094e0d7ebd88feded919af45f68dc58b32c23bb119"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson08 Hive CLI and Hive Query Language Basics.pptx",
+        "eb09267bb2d0ea9b7117163f8377d65465baec7ffbe8be9f4fe4547e35e67453"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson09 Hive Query Language In-Depth.pptx",
+        "9c408936bbd3e616efacc5b0d52cd5050140fc0028d3f9f9e4d939ec253d4fb8"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson10 Hive Extensions.pptx",
+        "87ae79c6cd58f718a5d483ac37d3265977a8314aa91e7f780e3a51077fe8db2a"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module4/Lessons/Module4_Lesson11 Hive Text Processing.pptx",
+        "dde6ff7632b3b52739ef7dc01f317e25027b525070e0a7db118177e5e167ac71"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module5/Lessons/Module5_Lesson1 Data Science and Machine Learning Overview.pptx",
+        "e891ed6b4b57fec9274af1eb2e893e7da80a2c4804b01d8d417f3c27bc3c0b40"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module5/Lessons/Module5_Lesson2 Spark MLlib and Data Types.pptx",
+        "037eed00537b00fc962a15b95687b54f0d81f86b6ebc2f517169f0a994d9f4d4"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module5/Lessons/Module5_Lesson3 Spark ML Overview and Spark on Azure.pptx",
+        "6e91eb9067fdddcd9e7563883a73ae69f2ebdaa1fcbd90ed93d3f84c8d5c9991"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module5/Lessons/Module5_Lesson4 Spark MLlib Basic Statistics.pptx",
+        "ea7fb6dc12c1a564a74e94be864b7814ae8a80c7749a62f67ec8865c59aa958d"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module5/Lessons/Module5_Lesson5 Clustering.pptx",
+        "afce01402ff67b290f59ff744b22d0aa6716a5ead99644dd7e99df1a68f886f9"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module5/Lessons/Module5_Lesson6 Regression.pptx",
+        "1a2827372d21ff7b4f637c1cdd09f055db07f5b78f6c7eb6cc332e73e85fe5ce"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module5/Lessons/Module5_Lesson7 Regression and Classification.pptx",
+        "6db4e686da9a81eacae51ba679dad26d95efd1c641bfe8cb23da227b0c602055"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module6/Lessons/Module6_Lesson1 What is Iot Lecture.pptx",
+        "923e3db410c0d578185bd7db681613b5b07851928f85b2d103577cf4662e3fab"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module6/Lessons/Module6_Lesson2 IoT in Azure.pptx",
+        "9dd76bf7b2c4686cebb4c49be5c691726b0133b8d511165b36b082581ace2c28"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module6/Lessons/Module6_Lesson3 Connecting IoT device to Azure.pptx",
+        "0970b11aa11f761d929af867324e57a050a63a77dcc39843f926bdc58d8cb5c5"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module6/Lessons/Module6_Lesson4 Introduction to IoT Hub.pptx",
+        "6f5d86f4ee7257eac024ca1a2bd77a2aea5d9d66e6aae4b2244e6d4e3146845b"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module6/Lessons/Module6_Lesson5 Event data collection.pptx",
+        "02f9c515a9dddc3673028e0ecc54b6039e0df5042e4f5670c7b69c40d15a58de"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module6/Lessons/Module6_Lesson6 Azure Stream Analytics.pptx",
+        "ba280b45a429966785f19652f18eb9f1deefc490ca23efc41438df5f1886c602"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module6/Lessons/Module6_Lesson7 Azure Notification Hub.pptx",
+        "118d49dd41d009326e4be36113ad1218ac7605c1bc245f5bb369e69bd1fb079e"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module7/Lessons/Module7_Lesson1 What is DevOps.pptx",
+        "d09af031ea21fd02744a8f1825e558cb285b118350c4a753f25a9d32b4825867"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module7/Lessons/Module7_Lesson2 Configuration Management.pptx",
+        "d76b30659eda51e432a78467c9ca46e6d3967ac308f69ee25c226f78b58bdd41"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module7/Lessons/Module7_Lesson3 Introduction to Chef.pptx",
+        "233110abb262060cc5d4abac7e5e8db99a77db199188ee19cf8ee1d000b947c6"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module7/Lessons/Module7_Lesson4 Launching A Web server With Chef.pptx",
+        "e1ed0451595927d85e012193e5c52b5ab20de70a3fa0b1768216f56b9fd169a9"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module7/Lessons/Module7_Lesson5 Desired State Configuration with Chef.pptx",
+        "a34453da4d4926ca93872cb6603c2fc452f6e97086756b4dccf6e6f222d873c0"
+      ],
+      [
+        "Educator Resources/Complimentary Course Content/Module7/Lessons/Module7_Lesson6 Testing The Web Server Deployment.pptx",
+        "d79dfdcbef5ca816bebe239eb44fac414e9efcee6237cc4f7bc6355bffbc4be3"
+      ]
+    ]
+  }
+}

@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  notes:['让讲者备注和课件一起进 Word','Place speaker notes beside slides in Word',
+    '演讲者备注|讲者备注|课件备注|ppt备注|幻灯片备注|导出备注|演示文稿备注|speaker notes|presenter notes|powerpoint notes',
+    '课件|ppt|pptx|幻灯片|讲稿|演示文稿|powerpoint|slide|deck',
+    '备注|讲稿|演讲词|docx|word讲义|word文档|to word|in word|speaker note|presenter note'],
   duo:['配对两份字幕，跟读或听写','Pair two subtitle tracks for listening practice',
     '中英字幕|双语字幕|双字幕|两份字幕|两条字幕|两套字幕|字幕对读|字幕听写|字幕合并|dual subtitles|bilingual captions|dual captions|parallel captions|two subtitle|two captions',
     '字幕|srt|vtt|subtitle|caption',

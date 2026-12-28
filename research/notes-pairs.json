@@ -1,0 +1,797 @@
+[
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture1-Introduction.pdf",
+      "9878538866382f4dd3d83a41f6b78107bf1422ea8f9532ee8975c65e343f1777"
+    ],
+    "pptx": [
+      "slides/Lecture1-Introduction.pptx",
+      "90cad88c9c716e3178fa3f209ef7e476780a9414a7fc23563e42f0d43eefcad0"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture10-NumericalDerivatives.pdf",
+      "963e6fbdb3810727a84352d04ea91b4afa3b870fc39a54e5f27a2f5d17cec5cd"
+    ],
+    "pptx": [
+      "slides/Lecture10-NumericalDerivatives.pptx",
+      "12ba6eb8b7c6a13c0f931809936ff987a439c88882dc42b178c1ec9a28e83121"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture11-OrdinaryDifferentialEquations.pdf",
+      "662015f3473fb36b4ec5184360cd8da0daebb33c0b68b5a8c88ab8893d4423c5"
+    ],
+    "pptx": [
+      "slides/Lecture11-OrdinaryDifferentialEquations.pptx",
+      "ae05f45df897ae314372f42ac59caad92cb723066d67618b8df433b53decd5d2"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture12-OrdinaryDifferentialEquations-2.pdf",
+      "c226e3d60738ebad98cb160d68d89a51e4b5cf84b660e96325fb1a114cf53b82"
+    ],
+    "pptx": [
+      "slides/Lecture12-OrdinaryDifferentialEquations-2.pptx",
+      "1956641e398bf480de04fd1c235279f7971b3ffbdf769cc8d70b443827802967"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture13-ClassicalMechanicsProblems.pdf",
+      "c15d76bf91f31f33d592bb3739530c8d015e33497bddd327b5567dcfdafdf10b"
+    ],
+    "pptx": [
+      "slides/Lecture13-ClassicalMechanicsProblems.pptx",
+      "9de2bb49bc052d07a7563c34c71f1d79894fefa20a4799e0387515563257f2d8"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture14-MolecularDynamics.pdf",
+      "f06e29ca371eafc2b651524468c85e9b437a06c09a12d48a7e27506f26aa0464"
+    ],
+    "pptx": [
+      "slides/Lecture14-MolecularDynamics.pptx",
+      "273a9da62dea3c1da9aa11e53b9b9ed802f565362b17ee7995d748a38ea47bc3"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture15-PartialDifferentialEquations.pdf",
+      "bfc9aae595f8ea392386229d8cf32bc0a3492ca9a5e261827b71b1fd652e037a"
+    ],
+    "pptx": [
+      "slides/Lecture15-PartialDifferentialEquations.pptx",
+      "35657e5a3a7b4852b857cb4f56daa266b1a19925b2760d2e41a169a0ef5f2019"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture17-RandomNumbers.pdf",
+      "841efa04fb703b3005d23eb1d3245977960fd8819dffaf65617c887a630997fc"
+    ],
+    "pptx": [
+      "slides/Lecture17-RandomNumbers.pptx",
+      "7c78d52ae04ffa6d727c6170cc265210cacdb83f5bcaa625a59944c0bfd4e72c"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture18-RandomNumbers-2.pdf",
+      "ee8bee511c9a5d3355243f8240be687ee5276c46b49a84f6dc57e4750371107c"
+    ],
+    "pptx": [
+      "slides/Lecture18-RandomNumbers-2.pptx",
+      "ecee04fe8a4d8776009de8dc5efc42a3947246751489326c5379995f4fe75481"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture19-StatisticalPhysics.pdf",
+      "9f3ee78ebd116252bf70b46084d7434900eb8d0da2e6c35a77f98e8d9cdc4fe6"
+    ],
+    "pptx": [
+      "slides/Lecture19-StatisticalPhysics.pptx",
+      "499a8a8e375bf85df05f6f1d3ab064e0a995b2fa44eb9ef0f850707c57cb5d01"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture2-Plotting-MachinePrecision.pdf",
+      "a98e43387d19095a177ce973674bd50aae49ff0cfd238def8ae1a8fe348fc2e8"
+    ],
+    "pptx": [
+      "slides/Lecture2-Plotting-MachinePrecision.pptx",
+      "0c5d844e581b5e37a3811fdc13396cd143262d163e1b66c9aa20c814caf6c11c"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture20-StatisticalPhysics-2.pdf",
+      "97528f99a7bd7f5a073c788c58e27ce4ca98178698999ba7bb2af24652b3d2cb"
+    ],
+    "pptx": [
+      "slides/Lecture20-StatisticalPhysics-2.pptx",
+      "68d1515a368e716ccc4d8f15b2c31a6347b83a857d9072ade4a37271a63e91e5"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture21-QuantumMechanics.pdf",
+      "bc1d3ae309858f0e35249232696a7cad5c54d395a0b9e8027e15caff92f665fa"
+    ],
+    "pptx": [
+      "slides/Lecture21-QuantumMechanics.pptx",
+      "540d866757e79b3a7deee9f737a3ef5a58ccbe24f3f9d169466801ad04176fd3"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture22-Fourier.pdf",
+      "9876099044eff3b16edb3514a23cb5c08aaf8bcaf42aeade4adc2841dd3930be"
+    ],
+    "pptx": [
+      "slides/Lecture22-Fourier.pptx",
+      "bb16535b5736031e0a5ad629702cefcd35c1edbdf9c11b597fe68274ceedac81"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture3-Interpolation.pdf",
+      "6927f2a6b49a06fa1e40654d7a55b471fa36216c02f90400702f16763396c8a9"
+    ],
+    "pptx": [
+      "slides/Lecture3-Interpolation.pptx",
+      "f02c6f78e8521d6695cdf22428cb879d0b68a02f66beeab7b6c4d827f95866b9"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture4-LinearAlgebra.pdf",
+      "61c2a7dd1b0e6d9396280d584386dceae462073bf1544d9036bd83e979ad9cc6"
+    ],
+    "pptx": [
+      "slides/Lecture4-LinearAlgebra.pptx",
+      "12f088b77f0c84b8136361448ede17afd7da4be8a6c9000962bc26e233edb2b3"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture5-LinearAlgebra-2.pdf",
+      "67d0a3df19c0c5478bcd91e520717158a094a26d5e733bd358a6885dabc86962"
+    ],
+    "pptx": [
+      "slides/Lecture5-LinearAlgebra-2.pptx",
+      "eaf6f523364f151a32ae7e8090de1546537c0de53730da684256ea7b42da4fc0"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture6-NonlinearEquations.pdf",
+      "078772dcf5dd22fc40dc04229c8a41afb164725285b7f637b207239b46e07a05"
+    ],
+    "pptx": [
+      "slides/Lecture6-NonlinearEquations.pptx",
+      "5b6d2751d87bbf1cb0fb5496fcbcb353b0d151acc70168e3466ed76a64624dc8"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture7-NonlinearEquations-2.pdf",
+      "08ff65ab689e2bff73aaa3696495b88d41a7577b1fa02e6d936305ed9d5c6743"
+    ],
+    "pptx": [
+      "slides/Lecture7-NonlinearEquations-2.pptx",
+      "00db764e675f5138cd1ef786b572995eb9a1df96da6ae4a46315d14edc777f07"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture8-NumericalIntegration.pdf",
+      "8d383341be73c1b0fc05aaf9fff0fab8d6fe3ca8089c2fb4f1ea9f1bb5ae2f29"
+    ],
+    "pptx": [
+      "slides/Lecture8-NumericalIntegration.pptx",
+      "8add17cdab92edcb86244069d4326b3772aba65d2ee7a3420d4c4dc5aa4c1459"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture9-NumericalIntegration-2.pdf",
+      "7656726306db3b6c7337e405cd86813390357719a7cda92045d047609c0edf71"
+    ],
+    "pptx": [
+      "slides/Lecture9-NumericalIntegration-2.pptx",
+      "f888a13afefbea60fb83e901a7cf070bf29b03fdc6a004017fc450b72f40df80"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/SpecialLecture-MLIntro.pdf",
+      "d978f1f3ddf929e65f8e7132f838abfb16038a33eab4787f072f38a7851ea215"
+    ],
+    "pptx": [
+      "slides/SpecialLecture-MLIntro.pptx",
+      "01dc3bb76b0234560cb6a3c8d7fdec6432762026225369a4f7a56aa7b59099c5"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/SpecialLecture-ParallelComputingIntro.pdf",
+      "8eee9b4020912f3ccf726ad53126c62ec556d58a566de93464974ab71762db82"
+    ],
+    "pptx": [
+      "slides/SpecialLecture-ParallelComputingIntro.pptx",
+      "790d269387bd59bbeafa1c28e21e0708e3e3a81b23a8a6b5c570af924a263783"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 1 - Introduction.pdf",
+      "946dbcf22da6248e58774a14b3f74e0663ee0183fe4ee75d9585779f935d631b"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 1 - Introduction.pptx",
+      "b4f288e19813bd41104ec3e55803ccbf499238a0f2aa43a88ebb83502806ceb1"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 10 - Sociotechnical Systems.pdf",
+      "7d392d2f9aaa30e99a74342300d3006df43b6a6677b55f7660245049aa5edc4b"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 10 - Sociotechnical Systems.pptx",
+      "a23e3b38581a09ceacb1cd120657707de81cdb12c769e7c183de1d1820c776af"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 11 - Security and Dependability.pdf",
+      "49c1a78521fc4c9feaea66986aa85a245ae10f25c7f19261b7e57aedc60f3dbb"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 11 - Security and Dependability.pptx",
+      "7cd1c82020267bc6c053a8a9ef9d0aeb8f41206c6f5dced0ef1da6eefd1bb277"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 12 - Dependability and Security Specification.pdf",
+      "920882c11d6e593cfea80130821b9075f390b3b0a7f1d5bf94f7cae99d2fcce5"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 12 - Dependability and Security Specification.pptx",
+      "9c95dbd728ea980c23a4c27fd27cec593ee0ac64803e78df45a6a3b97ca815de"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 13 - Dependability engineering.pdf",
+      "5401214fd8ad8c0c0526a2a638422390666cceda717bb984d1e2e3fdad578b90"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 13 - Dependability engineering.pptx",
+      "c268a7f2557a19d712cbff08ecb50325bac9cbac3354cd2412e27008f691c006"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 14 - Security Engineering.pdf",
+      "5970d7c2eac4bd4739cc047667813be5928608ada2179467f71f09e7249cccf7"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 14 - Security Engineering.pptx",
+      "47a5d3acfcf5ad9c42a669beefa623362f28cdb9cb580efd54f7402e42bb364e"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 2 - Software Processes.pdf",
+      "9746ea604df3ccb028955fd9eba67fa6cf17b05b27e2c6bbd1d6fcb3cd0b11cc"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 2 - Software Processes.pptx",
+      "33b577dc8228da70c813ee7ca13d70df801896610a6d115eb925b479ec9c10b9"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 3 - Agile Software Development.pdf",
+      "c275649d98b030e1f0bb2d3b7dedbcbcbd5598c069cedea8aa838a4908f90462"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 3 - Agile Software Development.pptx",
+      "17599898394fde51d5a49d21b6a6e1650eda1e349bbbfa1da19ba33f734faa27"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 4 - Requirements Engineering.pdf",
+      "bad74f2013379f8b2b397a6950811235a24287bca87a68e17f2c324ea565049e"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 4 - Requirements Engineering.pptx",
+      "6f651b0d35efeca6579acfaeda4aaceee3ed010e6434ce423014133d75d7ddf0"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 5 - System Modelling.pdf",
+      "c0a8a243cc1a79044a47355663d289553c40fbd0573bf6d582165cd277046a91"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 5 - System Modelling.pptx",
+      "2317b1fca6c50acdbc0d8795bd3d055f52adeaf47021f6e6d134ef3d450c2d61"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 6 - Architectural Design.pdf",
+      "2adf3fc104c53dd05091600e8f723ff3b10d3ca0208262ae429579dc1b401c1a"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 6 - Architectural Design.pptx",
+      "843d726239aa063be5ec854a183082ee83d58cba54c5332804458a07fe161f9a"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 7 - Design and Implementation.pdf",
+      "52057e230c9d4ba853b28c0016a021d2f56e7330ad20e432ee3cee28d2148804"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 7 - Design and Implementation.pptx",
+      "d634178dc1ebec8ed114871b82fd415bb33521efb353f32ac0370ce498becfd8"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 8 - Software Testing.pdf",
+      "dc89254644a803354b1e21bcfacfe8d6dbff7043e75721bfd16f7b1a206c18e2"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 8 - Software Testing.pptx",
+      "92f11f51c35d6c10729dea0085d17b1bbfe5023b46c1b66caa497c33e6c8aad6"
+    ]
+  },
+  {
+    "repo": "FurkanGozukara/Software-Engineering-CSE307-2020",
+    "rev": "8eb29097734fc2a8c8c32b34b15957dbee60453a",
+    "pdf": [
+      "lecture slides/Lecture 9 - Software Evolution.pdf",
+      "6bdd091c800910c8501baf92224f5726fe61235d7fede4c2ec7e51ef9522e410"
+    ],
+    "pptx": [
+      "lecture slides/Lecture 9 - Software Evolution.pptx",
+      "39ffd646abfba87f63750c9bc4ef90e07b4fbbaccbe2e2d70a531da1527535d2"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "other_slides/conclusion.pdf",
+      "e0a8bf6bd19458d824e08bf04ffd61a203ca0b119d936b24cbd331abd9199281"
+    ],
+    "pptx": [
+      "other_slides/conclusion.pptx",
+      "6a4222bc83ecec8b0c6f325c2e6ee9f9a19a1a27cbc02cffdf95b42bb67ba6b6"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "other_slides/course_introduction.pdf",
+      "91d2d60fd679f2867b1661b11a03a5cce2fe7681e2b1fd9be9608e7487e3c6a8"
+    ],
+    "pptx": [
+      "other_slides/course_introduction.pptx",
+      "7277e7e050f201b1e2a461439847d0e028e7eb49d51843234b2d2f91a2bb22e0"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "file_system/file_systems.pdf",
+      "9bba7d7c43f68776f6c2fd586f47c9a84472d075cfa90ef12d460d61e948094a"
+    ],
+    "pptx": [
+      "file_system/file_systems.pptx",
+      "c8fecbde32f33a1e97c3dd3e08e52042e1a7046274c063036c9c5a0e3dd8f6af"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "introduction_os/introduction_os.pdf",
+      "4a71c3acc32c80f19d515904954fa171615b306c8d629274c3e2470688efdb28"
+    ],
+    "pptx": [
+      "introduction_os/introduction_os.pptx",
+      "debce24d00e900220178b15b39b0e2c1686665fe69279d6fdcaa2975923b4cf2"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "memory_management/memory_management.pdf",
+      "a16d87c63961218f52397351cbd45a9be9c72934fd55ec3d61db1f176ef85458"
+    ],
+    "pptx": [
+      "memory_management/memory_management.pptx",
+      "e3c1d33154905cf7c485b510b92eff4de88288a9930fc08b2145684110045af2"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "lab_3/narrow_bridge_problem.pdf",
+      "fc2294d0aec98b0a1b49d845381bf4819925e686278a76b083e3e992d0446816"
+    ],
+    "pptx": [
+      "lab_3/narrow_bridge_problem.pptx",
+      "2d1b27a679d334b8d1f1d5c6f78cb9939c405dcbfb8b794b7c9ab64c4eeb56e8"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "processes/processes.pdf",
+      "dc93eb7ac5079a923d30c3d3319240046344af5f91f6a0e086a5a4a16ce6ad7c"
+    ],
+    "pptx": [
+      "processes/processes.pptx",
+      "5809299b86a88d84d72af79209892947b2e2096e166d2dcd4674495089ec876d"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "security/security.pdf",
+      "fd8a891b8fa4c2a2097156a483d18ffb32186987825f0a1e5f560417c90918f6"
+    ],
+    "pptx": [
+      "security/security.pptx",
+      "6314daa1d8bc1022ee96b40e80ee58a8765aeb42919eba41532cb790755419bf"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "synchronization_part_1/synchronization_part_1.pdf",
+      "4f3ac8a964cac3799fcdd089d40615fb75033f943b8dda800fb1bab9ef0095f5"
+    ],
+    "pptx": [
+      "synchronization_part_1/synchronization_part_1.pptx",
+      "84d3de50a3f91c2494b9f85d7851487a768c772d6c9878069ef962b54dd4dea4"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "synchronization_part_2/synchronization_part_2.pdf",
+      "af20df56cb385d73b4b00b4f2433752f8eafab6b5d94b63a4c0c1b02b73ec8e7"
+    ],
+    "pptx": [
+      "synchronization_part_2/synchronization_part_2.pptx",
+      "c990c235b43931043e5e3e7dbc86c7a0c08a85862294f5354ec97b694b774ae2"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "threads/threads.pdf",
+      "99714e4901c2f5410afec38301de6eef5ecd6c07ff4a40b7e8f3bae79ff7f90f"
+    ],
+    "pptx": [
+      "threads/threads.pptx",
+      "b32844ec76044bd00e9eade0e827111c7e72f6ebac11969d54c038260bcaa8d0"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "virtual_memory/virtual_memory.pdf",
+      "e43c063027b954ea021db0c3b51dc4b2c75b755518c705815b1e445fabd895bf"
+    ],
+    "pptx": [
+      "virtual_memory/virtual_memory.pptx",
+      "74bcda3c71c47021bc2eceefaaea60e5df38dea1726bf719b8d147328beb93cc"
+    ]
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "virtualization/virtualization.pdf",
+      "fb9893fdbbe2f1fed5c07c5cfbfc103fa1ec94de3790cf564b1c8a107078191f"
+    ],
+    "pptx": [
+      "virtualization/virtualization.pptx",
+      "067e8ef4e3e84f966d8b8f2319d8f7c191b21b9def2d90b82cc3d49b6bdc4d9d"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-01-Web-Science-Architecture.pdf",
+      "5e70cabf75b6ec256f5298b1f13973909deee499324f1044de369c774f40ac33"
+    ],
+    "pptx": [
+      "slides-pptx/Module-01-Web-Science-Architecture.pptx",
+      "ba8115b774bab7d6327a11c56d647ccdd708c8c4dab9213ac2ebee6767f93c16"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-02-Python.pdf",
+      "8f1a303558dd2ec0550dc487f6f0e62dc34f883ffcbae013ac8ee3b073d88127"
+    ],
+    "pptx": [
+      "slides-pptx/Module-02-Python.pptx",
+      "127148cd73b1aef28fc97ae3b20bbc9fd52d52a50375a6214a35c6a0494997e2"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-03-InfoVis.pdf",
+      "55799b6c8719b5fee43408c40ddbdff168d25e400063f92201e3a89c28d8844b"
+    ],
+    "pptx": [
+      "slides-pptx/Module-03-InfoVis.pptx",
+      "bd0c82e84867e44f635a25ba693ddf131ffb363d6525f2a61673c18ebe2305af"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-04-Measure.pdf",
+      "a3900750e11749130971b29a76e39afb9c93403f40ba86bf46359581b388dc5d"
+    ],
+    "pptx": [
+      "slides-pptx/Module-04-Measure.pptx",
+      "e041db7a138154a15b11c5f2fd7dbaa5385193c67dbd7cebfd80a09b7569bb6d"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-06-Searching.pdf",
+      "a4c9ff64a9db50db2b02813de8749d902495a32675c87060e91f1122c2e79f67"
+    ],
+    "pptx": [
+      "slides-pptx/Module-06-Searching.pptx",
+      "dc197d0cc9b47e4e881f561c7dbfccc02d6f2d8125e42063c52d3623c9a0030f"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-07-Social-Networks.pdf",
+      "6238453bb1e6671edee11016638f9c5ba3244f9b90b8845f11f5f2d1a9a08133"
+    ],
+    "pptx": [
+      "slides-pptx/Module-07-Social-Networks.pptx",
+      "5df6501e03b77c77c1c97688976cfd166341aad7d9b193e11ba17a87d26ce239"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-08-Selection.pdf",
+      "f73ba5d9f0474d4de63af8dd06a803ba181cc3ac479b53b4a13eb95adc7465dc"
+    ],
+    "pptx": [
+      "slides-pptx/Module-08-Selection.pptx",
+      "973141bd002af0de4bad71ac83ba850456885720ed79c767e291e45d345ae8b3"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-09-Graph-Vis.pdf",
+      "495eba027360b9ca9c42ef6304b6f783b8e5618e937269f3d579fa973a80b8eb"
+    ],
+    "pptx": [
+      "slides-pptx/Module-09-Graph-Vis.pptx",
+      "e8d12fe5bb710a2cbecfe6739ceb6ce144a6c801fe5abfe538e590bbff6095bd"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-10-Disinformation.pdf",
+      "36eec2a73c552db060c9e79b612f3668588b6ab7596da986e9bf97d85d04c028"
+    ],
+    "pptx": [
+      "slides-pptx/Module-10-Disinformation.pptx",
+      "052c7b7ad3e072824c90af112437cf2485cad918201394c22173ba30fc50fa4a"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-11-CI-Recommender.pdf",
+      "71d3c54dd30523f518939d3311d2de9911d5a6e9537ccf5497ea66cf5d303e3d"
+    ],
+    "pptx": [
+      "slides-pptx/Module-11-CI-Recommender.pptx",
+      "4297bed11eb9e8129d6aca19546c2f9bbc133e77ce3de0481ac897a4a597e238"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-12-Clustering.pdf",
+      "5a770331ff98c83a72703efb85db04bacc0ea8452e78d2a4928b2d0ce630cb41"
+    ],
+    "pptx": [
+      "slides-pptx/Module-12-Clustering.pptx",
+      "fb8a0afc2d2d0aa72c274f7c39a01241011880c0b85ab9cb42896e296fa80228"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-13-Document-Filtering.pdf",
+      "be1f529396b835e9286ddbd75d0a30cd38baf2df825df69d6c6f42202b4167ab"
+    ],
+    "pptx": [
+      "slides-pptx/Module-13-Document-Filtering.pptx",
+      "81e3fb529f2c50918f49b9440ccf99de1eb198b3df0ee0fafa9b97742463f7ad"
+    ]
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-14-kNN-Summary.pdf",
+      "b199823dcde3c60eaf676a93d7755487135d72a8ed4f7f24abfc4e636131af9a"
+    ],
+    "pptx": [
+      "slides-pptx/Module-14-kNN-Summary.pptx",
+      "387a14aa9cf986af9414c1c53a155164674a147bb80303aa4bfd6b5be1b4ae0c"
+    ]
+  },
+  {
+    "repo": "vlvovch/PHYS6350-ComputationalPhysics",
+    "rev": "b13205e8f830e3032b700921be2d1ab80a62cde8",
+    "pdf": [
+      "slides/Lecture16-PartialDifferentialEquations-2.pdf",
+      "1cdfa3e18bc2457c4a897f60b205e6a4d48c2c88c9c182e53ffc31fc3d53a0f9"
+    ],
+    "pptx": [
+      "slides/Lecture16-PartialDifferentialEquations-2.pptx",
+      "0a4648bd41e1aca246252c7773a93c06b530a088a9342df08c82cc9a6c8d93e1"
+    ],
+    "large": true
+  },
+  {
+    "repo": "vincenzo-gulisano/os_material",
+    "rev": "38d7e02dc0b9246c5340f266485f6f924b879358",
+    "pdf": [
+      "process_scheduling/process_scheduling.pdf",
+      "7c5903765b4fd3715aee238ff93ce4984386b430d4cb8c70e374b241783b7c17"
+    ],
+    "pptx": [
+      "process_scheduling/process_scheduling.pptx",
+      "e7d83fb6523dd519cda156b24e79052557ddbadcd070dff08de47cc3e60eb207"
+    ],
+    "large": true
+  },
+  {
+    "repo": "odu-cs432-websci/public-cova-cci",
+    "rev": "3c56db7b6623883cb4a765e89945dc72d5a55d3f",
+    "pdf": [
+      "slides-pdf/Module-05-Archive.pdf",
+      "229e7e0bb44f7454e53ad5f68498a6197d8a15c110537d3fcc431df7d35d9a46"
+    ],
+    "pptx": [
+      "slides-pptx/Module-05-Archive.pptx",
+      "935324dd7ccbc1b91e9d866496e023274fafe7afc71546c8e04701e601806b3f"
+    ],
+    "large": true
+  }
+]

@@ -638,3 +638,11 @@
 [双语对读](../guides/duo.md)按时间或句长给原句分组，留出单边句，可以手动校时、合并再拆开。遮住一边听写，核对后直接生成练习纸、双语字幕或星标闪卡。全程在浏览器里运行，需要现成的两份字幕，不生成译文。
 
 [验证记录](duo-study.md)比较了 35 节数学课中的原句边界，另列追加的 11 节和删句、时间扰动结果。独立 Anki 临时牌库核对了两个方向的 20 张卡片。[算法测试](../tests/duo.test.cjs) · [浏览器测试](../tests/duo.browser.cjs) · [测量脚本](../scripts/eval-duo.cjs)
+
+## 52 · 随页笔记
+
+[午间榜单](trending-2026-12-28-noon.md)上的 [MinerU](https://github.com/opendatalab/MinerU) 引出一个提取之后的问题。[学生希望把几张课件和各自的备注排在同一页](https://learn.microsoft.com/en-us/answers/questions/4829786/how-do-i-print-my-powerpoint-presentation-with-not)。PowerPoint 有[备注页](https://support.microsoft.com/en-gb/powerpoint/create-and-print-notes-pages?nochrome=true)，Windows 还可以[发送讲义到 Word](https://support.microsoft.com/en-us/powerpoint/edit-or-print-powerpoint-handouts-in-word)。这里关注没有桌面 Office、手头又有课件和 PDF 两份文件的学生。
+
+[随页笔记](../guides/notes.md)把讲者备注和本人笔记分栏编辑，按文字把逐页 PDF 配回课件。重复、缺失或省略隐藏页时，可以逐张核对。支持 Word、打印和 Markdown。浏览器不渲染 PPTX 版式，需要逐页 PDF 才能输出课件图。
+
+[验证记录](notes-study.md)比较了 94 份 PPTX 的备注，又用 1 组同名文件和追加的 66 组课件检查页序变化与选错 PDF 的影响。另用自制文件在 Word 和 Chrome 验证分页。[算法测试](../tests/notes.test.cjs) · [浏览器测试](../tests/notes.browser.cjs) · [演示生成器](../scripts/preview-notes.cjs)

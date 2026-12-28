@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; media-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="提取 PPTX 的讲者备注，给课件 PDF 配图，添加自己的笔记，导出多页合印的 Word 讲义。Pair PowerPoint speaker notes with PDF slides, add your own notes and make an editable Word handout.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/notes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/notes/">
+<meta property="og:title" content="随页笔记 · Slide Notes | CampusKit">
+<meta property="og:description" content="把 PPTX 讲者备注和个人笔记排成 Word 讲义，加一份 PDF 就能配上课件图。 Put PowerPoint speaker notes and your own questions in an editable Word handout. Add a PDF for pictures.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/notes.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 随页笔记 · Slide Notes。两张带绿色和橙色条形图的课件图，右边对应两栏备注文字，右下角写着 W。想把讲者备注印在课件旁边？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>随页笔记 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="notes.css">
+<style id="paperSize"></style>
+</head>
+<body data-app="随页笔记">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Slide Notes">随页笔记</h1>
+   <p data-en="Put the slide, speaker notes and your own questions side by side in a Word handout.">把课件、讲者备注和自己的疑问排在一起，做成可编辑的 Word 讲义。</p></div>
+  <div class="actions tools">
+   <button class="link" id="drafts" data-en="Drafts">存取草稿</button>
+   <button id="open" data-en="Open slides">打开课件</button>
+   <button id="export" class="primary" data-en="Export Word">导出 Word</button>
+  </div>
+ </div>
+ <div id="notice" class="error" role="alert" hidden></div>
+ <section id="overview" class="card">
+  <div class="summary">
+   <div class="actions"><span class="tag" id="demo" data-en="Sample">示例</span><h2 id="label"></h2>
+    <button class="link" id="layout" data-en="Layout">排版设置</button></div>
+   <div class="hint" id="counts" role="status"></div>
+  </div>
+  <div class="actions options">
+   <select id="per" aria-label="每页数量" data-aria="Rows per page">
+    <option value="2" data-en="2 per page">每页 2 张</option>
+    <option value="3" data-en="3 per page">每页 3 张</option>
+   </select>
+   <select id="content" aria-label="讲义内容" data-aria="Include in handout">
+    <option value="both" data-en="All notes">备注和笔记</option>
+    <option value="note" data-en="Speaker only">只放讲者备注</option>
+    <option value="memo" data-en="My notes only">只放我的笔记</option>
+    <option value="blank" data-en="Blank lines">只留书写线</option>
+   </select>
+   <button id="preview" class="soft" data-en="Preview &amp; print">预览打印</button>
+  </div>
+ </section>
+ <div id="alerts" class="note" hidden></div>
+ <div id="work">
+  <section id="queue" class="card">
+   <div class="between wrap">
+    <h2 data-en="Slides">课件目录</h2>
+    <button id="batch" class="link" data-en="Select slides">批量选择</button>
+   </div>
+   <div class="row filters">
+    <input id="search" type="search" autocomplete="off" maxlength="160" aria-label="搜索" data-aria="Search">
+    <select id="filter" aria-label="目录范围" data-aria="Filter slides"></select>
+   </div>
+   <div id="list"></div>
+   <div class="between" id="paging">
+    <button id="prevSet" aria-label="上一页" data-aria="Previous page">←</button><span id="hits" class="hint"></span>
+    <button id="nextSet" aria-label="下一页" data-aria="Next page">→</button>
+   </div>
+  </section>
+  <section id="desk" class="card">
+   <div class="between wrap nav">
+    <div class="row">
+     <button id="prev" aria-label="上一张" data-aria="Previous slide">←</button>
+     <strong id="position"></strong>
+     <button id="next" aria-label="下一张" data-aria="Next slide">→</button>
+     <button id="star" aria-pressed="false" aria-label="标星" data-aria="Star slide">☆</button>
+    </div>
+    <button id="jump" class="link" data-en="Slides ↓">看目录 ↓</button>
+    <label class="include"><input id="include" type="checkbox"> <span data-en="Include in handout">放进讲义</span></label>
+   </div>
+   <div id="status" class="error" hidden></div>
+   <div class="reader">
+    <div class="view">
+     <div id="stage"></div>
+     <div class="between wrap source">
+      <span id="basis" class="hint"></span>
+      <button id="pair" class="link"></button>
+     </div>
+     <details id="transcript">
+      <summary data-en="Slide text">查看课件文字</summary>
+      <div class="hint" id="original" dir="auto"></div>
+     </details>
+    </div>
+    <div class="writing">
+     <div id="speaker">
+      <div class="between wrap">
+       <label for="note"><h3 data-en="Speaker notes">讲者备注</h3></label>
+       <button class="link" id="reset" data-en="Restore">恢复原文</button>
+      </div>
+      <textarea id="note" rows="5" dir="auto" maxlength="64000" spellcheck="false" autocomplete="off"></textarea>
+      <div id="noteLimit" class="hint"></div>
+     </div>
+     <div id="personal">
+      <label for="memo"><h3 data-en="My notes">我的笔记</h3></label>
+      <textarea id="memo" rows="4" dir="auto" maxlength="16000" spellcheck="false" autocomplete="off"></textarea>
+     </div>
+     <div id="saving" class="hint" role="status"></div>
+    </div>
+   </div>
+   <div class="between wrap bottom">
+    <span id="selection" class="hint"></span>
+    <button id="md" class="link" data-en="Save Markdown">导出 Markdown</button>
+   </div>
+  </section>
+ </div>
+ <p class="hint" id="footnote"></p>
+</main>
+<footer></footer>
+<article id="paper" hidden></article>
+<dialog id="modal" aria-labelledby="heading">
+ <div class="cap between"><h2 id="heading"></h2><button class="close" id="close" aria-label="关闭" data-aria="Close">✕</button></div>
+ <div class="body" id="body"></div>
+ <div class="error" id="warning" role="alert" hidden></div>
+</dialog>
+<dialog id="working" aria-labelledby="activity">
+ <div class="body"><strong id="activity" role="status"></strong><progress id="progress"></progress>
+ <button id="cancel" data-en="Cancel">取消</button></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../deck/package.js"></script>
+<script src="../deck/media.js"></script>
+<script src="../deck/inspect.js"></script>
+<script src="../delta/match.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="read.js"></script>
+<script src="pair.js"></script>
+<script src="images.js"></script>
+<script src="sheet.js"></script>
+<script src="word.js"></script>
+<script src="example.js"></script>
+<script src="words.js"></script>
+<script src="output.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

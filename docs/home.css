@@ -549,3 +549,14 @@ html[lang=en] .categories button{font-size:13px}
 .duoMini div+div b{background:#63549f}
 .duoMini span,.duoMini i{height:9px;border-radius:4px;background:linear-gradient(90deg,#3e9f7e 42%,transparent 42% 44%,#3e9f7e 44%)}
 .duoMini i{background:#9182d7;width:97%;margin-left:3%}
+
+.notesArt{--art:#f7e5d5;--brand:#8d4b29;--tint:#fff0e5}
+.sideMini{display:grid;grid-template-columns:22px 76px 76px;gap:9px;position:relative;align-items:center;background:#fffdf7;transform:rotate(-6deg);border-radius:9px;box-shadow:0 5px #dfba94,0 14px 20px #59362225;padding:15px}
+.sideMini strong{font:700 14px/1 system-ui;color:#955128}
+.sideMini div{height:43px;background:#e3f2ea;border-radius:4px;display:grid;gap:6px;padding:10px}
+.sideMini i{background:#218369;border-radius:4px;width:88%}
+.sideMini i+i{background:#dd7343;width:35%}
+.sideMini div:nth-of-type(2) i{width:64%}
+.sideMini div:nth-of-type(2) i+i{width:97%}
+.sideMini span{display:block;background:repeating-linear-gradient(#8ba19d 0 3px,transparent 3px 11px);height:36px;border-radius:2px}
+.sideMini b{position:absolute;right:-12px;bottom:-13px;width:48px;height:46px;background:#2e57a0;border-radius:10px;font:700 26px/46px Georgia,serif;text-align:center;color:white;transform:rotate(11deg);box-shadow:0 3px #1f3877}

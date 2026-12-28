@@ -13,6 +13,9 @@ async function open(p,A,B){
  await p.setInputFiles('#fileA',file('left.srt',A));
  await p.click('#pasteB summary');await p.fill('#pasteB textarea',B);
  await p.click('#pair');
+ // File reads are asynchronous. A hidden warning may still contain a
+ // previous dialog's text until this import finishes.
+ await p.waitForSelector('#modal:not([open]), #modal[open] #warning:not([hidden])',{state:'attached'});
 }
 const A='1\n00:00.100 --> 00:00.480\nAlpha beta.\n\n2\n00:01.000 --> 00:01.200\nTiny.\n\n3\n00:06.000 --> 00:06.700\nLate.';
 const B='WEBVTT\n\n00:00.120 --> 00:00.480\n甲乙。\n\n00:01.000 --> 00:01.200\n短。\n\n00:06.000 --> 00:06.700\n迟。';

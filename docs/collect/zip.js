@@ -20,7 +20,7 @@ const Packet=(()=>{
    for(const f of fields)if(Array.isArray(f)){v.setUint32(i,f[0],true);i+=4;}else{v.setUint16(i,f,true);i+=2;}
    return data;
  }
- async function pack(packed,progress=()=>{},folders=false){
+ async function pack(packed,progress=()=>{},folders=false,opc=false){
    if(!packed.length||packed.length>2000||packed.reduce((n,x)=>n+x.file.size,0)>256*1024*1024)throw Error('请检查打包数量和总大小');
    const parts=[],central=[],seen=new Set();
    let offset=0;
@@ -28,7 +28,8 @@ const Packet=(()=>{
      const {file,name}=x,k=name.normalize('NFKC').toLowerCase();
      if(folders){
        const parts=name.split('/');
-       if(parts.length>10||parts.some(part=>{
+       if(parts.length>10||parts.some((part,n)=>{
+         if(opc&&name==='_rels/.rels'&&n===1)return false;
          const v=part.normalize('NFKC');
          return !v||/^[. ]|[. ]$|[\p{Cc}\p{Cf}\p{Cs}\\/:*?"<>|]/u.test(v)||/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(v);
        })||[...seen].some(n=>k===n||k.startsWith(n+'/')||n.startsWith(k+'/')))throw Error('附件路径冲突或不兼容');
@@ -50,6 +51,9 @@ const Packet=(()=>{
  // Existing collection tools always use the flat archive contract.
  const archive=(packed,progress)=>pack(packed,progress,false);
  const tree=(packed,progress)=>pack(packed,progress,true);
- return {archive,tree,crc};
+ // Only the internal Office package writer needs the root relationship
+ // part. User-selected attachments still reject every leading dot.
+ const office=(packed,progress)=>pack(packed,progress,true,true);
+ return {archive,tree,office,crc};
 })();
 if(typeof module!=='undefined')module.exports=Packet;
