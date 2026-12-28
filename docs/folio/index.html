@@ -36,12 +36,13 @@
   <input id="file" type="file" multiple accept=".pdf,application/pdf" hidden>
   <div class="note" id="progressBox" hidden><span id="status" role="status"></span><button class="link" id="cancel">停止导入</button></div>
   <div class="error" id="errors" role="alert" hidden></div>
+  <aside class="note" id="scanTip" hidden>如果原件是扫描图，可以在 <a id="scanLink" target="_blank" rel="noopener noreferrer"><b>扫页找词 ↗</b></a> 选同一份文件，识别并导出可搜索 PDF，再回这里做索引。工具间不会自动传递你的文件。</aside>
   <div class="workspace">
     <aside class="stack">
       <section class="card pad">
         <div class="between"><h2>课程资料</h2><span class="hint" id="filesTotal"></span></div>
         <div id="docs"></div>
-        <p class="hint">可拖入 PDF。点文件名浏览原页。提取不到文字时请手动核对，暂不支持 OCR。</p>
+        <p class="hint">可拖入 PDF。点文件名浏览原页。这里读取现有文字层，扫描件可先用「扫页找词」生成可搜索的 PDF。</p>
       </section>
       <section class="card pad stack">
         <div class="between"><h2>复习提纲</h2><button id="examples" class="link">示例</button></div>

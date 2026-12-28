@@ -2,8 +2,13 @@ const fs=require('node:fs'),a=require('node:assert/strict'),test=require('node:t
 test('offline ZIP contains the same self-contained apps, directory and license notices',()=>{
  const files=readPack();
  const tools=fs.readdirSync('docs').filter(name=>fs.existsSync('docs/'+name+'/index.html'));
- a.equal(files.size,tools.length+7);
- for(const file of ['index.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','QR-NOTICES.txt','LEZER-NOTICES.txt','START-HERE.txt'])a.ok(files.get(file).length>100);
+ const extra=['index.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','QR-NOTICES.txt','LEZER-NOTICES.txt','OCR-NOTICES.txt','START-HERE.txt'];
+ a.equal(files.size,tools.length+extra.length);
+ for(const file of extra)a.ok(files.get(file).length>100);
+ for(const notice of ['tesseract.js-core 7.0.0','tessdata_fast','Independent JPEG Group','Apache License']){
+   a.ok(files.get('OCR-NOTICES.txt').toString().includes(notice));
+   a.ok(files.get('CampusKit-ocr.html').toString().includes(notice));
+ }
  for(const key of ['common','lr','highlight','python']){
    const notice='@lezer/'+key+' ';
    a.ok(files.get('LEZER-NOTICES.txt').toString().includes(notice));

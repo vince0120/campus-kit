@@ -39,7 +39,7 @@ const PhotoFields=(()=>{
      }
    }catch{fields.add('unknown');}
  }
- function parse(input){
+ function parse(input,scaled=false){
    const bytes=input instanceof Uint8Array?input:new Uint8Array(input),n=bytes.length;
    check(n>=12&&n<=30*1024*1024,'请使用 30 MiB 内的静态 JPEG、PNG 或 WebP 图片');
    const v=new DataView(bytes.buffer,bytes.byteOffset,n);
@@ -160,8 +160,10 @@ const PhotoFields=(()=>{
      }
      check(image);
    }else throw Error('目前只处理静态 JPEG、PNG、WebP，请先转换其他格式');
-   check(meta.width>=2&&meta.height>=2&&meta.width<=12288&&meta.height<=12288&&meta.width*meta.height<=36000000,
-     '单张图片需在 3600 万像素内，单边 2 至 12288 像素');
+   // Only the reduced-resolution scan preview opts into the higher limit.
+   const maxPixels=scaled===true?64000000:36000000;
+   check(meta.width>=2&&meta.height>=2&&meta.width<=12288&&meta.height<=12288&&meta.width*meta.height<=maxPixels,
+     '单张图片需在 '+(maxPixels/10000)+' 万像素内，单边 2 至 12288 像素');
    return {...meta,fields:Object.keys(labels).filter(k=>fields.has(k)),drop};
  }
  // Only remove ancillary segments from a freshly encoded canvas result.

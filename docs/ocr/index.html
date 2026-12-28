@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src blob:; base-uri 'none'; font-src 'self' blob: data:; img-src 'self' blob: data:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/ocr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/ocr/">
+<meta property="og:title" content="扫页找词 · Scan Finder | CampusKit">
+<meta property="og:description" content="扫描版讲义搜不到？中英文识别后点回原图核对，导出摘录或可搜索的 PDF。 Find terms in scanned handouts, compare the text with the original and save page notes or a searchable PDF.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/ocr.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 扫页找词 · Scan Finder。书页中一行标成黄色，下方放大镜圈出需要核对的词。整份讲义都是图片，怎么搜词？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>扫页找词 · CampusKit</title>
+<meta name="description" content="断网也能在扫描讲义里搜知识点。中英文 OCR、双栏分读、点回原图校字，导出可搜索 PDF 和带页码的摘录。Find text in scanned PDFs or images, review it on the original page and export a searchable PDF offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="ocr.css">
+</head>
+<body data-app="扫页找词">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div>
+    <div class="row wrap"><h1 id="name" data-en="Scan Finder">扫页找词</h1><span class="tag" id="demo" data-en="Optics sample">光学示例</span></div>
+    <p data-en="Search scans, check the source and save a searchable PDF. Recognition stays on your device.">在扫描讲义里搜知识点，点回原图校对，另存可搜索的 PDF。识别全程在本机。</p>
+   </div>
+   <div id="actions" class="actions">
+     <button id="language" class="link">English</button>
+     <button id="sample" data-en="Example">看示例</button>
+     <button id="output" class="soft" disabled data-en="Export">导出</button>
+     <button id="choose" class="primary" data-en="PDF or images">选 PDF 或图片</button>
+   </div>
+ </section>
+ <input type="file" id="file" multiple hidden accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/webp,image/png">
+ <p id="error" role="alert" class="error" hidden></p>
+ <section class="card between" id="busy" role="status" hidden>
+    <div><span id="status"></span><progress id="progress"></progress></div>
+    <button id="cancel" data-en="Stop">停止</button>
+ </section>
+ <div id="desk" hidden>
+   <section class="card finder">
+     <div class="query">
+      <label id="mag" for="query"></label>
+      <input type="search" id="query" maxlength="80" autocomplete="off" spellcheck="false">
+      <span id="count" aria-live="polite"></span>
+     </div>
+     <div class="queryTools">
+      <div class="nav"><button id="before">↑</button><button id="after">↓</button></div>
+      <label class="fuzzy"><input type="checkbox" id="fuzzy"><span data-en="Allow one typo">容许一字误差</span></label>
+     </div>
+     <div class="between scan">
+       <button class="link" id="summary"></button>
+       <button id="setup" class="soft" data-en="Scan settings">识别设置</button>
+     </div>
+   </section>
+   <div class="layout">
+    <section class="card view">
+     <div class="between bar">
+       <span id="source"></span>
+       <div class="actions tight">
+        <button id="zoom" type="button">1×</button>
+        <button id="expand" data-en="Enlarge">放大</button>
+       </div>
+     </div>
+     <div id="surface">
+       <div id="paper"><div id="original"></div><div id="layer"></div></div>
+     </div>
+     <div class="between pageBar">
+       <div class="row nav">
+         <button id="prev">‹</button>
+         <input id="jump" type="number" min="1" inputmode="numeric"><span id="pages"></span>
+         <button id="next">›</button>
+       </div>
+       <button class="link" id="region"></button>
+     </div>
+    </section>
+    <section class="card transcript">
+      <div id="tabs" class="tabs"></div>
+      <div id="list"></div>
+      <div id="loupe" hidden>
+        <div class="between"><span id="sourceRow"></span><div class="row"><button class="link" id="fitLine"></button><button class="link" id="proof" data-en="Compare & edit">对照校字</button></div></div>
+        <div id="cropScroll" tabindex="0"><canvas id="detail"></canvas></div>
+      </div>
+      <div class="pager" id="pager" hidden>
+        <button id="earlier">‹</button><span id="segment"></span><button id="later">›</button>
+      </div>
+      <div class="context" id="context"></div>
+    </section>
+   </div>
+ </div>
+ <p class="fine" data-en="OCR can miss text or change numbers. Check against the original. No drafts are saved. Export before leaving.">OCR 可能漏行或认错数字，请以原件为准。页面不存草稿，离开前记得导出。</p>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="between head"><h2 id="boxTitle"></h2><button id="close" class="close">✕</button></div>
+ <div id="pane" class="body"></div>
+ <p id="notice" role="alert" hidden class="error"></p>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../handout/vendor/pdf-lib.js"></script>
+<script src="vendor/tess.js"></script>
+<script src="font.js"></script>
+<script src="engine.js"></script>
+<script src="indexer.js"></script>
+<script src="geometry.js"></script>
+<script src="scan.js"></script>
+<script src="searchable.js"></script>
+<script src="sample.js"></script>
+<script src="words.js"></script>
+<script src="setup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

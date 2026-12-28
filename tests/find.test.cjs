@@ -16,6 +16,10 @@ test('Each tool has a suggestion rule and two directory search examples',()=>{
    }
  }
 });
+test('Printed scans and images are searchable, handwriting and audio stay out of scope',()=>{
+ for(const q of ['Can I OCR images?','照片转文字','如何识别图片上的文字','从扫描图提取文字','How to search a scanned PDF','Image to text'])a.equal(ids(q)[0],'ocr',q);
+ for(const q of ['录音转文字','识别图片中的手写文字','Can it OCR handwriting?', 'Extract text from video'])a.deepEqual(ids(q),[],q);
+});
 test('Additional paraphrases and out-of-scope requests stay separated',()=>{
  for(const [key,q] of Object.entries(inside))a.equal(ids(q)[0],key,q);
  for(const q of outside)a.deepEqual(ids(q),[],q);

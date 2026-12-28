@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ ocr:['整份讲义都是图片，怎么搜词？','书页中一行标成黄色，下方放大镜圈出需要核对的词'],
  spread:['课本两页合扫，手机怎么看？','书本的第 12、13 页沿着书脊分成两页，分割线可以拖动'],
  circuit:['一台仪器停用，怎么换站？','三个小组依次前往 A、B、C 工位，右下角标有完成记号'],
  fit:['模型太长，斜着放得下吗？','九槽理线梳旋转 45 度，斜放在方形打印平台内'],

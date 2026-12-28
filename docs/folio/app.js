@@ -18,6 +18,10 @@
   }
   function drawDocs(){
     $('demo').hidden=!demo;
+    $('scanTip').hidden=!docs.some(d=>d.thin.length);
+    const html=document.documentElement;
+    $('scanLink').href=html.hasAttribute('data-pack')?'CampusKit-ocr.html':html.hasAttribute('data-offline')?
+      'https://vince0120.github.io/campus-kit/ocr/':location.protocol==='file:'?'../ocr/index.html':'../ocr/';
     $('filesTotal').textContent=docs.length+' 份 · '+docs.reduce((n,d)=>n+d.pages.length,0)+' 页';
     $('docs').innerHTML=docs.map((d,i)=>'<div class="doc"><button class="file" data-doc="'+i+'"><em>'+F.letter(i)+'</em><span><b>'+h(d.name)+'</b><small>'+d.pages.length+' 页'+(d.thin.length?'　<span class="attention">'+d.thin.length+' 页文字过少</span>':'')+'</small></span></button>'+
       '<button class="close" aria-label="移除文件 '+F.letter(i)+'" data-remove="'+i+'">'+icon('close',15)+'</button></div>').join('')||'<div class="note">在这里添加 PDF 课件。</div>';

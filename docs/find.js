@@ -163,6 +163,10 @@ const CampusFind=(()=>{
     '校准曲线|标定曲线|传感器标定|拟合直线|标准曲线|逆预测|反算浓度|inverse prediction|calibration curve|calibrate sensor|linear fit',
     '传感器|电压|位移|标定|校准|标准液|吸光度|标准品|sensor|standard solution|absorbance|calibration',
     '反算|反推|标定|校准|拟合|回归|滞回|读数|测量值|回算|读取|估计|浓度|infer|prediction|predict|estimate|reading|regression|fit|calibrate|inverse'],
+  ocr:['在扫描图片和 PDF 里搜字','Search text in scans and images',
+    'ocr|照片转文字|图片转文字|识别图片文字|提取图片文字|扫描件搜|扫描版搜|双层pdf|搜索扫描|搜扫描|文字层|searchable pdf|extract text from a scan|text recognition|image to text',
+    '扫描|影印|拍照|拍的|照片|图片|印刷|scan|scanned|picture|photo|image|image only',
+    '复制文字|搜不到|查不到|选中文字|摘录|识字|识别|提取文字|查字|文字|文本|关键字|关键词|搜字|选不了字|搜|查找|copy text|select text|find a word|find text|keywords|extract text|search'],
   spread:['把合扫的书页拆成手机单页','Read a two-page scan one page at a time',
     '拆双页|跨页拆|扫描书拆|两页合扫|分割书脊|book spread|two page scan|double page scan|split spreads',
     '扫描版|扫描本|扫描件|电子书|扫描书|课本|教材|古籍|pdf|scanned|scan|book|textbook',
@@ -215,7 +219,7 @@ const CampusFind=(()=>{
    slug,labels:[zh,en],groups:list.map(phrases)
  }));
  // Avoid suggestions for common requests that the tools cannot carry out.
- const unsupported=phrases('代写|抢课脚本|抢座|订座|预约教室|预订教室|借教室|订教室|订自习室|预约座位|选座|预约图书馆|查重率|论文查重|自动翻译|翻译|生成字幕|转文字|转文本|识别文字|去水印|移除水印|去掉水印|gpa|绩点|plagiarism|translate|translation|transcribe|transcription|book a room|reserve a room|reserve a seat|book a study room|remove watermark|extract text|image to text|ocr');
+ const unsupported=phrases('代写|抢课脚本|抢座|订座|预约教室|预订教室|借教室|订教室|订自习室|预约座位|选座|预约图书馆|查重率|论文查重|自动翻译|翻译|生成字幕|去水印|移除水印|去掉水印|gpa|绩点|plagiarism|translate|translation|transcribe|transcription|book a room|reserve a room|reserve a seat|book a study room|remove watermark');
  function match(keys,q,used=[]){
    for(const {key,length} of keys){
      let i=q.indexOf(key);
@@ -229,7 +233,9 @@ const CampusFind=(()=>{
    const q=' '+normalize(query)+' ';
    if(q.trim().length<2||match(unsupported,q))return [];
    if(/购票|订票|抢票|买票|买车票|预约校车|校车预约|实时位置|\b(?:tickets?|book a bus|reserve a shuttle|live tracking)\b/.test(q))return [];
-   if(/(?:预约|预定|预订|租借).{0,10}(?:图书馆|自习|教室|座位)|(?:识别|提取).{0,14}(?:文字|文本)/.test(q))return [];
+   if(/(?:预约|预定|预订|租借).{0,10}(?:图书馆|自习|教室|座位)/.test(q))return [];
+   if(/手写|板书|白板|黑板|录音|录像|音频|视频|语音|\b(?:handwrit\w*|(?:black|white|chalk)?board|audio|video|recording)\b/.test(q)&&
+      /(?:识别|提取|转).{0,14}(?:文字|文本)|ocr|\b(?:extract text|recognize text|to text|read handwriting)\b/.test(q))return [];
    const ranked=[];
    for(const {slug,labels,groups} of rules){
      if(scope&&!scope.has(slug))continue;
@@ -247,7 +253,8 @@ const CampusFind=(()=>{
      const width=span=>span[1]-span[0];
      // Three independent details (such as photos + combine + PDF) are
      // more specific than a single phrase like "blackboard photos".
-     const score=(phrase?6:0)+clues.length*2+(clues.length>=3?5:0)+
+     // A scan needs a text layer before the regular PDF indexer can help.
+     const score=(slug==='ocr'&&clues.length===2?3:0)+(phrase?6:0)+clues.length*2+(clues.length>=3?5:0)+
        Math.min(12,Math.max(phrase?width(phrase):0,clues.reduce((s,c)=>s+width(c),0)))/12;
      ranked.push({slug,labels,score});
    }

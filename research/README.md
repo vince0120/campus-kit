@@ -590,3 +590,13 @@
 - 装好 Node、Playwright 和 Chromium 后运行 [`node scripts/eval-spread-pages.cjs --fetch`](../scripts/eval-spread-pages.cjs)。只有主动使用此参数才会联网，按编号逐张读取 CODH 的 800 像素图，先核对 SHA-256。也可将参数换成已有 `编号-帧号.jpg` 文件的目录。服务端重新编码可能导致校验失败。
 - 安装 NumPy、PyMuPDF 后运行 [`python scripts/eval-spread.py`](../scripts/eval-spread.py)。[合成输入](../scripts/eval-spread.cjs) 组合 PDF 自带旋转和手动旋转的 16 种情况、偏移的裁剪框、非默认单位、右页在前和空白页。用独立渲染器比较每一页和原图相应区域。每种模式 33 页，8 位 RGB 单页平均绝对误差最大分别为 0.92 和 2.03（向上取到百分位）。这检查几何映射，不衡量教学内容的可读性。
 - 另装 sharp 后可用 [`node scripts/preview-spread.cjs`](../scripts/preview-spread.cjs) 从自制示例和真实按钮操作重录双语动图。
+
+## 47 · 扫页找词
+
+[12 月 28 日的日榜](trending-2026-12-28.md)里 [MinerU](https://github.com/opendatalab/MinerU) 排第六。[MasteryPath 用户](https://github.com/Weizihao-2006/Mastery_Path_Langchain4J/issues/1)描述了教材和课件图片里的信息没法靠纯文字检索找回的问题。[南阿拉巴马大学图书馆](https://libguides.southalabama.edu/PDF_Canvas/Scans)也解释了图片式 PDF 为什么无法查词和复制。这一版只解决印刷文字的定位、核对和再利用。插图含义、公式理解、无障碍阅读顺序都需要别的处理。
+
+浏览器在本地读取用户选中的页面。可以框正文、分左右栏、对照放大原图、在低分行上换语言重读。把文字改对之后再导出，或交给讲义页签做多篇索引。图片仍包含整页，不能用来遮盖隐私。为兼容原资料，导出前提示会丢失的交互元素和批注。
+
+用 [OmniDocBench](https://huggingface.co/datasets/opendatalab/OmniDocBench/tree/aa1ee96d106dbe53d0ae59474d75c6e6d9b53fec) 的 64 个留出页面做小规模检验。默认中英混合、整页单栏，每页取正文中间八个字符作查询。精确定位 52 页，允许一次编辑时 55 页。已知段落边界时，11,163 个归一化原文字符对应 784 次编辑。两种任务的输入不同，见[分组结果和复现步骤](ocr-study.md)。
+
+[使用指南](../guides/ocr.md) · [算法测试](../tests/ocr.test.cjs) · [浏览器测试](../tests/ocr.browser.cjs) · [评测脚本](../scripts/eval-ocr.py) · [操作演示生成器](../scripts/preview-ocr.cjs)

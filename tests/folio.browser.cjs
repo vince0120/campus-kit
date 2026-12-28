@@ -30,6 +30,8 @@ run(async({base,page,offline,fits})=>{
  const scan=C.pdf([{bytes:Buffer.from(dataUrl.split(',')[1],'base64'),width:300,height:500}],'auto',false);
  await p.setInputFiles('#file',{name:'scan.pdf',mimeType:'application/pdf',buffer:Buffer.from(scan)});
  await p.waitForSelector('#demo',{state:'hidden'});await p.waitForSelector('#errors');
+ assert.ok(await p.isVisible('#scanTip'));
+ assert.equal(await p.locator('#scanLink').evaluate(a=>a.href),base+'ocr/');
  assert.match(await p.innerText('#errors'),/文字过少/);
  await p.click('[data-doc="0"]');await p.waitForSelector('#sheet canvas');await p.click('#close');
  if(process.env.FOLIO_QA_DIR){

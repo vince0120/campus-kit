@@ -508,3 +508,11 @@ html[lang=en] .categories button{font-size:13px}
 .miniSpine div+div i{background:linear-gradient(to top,#63b09c 0 18%,transparent 18%),linear-gradient(142deg,transparent 44%,#6fb896 45%),linear-gradient(213deg,transparent 42%,#468a74 43%) #d4eaea}
 .miniSpine b{width:100%;padding-top:24px;text-align:center;background:repeating-linear-gradient(#8faaa7 0 3px,transparent 3px 8px) left top/100% 19px no-repeat;font:700 13px/18px Georgia,serif;color:#24514a}
 .miniSpine span{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);background:#dbfc8b;border:2px solid white;box-shadow:0 3px 6px #29564433;border-radius:20px;padding:0 8px;font:700 20px/25px system-ui;color:#184e47}
+
+.scanArt{--art:#dce5fa;--brand:#324c80;--tint:#eaf0fa}
+.searchLeaf{position:relative;display:grid;gap:7px;width:154px;text-align:left;background:#fffefa;transform:rotate(-7deg);box-shadow:-4px 5px #7388b7,0 13px 21px #394a6929;border-radius:10px;padding:17px 18px}
+.searchLeaf i{height:5px;background:#b4c5df;border-radius:4px}
+.searchLeaf i:nth-child(2),.searchLeaf i:last-of-type{width:71%}
+.searchLeaf b{position:relative;display:inline-block;background:#ffe19c;color:#233857;padding:0 3px;border-radius:4px;font:italic 700 19px/26px Georgia,serif}
+.searchLeaf span{display:block;position:absolute;right:-6px;top:27px;transform:rotate(44deg);width:67px;height:67px;border:6px solid #254478;border-radius:100%;background:radial-gradient(ellipse at 29% 25%,#fff9 0 9%,#e8f8ff2b 10%);box-shadow:0 2px 5px #10395633}
+.searchLeaf span:after{position:absolute;content:"";height:15px;width:43px;background:#254478;left:59px;top:19px;border-radius:3px 9px 9px 3px;box-shadow:inset -6px 0 #1a345b}

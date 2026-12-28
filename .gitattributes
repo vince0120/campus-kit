@@ -10,3 +10,4 @@ docs/links/vendor/* linguist-vendored
 docs/mix/designs.js linguist-generated
 docs/deck/demo.js linguist-generated
 docs/notebook/vendor/* linguist-vendored
+docs/ocr/vendor/* linguist-vendored
