@@ -487,3 +487,7 @@ html[lang=en] .categories button{font-size:13px}
 .nbArt b{color:#f0f8ff;font-weight:400}
 .nbArt i{width:6px;height:6px;border-radius:50%;background:#ffa791;box-shadow:11px 0 #ffe282,22px 0 #a5f6d8;margin-bottom:4px}
 .nbArt span{font:700 14px/30px system-ui,sans-serif;color:#573317;border-radius:7px;background:#ffc581;padding:0 11px;position:absolute;right:-14px;bottom:-7px;transform:rotate(12deg);box-shadow:0 3px #bd7a52}
+
+.bedArt{--art:#cce7dc;--tint:#e1f5ed;--brand:#155245}
+.miniBed{position:relative;width:226px;height:158px;filter:drop-shadow(0 10px 8px #173a3530)}
+.miniBed b{font:700 18px/32px "Segoe UI",sans-serif;background:#f9ffe3;color:#0e3a3b;position:absolute;right:5px;bottom:19px;border:2px solid #b5d493;border-radius:14px;padding:0 12px;transform:rotate(7deg)}

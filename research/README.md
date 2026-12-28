@@ -537,3 +537,15 @@
 - [公开教材检查](../scripts/eval-notebook-books.py)静态读取 [Data 8 教材 41a47b8](https://github.com/data-8/textbook/tree/41a47b89e03bf8edd1bed013b1ab225220212823/chapters) 的 80 份和 [Python Data Science Handbook d662314](https://github.com/jakevdp/PythonDataScienceHandbook/tree/d66231454ef753818dc9213c9b5942e067266966/notebooks) 当前版的 67 份文件。未执行或再分发教材代码。132 份可检查，共 2,213 个非空代码单元，14 份没有非空代码，1 份无单元。独立脚本只找 pd.read_csv、pd.read_json、Table.read_table、imread 四种写法，忽略绘图指令，39 个单元因语法等未进入参考分析。按单元、行号和可解析的路径值核对，参考集合 78 条均对上。其中 60 条向上引用目录，8 条存在通配导入遮蔽风险，需单独确认。另有 13 条普通相对路径、3 条网址、2 条可能由前序步骤生成的图片。该检查不衡量未知依赖的召回率，也没有证明教材都能运行。向脚本依次传入这两份固定版本的本地根目录即可复核。
 - [新内核实跑](../scripts/eval-notebook.py)只使用项目自制的等车示例。两个版本分别把笔记本放在根目录和 work/part2/。逐一核对内容、校验格式，在两个干净的 Python 3 内核里从头执行。两次运行编号均为 1 到 4，五个数的均值为 8.0、最大值为 12。使用 nbformat 5.11.1、nbclient 0.11.0、ipykernel 7.4.0。可在安装这些依赖后运行 python scripts/eval-notebook.py。该脚本拒绝传入外部文件。
 - [算法测试](../tests/notebook.test.cjs)、[离线浏览器测试](../tests/notebook.browser.cjs)、[使用范围](../guides/notebook.md)和 [Lezer 许可及来源](../docs/notebook/vendor/LICENSES.txt)。
+
+## 44 · 送印试摆 Bed Fit
+
+[12 月 28 日的趋势快照](trending-2026-12-28.md)中 [three.js](https://github.com/mrdoob/three.js) 位于月榜第 20 位。浏览器里看模型很方便，但创客空间收件前，学生还要解释模型有多大、能否放得下。[密歇根州立大学图书馆](https://libguides.lib.msu.edu/c.php?g=1307747&p=9611797)要求申报尺寸，原因之一是 STL 不记录单位。[香港城市大学（东莞）图书馆](https://lib.cityu-dg.edu.cn/3Dprint)要求提交 STL，同时说明预估耗材、时间和预约时段。因此先做本机尺寸检查，再用清单提醒学生到切片软件完成后续工作。
+
+[STL 格式说明](https://www.fabbers.com/node/12)、[three.js 关于二进制判定的历史讨论](https://github.com/mrdoob/three.js/issues/10883)、[多实体讨论](https://github.com/mrdoob/three.js/issues/6882)和 [Cura 的精确角度输入诉求](https://github.com/Ultimaker/Cura/issues/2779)用于确定测试情形。这里独立写了读取、网格索引、朝向计算和带深度缓冲的预览。二进制按总长度和三角面数核对，允许文件头以 solid 开始。逐行文本可包含多个实体。共边只按精确坐标判定，避免偷偷改变设计。
+
+**为什么不直接找投影面积最小的矩形？** 将一把细长的梳子沿边摆，外接矩形的面积可能很小，但长边仍放不下。固定底面后，将顶点投影取凸包，记可用宽深为 W、D，目标是让 max(投影宽 / W, 投影深 / D) 最小。按凸包边的法向以及相差 90° 的方向分段。每一段内四个极值点固定，每个跨度都是非负的正弦、余弦线性组合，二阶导数等于自身的相反数。两条曲线各自为凹函数，所以再按两者的交点分段，只要比较端点和交点。最后用实际顶点复核。这个结论限于固定底面、矩形边界和等距留边。没有优化悬垂或材料消耗。
+
+[自动测试](../tests/fit.test.cjs)覆盖双格式、畸形文件、断边、重复面、翻面、不同底面、读回和 48 组逐角度对照。[浏览器测试](../tests/fit.browser.cjs)覆盖回车确认、手机选面、抽样提示、完整导出、清单和断网。安装 NumPy、SciPy 和 trimesh 后运行 python scripts/eval-fit.py，可复核 [500 组确定性合成点集和两个模型](../scripts/eval-fit.py)。一半水平，一半随机朝上。[SciPy 凸包](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.ConvexHull.html)配合 1,440 个方向和局部数值搜索，最大占用比绝对差约 3.37 × 10⁻⁸。196 组在宽深高约束内。用 [trimesh](https://trimesh.org/trimesh.html)独立读取两个导出文件，面数分别为 1,080 和 10，开边为 0 和 4，最低点均为零。比较的是几何与数值计算，未做实体打印测试。
+
+[使用说明与动图](../guides/fit.md) · [中英文录制脚本](../scripts/preview-fit.cjs)

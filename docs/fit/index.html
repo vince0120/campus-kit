@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/fit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/fit/">
+<meta property="og:title" content="送印试摆 · Bed Fit | CampusKit">
+<meta property="og:description" content="STL 比平台长？试试斜放，查看三轴余量和开边，另存摆放副本。 Test an STL at full size, turn it on a printer bed, flag open edges and save a positioned copy.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/fit.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 送印试摆 · Bed Fit。九槽理线梳旋转 45 度，斜放在方形打印平台内。模型太长，斜着放得下吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>送印试摆 · CampusKit</title>
+<meta name="description" content="大学创客空间 3D 打印前，离线核对 STL 单位、旋转角度和平台余量，查看开边并另存摆放副本。Check STL size, rotate on the bed, inspect open edges and save a positioned copy.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="fit.css">
+</head>
+<body data-app="送印试摆">
+<header></header>
+<main class="shell">
+ <section class="intro">
+   <div>
+     <div class="row wrap"><h1 id="title" data-en="Bed Fit">送印试摆</h1><span class="tag" id="demo" data-en="Sample part">示例模型</span></div>
+     <p data-en="Too long for the printer? Check units, pick a base and try a diagonal before resizing.">模型比打印平台长？先核对单位和底面，试试斜着摆，再决定要不要缩小。</p>
+   </div>
+   <div class="actions">
+     <button class="link" id="language" lang="en">English</button>
+     <button id="sample" data-en="Examples">换个示例</button>
+     <button id="report" data-en="Checklist">送印清单</button>
+     <button class="primary" id="open" data-en="Open STL">选择 STL</button>
+   </div>
+ </section>
+ <input id="file" type="file" accept=".stl" hidden>
+ <p class="error" role="alert" id="problem" hidden></p>
+ <p class="note" role="status" id="status" hidden></p>
+ <div id="work">
+   <div class="workspace">
+    <section class="viewer card">
+     <div class="bar between wrap">
+       <span id="name"></span>
+       <div class="actions">
+         <button id="top" data-en="Top view">俯视</button>
+         <button id="home" data-en="3D view">立体</button>
+         <button id="minus" aria-label="缩小视图">−</button>
+         <button id="plus" aria-label="放大视图">＋</button>
+       </div>
+     </div>
+     <div class="graphic">
+       <canvas id="scene" tabindex="0" aria-label="拖动视图，方向键转动相机"></canvas>
+       <div id="overlay" aria-hidden="true"></div>
+       <span id="sampled" role="status" hidden></span>
+     </div>
+     <div class="under between wrap">
+       <span id="tip"></span>
+       <button id="face" aria-pressed="false" data-en="Pick bottom face">点选底面</button>
+     </div>
+    </section>
+    <section class="card control">
+     <div class="between"><h2 data-en="Current position">当前摆放</h2><span id="badge"></span></div>
+     <div id="dimensions"></div>
+     <div class="scaleHeader between wrap">
+       <label for="yaw" data-en="Turn on the bed">平面旋转</label>
+       <button id="exact" class="link"></button>
+     </div>
+     <input type="range" id="yaw" min="-180" max="180" step="0.1" value="0">
+     <div class="rangeLabels between" aria-hidden="true"><span>−180°</span><span>0°</span><span>180°</span></div>
+     <div class="suggest">
+       <div id="advice" aria-live="polite"></div>
+       <button id="rotate" class="primary full"></button>
+     </div>
+     <div class="actions tools">
+       <button id="side" data-en="Choose base">换底面</button>
+       <button id="reset" data-en="Reset">还原</button>
+       <button id="save" class="soft" data-en="Save STL">另存 STL</button>
+     </div>
+    </section>
+   </div>
+   <section class="card machine">
+    <div class="measure">
+     <label class="field"><span data-en="STL units">原模型单位</span><select id="unit">
+       <option value="1" data-en="mm">毫米 mm</option>
+       <option value="10" data-en="cm">厘米 cm</option>
+       <option value="1000" data-en="m">米 m</option>
+       <option value="25.4" data-en="inch">英寸 in</option>
+       <option value="custom" data-en="Known size">已知尺寸</option>
+     </select></label>
+     <div class="source">
+       <span id="original"></span>
+       <button class="link" id="calibrate" data-en="Set known length">按已知长度换算</button>
+     </div>
+    </div>
+    <div class="setup">
+     <label class="field"><span data-en="Bed X">平台宽 X</span><input id="width" min="1" max="10000" step="any" inputmode="decimal" type="number" value="220"></label>
+     <label class="field"><span data-en="Bed Y">平台深 Y</span><input id="depth" min="1" max="10000" step="any" inputmode="decimal" type="number" value="220"></label>
+     <label class="field"><span data-en="Max Z">限高 Z</span><input id="height" min="1" max="10000" step="any" inputmode="decimal" type="number" value="240"></label>
+     <label class="field"><span data-en="Edge gap">每侧留边</span><input id="gap" min="0" step="any" inputmode="decimal" type="number" value="5"></label>
+    </div>
+    <p class="hint" data-en="All bed dimensions in mm. Example limits only. Check the printer’s usable area and any excluded zones. STL has no unit field.">平台和留边均用毫米。默认值为示例，请核对设备的可用尺寸和禁印区。STL 文件不记录单位。</p>
+   </section>
+   <section class="card checks">
+     <div class="between wrap">
+       <div><h2 data-en="Mesh checks">网格检查</h2><p id="meshInfo" class="hint"></p></div>
+       <div class="actions">
+         <button id="mark" class="soft" aria-pressed="false"></button>
+         <button class="link" id="explain" data-en="Read the results">怎么看</button>
+       </div>
+     </div>
+     <div id="quality"></div>
+   </section>
+   <p class="fine" data-en="Size and edge checks only. Verify support, wall thickness, clearances, material and timing with the lab and its slicer before printing.">这里只检查尺寸和部分网格问题。实际送印前，请用实验室的切片软件确认支撑、壁厚、边界、耗材和时间。</p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="head between"><h2 id="boxTitle"></h2><button id="close" class="close" aria-label="关闭">✕</button></div>
+ <div class="body" id="pane"></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="stl.js"></script>
+<script src="mesh.js"></script>
+<script src="pose.js"></script>
+<script src="examples.js"></script>
+<script src="view.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

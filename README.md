@@ -141,6 +141,7 @@
 | [赶校车](guides/shuttle.md) | 按班次表倒推跨校区出门时间，试算首程晚到后能否接上下一班，导出日历提醒。 | [试试晚 5 分钟](https://vince0120.github.io/campus-kit/shuttle/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-shuttle.html) |
 | [换机检查](guides/deck.md) | 查 PPTX 外链，补回原视频、音频和图片，带清单到教室试播 | [试修一段视频](https://vince0120.github.io/campus-kit/deck/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-deck.html) |
 | [重跑包](guides/notebook.md) | 核对 Python 笔记本的数据路径和运行记录，保留相对目录打包所选附件 | [补齐作业文件](https://vince0120.github.io/campus-kit/notebook/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notebook.html) |
+| [送印试摆](guides/fit.md) | 试摆 STL，核对单位、平台余量和开边，另存毫米副本 | [试试斜放](https://vince0120.github.io/campus-kit/fit/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-fit.html) |
 
 ## 数据与离线使用
 

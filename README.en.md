@@ -109,6 +109,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Shuttle Planner](https://vince0120.github.io/campus-kit/shuttle/?lang=en) | Check the last feasible departure before class, test a missed connection and export a calendar alert. Enter your own timetable in UTC+8. |
 | [Deck Check](https://vince0120.github.io/campus-kit/deck/?lang=en) | Find slide links to local files, embed your media into a PPTX copy and take a checklist to the classroom. |
 | [Notebook Pack](https://vince0120.github.io/campus-kit/notebook/?lang=en) | Check Python notebook paths and saved execution order. Include selected inputs in a ZIP for a clean rerun. |
+| [Bed Fit](https://vince0120.github.io/campus-kit/fit/?lang=en) | Turn an STL on a rectangular bed, flag open edges and save a positioned copy in mm. [See the 45° example](guides/fit.md#bed-fit). |
 
 ## Privacy
 
