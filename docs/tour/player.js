@@ -9,6 +9,113 @@
  let {entry,i}=initial(),last=null,paintId=0;
  const t=(zh,english)=>en?english:zh;
  const label=d=>d.labels[Number(en)];
+ const Q=TourQuiz;
+ let playing=location.hash==='#quiz',round=Q.newRound(),home=initial();
+ const qNow=()=>playing&&!round.done?Q.current(round):null;
+ const qDone=()=>playing&&round.done;
+ const session=()=>round.order.map(n=>Q.items[n]);
+ function setHash(hash){
+   const target=location.pathname+T.locale(en)+hash;
+   try{history.replaceState(null,'',target);}
+   catch{if(location.hash!==hash)location.hash=hash;}
+ }
+ function focusOn(id){
+   $(id).focus({preventScroll:true});
+   if($('showcase').getBoundingClientRect().top<0)$('showcase').scrollIntoView({block:'start'});
+ }
+ function resetQuiz(order){
+   if(!playing)home={entry,i};
+   playing=true;round=Q.newRound(order);
+   refresh(true);focusOn('question');
+ }
+ function questionNav(){
+   $('quick').hidden=playing;
+   $('quit').hidden=!playing;
+   $('counter').hidden=playing;
+   $('feature').hidden=qDone();
+   $('report').hidden=!qDone();
+   $('normal').hidden=playing;
+   $('exercise').hidden=!playing;
+   $('current').textContent=playing?t('课间题','Quick quiz'):t('使用示例','Examples');
+   $('quit').textContent=t('看图解','Examples')+' →';
+   $('quickTitle').textContent=t('课间来答 4 道题','Try four quick questions');
+   $('quickHint').textContent=t('抽样、识图、读波形、补单词。每题都能打开原工具。','A survey, a diagram, a wave and a missing word. Each opens its own tool.');
+   $('playQuiz').textContent=t('开始答题','Take the quiz')+' →';
+   $('feature').classList.toggle('asking',playing);
+   $('exercise').replaceChildren();
+   $('report').replaceChildren();
+   if(qDone())for(const el of $('menu').children)el.setAttribute('aria-pressed','false');
+ }
+ const buttonCopy=()=>'<button type="button" data-quiz-copy class="link">'+icon('copy',16)+t('分享题目','Share quiz')+'</button>';
+ function toolAnchor(slug,word){
+   const item=T.pick(slug).entry;
+   return '<a class="link" target="_blank" rel="noopener noreferrer" href="'+h(T.destination(item,en,packed,file))+'">'+h(word)+' ↗</a>';
+ }
+ function titleText(text){
+   $('question').replaceChildren(...(en?[text]:text.split(/(?<=，)/).map(part=>{
+     const span=document.createElement('span');span.textContent=part;return span;
+   })));
+ }
+ function showQuestion(q){
+   const at=round.picks.length+1,N=round.order.length,answered=round.picked!==undefined;
+   const count=at+' / '+N;
+   const head=t('课间题','Quick quiz')+' · '+count;
+   document.title=head+' · CampusKit';
+   $('tool').textContent=head;
+   $('category').textContent=t(...q.subject);
+   titleText(t(...q.prompt));
+   const list=q.choices.map((pair,k)=>{
+     const chosen=answered&&round.picked===k,ok=answered&&q.answer===k;
+     const end=ok?'✓':chosen?'×':'';
+     const text=t(...pair);
+     const info=(chosen?t('你的选择','Your choice')+' · ':'')+(ok?t('正确','Correct')+' · ':'');
+     return '<button type="button" data-pick="'+k+'" aria-label="'+h(info+text)+'"'+(answered?' disabled':'')+
+        ' class="'+(ok?'yes':chosen?'no':'')+'"><small>'+String.fromCharCode(65+k)+'</small><b>'+
+        h(text)+'</b><strong aria-hidden="true">'+end+'</strong></button>';
+   }).join('');
+   const note=round.picked===q.answer?t('答对了！','Correct! '):t('再看一眼。','Take another look. ');
+   const actions=answered?
+     '<p id="why" tabindex="-1"><b>'+note+'</b>'+h(t(...q.why))+'</p>'+
+     '<div class="row wrap quizActions"><button class="primary" type="button" id="continueQuiz">'+
+       (at===N?t('看本轮结果','See results'):t('下一题','Next'))+' →</button>'+
+       toolAnchor(q.slug,t('打开','Try ')+label(entry))+'</div>':
+     '<div class="row wrap quizActions">'+buttonCopy()+'<span class="hint">'+t('答案只在本页保留','Answers stay in this tab')+'</span></div>';
+   $('exercise').innerHTML='<div class="answerGrid" role="group" aria-labelledby="question">'+list+'</div>'+actions;
+ }
+ function report(){
+   const missed=Q.misses(round),size=round.order.length;
+   const title=t('答对 '+(size-missed.length)+' / '+size+' 题',(size-missed.length)+' / '+size+' correct');
+   document.title=title+' · CampusKit';
+   $('report').innerHTML='<div class="resultHead"><div class="eyebrow">'+t('课间题 · 本轮结果','Quick quiz · Results')+'</div>'+
+     '<h1 tabindex="-1" id="resultTitle">'+title+'</h1><p>'+
+     t('点任意一项，去对应工具试试完整示例。','Select any topic to try the full example in its tool.')+'</p></div>'+
+     '<div id="answers">'+session().map((q,j)=>{
+       const k=round.picks[j],right=q.answer===k;
+       const item=T.pick(q.slug).entry;
+       return '<a target="_blank" rel="noopener noreferrer" href="'+h(T.destination(item,en,packed,file))+'" class="'+(right?'yes':'no')+'"><b>'+h(t(...q.subject))+' · '+
+         (right?t('答对','Correct'):t('再练','Review'))+'</b><p>'+
+         (right?'':h(t(...q.choices[k]))+' → ')+h(t(...q.choices[q.answer]))+'</p>'+
+         '<span>'+h(label(item))+' ↗</span></a>';
+     }).join('')+'</div><div class="row wrap quizActions">'+
+     (missed.length?'<button class="primary" type="button" id="againMiss">'+t('只练错题','Retry missed')+'</button>':'')+
+     '<button type="button" class="'+(missed.length?'':'primary')+'" id="againAll">'+t('再答四题','Try all four')+'</button>'+
+     buttonCopy()+'</div><p class="hint">'+t('链接只分享题目，不带分数或答案。','The shared link includes no answers or scores.')+'</p>';
+   if(missed.length)$('againMiss').onclick=()=>resetQuiz(missed);
+   $('againAll').onclick=()=>resetQuiz();
+ }
+ $('playQuiz').onclick=()=>resetQuiz();
+ $('quit').onclick=()=>{playing=false;({entry,i}=home);refresh(true);focusOn('question');};
+ $('exercise').onclick=e=>{
+   const b=e.target.closest('[data-pick]');
+   if(b&&qNow()&&!b.disabled){
+     round=Q.mark(round,+b.dataset.pick);refresh();$('why').focus();
+   }else if(e.target.closest('#continueQuiz')&&qNow()){
+     round=Q.forward(round);refresh();focusOn(round.done?'resultTitle':'question');
+   }
+ };
+ document.addEventListener('click',e=>{
+   if(e.target.closest('[data-quiz-copy]'))Kit.copy(Q.share(en),t('已复制题目链接，不含答题记录','Quiz link copied without your answers'));
+ });
  const language=document.createElement('button');
  language.id='langTour';language.className='link';
  const header=document.querySelector('header'),footer=document.querySelector('footer');
@@ -75,6 +182,12 @@
      front.alt=names[a];front.src=image(T.image(entry,a,en));
    }else front.removeAttribute('src');
    back.alt=compare?names[b]:t(entry.steps[i][2],entry.steps[i][3]);
+   const quiz=qNow();
+   if(quiz){
+     const answered=round.picked!==undefined;
+     status.textContent=t(...quiz.subject)+' · '+(answered?t('看解析','Explanation'):t('看图答题','Look at the figure'));
+     back.alt=t(...quiz.alt)+(answered?' '+t(...quiz.why):'');
+   }
    back.src=image(T.image(entry,b,en));
    const list=compare?[front,back]:[back];
    Promise.all(list.map(el=>el.decode())).then(()=>{
@@ -91,21 +204,18 @@
    }).finally(()=>{if(turn===paintId)$('viewer').setAttribute('aria-busy','false');});
  }
  function refresh(replace=false){
+   questionNav();
+   if(playing&&replace)setHash('#quiz');
+   if(qDone()){report();return;}
+   const quiz=qNow();
+   if(quiz){entry=T.pick(quiz.slug).entry;i=round.picked===undefined?quiz.front:quiz.back;}
    const index=T.entries.indexOf(entry),names=entry.steps.map(v=>v[Number(en)]);
-   if(replace){
-     // Only known sample IDs, steps and languages survive in links.
-     const target=location.pathname+T.locale(en)+T.fragment(entry,i);
-     try{history.replaceState(null,'',target);}
-     catch{if(location.hash!==T.fragment(entry,i))location.hash=T.fragment(entry,i);}
-   }
+   if(!playing&&replace)setHash(T.fragment(entry,i));
    document.title=label(entry)+t('操作示例',' walkthrough')+' · CampusKit';
    $('progress').textContent=String(index+1).padStart(2,'0')+' / '+String(T.entries.length).padStart(2,'0');
    $('feature').dataset.theme=entry.palette;
    $('tool').textContent=label(entry);$('category').textContent=t(...entry.short);
-   const title=t(...entry.title);
-   $('question').replaceChildren(...(en?[title]:title.split(/(?<=，)/).map(text=>{
-     const span=document.createElement('span');span.textContent=text;return span;
-   })));
+   titleText(t(...entry.title));
    if(entry.pair)names.push(t('对比','Compare'));
    if(last!==entry.slug+en){
      $('choices').innerHTML=names.map((n,j)=>'<button data-step="'+j+'">'+
@@ -118,10 +228,11 @@
    $('openTool').textContent=t('试试'+label(entry)+' ↗','Try '+label(entry)+' ↗');
    $('openTool').href=T.destination(entry,en,packed,file);
    $('tip').textContent=t(...entry.hint);
+   if(quiz)showQuestion(quiz);
    zoomLabel();display();
  }
  function jump(next){
-   entry=next;i=0;refresh(true);
+   playing=false;entry=next;i=0;refresh(true);
    if($('feature').getBoundingClientRect().top<0)document.querySelector('.trail').scrollIntoView({block:'start'});
  }
  $('choices').onclick=e=>{
@@ -152,7 +263,11 @@
  language.onclick=()=>{en=!en;translate();refresh(true);};
  window.addEventListener('hashchange',()=>{
    if(dialog.open)dialog.close();
-   ({entry,i}=initial());refresh();
+   const next=location.hash==='#quiz';
+   if(next&&!playing){home={entry,i};round=Q.newRound();}
+   playing=next;
+   if(!playing)({entry,i}=initial());
+   refresh();
  });
  translate();refresh();
 })();

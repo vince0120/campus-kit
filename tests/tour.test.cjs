@@ -40,3 +40,37 @@ test('Every preview is a local WebP from a built-in sample and fits within the a
  a.equal(cover.readUInt32BE(16),1280);a.equal(cover.readUInt32BE(20),640);
  a.ok(fs.readFileSync('docs/tour.html','utf8').includes('/tour/cover.png'));
 });
+
+test('The four questions keep answers in memory and only retry mistakes',()=>{
+ const Q=require('../docs/tour/quiz.js');
+ a.equal(Q.items.length,4);a.equal(new Set(Q.items.map(q=>q.slug)).size,4);
+ for(const q of Q.items){
+   const target=T.pick(q.slug).entry;
+   a.equal(target.slug,q.slug);a.ok(target.steps[q.front]&&target.steps[q.back]);
+   a.equal(q.choices.length,3);a.ok(q.choices[q.answer]);
+   for(const part of [...q.choices,q.subject,q.prompt,q.alt,q.why])a.ok(part.length===2&&part.every(Boolean));
+ }
+ for(let hits=0;hits<16;hits++){
+   let round=Q.newRound();const wrong=[];
+   for(let n=0;n<4;n++){
+     a.equal(Q.forward(round),round);
+     a.equal(Q.mark(round,3),round);a.equal(Q.mark(round,NaN),round);
+     const q=Q.current(round),miss=!!(hits&(1<<n));
+     round=Q.mark(round,(q.answer+(miss?1:0))%3);
+     a.equal(Q.mark(round,q.answer),round);
+     if(miss)wrong.push(n);
+     round=Q.forward(round);
+   }
+   a.ok(round.done);a.equal(Q.current(round),undefined);
+   a.deepEqual(Q.misses(round),wrong);a.equal(Q.forward(round),round);
+   if(wrong.length){
+     let retry=Q.newRound(Q.misses(round));
+     for(let i of wrong){
+       a.equal(Q.current(retry),Q.items[i]);retry=Q.forward(Q.mark(retry,Q.items[i].answer));
+     }
+     a.ok(retry.done);a.deepEqual(Q.misses(retry),[]);
+   }
+   a.equal(Q.share(false),'https://vince0120.github.io/campus-kit/tour.html#quiz');
+   a.equal(Q.share(true),'https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz');
+ }
+});

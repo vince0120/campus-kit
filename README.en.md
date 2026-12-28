@@ -1,8 +1,10 @@
 # CampusKit
 
-[**8 interactive examples**](https://vince0120.github.io/campus-kit/tour.html?lang=en) · [English tools](https://vince0120.github.io/campus-kit/?lang=en#english) · [Browse all tools](https://vince0120.github.io/campus-kit/?lang=en) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
+[**12 interactive examples**](https://vince0120.github.io/campus-kit/tour.html?lang=en) · [English tools](https://vince0120.github.io/campus-kit/?lang=en#english) · [Browse all tools](https://vince0120.github.io/campus-kit/?lang=en) · [Offline ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip) · [Individual files](https://github.com/vince0120/campus-kit/releases/latest) · [简体中文](README.md)
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
+
+[**Take the four-question quiz →**](https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz) Read a lunch survey, name a part of a neuron, interpret a wave and find a missing word. Try missed questions again or [open the four study tools](https://vince0120.github.io/campus-kit/?lang=en#kit=notes,mask,stack,duo).
 
 Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Turn Excel pictures into Anki cards](https://vince0120.github.io/campus-kit/stack/?lang=en) · [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Quiz yourself on PDF highlights](https://vince0120.github.io/campus-kit/mask/?lang=en)
 

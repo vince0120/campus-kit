@@ -25,7 +25,7 @@ async function draw(){
    'b{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e5ff9e;border-radius:50%;width:59px;height:59px;box-shadow:0 3px 15px #031b1d77}'+
    '</style><main><header>'+brand+'CampusKit <span>课间工具箱</span></header>'+
    '<h1>板书被挡，<br>公式还能补全吗？</h1><p>Drag to reveal the missing steps</p>'+
-   '<aside>试试 8 个校园场景 <span>→</span></aside></main>'+
+   '<aside>试试 12 个校园场景 <span>→</span></aside></main>'+
    '<section><img src="'+await webp(2)+'"><img id="old" src="'+await webp(0)+'">'+
    '<s><b><svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#193b31" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l-7 7 7 7m12-14 7 7-7 7"/></svg></b></s></section></html>');
   await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()));});

@@ -89,6 +89,47 @@ const TourExamples=(()=>{
    ],
    compare:['拖过讲义里的标记。修正文字层后，原图仍完整保留。','Compare the highlighted lines. Correcting the text keeps the entire original image.'],
    hint:['点击待核行试试。不同设备的识别结果会有差异。','Open a flagged line. OCR results can vary by device.']
+  },
+  {
+   slug:'mask',pair:[0,1],palette:'pine',labels:['遮住再想','Recall Sheet'],short:['遮住图注自测','Quiz a diagram'],
+   title:['图里的 1 号框，遮住了哪一个结构？','Which part of the neuron is under box 1?'],
+   steps:[
+     ['遮住图注','Hide labels','先看图左边伸出的分枝。想起结构名称了吗？其余四处也盖住了。','Look at the short branches on the left. Can you name them while all five labels are covered?'],
+     ['揭开一处','Reveal one','1 号框下是树突。其他答案继续遮着，可以把这题留到下一轮重练。','The label reads dendrites. The other four answers stay hidden. Mark this prompt for another round.'],
+     ['跨行高亮','Two lines','第 2 页的答案占两行。因为来自同一条高亮，可以一次揭开两行。','The final answer on page 2 spans two lines. One highlight keeps both lines in the same prompt.']
+   ],
+   compare:['拖过左上角的绿色标签，核对刚才的猜测。','Slide over the green label at the top left to check your guess.'],
+   hint:['打开后点「揭开答案」，再试「没记住」。','Reveal the answer and try Again.']
+  },
+  {
+   slug:'stack',palette:'sky',labels:['口袋卡包','Flashcard Pack'],short:['做带图闪卡','Picture flashcards'],
+   title:['两个波峰之间有多远？','What does the distance between two adjacent crests tell us?'],
+   steps:[
+     ['看图','Front','这张物理题卡的正面只给问题和波形。看橙色箭头，在翻面前先想一想。','Read the graph on the card. What quantity is the orange arrow marking?'],
+     ['翻面','Back','沿横轴量相邻两个波峰的距离，得到波长 λ。答案面多了一张标注图。','The horizontal distance between adjacent peaks is the wavelength λ. The answer includes a labeled diagram.'],
+     ['换道题','New card','第三张问竖直距离。你能看出振幅 A 和波长 λ 的区别吗？示例里的 6 张卡和 4 张图可以一起导入 Anki。','Card 3 asks about amplitude A. See how the vertical arrow differs from the wavelength. All six cards and four pictures can travel together to Anki.']
+   ],
+   hint:['打开后翻面，选第 3 张再试。','Reveal the answer, then try the third card.']
+  },
+  {
+   slug:'duo',palette:'slate',labels:['双语对读','Parallel Captions'],short:['对照字幕听写','Practice captions'],
+   title:['两份字幕行数不同，怎么逐句听写？','How do you practice when subtitles split a sentence differently?'],
+   steps:[
+     ['按时间','Timing','第一组有两条英文和一条中文。下方两条绿线加起来，刚好和紫线差不多长。','Two English cues fit one Chinese cue. The two green bars together span about the same time as the purple one.'],
+     ['遮住英文','Hide A','第二组正好反过来。遮住英文，对照中文试着写出竖起一根杆的动作。','In the second pair the roles reverse. Hide the English and try to write the instruction about a pole.'],
+     ['核对','Check','例句漏了 upright，还把 level 写成了 flat。标记按原句逐词比较，相近的意思也会标出。','The attempt omits upright and uses flat instead of level. The check compares words to the source, even for synonyms.']
+   ],
+   hint:['选一组，点「遮住 A」试着默写。','Choose Hide A and try a line from memory.']
+  },
+  {
+   slug:'notes',palette:'peach',labels:['随页笔记','Slide Notes'],short:['整理课件备注','Slide handouts'],
+   title:['每页想排三张课件，备注写在哪？','How can three slides and their notes fit on one page?'],
+   steps:[
+     ['看课件','Slide','一节抽样课。两个时段各观察 20 人，等候超过 10 分钟的人分别有 14 位和 2 位。','The class timed 20 diners in each lunch slot. Fourteen waited over 10 minutes at noon and two did at 1 pm.'],
+     ['记问题','Question','第二张写了如何抽样。把自己的问题记在浅黄色的框里，老师的备注保留在上面。','Slide 2 sets the sampling rule. Add a question in yellow and keep the original speaker notes above it.'],
+     ['看讲义','Handout','这是打印预览的前两行。课件图、备注和自己的疑问同行。可以直接打印或导出 Word 继续写。','The first two rows of the print preview show the notes beside each slide. Print the handout or keep writing in Word.']
+   ],
+   hint:['打开后点「预览打印」，看看跳过了哪一张。','Open the preview and find the skipped slide.']
   }
  ];
  const route='https://vince0120.github.io/campus-kit/tour.html';

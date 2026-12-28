@@ -32,7 +32,7 @@ run(async({page,base,fits})=>{
  await p.click('#next');await wait(p);
  a.equal(new URL(p.url()).hash,'#grid');a.equal(await p.locator('#choices button').count(),3);
  await p.click('#prev');await wait(p);await p.click('#prev');await wait(p);
- a.equal(new URL(p.url()).hash,'#ocr');
+ a.equal(new URL(p.url()).hash,'#'+slugs.at(-1));
  const details=[];
  for(const en of [false,true]){
    if(en)await p.click('#langTour');
@@ -66,6 +66,38 @@ run(async({page,base,fits})=>{
  a.ok(Math.abs(+await q.inputValue('#wipe')-23)<3,await q.inputValue('#wipe'));
  await q.tap('#zoom');await q.tap('dialog #zoom');await q.waitForSelector('#display #frame');
  await q.close();
+ const quiz=await page(390);
+ await quiz.goto(base+'tour.html?student=private#quiz');await wait(quiz);await fits(quiz);await mock(quiz);
+ a.equal(await quiz.locator('[data-pick]').count(),3);a.ok(!await quiz.isVisible('#normal'));
+ await quiz.click('[data-quiz-copy]');a.equal(await quiz.evaluate(()=>window.copied),'https://vince0120.github.io/campus-kit/tour.html#quiz');
+ for(const [j,k] of [1,0,0,1].entries()){
+   await quiz.setViewportSize({width:j%2?320:390,height:745});
+   await wait(quiz);await fits(quiz);a.match(await quiz.textContent('#tool'),new RegExp((j+1)+' / 4'));
+   if(j===1){
+     await quiz.click('#zoom');await quiz.keyboard.press('Escape');await quiz.waitForSelector('#display #viewer');
+   }
+   await quiz.tap('[data-pick="'+k+'"]');await wait(quiz);
+   a.equal(await quiz.locator('[data-pick]:disabled').count(),3);
+   a.equal(await quiz.locator('[data-pick].yes').count(),1);
+   if(j===1){
+     await quiz.click('#langTour');await wait(quiz);a.equal(await quiz.getAttribute('html','lang'),'en');
+     a.match(await quiz.textContent('#why'),/dendrites/);a.ok(!quiz.url().includes('private'));
+   }
+   await fits(quiz);await quiz.click('#continueQuiz');
+ }
+ a.match(await quiz.innerText('#resultTitle'),/3 \/ 4/);await fits(quiz);
+ a.equal(await quiz.locator('#answers a').count(),4);
+ a.equal(await quiz.getAttribute('#answers .no','href'),'mask/?lang=en');
+ await quiz.tap('#report [data-quiz-copy]');a.equal(await quiz.evaluate(()=>window.copied),'https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz');
+ await quiz.tap('#againMiss');await wait(quiz);a.match(await quiz.textContent('#tool'),/1 \/ 1/);
+ await quiz.focus('[data-pick="2"]');await quiz.keyboard.press('Enter');await quiz.click('#continueQuiz');
+ a.match(await quiz.textContent('#resultTitle'),/1 \/ 1/);a.equal(await quiz.locator('#againMiss').count(),0);
+ await quiz.click('#againAll');await wait(quiz);a.match(await quiz.textContent('#tool'),/1 \/ 4/);
+ await quiz.tap('#quit');await wait(quiz);a.ok(await quiz.isVisible('#playQuiz'));
+ await quiz.tap('#playQuiz');await wait(quiz);a.equal(new URL(quiz.url()).hash,'#quiz');
+ await quiz.tap('[data-pick="0"]');await quiz.reload();await wait(quiz);a.ok(await quiz.isEnabled('[data-pick="0"]'));
+ await quiz.click('#menu [data-slug="duo"]');await wait(quiz);a.equal(new URL(quiz.url()).hash,'#duo');
+ await quiz.close();
  const packed=require('./pack.cjs')();
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'campuskit-examples-'));
  const local=await page(375);
@@ -75,6 +107,8 @@ run(async({page,base,fits})=>{
    await local.goto(pathToFileURL(path.join(dir,'index.html')).href+'?lang=en');
    await local.tap('#tourLink');await wait(local);
    a.match(await local.getAttribute('#after','src'),/^data:image\/webp;base64,/);
+   await local.tap('#playQuiz');await wait(local);await local.tap('[data-pick="1"]');await wait(local);
+   a.equal(await local.getAttribute('#exercise a','href'),'CampusKit-notes.html?lang=en');
    await local.tap('#menu [data-slug="views"]');await wait(local);
    a.equal(await local.getAttribute('#openTool','href'),'CampusKit-views.html?lang=en#TV1-2-22-22-f');
    await local.tap('#openTool');await local.waitForSelector('#stage');await fits(local);

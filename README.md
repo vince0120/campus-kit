@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://vince0120.github.io/campus-kit/"><strong>打开工具箱</strong></a>　·　
-<a href="https://vince0120.github.io/campus-kit/tour.html"><strong>看 8 个操作示例</strong></a>　·　
+<a href="https://vince0120.github.io/campus-kit/tour.html"><strong>看 12 个操作示例</strong></a>　·　
 <a href="https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip">整包下载</a>　·　
 <a href="README.en.md">English</a>　·　
 <a href="https://vince0120.github.io/campus-kit/tour.html?lang=en">English demos</a>　·　
@@ -11,6 +11,8 @@
 </p>
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
+
+[**课间来答 4 道题 →**](https://vince0120.github.io/campus-kit/tour.html#quiz) 食堂排队的调查结果怎么算？波形图上的箭头代表什么？每题都能看解析，答完可以只练错题，或[带走四款练习工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo)。
 
 在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[把带图表格打包成 Anki 卡片](https://vince0120.github.io/campus-kit/stack/)、[把讲义高亮变成自测题](https://vince0120.github.io/campus-kit/mask/)、[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[给扫描件加可搜索文字层](guides/ocr.md)。
 
@@ -87,6 +89,7 @@
 | [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) | 资料链接卡 → 三视图练习 → 讨论换组 → 举卡投票 → 补板书 → 取数 → 不确定度 → 查课件变化 |
 | [助教带课](https://vince0120.github.io/campus-kit/#kit=links,handout,mix,vote,board,bubble,collect,peer) | 发链接 → 拼印 → 换组 → 投票 → 整理板书 → 自测 → 核对收件 → 互评 |
 | [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,delta,sync,cue,replay) | 补全板书 → 查找课件 → 更新页码 → 对齐字幕 → 按页跳转录屏 → 循环回听 |
+| [课后自测](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo) | 课件旁记疑问 → 遮图练习 → 整理带图闪卡 → 对照字幕听写 |
 
 给教室里的同学发一份，点开[期末复习投屏卡](https://vince0120.github.io/campus-kit/links/#kit=changes,grade,review,folio,replay,bubble,due)。可直接投屏，也能排成纸卡。扫码后按上表顺序打开工具单。
 
