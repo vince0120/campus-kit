@@ -42,6 +42,7 @@ const questions={
  cue:['这页课件在录屏第几分钟出现过','When did this slide appear in the lecture recording?'],
  calibrate:['传感器测出电压怎么反算位移','Infer displacement from sensor readings'],
  burst:['活动连拍拍了好多张怎么挑清楚的','Pick the sharpest frame from a burst'],
+ deck:['换电脑后答辩 PPT 里的视频放不了','How can I embed a linked video in my PowerPoint?'],
  shuttle:['校车晚点了还能赶上下一班吗','How late can I leave for the next campus shuttle?']
 };
 

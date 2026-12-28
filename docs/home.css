@@ -469,3 +469,12 @@ html[lang=en] .categories button{font-size:13px}
 .littleTransit i{width:40px;border-bottom:2px dashed #9ebab3;align-self:flex-end;margin-bottom:32px;position:relative}
 .littleTransit i:after{content:"";position:absolute;width:6px;height:6px;right:0;top:-3px;transform:rotate(45deg);border-top:2px solid white;border-right:2px solid white}
 .littleTransit svg{position:absolute;right:-11px;top:-29px;transform:rotate(11deg)}
+
+.deckArt{--art:#f8e4d4;--tint:#faecdf;--brand:#8a4b23}
+.takeDeck{display:flex;position:relative;isolation:isolate;align-items:center;justify-content:space-between;gap:17px;transform:rotate(-4deg);width:223px}
+.takeDeck:before{content:"";position:absolute;left:80px;top:50%;width:92px;border-top:3px dashed #b27548;z-index:-1}
+.takeDeck>div{padding:14px 13px;border-radius:8px 26px 8px 8px;background:white;width:81px;height:100px;box-shadow:5px 5px #e69f68,1px 10px 24px #84481426;transform:rotate(-6deg)}
+.takeDeck i{display:block;background:linear-gradient(145deg,#f9d689 50%,#eb9356 50%);height:32px;border-radius:4px}
+.takeDeck b{display:inline-block;margin:13px 0 0 -21px;padding:0 9px;border-radius:5px;background:#a54423;color:white;font:700 15px/27px "Segoe UI",sans-serif}
+.takeDeck span{display:grid;place-items:center;background:#d56837;color:white;border:3px solid #ffeada;border-radius:50%;width:36px;height:36px;font:800 19px/1 system-ui,sans-serif}
+.takeDeck em{height:75px;width:69px;background:#135147;color:#ddf98f;border-radius:10px;box-shadow:2px 4px 0 #0c3e34,0 10px 24px #293e2426;transform:rotate(11deg);display:grid;justify-items:center;align-content:center;gap:3px;font:700 13px/1 "Segoe UI",sans-serif}

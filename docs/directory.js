@@ -5,7 +5,7 @@ const Directory=(()=>{
  const presets=[
    ['期末复习',['changes','grade','review','folio','replay','bubble','due']],
    ['开学选课',['credits','plan','audit','due']],
-   ['小组汇报',['meet','survey','cite','pitch']],
+   ['小组汇报',['meet','survey','cite','pitch','deck']],
    ['社团活动',['meet','slots','rota','share','receipt','burst','scrub']],
    ['实验报告',['motion','plot','calibrate','uncertainty','pair','cite','bind']],
    ['文献综述',['dedupe','screen','cite','pitch']],

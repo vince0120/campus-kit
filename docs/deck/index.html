@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; media-src blob:; frame-src 'none'; base-uri 'none'; img-src 'self' data: blob:">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/deck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/deck/">
+<meta property="og:title" content="换机检查 · Deck Check | CampusKit">
+<meta property="og:description" content="找出 PPTX 里依赖原电脑的素材，把视频、音频和图片补进新副本。 Find linked media in a PPTX and embed your local video, audio and images in a new copy.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/deck.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 换机检查 · Deck Check。PPTX 文档连向单独的 MP4 视频，虚线上有一个感叹号。换到教室电脑，视频还能播放吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>换机检查 · CampusKit</title>
+<meta name="description" content="答辩前离线检查 PPTX，找出依赖本机的视频、音频和图片，补齐原文件并生成可带走的副本。Find linked media in a PowerPoint deck and embed local files in a new copy.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body data-app="换机检查">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div>
+   <div class="row wrap"><h1 id="title" data-en="Deck Check">换机检查</h1><span class="tag" id="demo" data-en="Example deck">示例演示稿</span></div>
+   <p data-en="Will the video still play on the classroom computer? Check the PPTX and pack the original media.">拷到答辩教室，视频还能放吗？先查 PPTX，再把外链素材装进副本。</p>
+  </div>
+  <div class="actions">
+   <button class="link" lang="en" id="language">English</button>
+   <button id="sample" class="link" hidden data-en="Try the demo">恢复示例</button>
+   <button id="checklist" data-en="Checklist">试播清单</button>
+   <button class="primary" id="open" data-en="Open PPTX">选择 PPTX</button>
+  </div>
+ </section>
+ <input type="file" id="file" accept=".pptx" hidden>
+ <input type="file" id="media" accept=".mp4,.m4a,.mp3,.wav,.png,.jpg,.jpeg" multiple hidden>
+ <div id="status" role="status" hidden></div>
+ <p id="problem" class="error" role="alert" hidden></p>
+ <section id="work" hidden>
+  <div class="top">
+   <section class="card summary" id="summary"></section>
+   <section class="card follow" id="follow"></section>
+  </div>
+  <div id="handover" class="card" hidden></div>
+  <section id="extern" class="card"></section>
+  <section class="card slideList">
+   <div class="between wrap topLine">
+    <div><h2 id="tableTitle" data-en="Test each slide">逐页试播</h2><p id="meter" class="hint"></p></div>
+    <div id="filters" class="actions"></div>
+   </div>
+   <div id="slides"></div>
+   <div id="pager" class="between wrap"></div>
+  </section>
+  <section class="fine between wrap">
+   <p data-en="Choose or drop a PPTX up to 320 MiB and 300 slides. This checks references only. Test the copy in the classroom and keep the original.">可拖入 PPTX，限 320 MiB、300 页。这里只查文件引用，仍需到现场试播，记得保留原件。</p>
+   <button id="limits" class="link" data-en="Formats &amp; limits">支持范围</button>
+  </section>
+ </section>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="head between"><h2 id="boxTitle"></h2><button id="close" class="close" aria-label="关闭">✕</button></div>
+ <div class="body" id="pane"></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="package.js"></script>
+<script src="media.js"></script>
+<script src="inspect.js"></script>
+<script src="embed.js"></script>
+<script src="summary.js"></script>
+<script src="demo.js"></script>
+<script src="copy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

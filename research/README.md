@@ -512,3 +512,15 @@
 [算法测试](../tests/shuttle.test.cjs)用 240 组随机时刻表逐个枚举可用的班次对。[独立校验脚本](../scripts/eval-shuttle.py)用 OR-Tools 9.15 的 CP-SAT 建立车辆选择、站点平衡和时刻整数约束。在 300 组生成表中比较准点、首程晚到各自的两个目标，1,200 项结果一致，含 386 项不可行。覆盖工作日、日期例外、同站换乘、跨午夜和仅直达。这是对建模和求解逻辑的核对，未评估真实出行误差。
 
 [浏览器测试](../tests/shuttle.browser.cjs)覆盖多工作表、公式拦截、隐藏行、出门提醒、单独的班次表文件、换乘失败和离线手机。另在 Chrome 读入 openpyxl 写出的日期与时间数值，用 icalendar 7.3.3 读回白天和跨午夜的提醒，核对 UTC+8 起止时刻与提前量。
+
+## 42 · 换机检查 / Deck Check
+
+[12 月 28 日趋势快照](trending-2026-12-28.md)中的 [HeyPuter/everything](https://github.com/HeyPuter/everything) 引出了一个本地软件问题。把文件带到另一台电脑上时，用户是否知道还要带走什么？[武汉华夏理工学院一份答辩公告](https://www.whhxit.edu.cn/yssjycm/info/1201/146871.htm)明确安排了到教室提前试播、拷贝答辩材料。[PowerPoint 外部文件链接说明](https://support.microsoft.com/en-us/powerpoint/update-or-remove-a-broken-link-to-an-external-file)解释了外部文件移动后的处理办法。[自定义字体说明](https://support.microsoft.com/en-gb/office/fonts/benefits-of-embedding-custom-fonts)也提示字体嵌入有条件。需求来自这些具体使用场景，未对故障频率作估计。
+
+**实现选择。** 根据 [PresentationML 结构](https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-presentations) 按演示顺序而非文件名取页。只处理可识别的一组链接，留存未修改部件的原压缩流。[python-pptx #974](https://github.com/scanny/python-pptx/issues/974) 和 [PptxGenJS #1449](https://github.com/gitbrent/PptxGenJS/issues/1449) 提醒我们，修改关系和跨软件显示都要做实测。图表、网页、带缓存的链接和不一致的引用只提示。原始外链地址不参与导出的文本清单。生成后重新解析页序与标记、逐条检查链接、逐字节对照补入文件。
+
+**原生对照。** 用两页自制课件、CampusKit 的举卡及板书界面，配合 PowerPoint 16.0 的 [AddMediaObject2](https://learn.microsoft.com/en-us/office/vba/api/powerpoint.shapes.addmediaobject2) 制作外链、内嵌和无视频对照。发现同一视频会有两条关系。保留 DrawingML 层的 link 字段，转换 PowerPoint 扩展中的媒体字段并将两条关系改指向同一内嵌部件。公开示例只含自制内容，清除了作者属性，链接改为相对文件名。
+
+- 离线网页修复示例里的 2 秒无声 MP4。暂移源文件后，PowerPoint 报告嵌入为真、链接为假、时长 2,000 ms。另一份含本机外链的 1 秒视频也通过。两页分别导出 854 × 480 PNG，与修改前逐字节一致，第一页备注和第二页隐藏状态保留。
+- 同一流程批量补入 1 秒静音 WAV 与 PNG。移开源文件后，音频为内嵌、1,000 ms，图片为普通图片对象。两页导出结果与修改前分别一致。这些数据只涉及自制文件和此 PowerPoint 环境，未测试所有编码、播放器和放映效果。
+- [结构回归](../scripts/eval-deck.cjs) 在离线浏览器内变换自制示例。50 组通过，含 21 份生成并复查的副本。30 页压力样本中 29 页引用同一个视频，只写入一个新视频部件。可在安装 Playwright 和浏览器后运行 node scripts/eval-deck.cjs。另见 [包与清单测试](../tests/deck.test.cjs)、[浏览器操作](../tests/deck.browser.cjs) 和 [使用指南](../guides/deck.md)。
