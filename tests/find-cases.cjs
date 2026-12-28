@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ spread:['扫描版教材能不能一页一页在手机上看','I want single pages from a scanned textbook'],
  circuit:['物理实验课每组都要轮流用一遍仪器','How can each group visit all the lab stations?'],
  fit:['我的模型放不下打印机平台怎么办','Will my STL fit if I turn it diagonally?'],
  meet:['我们几个哪天都有空开会','When can the entire team meet?'],

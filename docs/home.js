@@ -11,7 +11,7 @@
  const tiles=Array.from(document.querySelectorAll('.tile'));
  const packed=document.documentElement.hasAttribute('data-pack');
  const groups={
-   study:['选课复习','plan','replay','folio','views','due','cite','pair','review','credits','survey','grade','handout','bubble','dedupe','screen','vote','uncertainty','sync','changes','board','plot','links','mix','delta','audit','rooms','cue','calibrate','shuttle','deck','notebook','fit'],
+   study:['选课复习','plan','replay','folio','views','due','cite','pair','review','credits','survey','grade','handout','bubble','dedupe','screen','vote','uncertainty','sync','changes','board','plot','links','mix','delta','audit','rooms','cue','calibrate','shuttle','deck','notebook','fit','spread'],
    lab:['作业实验','bind','motion','views','collect','folio','cite','pair','survey','handout','peer','dedupe','screen','uncertainty','board','plot','calibrate','notebook','fit','circuit'],
    team:['组队汇报','meet','pitch','due','share','collect','cite','pair','scrub','survey','peer','dedupe','screen','vote','receipt','slots','links','mix','burst','deck','circuit'],
    life:['校园生活','rota','share','meet','plan','due','review','credits','scrub','grade','receipt','slots','links','rooms','burst','shuttle']

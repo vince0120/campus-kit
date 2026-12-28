@@ -46,7 +46,8 @@ const CampusEnglish=(()=>{
    deck:['Deck Check','Find linked media in a PPTX and embed your local video, audio and images in a new copy.','slides presentation powerpoint file video audio images broken media links classroom offline fonts transfer',true],
    notebook:['Notebook Pack','Check Python paths, bundle selected inputs with the notebook and spot cells that may need a fresh run.','jupyter ipynb data python file paths broken notebook zip missing input assignment run all csv homework',true],
    fit:['Bed Fit','Test an STL at full size, turn it on a printer bed, flag open edges and save a positioned copy.','STL 3d printer model mesh maker rotation margin dimensions print bed diagonal',true],
-   circuit:['Lab Circuit','Rotate teams through lab stations, freeze completed rounds and share routes by QR when equipment goes offline.','station rotation lab teams equipment capacity visits schedule timetable',true]
+   circuit:['Lab Circuit','Rotate teams through lab stations, freeze completed rounds and share routes by QR when equipment goes offline.','station rotation lab teams equipment capacity visits schedule timetable',true],
+   spread:['Spread Reader','Split two-page scans for your phone. Adjust the binding, keep covers and panoramas whole, then export a new PDF.','book scans split double pages pdf crop reading gutter right to left rtl textbook',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

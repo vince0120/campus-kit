@@ -20,6 +20,15 @@
 点「清空遮挡」，再沿着人影外侧拖一个框。切换到「来源」就能看到另一张照片贡献了哪一块。两张都没拍到的部分会留白。
 
 <details>
+<summary>课本两页合扫，在手机上怎么翻？看 4 张扫描图变成 6 页</summary>
+
+[![分开读演示，先调整偏右的书脊，然后在两张地图之间翻页，最后保留全景图](research/spread-demo.gif)](https://vince0120.github.io/campus-kit/spread/)
+
+[打开分开读](https://vince0120.github.io/campus-kit/spread/)，点「正中间」再点「建议位置」。看看分割线移动了多少。示例是自制地形学笔记。[导出说明与限制](guides/spread.md)
+
+</details>
+
+<details>
 <summary>下课后想重听老师圈出波峰的那一段，怎么从讲义跳回录屏？</summary>
 
 [![讲义第 2 页有两个时间戳，板书单列，点 00:24 跳回圈出波峰的地方](research/cue-demo.gif)](https://vince0120.github.io/campus-kit/cue/)
@@ -143,6 +152,7 @@
 | [重跑包](guides/notebook.md) | 核对 Python 笔记本的数据路径和运行记录，保留相对目录打包所选附件 | [补齐作业文件](https://vince0120.github.io/campus-kit/notebook/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notebook.html) |
 | [送印试摆](guides/fit.md) | 试摆 STL，核对单位、平台余量和开边，另存毫米副本 | [试试斜放](https://vince0120.github.io/campus-kit/fit/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-fit.html) |
 | [实验转站](guides/circuit.md) | 每组走完全部工位，停机时锁定过去的轮次，扫码查本组路线 | [试试少一台](https://vince0120.github.io/campus-kit/circuit/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-circuit.html) |
+| [分开读](guides/spread.md) | 扫描书两页合一，试着沿书脊拆成手机单页，保留全景图 | [试拆课本](https://vince0120.github.io/campus-kit/spread/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-spread.html) |
 
 ## 数据与离线使用
 
@@ -183,7 +193,9 @@ node scripts/check.cjs --browser
 
 ## 许可证
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动和课件定位内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印和课件找改动还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
+[古籍书页复查表](research/spread-checks.json) 的数据来源和 CC BY-SA 4.0 许可见[调研记录](research/README.md#46--分开读)。
+
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动、课件定位和分开读内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印、课件找改动和分开读还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
 
 课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。自习接力也使用同一份 qrcode-generator。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。
 

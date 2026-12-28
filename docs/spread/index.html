@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; worker-src blob:; font-src blob: data: 'self'; img-src blob: data: 'self'">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/spread/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/spread/">
+<meta property="og:title" content="分开读 · Spread Reader | CampusKit">
+<meta property="og:description" content="把合扫的左右两页拆开读。拖动书脊，保留封面和长图，按顺序另存 PDF。 Split two-page scans for your phone. Adjust the binding, keep covers and panoramas whole, then export a new PDF.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/spread.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 分开读 · Spread Reader。书本的第 12、13 页沿着书脊分成两页，分割线可以拖动。课本两页合扫，手机怎么看？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>分开读 · CampusKit</title>
+<meta name="description" content="本地查找扫描书的书脊和页间留白，把左右合扫的 PDF 拆成手机单页。保留封面、调分割线、切换右页在前。Split scanned PDF spreads for phone reading and set right-to-left order offline.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="spread.css">
+</head>
+<body data-app="分开读">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div>
+   <div class="row wrap"><h1 id="title" data-en="Spread Reader">分开读</h1><span class="tag" id="demo" data-en="Sample PDF">示例讲义</span></div>
+   <p data-en="Two pages in one scan? Find the binding, keep the cover and read one page at a time.">两页挤在一张扫描图上？找出书脊，保留封面，手机上一次读一页。</p>
+  </div>
+  <div class="actions" id="headActions">
+   <button id="language" class="link" lang="en">English</button>
+   <button id="sample" data-en="Example">看示例</button>
+   <button id="read" class="soft" data-en="Read" disabled>单页阅读</button>
+   <button id="output" data-en="Export" disabled>导出</button>
+   <button id="choose" class="primary" data-en="Open PDF">选择 PDF</button>
+  </div>
+ </section>
+ <input type="file" id="file" accept=".pdf,application/pdf" hidden>
+ <p id="error" role="alert" class="error" hidden></p>
+ <div id="loading" class="between wrap card" role="status" hidden>
+  <div><span id="status"></span><progress id="progress"></progress></div>
+  <button id="cancel" data-en="Stop">取消</button>
+ </div>
+ <div id="desk" hidden>
+  <section class="card viewer">
+   <div class="between wrap bar">
+    <span id="name"></span>
+    <div class="actions">
+      <button id="ccw" aria-label="向左转 90°">↶</button>
+      <button id="cw" aria-label="向右转 90°">↷</button>
+      <button id="focus" data-en="Enlarge">放大核对</button>
+    </div>
+   </div>
+   <div id="frame">
+    <div class="surface">
+      <div id="preview">
+       <div id="original"></div>
+       <div id="trimBox"></div>
+       <div id="dim"></div>
+       <div id="split" role="slider" tabindex="0" aria-label="分割线" aria-orientation="horizontal"><span>‹ ›</span></div>
+       <div id="labels" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="between wrap under">
+      <div class="nav"><button id="prev" aria-label="上一张">‹</button><span id="position"></span><button id="next" aria-label="下一张">›</button></div>
+      <span id="dest"></span>
+    </div>
+   </div>
+   <div class="strip" id="strip"></div>
+  </section>
+  <section class="card panel">
+    <div class="between wrap"><h2 id="sheetTitle"></h2><button id="undo" class="link" data-en="Undo">撤销</button></div>
+    <p id="decision" class="hint"></p>
+    <div id="modes"></div>
+    <div class="edge">
+      <div class="between wrap">
+        <label for="line" data-en="Split position">分割位置</label>
+        <div class="rate"><input id="percent" type="number" min="15" max="85" step="any" value="50" aria-label="分割百分比"> %</div>
+      </div>
+      <input type="range" min="15" max="85" value="50" step=".01" id="line">
+      <div class="between wrap">
+       <button id="center" class="link" data-en="Middle">正中间</button>
+       <button id="detected" class="link" data-en="Use suggestion">用建议位置</button>
+      </div>
+    </div>
+    <div class="actions secondary">
+      <button id="trim" data-en="Crop border">裁边</button>
+      <button id="batch" data-en="Apply to range">批量设置</button>
+    </div>
+    <div class="order between wrap">
+      <label for="order" data-en="All splits">全书顺序</label>
+      <select id="order"><option value="ltr" data-en="Left then right">左页在前</option><option value="rtl" data-en="Right then left">右页在前</option></select>
+    </div>
+    <div class="summary">
+     <div class="between wrap"><b id="stats" aria-live="polite"></b><button id="map" class="link" data-en="Map">页码表</button></div>
+     <button id="review" class="full"></button>
+    </div>
+  </section>
+ </div>
+ <p id="footnote" class="fine" data-en="Check the suggested cuts. A two-column page can look like a spread. Cropping does not redact content. Save your PDF before leaving.">请核对建议线。双栏排版可能看起来像跨页，裁边也不能用来打码。离开前记得导出。</p>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="head between"><h2 id="boxTitle"></h2><button class="close" id="close" aria-label="关闭">✕</button></div>
+ <div class="body" id="pane"></div>
+ <p id="notice" class="error" role="alert" hidden></p>
+</dialog>
+<dialog id="reader" aria-labelledby="bookTitle">
+ <div class="head between"><h2 id="bookTitle"></h2><div class="actions"><button id="zoom">1×</button><button id="exit" aria-label="结束阅读">✕</button></div></div>
+ <div id="pageFrame" tabindex="0"><div id="sheet"></div></div>
+ <div class="turn between">
+   <button id="back" aria-label="上一页">‹</button>
+   <div><div class="go"><input type="number" id="jump" min="1" inputmode="numeric" aria-label="阅读页码"><span id="total"></span></div><span id="from"></span></div>
+   <button id="ahead" aria-label="下一页">›</button>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../handout/vendor/pdf-lib.js"></script>
+<script src="split.js"></script>
+<script src="pdf.js"></script>
+<script src="sample.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

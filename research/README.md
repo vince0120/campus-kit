@@ -565,3 +565,28 @@
 [浏览器测试](../tests/circuit.browser.cjs)覆盖停机、修复、冻结、断网、别名、二维码链接、打印与 CSV。额外用 ZXing-C++ 解读投屏示例和最大班表的导出二维码，两者与原链接一致。Chrome 打印样例为 1 页 A4，48 组、16 站、24 轮长标签测试为 28 页，抽查渲染并检查全部文字边界。以上是合成与软件验证，未在真实课堂试点。
 
 [使用说明与学生端示例](../guides/circuit.md)
+
+## 46 · 分开读
+
+[最近一轮趋势观察](trending-2026-12-28.md)中，[MinerU](https://github.com/opendatalab/MinerU) 在日榜第 6。整理课本还有一个更靠前的需求。学生只是想用手机把扫描书读完。[KOReader #13013](https://github.com/koreader/koreader/issues/13013) 的用户具体描述了两页合扫带来的放大和平移，也希望可以让右页排在前面。[乔治敦大学图书馆的书刊扫描仪](https://library.georgetown.edu/scanning/overhead) 可以在扫描时自动拆页。[ScanTailor](https://github.com/scantailor/scantailor) 也提供桌面扫描后处理。这里处理已拿到的 PDF，保留混排的封面与插图，在同一个页面完成核对、阅读和另存。
+
+### 如何决定切在哪里
+
+- [检测与页码规划](../docs/spread/split.js) 在长边约 800 像素的预览上工作。深色底板上的书先找连续亮带、两侧边缘和可能的装订位置，在靠近中间的位置分 15 段检查阴影是否延伸到上下页边，降低把内文竖框认成书脊的概率。纸边只给建议，确认后才会裁掉。
+- 普通浅底页先比较暗带和两侧背景，再找两侧都有内容的留白区。多个位置同样可疑时保留整张待确认。几乎全白的预览也提示复核，包括竖页。双栏和双页有时在像素上很相似。这里不尝试猜文字方向、弯曲校正或 OCR。
+- [PDF.js](https://github.com/mozilla/pdf.js) 在本机预览。[pdf-lib](https://pdf-lib.js.org/docs/api/classes/pdfpage) 负责重组原页或写入可见区域的 JPEG。[转换代码](../docs/spread/pdf.js) 在旋正后的同一坐标系生成页码表和 PDF，重新打开核验物理尺寸。复用原页可能保留裁切线外的内容，不能用于打码。
+
+### 真书页的复查范围
+
+来源为[『日本古典籍データセット』（国文研等所蔵）](https://codh.rois.ac.jp/pmjt/)，由[人文学オープンデータ共同利用センター CODH](https://codh.rois.ac.jp/) 提供，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 使用。选取[西算速知](https://codh.rois.ac.jp/pmjt/book/200021689/index.html.ja)、[早道算用集](https://codh.rois.ac.jp/pmjt/book/200021865/index.html.ja)、[江戸鑑](https://codh.rois.ac.jp/pmjt/book/200018680/index.html.ja)和[日本山海名産図会](https://codh.rois.ac.jp/pmjt/book/200021673/index.html.ja)。仓库不分发原图。[记录表](spread-checks.json) 对原图增加了目测位置、处理建议和校验值，按同一许可发布。演示的地图与 PDF 是项目自制样例。
+
+开发时先用 48 张调整深色底板检查，另 44 张中曾把局部扫描误判为完整书本，还有两条建议线离目测位置超过整幅宽度的 2%。随后改了背景和边缘判据，这两批都计入调试集。
+
+最后取上述每本的第 5、11、17、23、29、35、41、47、53、59 帧，共 40 张此前未用的图。在查看算法输出前，由编程助手在约 207 像素宽的缩略图上目测分界或标为应保留。28 张有双页分界的图都得到拆分建议，另 12 张整张保留待核。相对粗略目测位置，28 张建议线在 800 像素宽图上平均偏差约 2.72 像素，最大约 10.84 像素。**来自已见过的四本书，按页留出，未经专家标注。** 不能据此估计其他图书的准确率，也不能保证没有切到字。此项只测图像判断，未经过 PDF 编解码。
+
+### 如何复现
+
+- [单元测试](../tests/spread.test.cjs) 含 2000 组裁边面积和接缝检查。[浏览器测试](../tests/spread.browser.cjs) 走真实界面、批量回退、触摸翻页、空白警告、CSV 和两种下载。
+- 装好 Node、Playwright 和 Chromium 后运行 [`node scripts/eval-spread-pages.cjs --fetch`](../scripts/eval-spread-pages.cjs)。只有主动使用此参数才会联网，按编号逐张读取 CODH 的 800 像素图，先核对 SHA-256。也可将参数换成已有 `编号-帧号.jpg` 文件的目录。服务端重新编码可能导致校验失败。
+- 安装 NumPy、PyMuPDF 后运行 [`python scripts/eval-spread.py`](../scripts/eval-spread.py)。[合成输入](../scripts/eval-spread.cjs) 组合 PDF 自带旋转和手动旋转的 16 种情况、偏移的裁剪框、非默认单位、右页在前和空白页。用独立渲染器比较每一页和原图相应区域。每种模式 33 页，8 位 RGB 单页平均绝对误差最大分别为 0.92 和 2.03（向上取到百分位）。这检查几何映射，不衡量教学内容的可读性。
+- 另装 sharp 后可用 [`node scripts/preview-spread.cjs`](../scripts/preview-spread.cjs) 从自制示例和真实按钮操作重录双语动图。
