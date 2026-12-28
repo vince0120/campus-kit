@@ -478,3 +478,12 @@ html[lang=en] .categories button{font-size:13px}
 .takeDeck b{display:inline-block;margin:13px 0 0 -21px;padding:0 9px;border-radius:5px;background:#a54423;color:white;font:700 15px/27px "Segoe UI",sans-serif}
 .takeDeck span{display:grid;place-items:center;background:#d56837;color:white;border:3px solid #ffeada;border-radius:50%;width:36px;height:36px;font:800 19px/1 system-ui,sans-serif}
 .takeDeck em{height:75px;width:69px;background:#135147;color:#ddf98f;border-radius:10px;box-shadow:2px 4px 0 #0c3e34,0 10px 24px #293e2426;transform:rotate(11deg);display:grid;justify-items:center;align-content:center;gap:3px;font:700 13px/1 "Segoe UI",sans-serif}
+
+.bookArt{--art:#dce7fb;--tint:#eef1fa;--brand:#31578f}
+.nbArt{display:grid;gap:8px;width:188px;padding:15px 16px;background:#213453;border-radius:11px;color:white;box-shadow:0 5px 0 #4c6484,0 17px 24px #25426630;transform:rotate(-6deg);position:relative}
+.nbArt div{display:flex;gap:11px;align-items:center}
+.nbArt em,.nbArt b{font:600 14px/17px Consolas,monospace;color:#ffc68a}
+.nbArt div:first-of-type em{color:#b8ebd9}
+.nbArt b{color:#f0f8ff;font-weight:400}
+.nbArt i{width:6px;height:6px;border-radius:50%;background:#ffa791;box-shadow:11px 0 #ffe282,22px 0 #a5f6d8;margin-bottom:4px}
+.nbArt span{font:700 14px/30px system-ui,sans-serif;color:#573317;border-radius:7px;background:#ffc581;padding:0 11px;position:absolute;right:-14px;bottom:-7px;transform:rotate(12deg);box-shadow:0 3px #bd7a52}

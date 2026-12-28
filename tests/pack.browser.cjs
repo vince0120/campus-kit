@@ -14,7 +14,8 @@ run(async({page,fits})=>{
    await fits(p);
    a.ok(!await p.isVisible('#downloadAll'));
    const links=await p.locator('.tile').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
-   a.equal(links.length,files.size-6);
+   const packedApps=[...files.keys()].filter(name=>/^CampusKit-[a-z0-9-]+\.html$/.test(name));
+   a.deepEqual([...links].sort(),packedApps.sort());
    await p.fill('#find','从视频测加速度');
    a.equal(await p.locator('.tile:visible').getAttribute('href'),'CampusKit-motion.html');
    await p.fill('#find','');

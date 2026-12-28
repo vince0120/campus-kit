@@ -2,8 +2,13 @@ const fs=require('node:fs'),a=require('node:assert/strict'),test=require('node:t
 test('offline ZIP contains the same self-contained apps, directory and license notices',()=>{
  const files=readPack();
  const tools=fs.readdirSync('docs').filter(name=>fs.existsSync('docs/'+name+'/index.html'));
- a.equal(files.size,tools.length+6);
- for(const file of ['index.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','QR-NOTICES.txt','START-HERE.txt'])a.ok(files.get(file).length>100);
+ a.equal(files.size,tools.length+7);
+ for(const file of ['index.html','LICENSE.txt','PDFJS-NOTICES.txt','PDF-LIB-NOTICES.txt','QR-NOTICES.txt','LEZER-NOTICES.txt','START-HERE.txt'])a.ok(files.get(file).length>100);
+ for(const key of ['common','lr','highlight','python']){
+   const notice='@lezer/'+key+' ';
+   a.ok(files.get('LEZER-NOTICES.txt').toString().includes(notice));
+   a.ok(files.get('CampusKit-notebook.html').toString().includes(notice));
+ }
  for(const line of ['qrcode-generator 2.0.4','Copyright (c) 2009 Kazuhiko Arase','jsqr 1.4.0','Apache License']){
    a.ok(files.get('QR-NOTICES.txt').toString().includes(line));
    a.ok(files.get('CampusKit-links.html').toString().includes(line));

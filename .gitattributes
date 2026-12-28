@@ -8,3 +8,5 @@ docs/handout/vendor/* linguist-vendored
 research/*.gif binary
 docs/links/vendor/* linguist-vendored
 docs/mix/designs.js linguist-generated
+docs/deck/demo.js linguist-generated
+docs/notebook/vendor/* linguist-vendored

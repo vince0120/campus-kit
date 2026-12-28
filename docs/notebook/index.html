@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/notebook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/notebook/">
+<meta property="og:title" content="重跑包 · Notebook Pack | CampusKit">
+<meta property="og:description" content="找出 Python 笔记本漏带的数据，核对运行顺序，把附件按目录打成 ZIP。 Check Python paths, bundle selected inputs with the notebook and spot cells that may need a fresh run.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/notebook.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 重跑包 · Notebook Pack。Python 笔记本里运行编号从 5 退回 3，旁边有待打包的 CSV。助教解压后，读得到数据吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>重跑包 · CampusKit</title>
+<meta name="description" content="本机检查 Python Jupyter 作业里的数据路径、漏带附件和运行顺序。选回输入文件，生成能解压重跑的 ZIP 副本。Check paths and bundle a Jupyter notebook with its input files.">
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="notebook.css">
+</head>
+<body data-app="重跑包">
+<header></header>
+<main class="shell">
+ <section class="intro">
+  <div>
+   <div class="row wrap"><h1 id="title" data-en="Notebook Pack">重跑包</h1><span class="tag" id="demo" data-en="Sample notebook">示例作业</span></div>
+   <p data-en="Will the TA find your data? Check Python paths and pack the notebook with its inputs.">助教解压后能读到数据吗？检查 Python 作业里的文件路径，把数据和笔记本一起带走。</p>
+  </div>
+  <div class="actions">
+   <button class="link" id="language" lang="en">English</button>
+   <button class="link" id="sample" hidden data-en="Use sample">恢复示例</button>
+   <button id="notes" data-en="Run checklist">重跑清单</button>
+   <button id="open" class="primary" data-en="Open .ipynb">选择 .ipynb</button>
+  </div>
+ </section>
+ <input type="file" id="book" accept=".ipynb" hidden>
+ <input type="file" id="files" multiple hidden>
+ <p class="error" role="alert" id="error" hidden></p>
+ <div class="note" role="status" id="status" hidden></div>
+ <div id="work" hidden>
+   <div class="overview">
+     <section id="result" class="card"></section>
+     <section id="run" class="card"></section>
+   </div>
+   <div id="save" class="card" hidden></div>
+   <div class="columns">
+     <section class="card inputs">
+       <div class="between wrap">
+         <div><h2 data-en="Input files">输入文件</h2><p id="hint" class="hint"></p></div>
+         <button class="soft" id="match"></button>
+       </div>
+       <div id="table"></div>
+       <div id="pages" class="between wrap"></div>
+       <div id="attention" hidden></div>
+     </section>
+     <section class="card bundle">
+       <div class="between">
+         <h2 data-en="Inside the ZIP">压缩包预览</h2>
+         <span id="size" class="hint"></span>
+       </div>
+       <div id="tree"></div>
+       <label class="tick"><input type="checkbox" id="clear" checked><span data-en="Clear outputs &amp; counters in the copy">清空副本里的旧输出和运行编号</span></label>
+       <p id="carry" class="hint"></p>
+       <button class="primary full" id="build"></button>
+       <p class="hint" id="next"></p>
+     </section>
+   </div>
+   <div class="fine between wrap"><p data-en="Drop a Python .ipynb up to 16 MiB. This page never executes notebook code or opens its links. Use a fresh kernel after extracting.">可拖入 16 MiB 以内的 Python 笔记本。网页不运行代码、不访问文件中的链接。请解压后在新内核里重跑。</p><button class="link" id="limits" data-en="Supported readers">支持的读取方式</button></div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="box" aria-labelledby="boxTitle">
+ <div class="head between"><h2 id="boxTitle"></h2><button class="close" id="close" aria-label="关闭">✕</button></div>
+ <div class="body" id="pane"></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../deck/package.js"></script>
+<script src="vendor/python.js"></script>
+<script src="paths.js"></script>
+<script src="parser.js"></script>
+<script src="document.js"></script>
+<script src="pack.js"></script>
+<script src="demo.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

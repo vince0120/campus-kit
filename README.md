@@ -140,6 +140,7 @@
 | [活动选片](guides/burst.md) | 按相似画面分组，同步放大看细节。给同学一份离线编号小样，汇总推荐，按顺序导出。 | [挑一张封面](https://vince0120.github.io/campus-kit/burst/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-burst.html) |
 | [赶校车](guides/shuttle.md) | 按班次表倒推跨校区出门时间，试算首程晚到后能否接上下一班，导出日历提醒。 | [试试晚 5 分钟](https://vince0120.github.io/campus-kit/shuttle/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-shuttle.html) |
 | [换机检查](guides/deck.md) | 查 PPTX 外链，补回原视频、音频和图片，带清单到教室试播 | [试修一段视频](https://vince0120.github.io/campus-kit/deck/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-deck.html) |
+| [重跑包](guides/notebook.md) | 核对 Python 笔记本的数据路径和运行记录，保留相对目录打包所选附件 | [补齐作业文件](https://vince0120.github.io/campus-kit/notebook/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notebook.html) |
 
 ## 数据与离线使用
 
@@ -183,3 +184,5 @@ node scripts/check.cjs --browser
 CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动和课件定位内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印和课件找改动还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
 
 课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。自习接力也使用同一份 qrcode-generator。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。
+
+重跑包使用 Lezer 的 Python 语法解析器。四个 MIT 组件的[版本、出处与许可](docs/notebook/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-notebook.py` 从固定版本重新生成，脚本核对每个压缩包的 SHA-512。

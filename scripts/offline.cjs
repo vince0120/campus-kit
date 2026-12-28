@@ -25,6 +25,7 @@ async function build(){
  add('PDFJS-NOTICES.txt',utf8(path.join(root,'folio','vendor','LICENSES.txt')));
  add('PDF-LIB-NOTICES.txt',utf8(path.join(root,'handout','vendor','LICENSES.txt')));
  add('QR-NOTICES.txt',utf8(path.join(root,'links','vendor','LICENSES.txt')));
+ add('LEZER-NOTICES.txt',utf8(path.join(root,'notebook','vendor','LICENSES.txt')));
  for(const slug of fs.readdirSync(root).sort()){
    const file=path.join(root,slug,'index.html');
    if(!fs.existsSync(file))continue;

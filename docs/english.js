@@ -43,7 +43,8 @@ const CampusEnglish=(()=>{
    calibrate:['Calibration Lab','Check a linear fit with repeated standards, compare sweeps and invert the prediction band for a new reading.','physics sensor residuals inverse prediction interval regression lack of fit XLSX CSV',true],
    burst:['Burst Desk','Group similar event shots and zoom two photos in sync. Collect picks from an offline ballot and export copies in order.','club event team photography photo culling contact sheet bursts voting side by side JPEG',true],
    shuttle:['Shuttle Planner','Find the latest time to leave for class. Test a delayed transfer, compare earlier rides and set a reminder.','bus transfer timetable commute shuttle campus late missed departure bus stop schedule transport XLSX ICS return',true],
-   deck:['Deck Check','Find linked media in a PPTX and embed your local video, audio and images in a new copy.','slides presentation powerpoint file video audio images broken media links classroom offline fonts transfer',true]
+   deck:['Deck Check','Find linked media in a PPTX and embed your local video, audio and images in a new copy.','slides presentation powerpoint file video audio images broken media links classroom offline fonts transfer',true],
+   notebook:['Notebook Pack','Check Python paths, bundle selected inputs with the notebook and spot cells that may need a fresh run.','jupyter ipynb data python file paths broken notebook zip missing input assignment run all csv homework',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

@@ -524,3 +524,16 @@
 - 离线网页修复示例里的 2 秒无声 MP4。暂移源文件后，PowerPoint 报告嵌入为真、链接为假、时长 2,000 ms。另一份含本机外链的 1 秒视频也通过。两页分别导出 854 × 480 PNG，与修改前逐字节一致，第一页备注和第二页隐藏状态保留。
 - 同一流程批量补入 1 秒静音 WAV 与 PNG。移开源文件后，音频为内嵌、1,000 ms，图片为普通图片对象。两页导出结果与修改前分别一致。这些数据只涉及自制文件和此 PowerPoint 环境，未测试所有编码、播放器和放映效果。
 - [结构回归](../scripts/eval-deck.cjs) 在离线浏览器内变换自制示例。50 组通过，含 21 份生成并复查的副本。30 页压力样本中 29 页引用同一个视频，只写入一个新视频部件。可在安装 Playwright 和浏览器后运行 node scripts/eval-deck.cjs。另见 [包与清单测试](../tests/deck.test.cjs)、[浏览器操作](../tests/deck.browser.cjs) 和 [使用指南](../guides/deck.md)。
+
+## 43 · 重跑包 / Notebook Pack
+
+[本轮周榜第 9 的 MLflow](trending-2026-12-28.md) 有一条很具体的[目录结构需求](https://github.com/mlflow/mlflow/issues/13420)。只拷贝依赖文件，可能丢掉调用方指望的父目录。把这一问题放到课程作业里，[犹他大学一门课的提交要求](https://sutherland.che.utah.edu/teaching/chen6703/6703homework/)提到了附带必要的数据与图片、重启内核运行全部。[Jupyter 可复现性研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC8106381/)也讨论了依赖、隐式状态、执行顺序和数据可访问性。没有把科研语料中的失败比例当作大学作业的失败比例。
+
+**选择。** 按 [nbformat](https://nbformat.readthedocs.io/en/latest/format_description.html) 读取单元，以 [Lezer Python](https://github.com/lezer-parser/python) 解析语法和原文位置，无需浏览器内的 Python 环境。调用、注释与普通字符串分开处理。参考 [Data 8 读表接口](https://www.data8.org/datascience/_autosummary/datascience.tables.Table.read_table.html)，识别课程常用的目录加文件名。保留向上相对路径的做法是将笔记本本身放进更深的目录。替换时只在原始 JSON 选定字段内修改，避免把其他区域的大整数等内容重新编码。所选附件写入后与原件逐字节核对。清空输出可关闭，不自动改执行顺序。
+
+**验证。**
+
+- [160 组对照](../scripts/eval-notebook-paths.py)包括 12 种读取写法 × 12 个路径变体，以及 16 组不应自动改写的对照。对比 CPython 的语法树、注释与 ZIP 目标路径，160 组一致。运行 python scripts/eval-notebook-paths.py。
+- [公开教材检查](../scripts/eval-notebook-books.py)静态读取 [Data 8 教材 41a47b8](https://github.com/data-8/textbook/tree/41a47b89e03bf8edd1bed013b1ab225220212823/chapters) 的 80 份和 [Python Data Science Handbook d662314](https://github.com/jakevdp/PythonDataScienceHandbook/tree/d66231454ef753818dc9213c9b5942e067266966/notebooks) 当前版的 67 份文件。未执行或再分发教材代码。132 份可检查，共 2,213 个非空代码单元，14 份没有非空代码，1 份无单元。独立脚本只找 pd.read_csv、pd.read_json、Table.read_table、imread 四种写法，忽略绘图指令，39 个单元因语法等未进入参考分析。按单元、行号和可解析的路径值核对，参考集合 78 条均对上。其中 60 条向上引用目录，8 条存在通配导入遮蔽风险，需单独确认。另有 13 条普通相对路径、3 条网址、2 条可能由前序步骤生成的图片。该检查不衡量未知依赖的召回率，也没有证明教材都能运行。向脚本依次传入这两份固定版本的本地根目录即可复核。
+- [新内核实跑](../scripts/eval-notebook.py)只使用项目自制的等车示例。两个版本分别把笔记本放在根目录和 work/part2/。逐一核对内容、校验格式，在两个干净的 Python 3 内核里从头执行。两次运行编号均为 1 到 4，五个数的均值为 8.0、最大值为 12。使用 nbformat 5.11.1、nbclient 0.11.0、ipykernel 7.4.0。可在安装这些依赖后运行 python scripts/eval-notebook.py。该脚本拒绝传入外部文件。
+- [算法测试](../tests/notebook.test.cjs)、[离线浏览器测试](../tests/notebook.browser.cjs)、[使用范围](../guides/notebook.md)和 [Lezer 许可及来源](../docs/notebook/vendor/LICENSES.txt)。

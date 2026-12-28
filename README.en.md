@@ -108,6 +108,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Burst Desk](https://vince0120.github.io/campus-kit/burst/?lang=en) | Compare club photos at full detail, share an offline ballot and export chosen copies in order. |
 | [Shuttle Planner](https://vince0120.github.io/campus-kit/shuttle/?lang=en) | Check the last feasible departure before class, test a missed connection and export a calendar alert. Enter your own timetable in UTC+8. |
 | [Deck Check](https://vince0120.github.io/campus-kit/deck/?lang=en) | Find slide links to local files, embed your media into a PPTX copy and take a checklist to the classroom. |
+| [Notebook Pack](https://vince0120.github.io/campus-kit/notebook/?lang=en) | Check Python notebook paths and saved execution order. Include selected inputs in a ZIP for a clean rerun. |
 
 ## Privacy
 
@@ -124,3 +125,5 @@ After adding a tool to the directory, add its prompt and art description to `scr
 [Report a reproducible bug or suggest a student workflow](https://github.com/vince0120/campus-kit/issues/new/choose). Please use synthetic examples. If this project helps, a star makes it easier to find again.
 
 CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts and Slide Changes also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.
+
+Notebook Pack includes the Lezer Python parser. [Versions, sources and MIT licenses](docs/notebook/vendor/LICENSES.txt) are bundled offline. Run `python scripts/vendor-notebook.py` to rebuild it from the pinned archives with SHA-512 checks.
