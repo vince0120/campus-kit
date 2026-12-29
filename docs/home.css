@@ -681,3 +681,5 @@ html[lang=en] .categories button{font-size:13px}
 
 .lineArt{--art:#e2eaf8;--brand:#315597;--tint:#eaf0fb}
 .linesTile{filter:drop-shadow(0 7px 5px #19334b20);transform:rotate(4deg)}
+.noticeArt{--brand:#14634d;--art:#d8eae2;--tint:#e3f3eb}
+.noticeTile{filter:drop-shadow(0 5px 5px #1546321a)}

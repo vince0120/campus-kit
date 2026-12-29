@@ -70,7 +70,8 @@ const CampusEnglish=(()=>{
    hours:['Office Hours','Can I step away for 15 minutes? Compare waits, group tickets by consent and project numbers only.','queue office hours help TA line desk call away return hours grouping opt in',true],
    split:['Split Check','Are the same subjects in training and validation? Trace shared sources, regroup rows and keep test data fixed.','dataset train test split leakage group stratification model audit machine learning',true],
    mend:['Lecture Patch','Align two recordings, listen and patch a missing sentence from a backup. Keep the original timeline.','lecture patch dropout restore audio drift wave microphone sync missing sentence recording WAV',true],
-   lines:['Line Labels','Label each line, mark gaps and check a chart in black ink. Download SVG, PNG or a figure with tables.','direct labels legend series multiple curves line chart grayscale gaps labels print black and white SVG',true]
+   lines:['Line Labels','Label each line, mark gaps and check a chart in black ink. Download SVG, PNG or a figure with tables.','direct labels legend series multiple curves line chart grayscale gaps labels print black and white SVG',true],
+   notice:['Notice Diff','See what changed in two announcements. Check dates, links and same-name files. Save reviewed actions.','course news compare notices updated deadline room diff changed files identical copy text links reordering',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

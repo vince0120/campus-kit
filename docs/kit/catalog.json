@@ -700,8 +700,8 @@
     "links/app.js"
    ],
    "packed": [
-    436129,
-    "94ec56c58f48e7785251b3a82253cd3c662614f00a79deeab303204aac1ee87b"
+    436468,
+    "b82ac93b1ec419d0f14da98c303c7969c8207dc4e16d37631d42ef5347588593"
    ]
   },
   "mask": {
@@ -882,6 +882,30 @@
    "packed": [
     3379915,
     "31d6181894677ec35b81c7b9ccfd65340ea6146e6409da77ef87c09e779480ce"
+   ]
+  },
+  "notice": {
+   "files": [
+    "notice/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "notice/notice.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "notice/read.js",
+    "notice/text.js",
+    "notice/align.js",
+    "notice/files.js",
+    "notice/book.js",
+    "notice/example.js",
+    "notice/ui.js",
+    "notice/menus.js",
+    "notice/verify.js",
+    "notice/app.js"
+   ],
+   "packed": [
+    87539,
+    "6a7224d4a1f999ba6989cf288784c53859a014330a09e3a6cdb25a4c99494345"
    ]
   },
   "ocr": {
@@ -2534,12 +2558,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4476,
-   "593ffb315276ebebb8c82e9dc84a9ff02169bd1536bd5c6de9edb5afd0b89a71"
+   4571,
+   "ea2a7940b10acc75b1bfcb527f95b5cc70a4dd322761bf3fc6083eaed410a182"
   ],
   "english.js": [
-   17477,
-   "3246eb4bc59a75158757eb0c45b23689bd526333bc9b34e72fe2c6c174fa5511"
+   17721,
+   "10f75b6c8acdd557c14b385ff6529ebce228e35c90f8cf1ee54b82720396254e"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -2832,6 +2856,54 @@
   "notes/app.js": [
    36274,
    "cd8108d27b4018610e0fb8c2bdefb169915c5f250ca774d6aa03fbbf16115623"
+  ],
+  "notice/index.html": [
+   4171,
+   "11d3e28088260bc4059e5fdc63f605e18d98c7f77e5dd1902ed7f117a706e962"
+  ],
+  "notice/notice.css": [
+   8579,
+   "3ac10d2777f3d0b3dc8062a30096cfa24256838fd333a35c01a883476fd34c77"
+  ],
+  "notice/read.js": [
+   4274,
+   "1ad803b1cb84e9540a12733423203d157f8437da41e252bac30fffef8f57b2e3"
+  ],
+  "notice/text.js": [
+   4147,
+   "b8d4e6f738c87da6983928b72c3983b7fdb5f73c670286d4d045f2a58f9c7eab"
+  ],
+  "notice/align.js": [
+   9411,
+   "79bc36d7524df8e36d0c2ccc66957dfb246ebbad6d0788ebbdde2c2ceb3f4fca"
+  ],
+  "notice/files.js": [
+   1396,
+   "fffa97911ab65349d31d43c7c8c7a74616d8db007b465f2d05653e59f52ea637"
+  ],
+  "notice/book.js": [
+   3248,
+   "7217e6ef34da8bc163bf0089512e1e68583832446ea51cc26a57f64e96dc326c"
+  ],
+  "notice/example.js": [
+   1814,
+   "3c8bf9c57182e90de5496905d041f2699896cdd0a1dc98d4ca57beff7da9d62a"
+  ],
+  "notice/ui.js": [
+   5640,
+   "c02ee59ac558571d7fa801aaef7cdc2bbaf92a687e541537b3c6a58fc8d59c62"
+  ],
+  "notice/menus.js": [
+   11834,
+   "9e78a672fc9045667ec964d560aa6889c35997dba317253cac31cd7ae0580b38"
+  ],
+  "notice/verify.js": [
+   4049,
+   "75f6c741760feb4d3d95d403e9773a9ab80e18c6064bd5116c2037d25a93cb30"
+  ],
+  "notice/app.js": [
+   13384,
+   "8ffdfcb2501aeb5aa5041d004a69baaaf9eaa48e88bd72b0c59cfa08523b4103"
   ],
   "ocr/index.html": [
    6433,

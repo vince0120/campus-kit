@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="两版通知哪里不同？查找改期、教室变更、附件换链接，对比同名文件。Comparing two course announcements? Check deadlines, links and file contents locally.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/notice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/notice/">
+<meta property="og:title" content="通知对版 · Notice Diff | CampusKit">
+<meta property="og:description" content="两版通知哪里变了？逐条核对时间、教室和链接，还能比较同名附件。 See what changed in two announcements. Check dates, links and same-name files. Save reviewed actions.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/notice.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 通知对版 · Notice Diff。两份通知并排，旧版中的一行被划掉，新版中的一行打了勾。两个截止日都在，谁要提前交？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>通知对版 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="notice.css">
+</head>
+<body data-app="通知对版">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Notice Diff">通知对版</h1>
+   <p data-en="Compare two announcements. Check dates, rooms and links, then save your next steps.">两版通知哪里变了？对照日期、地点和链接，记下要办的事。</p>
+  </div>
+  <div class="actions">
+   <button id="examples" class="link" data-en="Examples">换个例子</button>
+   <button id="attachments" data-en="Check files">核对附件</button>
+   <button id="open" class="primary" data-en="Compare notices">对比我的通知</button>
+  </div>
+ </div>
+ <p id="error" class="error" role="alert" hidden></p>
+ <div id="work">
+  <section id="quiz" class="card pad" hidden></section>
+  <section class="card" id="board">
+   <div class="head">
+    <div class="between wrap">
+     <div class="headline"><span class="tag" id="origin"></span><h2 id="caption"></h2></div>
+     <button id="source" class="link" data-en="View sources">查看两版原文</button>
+    </div>
+    <div id="filters" class="between wrap">
+     <div id="tabs" class="row wrap" role="group" aria-label="显示范围"></div>
+     <select id="tag" aria-label="按内容筛选"></select>
+    </div>
+    <p id="counts" aria-live="polite"></p>
+   </div>
+   <div id="list"></div>
+   <div id="pages" class="between wrap" hidden>
+    <button id="prev" data-en="Back">上一页</button>
+    <span id="page"></span>
+    <button id="next" data-en="Next">下一页</button>
+   </div>
+  </section>
+  <section id="steps" class="card pad"></section>
+  <section id="fileCard" class="card pad"></section>
+  <div id="tips"></div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close"></button></div>
+  <div id="content"></div>
+  <p id="problem" class="error" role="alert" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="read.js"></script>
+<script src="text.js"></script>
+<script src="align.js"></script>
+<script src="files.js"></script>
+<script src="book.js"></script>
+<script src="example.js"></script>
+<script src="ui.js"></script>
+<script src="menus.js"></script>
+<script src="verify.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

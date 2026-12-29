@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  notice:['对比通知正文、链接和两份附件','Compare announcement text, link targets and files',
+    '通知对版|两版通知|同名附件|通知改了|通知修改|附件更新|新旧通知|公告改动|更新通知|compare notices|announcement changes|notice diff|same name files|same filename',
+    '通知|公告|附件|报名表|模板|原文|announcements|announcement|notice|notices|attachment|attachments',
+    '新版|对比|改动|变化|比较|内容相同|同名|更新|差异|重发|修改|一样|改过|换了|changed|new version|compare|different|diff|revised|identical|updated|same name'],
   lines:['在线尾排标签，查缺测，预览黑白打印','Label lines directly and preview them in black ink',
     '曲线直标|末端标注|末尾标注|线尾标签|曲线的名字|图例挤|线条分不清|折线标签|折线末端|direct labels|label my lines|line labels|label lines|end labels|grayscale chart',
     '曲线|折线|图例|论文图|多条线|线型|图表|线条|折线图|lines|plot|legend|graph|chart|curves|series',

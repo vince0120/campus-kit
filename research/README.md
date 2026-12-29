@@ -788,3 +788,11 @@
 [周榜](trending-2026-12-29-pm.md)中的 [MLflow](https://github.com/mlflow/mlflow/issues/12992) 用户曾提出多条曲线难以靠颜色分辨。[adjustText #182](https://github.com/Phlya/adjustText/issues/182) 还提到标签移动后引线交叉。这里把名字放在线尾，同刻度分图保留缺测和早停，配合符号、黑白预览和数值表核对。
 
 用 [UCI 北京十二站](https://doi.org/10.24432/C5RK5G) 1,461 天的数据检查两种图宽。浏览器逐一测量 34,934 个标签，右侧文字无重叠，引线无交叉。单栏的 1,461 张图全都需要增高。这个检查不涉及图内曲线之间的交叉。
+
+## 70 · 通知对版
+
+[两份作业谁提前交？](https://vince0120.github.io/campus-kit/notice/) · [逐条核对与附件](../guides/notice.md) · [真实修订与验证脚本](notice-study.md)
+
+[周榜首位](trending-2026-12-29-pm.md)的 [Horizon #180](https://github.com/Thysrael/Horizon/issues/180) 提到只看摘要会丢掉关联线索。课程通知要同时关注两件事，哪几行说的是同一项作业，哪几处要求已经改了。[Data 8 的一次修订](https://github.com/data-8/fa26/commit/24f9177b0b2058de9c5421609b7e6bd96ecfefee)中两项任务的先后位置发生变化。[西安交大教务处](https://dean.xjtu.edu.cn/info/1093/9282.htm)也有更新附件的实例。
+
+比较 15 组公开课程文件，逐行记录两版的 734 和 726 个非空行。单独按行计数，旧版独有 37 行，新版独有 29 行。工具列出 29 处修改和 8 行移除。行号配对由人核对，仍需查看实际发布的通知。

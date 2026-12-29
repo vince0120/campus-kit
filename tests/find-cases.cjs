@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ notice:['新旧通知对比怎么看改动','What changed between two versions of the announcement?'],
  lines:['把折线图印成黑白后线条分不清怎么办','How do I label lines directly in a black and white chart?'],
  mend:['授课录音突然没声，能用另一份补上吗','Can I fill an audio dropout from a second copy of the lecture?'],
  split:['同一个人同时在训练集和验证集，如何查数据泄漏','Do I have the same subjects in training and validation sets?'],
@@ -85,6 +86,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ notice:'教务处重发了同名附件，内容一样吗',
  lines:'论文图的图例挤在一起怎么标注',
  mend:'两路麦克风录音能不能把缺的一句补上',
  split:'视频抽帧后怎样按来源分组切分',

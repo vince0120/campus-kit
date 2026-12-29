@@ -90,6 +90,12 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #fix');
    await r.click('#fix');a.match(await r.innerText('#left'),/3 \/ 18/);
    a.ok(r.url().endsWith('split/'+query));await fits(r);
+   const updates=['notice','due','changes','delta','audit'];
+   await r.goto(base+query+'#kit='+updates.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Class updates kit':'课程变更工具单');
+   a.deepEqual(await ordered(r),updates);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #pick1');
+   await r.click('#pick1');a.match(await r.innerText('#quiz'),/答对了|Correct/);await fits(r);
    const withLabels=['split','curve','lines','pair','notebook','plot'];
    await r.goto(base+query+'#kit='+withLabels.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Model training kit':'模型实验工具单');

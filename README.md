@@ -16,7 +16,8 @@
 
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
-| [87.96% 和 95.78% →](https://vince0120.github.io/campus-kit/split/?quiz=1) | 同一批 3,645 条记录，哪个成绩测的是从没见过的人？ | [复现实验](research/split-study.md) · [模型实验工具单](https://vince0120.github.io/campus-kit/#kit=split,curve,pair,notebook,plot) |
+| [谁要提前交 →](https://vince0120.github.io/campus-kit/notice/) | 两版通知都有 10 日和 12 日，哪份作业少了两天？ | [看同名附件怎么比](guides/notice.md) · [课程变更工具单](https://vince0120.github.io/campus-kit/#kit=notice,due,changes,delta,audit) |
+| [87.96% 和 95.78% →](https://vince0120.github.io/campus-kit/split/?quiz=1) | 同一批 3,645 条记录，哪个成绩测的是从没见过的人？ | [复现实验](research/split-study.md) · [模型实验工具单](https://vince0120.github.io/campus-kit/#kit=split,curve,lines,pair,notebook,plot) |
 | [四张纸，七面扫描件 →](https://vince0120.github.io/campus-kit/duplex/) | 漏扫了哪一面？如果有八张扫描件，能保证没漏吗？ | [看补扫演示](guides/duplex.md) · [纸质作业工具单](https://vince0120.github.io/campus-kit/#kit=bind,duplex,gutter,collect) |
 | [简历 A 还是 B →](https://vince0120.github.io/campus-kit/flow/) | 两份 PDF 外观一样，哪份会把「教育经历」插进联系方式？ | [看看三种读法](guides/flow.md) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch) |
 | [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,meter,rota,share,shuttle) |
@@ -103,7 +104,7 @@
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
 | [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) | 资料链接卡 → 三视图练习 → 讨论换组 → 举卡投票 → 补板书 → 取数 → 不确定度 → 查课件变化 |
 | [助教带课](https://vince0120.github.io/campus-kit/#kit=links,handout,mix,vote,board,bubble,collect,peer) | 发链接 → 拼印 → 换组 → 投票 → 整理板书 → 自测 → 核对收件 → 互评 |
-| [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,delta,sync,cue,replay) | 补全板书 → 查找课件 → 更新页码 → 对齐字幕 → 按页跳转录屏 → 循环回听 |
+| [听课补记](https://vince0120.github.io/campus-kit/#kit=board,folio,delta,mend,gap,sync,cue,replay) | 补全板书 → 查找课件 → 更新页码 → 补录音缺句 → 跳过停顿 → 对齐字幕 → 按页跳转录屏 → 循环回听 |
 | [课后自测](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo) | 课件旁记疑问 → 遮图练习 → 整理带图闪卡 → 对照字幕听写 |
 
 给教室里的同学发一份，点开[期末复习投屏卡](https://vince0120.github.io/campus-kit/links/#kit=changes,grade,review,folio,replay,bubble,due)。可直接投屏，也能排成纸卡。扫码后按上表顺序打开工具单。
@@ -197,6 +198,7 @@
 | [划分体检](guides/split.md) | 沿样本来源查训练与验证重合，保留测试集，按组调整划分并复核 | [查同源记录](https://vince0120.github.io/campus-kit/split/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-split.html) |
 | [录音补句](guides/mend.md) | 用备份录音补一句，保留主录音的时间线。试听、逐段确认、导出 WAV | [听一听](https://vince0120.github.io/campus-kit/mend/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mend.html) |
 | [曲线直标](guides/lines.md) | 给折线直接标上名字，保留缺测和早停，导出黑白分图 | [读六站曲线](https://vince0120.github.io/campus-kit/lines/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-lines.html) |
+| [通知对版](guides/notice.md) | 按事项对照两版通知，找改期、换链接和同名附件差异 | [查哪项提前交](https://vince0120.github.io/campus-kit/notice/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notice.html) |
 
 ## 数据与离线使用
 

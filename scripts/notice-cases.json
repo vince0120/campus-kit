@@ -1,0 +1,328 @@
+[
+  {
+    "repo": "DS-100/fa26",
+    "head": "9c5b0f0666c32618b4703a5869c77c1406cc864a",
+    "path": "gradproject.md",
+    "base": "d3db2cb73294ece86450cd9f93b5e8055fe4c620",
+    "add": 5,
+    "del": 5,
+    "hash": {
+      "base": "8644fd9c8f663fb091b4b6b2a91b5baefccd6b57440b933e3f3c4a010292f453",
+      "head": "c73c7196aa14a249b7628ac85ad80e1273df8766347177c7a50361a0f8d59453"
+    },
+    "links": [
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        36,
+        36
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/fa26",
+    "head": "38a03412d46db273d4b4963918ab3f5f7e1f065c",
+    "path": "gradproject.md",
+    "base": "fea8f9bdf603d6b58d3a4cf1a6f7e95b705e8e26",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "79cf818bbafbbd89500d01a3d133d98a40f1462f8ae4859ff48e134ea27f7a80",
+      "head": "648ecaeb564c310bccade264707547c1c9a52540e6a6af9252855d9d77af5b2e"
+    },
+    "links": [
+      [
+        32,
+        32
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/fa26",
+    "head": "46ccf7b115cb98672bca7f13ac1727c975410528",
+    "path": "gradproject.md",
+    "base": "208c2caa849d33bd92419cc80a90a96a9c55adf5",
+    "add": 5,
+    "del": 14,
+    "hash": {
+      "base": "e14a5bcc9becaf4f942893a3a605fd993dc9849913803f5f33c1a068f28b91a6",
+      "head": "e05c09c875052febfcd209753db98a048e2253fa5b87c38b0c77f16786e8222d"
+    },
+    "links": [
+      [
+        26,
+        26
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        36,
+        35
+      ],
+      [
+        38,
+        37
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/sp26",
+    "head": "fc27f5ac03261515da54b1a6b0b83ae2b7c99b6d",
+    "path": "gradproject.md",
+    "base": "c9fe0907485a9bd754982f19cc5430054a3a77e7",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "be3bdec1c3ac67ac29587525629dd0a68cc8c81f2e985d3dd2ade0304ddd85e7",
+      "head": "aba50ea16a51783ae849a2a468bcb95951d20b655ec20fbac8a8f80b06009370"
+    },
+    "links": [
+      [
+        34,
+        34
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/fa25",
+    "head": "729cc82e8c34f2a40c781a142de14f2160efa0c7",
+    "path": "_modules/week-14.md",
+    "base": "3ff3de56a7b6b8dac8f072ec0a0f98645bce8320",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "93bfb4ea0a382fedf14af7b6865cdeedbdfa660ab5d168feb0ebbe10c03c97fb",
+      "head": "70c3d2dca821003c6aa1144e42388c5c55f85cd7daea4061620440c2b742f5ae"
+    },
+    "links": [
+      [
+        15,
+        15
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/fa25",
+    "head": "458f9028b0e2e55c4987e7422290775ee14985d4",
+    "path": "_modules/week-13.md",
+    "base": "e6d436fd4d05f5e11cf8849660eb899840e539c7",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "587d0f17dff147aef1a8df76eef9f9ad5357e578dc442585fe9c8fab2f0aecab",
+      "head": "6b72dbc604c4232415522357275ce0307814ba8aa3738e1c617c8e29fa626dd1"
+    },
+    "links": [
+      [
+        13,
+        13
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/sp25",
+    "head": "02ff5da856a85f16291ba556e4b7da781cc5de34",
+    "path": "gradproject-nlp.md",
+    "base": "b91c1bf97483df6bcd9de60339a18ae617602892",
+    "add": 4,
+    "del": 4,
+    "hash": {
+      "base": "adf7a02a10cc6bac47e18094540deb8ed33f7d6d0329fa260c551cb587c15878",
+      "head": "85022dcea8bc5a304c7f1e16d2ce2d25dabe82edfbe4e903b6e2305725846b9a"
+    },
+    "links": [
+      [
+        168,
+        168
+      ],
+      [
+        170,
+        170
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        190,
+        190
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/sp25",
+    "head": "b91c1bf97483df6bcd9de60339a18ae617602892",
+    "path": "gradproject-cv.md",
+    "base": "a2f0f57f738a9751b4e5751a1347493804140a4e",
+    "add": 4,
+    "del": 4,
+    "hash": {
+      "base": "5867962254fdb14584eccb2fb8455fa6b9463e5fba50edd542848c0cf63fb764",
+      "head": "8ae18b644b2ad0c472a0898775f7763bd8611694f91f3dddbfcc65121019142b"
+    },
+    "links": [
+      [
+        141,
+        141
+      ],
+      [
+        143,
+        143
+      ],
+      [
+        158,
+        158
+      ],
+      [
+        163,
+        163
+      ]
+    ]
+  },
+  {
+    "repo": "DS-100/sp25",
+    "head": "a2f0f57f738a9751b4e5751a1347493804140a4e",
+    "path": "gradproject.md",
+    "base": "5afe3d7a6c351f07f8a3f957985a6473ac7e9121",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "e3e80c566b66db229db5aee7fa00fefd5a831576146cd89928ac0cba82575b7c",
+      "head": "24eae1d0cd5339567a71ac449f1b6d9aaec74eea62f3f0b1fbb229249569e8ff"
+    },
+    "links": [
+      [
+        30,
+        30
+      ]
+    ]
+  },
+  {
+    "repo": "data-8/fa26",
+    "head": "24f9177b0b2058de9c5421609b7e6bd96ecfefee",
+    "path": "_announcements/week-15.md",
+    "base": "a1cefbf9a19ce1d25618d017b0f123e4d21efa3e",
+    "add": 2,
+    "del": 2,
+    "hash": {
+      "base": "01a6a167985c8143651a07be0491437ff70b772562603e3c1c485a4a0bb2aca8",
+      "head": "2a003f3ed43c738c51fa2c4688a89464165d4b67b2671cfd9c3f96834f6c349f"
+    },
+    "links": [
+      [
+        13,
+        15
+      ],
+      [
+        15,
+        13
+      ]
+    ]
+  },
+  {
+    "repo": "data-8/sp26",
+    "head": "215e462b8d18818c38892eeb555463bc3a8f0e81",
+    "path": "_announcements/week-2.md",
+    "base": "298df94957d64673d2dd617f2c3a1ca0523f52ff",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "1ab92dcf4a347b685c2966cbf59dcb349f8c544e5dabc223f84210989aaaa282",
+      "head": "a6aaf613a3c1c8103605157dbc5cc2ae3481df300b1788abf16da6635173f792"
+    },
+    "links": [
+      [
+        10,
+        10
+      ]
+    ]
+  },
+  {
+    "repo": "data-8/fa25",
+    "head": "680764e06ea662a2f45902b688b2562c3240be34",
+    "path": "_announcements/week-9.md",
+    "base": "c220b0bf72bf8317fed1c758ee413ff57b7569ab",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "731405449aa73e3abd7c05e321553f18b8f4ae1140fb7cdc2161fd42e69f7c6d",
+      "head": "ac69ee5ece4b7625e5e0c53d4956d70719ec2bd4701e8dbf74de0458bbaeebcf"
+    },
+    "links": [
+      [
+        9,
+        9
+      ]
+    ]
+  },
+  {
+    "repo": "data-8/fa24",
+    "head": "ea4a19eefd1a8befd16b6f9a7e2b217c7c873b64",
+    "path": "_modules/week-15.md",
+    "base": "03ccb1f7fa10337cdc3cf2fb0089a0225e736861",
+    "add": 2,
+    "del": 2,
+    "hash": {
+      "base": "0e58521d6253b9d6de500150afbfa2d075c092c0bbe875c2aa0aea3e063dee0d",
+      "head": "15625b0c1acbcbff6c90ee390bb256af3e820e7431b8bd85f6f9d71f497c13ad"
+    },
+    "links": [
+      [
+        21,
+        12
+      ]
+    ]
+  },
+  {
+    "repo": "data-8/sp25",
+    "head": "2bb1a28a4979bc57634e596dab1113083772ef90",
+    "path": "_modules/week-06.md",
+    "base": "ff1e522bdaf4f3318a9f8c7cdcb469b76faaa43d",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "d2c73eeea752dbfc59e882637324f11606b40156ff9a159eba9fdce14ec8983b",
+      "head": "97cee7a93635a15c3c0eb9dc8c6c5ee10a8dcaf692dc3a534e65294d4bc4dd78"
+    },
+    "links": [
+      [
+        25,
+        25
+      ]
+    ]
+  },
+  {
+    "repo": "data-8/sp25",
+    "head": "731defbc3969959b11b2feb29f467f6607fa276b",
+    "path": "_modules/week-03.md",
+    "base": "ae9a12142a0f170ecefa8a70a4dd3cb4dd008a8b",
+    "add": 1,
+    "del": 1,
+    "hash": {
+      "base": "d166306baff1fd2df5fbe36384749c59b63e287f5378a3088500e1cea30329f1",
+      "head": "ebe69da014d27188916e3f694d20ff7d1e2a936bb2844db7003251d195546b46"
+    },
+    "links": [
+      [
+        11,
+        11
+      ]
+    ]
+  }
+]
