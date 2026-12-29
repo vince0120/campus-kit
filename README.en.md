@@ -167,6 +167,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Lecture Patch](https://vince0120.github.io/campus-kit/mend/?lang=en) | Align two recordings, listen to a missing sentence and patch it without shifting your notes. [Guide](guides/mend.md#lecture-patch) |
 | [Line Labels](https://vince0120.github.io/campus-kit/lines/?lang=en) | Label each line, preserve data gaps and compare runs in panels with shared axes. Export SVG, PNG or a figure with tables. [Guide](guides/lines.md#line-labels) |
 | [Notice Diff](https://vince0120.github.io/campus-kit/notice/?lang=en) | Compare two announcements, check links and same-name attachments, then save reviewed actions. [Guide](guides/notice.md#notice-diff) |
+| [Copy Check](https://vince0120.github.io/campus-kit/copycheck/?lang=en) | Compare folders or SHA-256 lists and pack just the missing paths. [Guide](guides/copycheck.md#copy-check) |
 
 ## Privacy
 
@@ -197,5 +198,7 @@ Section Swap uses HiGHS 1.16.1 locally. Its [MIT notice and sources](docs/swap/v
 Notebook Pack includes the Lezer Python parser. [Versions, sources and MIT licenses](docs/notebook/vendor/LICENSES.txt) are bundled offline. Run `python scripts/vendor-notebook.py` to rebuild it from the pinned archives with SHA-512 checks.
 
 Application Inbox uses postal-mime 4.3.1 on this device. See its [MIT-0 notice and source](docs/apply/vendor/LICENSES.txt). Run `python scripts/vendor-apply.py` to verify the pinned SHA-512 and rebuild the bundle.
+
+Copy Check reads files in chunks with js-sha256 1.1.0. See its [MIT license and source](docs/copycheck/vendor/LICENSES.txt). Run `python scripts/vendor-copycheck.py` to verify and rebuild the bundle.
 
 The four fictional PDFs in Résumé Order embed subsets of Noto Sans SC. See the [SIL OFL 1.1 license](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/OFL.txt) and [sample generator](scripts/sample-flow.py).

@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ copycheck:['U盘里的实验数据拷齐了吗','How do I compare two folders after moving my lab data?'],
  notice:['新旧通知对比怎么看改动','What changed between two versions of the announcement?'],
  lines:['把折线图印成黑白后线条分不清怎么办','How do I label lines directly in a black and white chart?'],
  mend:['授课录音突然没声，能用另一份补上吗','Can I fill an audio dropout from a second copy of the lecture?'],
@@ -86,6 +87,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ copycheck:'从机房复制回来的备份有没有少文件',
  notice:'教务处重发了同名附件，内容一样吗',
  lines:'论文图的图例挤在一起怎么标注',
  mend:'两路麦克风录音能不能把缺的一句补上',

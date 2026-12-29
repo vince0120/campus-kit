@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  copycheck:['核对文件夹和清单，找出漏拷的路径','Check a folder or manifest for missing copies',
+    '拷贝核对|对比文件夹|两个文件夹|文件夹比对|拷齐|拷全|漏拷|补拷|sha256sum|copy check|check my backup|compare folders|verify transfer|missing files|folder comparison|compare two folders',
+    '拷贝|文件夹|备份|目录|u盘|移动硬盘|文件清单|复制|folder|folders|directory|directories|backup|usb|manifest|flash drive',
+    '漏|齐全|有没有少|对比|核对|比较|校验|完整|少了|遗漏|复制|同步|查漏|漏掉|改名|changed|renamed|missing|verify|copied|different|complete|same|compare|checksum'],
   notice:['对比通知正文、链接和两份附件','Compare announcement text, link targets and files',
     '通知对版|两版通知|同名附件|通知改了|通知修改|附件更新|新旧通知|公告改动|更新通知|compare notices|announcement changes|notice diff|same name files|same filename',
     '通知|公告|附件|报名表|模板|原文|announcements|announcement|notice|notices|attachment|attachments',

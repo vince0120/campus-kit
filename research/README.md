@@ -796,3 +796,9 @@
 [周榜首位](trending-2026-12-29-pm.md)的 [Horizon #180](https://github.com/Thysrael/Horizon/issues/180) 提到只看摘要会丢掉关联线索。课程通知要同时关注两件事，哪几行说的是同一项作业，哪几处要求已经改了。[Data 8 的一次修订](https://github.com/data-8/fa26/commit/24f9177b0b2058de9c5421609b7e6bd96ecfefee)中两项任务的先后位置发生变化。[西安交大教务处](https://dean.xjtu.edu.cn/info/1093/9282.htm)也有更新附件的实例。
 
 比较 15 组公开课程文件，逐行记录两版的 734 和 726 个非空行。单独按行计数，旧版独有 37 行，新版独有 29 行。工具列出 29 处修改和 8 行移除。行号配对由人核对，仍需查看实际发布的通知。
+
+## 71 · 拷贝核对
+
+[工具](https://vince0120.github.io/campus-kit/copycheck/) · [中英文示例](../guides/copycheck.md) · [测试数据与复现](copycheck-study.md)
+
+从 [3FS 的周榜记录](trending-2026-12-29-pm.md) 回到机房里常见的交接问题。用相对路径核对文件，再用未分配的内容逐份找回移动项。15,376 对小文件夹中有 561 对读数完整、内容份数足够，却缺原路径或同路径内容不同。真实两个 CampusKit 发布目录对照出 67 份原路径一致、3 份改变、1 份缺失，补拷包只带走那 1 份。[对照脚本](../scripts/check-copycheck-releases.cjs)

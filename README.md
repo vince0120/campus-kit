@@ -199,6 +199,7 @@
 | [录音补句](guides/mend.md) | 用备份录音补一句，保留主录音的时间线。试听、逐段确认、导出 WAV | [听一听](https://vince0120.github.io/campus-kit/mend/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mend.html) |
 | [曲线直标](guides/lines.md) | 给折线直接标上名字，保留缺测和早停，导出黑白分图 | [读六站曲线](https://vince0120.github.io/campus-kit/lines/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-lines.html) |
 | [通知对版](guides/notice.md) | 按事项对照两版通知，找改期、换链接和同名附件差异 | [查哪项提前交](https://vince0120.github.io/campus-kit/notice/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notice.html) |
+| [拷贝核对](guides/copycheck.md) | 核对机房、U 盘与宿舍的文件夹或清单，找出漏拷和同名改动，按需导出补拷包。 | [验备份](https://vince0120.github.io/campus-kit/copycheck/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-copycheck.html) |
 
 ## 数据与离线使用
 
@@ -254,5 +255,7 @@ CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩�
 重跑包使用 Lezer 的 Python 语法解析器。四个 MIT 组件的[版本、出处与许可](docs/notebook/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-notebook.py` 从固定版本重新生成，脚本核对每个压缩包的 SHA-512。
 
 实习回信使用本机打包的 postal-mime 4.3.1 解析邮件。参见 [MIT-0 许可和来源](docs/apply/vendor/LICENSES.txt)。运行 `python scripts/vendor-apply.py` 校验固定的 SHA-512 并重新打包。
+
+拷贝核对用 js-sha256 1.1.0 分块核对文件内容。见 [MIT 许可和来源](docs/copycheck/vendor/LICENSES.txt)。运行 `python scripts/vendor-copycheck.py` 校验并重新打包。
 
 简历读序的四份虚构 PDF 在文档内嵌入了 Noto Sans SC 子集。参见[字体许可 SIL OFL 1.1](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/OFL.txt) 和[示例生成脚本](scripts/sample-flow.py)。

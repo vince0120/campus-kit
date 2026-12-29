@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:">
+<meta name="description" content="从实验室拷回来的资料齐了吗？本机比对两个文件夹或 SHA-256 清单，找出同名改动、漏拷和改名的文件。Compare two folders or SHA-256 lists offline and pack only missing paths.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/copycheck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/copycheck/">
+<meta property="og:title" content="拷贝核对 · Copy Check | CampusKit">
+<meta property="og:description" content="文件数一样，资料就齐了吗？对比两个文件夹或清单，只打包需要补拷的路径。 Compare folders or SHA-256 lists. Find changed, renamed and missing files, then pack just the missing paths.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/copycheck.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 拷贝核对 · Copy Check。两只文件夹之间有双向箭头，右边的文件夹有一个勾。都是六个文件，拷齐了吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>拷贝核对 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="copycheck.css">
+</head>
+<body data-app="拷贝核对">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Copy Check">拷贝核对</h1>
+   <p data-en="Did every file make it across? Compare folders on this device, or bring a SHA-256 list from another computer.">从实验室拷回来的资料齐了吗？本机对比两个文件夹，也可以跨电脑核对清单。</p>
+  </div>
+  <div class="actions">
+   <button id="examples" class="link" data-en="Examples">换个例子</button>
+   <button id="reset" data-en="Clear">清空</button>
+   <button id="open" class="primary" data-en="Check my files">核对我的文件</button>
+  </div>
+ </div>
+ <p id="error" class="error" role="alert" hidden></p>
+ <div id="work">
+  <section id="pair" class="card">
+   <div id="a" class="side"></div>
+   <button id="swap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg></button>
+   <div id="b" class="side"></div>
+  </section>
+  <p id="scope" class="hint"></p>
+  <section id="blank" class="card pad"></section>
+  <section id="board" class="card">
+   <div id="headline" aria-live="polite"></div>
+   <div id="quiz" hidden></div>
+   <div class="tools between wrap">
+    <div class="actions">
+     <select id="filter"></select>
+     <input id="search" type="search" maxlength="160" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="actions">
+     <button id="csv" data-en="Report CSV">核对表 CSV</button>
+     <button id="patch" class="primary"></button>
+    </div>
+   </div>
+   <p class="hint" id="total" aria-live="polite"></p>
+   <div id="list"></div>
+   <div id="pages" class="between wrap" hidden>
+    <button id="prev" data-en="Back">上一页</button>
+    <span id="page"></span>
+    <button id="next" data-en="Next">下一页</button>
+   </div>
+  </section>
+  <div id="tips"></div>
+ </div>
+ <div hidden>
+  <input type="file" webkitdirectory multiple id="folderA">
+  <input type="file" webkitdirectory multiple id="folderB">
+  <input type="file" multiple id="filesA">
+  <input type="file" multiple id="filesB">
+  <input type="file" id="listA">
+  <input type="file" id="listB">
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close"></button></div>
+  <div id="content"></div>
+  <p id="problem" class="error" role="alert" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="vendor/sha256.js"></script>
+<script src="manifest.js"></script>
+<script src="paths.js"></script>
+<script src="reader.js"></script>
+<script src="compare.js"></script>
+<script src="export.js"></script>
+<script src="example.js"></script>
+<script src="ui.js"></script>
+<script src="review.js"></script>
+<script src="menus.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

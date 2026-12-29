@@ -683,3 +683,5 @@ html[lang=en] .categories button{font-size:13px}
 .linesTile{filter:drop-shadow(0 7px 5px #19334b20);transform:rotate(4deg)}
 .noticeArt{--brand:#14634d;--art:#d8eae2;--tint:#e3f3eb}
 .noticeTile{filter:drop-shadow(0 5px 5px #1546321a)}
+.copyArt{--brand:#165b4c;--art:#e4eee6;--tint:#e3f3eb}
+.copyTile{filter:drop-shadow(0 6px 5px #2239271a)}

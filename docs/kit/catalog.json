@@ -9,7 +9,8 @@
   "ocr": "OCR-NOTICES.txt",
   "stack": "SQLJS-NOTICES.txt",
   "swap": "HIGHS-NOTICES.txt",
-  "apply": "POSTAL-MIME-NOTICES.txt"
+  "apply": "POSTAL-MIME-NOTICES.txt",
+  "copycheck": "SHA256-NOTICES.txt"
  },
  "tools": {
   "apply": {
@@ -235,6 +236,32 @@
    "packed": [
     50590,
     "8d223472a4c8abadb6c81266199c3936bd8efe3eae534d6321e9f3b3255f04f8"
+   ]
+  },
+  "copycheck": {
+   "files": [
+    "copycheck/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "copycheck/copycheck.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "copycheck/vendor/sha256.js",
+    "copycheck/manifest.js",
+    "copycheck/paths.js",
+    "copycheck/reader.js",
+    "copycheck/compare.js",
+    "copycheck/export.js",
+    "copycheck/example.js",
+    "copycheck/ui.js",
+    "copycheck/review.js",
+    "copycheck/menus.js",
+    "copycheck/app.js"
+   ],
+   "packed": [
+    96659,
+    "ff5f2d286f406851ec397f14948e822e51805962ecb2b5fb4f29c66f6ac58d3e"
    ]
   },
   "credits": {
@@ -700,8 +727,8 @@
     "links/app.js"
    ],
    "packed": [
-    436468,
-    "b82ac93b1ec419d0f14da98c303c7969c8207dc4e16d37631d42ef5347588593"
+    436788,
+    "f575390021f2b188881d4ce1066adeeaba3eafca0ce1ae2383bb1eaacfd387d5"
    ]
   },
   "mask": {
@@ -1861,6 +1888,58 @@
    15310,
    "f3e0270f3c0a097e42e25b3c9bcbbadc267dd46c4a847275039068ed9bcfc69e"
   ],
+  "copycheck/index.html": [
+   4933,
+   "cc4a0edce7d0ad23f6435b2801aad7092c1672494e7bb2f23f254ca097df9319"
+  ],
+  "copycheck/copycheck.css": [
+   7612,
+   "4c261bdeff9ac4ae554c254d6ab6bfd9bda9b0663eb28d8d5972f72d6a63ee99"
+  ],
+  "copycheck/vendor/sha256.js": [
+   9602,
+   "bc58f895c1bf6cf9af301cd49da6923039e52ec28ead2ebe0c67468433373322"
+  ],
+  "copycheck/manifest.js": [
+   4616,
+   "4a9f8437cc3929a18f67c6d0f7f013d588a252a634d3278494f357a6c5fc4f4a"
+  ],
+  "copycheck/paths.js": [
+   2160,
+   "5f678e3b0587adfb3432a05ccbb1d311e7b24d929f18fb30f8088adbab066396"
+  ],
+  "copycheck/reader.js": [
+   3575,
+   "d7bfb429647f1d9eb2c0a0dd5c76f093528e517b7242abe2b9e6e42ae0090b61"
+  ],
+  "copycheck/compare.js": [
+   3270,
+   "9bdb2845e09e41a6071c0a7889bb2151a28993feecb15560765150292cea2cf0"
+  ],
+  "copycheck/export.js": [
+   2501,
+   "e12f42792afa4ff0597af89cb97562c3f162b5ac64683ab59a4f6c76e74a05e9"
+  ],
+  "copycheck/example.js": [
+   2370,
+   "9b9d512d3d94e2cb7aa629a6101f07055c04d6f23b82d37fc42bef33d6bee155"
+  ],
+  "copycheck/ui.js": [
+   6834,
+   "ebd766afea1e4b81bd671a72b322db6c1a8b50a0ee7ba63b17a9af5e1b375df1"
+  ],
+  "copycheck/review.js": [
+   7440,
+   "c1827e4ba7192802c8e3b1cf384daa4b1cd853263d164f17a364780a5110afb8"
+  ],
+  "copycheck/menus.js": [
+   13090,
+   "62b48728d1e5ade96db923f80804d4a9d6ad6c840034d56857a1804a4b4a2e3d"
+  ],
+  "copycheck/app.js": [
+   10074,
+   "b23c331b96036974a5f058c2dc9490eafef91f3aedfe60cd5832d75ad4444e44"
+  ],
   "credits/index.html": [
    4970,
    "231dc55a3b2c22af76c17fba22bca30adada5a4f6802cf75e39d36c1e8ce266b"
@@ -2558,12 +2637,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4571,
-   "ea2a7940b10acc75b1bfcb527f95b5cc70a4dd322761bf3fc6083eaed410a182"
+   4660,
+   "f7930f0c8820a86e093321726e778a339b30c6370a9412226b4680a7511b7f87"
   ],
   "english.js": [
-   17721,
-   "10f75b6c8acdd557c14b385ff6529ebce228e35c90f8cf1ee54b82720396254e"
+   17952,
+   "8293184e547cc29b1047d50f6a7a5d22a049fd511bdc0ea2b7da1d13b0e730f7"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -3688,6 +3767,10 @@
   "apply/vendor/LICENSES.txt": [
    1066,
    "5b0d521238062c8e08262104edb53d63894f3262f362096f242d8568d28c0a49"
+  ],
+  "copycheck/vendor/LICENSES.txt": [
+   1188,
+   "665234e5208462bea6973e31d65790878abc01b494bcabe79f4a75880e013d54"
   ]
  }
 }
