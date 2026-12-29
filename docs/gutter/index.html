@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="在浏览器里翻看双面报告，按页量装订边、补空白面，试印一张纸或导出另存的 PDF。Preview facing pages, measure binding margins and print a proof sheet.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/gutter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/gutter/">
+<meta property="og:title" content="装订预检 · Binding Proof | CampusKit">
+<meta property="og:description" content="双面打印前，量一量 PDF 的装订边。让章节从正面开始，试印同一张纸的两面。 Check the inner margins of facing PDF pages, start chapters on a front and test both sides of one sheet.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/gutter.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 装订预检 · Binding Proof。翻开的报告有几行字伸入橙色装订区，右页有一张柱状图。封面多一页，内侧留白还对吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>装订预检 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="gutter.css">
+</head>
+<body data-app="装订预检">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Binding Proof">装订预检</h1>
+   <p data-en="Open your PDF like a book. See what falls too close to the spine before you print.">把 PDF 摊开看一遍。双面打印前，查查哪些字会挨着书脊。</p>
+  </div>
+  <div class="actions">
+   <input type="file" hidden accept=".pdf,application/pdf" id="file">
+   <button id="upload" class="primary"><span data-en="Open PDF">选择 PDF</span></button>
+   <button id="outputs" disabled><span data-en="Print copy">导出印刷版</span></button>
+  </div>
+ </div>
+ <section id="work" hidden>
+  <div class="summary card">
+   <div class="document">
+    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 40 48" width="34" height="42" fill="none"><path d="M3 2h22l12 12v31H3z" fill="#f5fffd" stroke="#155d51" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 2v13h13M10 22h18M10 28h13M10 34h7" stroke="#155d51" stroke-width="2.5"/><path d="M4 4h6v39H4z" fill="#d2f378"/></svg></div>
+    <div class="grow"><div class="fileline"><span id="sample" class="tag" data-en="Demo">示例</span><strong id="name"></strong></div>
+     <div id="overview" class="hint"></div></div>
+   </div>
+   <div id="totals"></div>
+  </div>
+  <div class="desk">
+   <div class="preview card">
+    <div class="between toolbar">
+     <div class="row">
+      <h2 data-en="Open book">翻书预览</h2>
+      <button class="link" id="zoom" data-en="Enlarge">放大本页</button>
+     </div>
+     <label class="row guide"><input type="checkbox" id="guides" checked><span data-en="Margins">留白线</span></label>
+    </div>
+    <div class="stage" id="stage">
+     <div class="book" id="book"></div>
+     <div class="controls">
+      <button class="prev" id="prev"></button>
+      <span id="range"></span>
+      <button class="next" id="next"></button>
+     </div>
+    </div>
+    <div id="detail"></div>
+   </div>
+   <aside class="rack">
+    <section class="settings card">
+     <div class="between">
+       <h2 data-en="Binding">装订设置</h2>
+       <button id="settings" class="link" data-en="Paper & margins">纸张与留白</button>
+     </div>
+     <div id="sides" role="group">
+       <button data-side="left" data-en="Left edge">双面左订</button>
+       <button data-side="right" data-en="Right edge">双面右订</button>
+       <button data-side="single" data-en="One-sided">单面左订</button>
+     </div>
+     <div class="hint" id="margins"></div>
+     <div class="between frontRow"><div><h3 data-en="Start on a front">另起正面</h3><p class="hint" id="marked"></p></div>
+      <button id="mark" data-en="Set pages">选原页</button>
+     </div>
+    </section>
+    <section id="advice" class="card" aria-live="polite"></section>
+    <section class="modes card"><h2 data-en="Page placement">页面摆放</h2><div id="options"></div></section>
+   </aside>
+  </div>
+  <div id="notices"></div>
+  <section class="ledger card" id="ledger">
+   <div class="between filters">
+    <div class="row"><h2 data-en="Page check">逐页核对</h2><button class="link" id="csv" data-en="Export CSV">导出 CSV</button></div>
+    <div class="row">
+     <select id="show"></select>
+     <form id="jump"><input id="no" inputmode="numeric" required maxlength="3"><button data-en="Go">跳转</button></form>
+    </div>
+   </div>
+   <div id="rows"></div>
+   <div id="paging" class="between"><span id="showing" class="hint"></span><div class="row"><button id="earlier" data-en="Previous">上一组</button><button id="later" data-en="Next">下一组</button></div></div>
+  </section>
+  <div class="between wrap tips">
+   <div class="hint" data-en="Use the physical page position in the file. Printed folios and chapter numbering stay as in the original.">原页指文件里的实际顺序。印在纸上的页码、目录和章节编号不会重排。</div>
+   <div class="row"><button class="link" id="reset" data-en="Reset layout">还原排版</button><button class="link" id="demo" data-en="Load demo">载入示例</button></div>
+  </div>
+ </section>
+ <div id="empty" class="card pad"><p data-en="Open a PDF of up to 360 pages and 80 MiB. Your document stays on this device.">选择一份不超过 360 页、80 MiB 的 PDF，文件留在本机。</p><button id="example" class="soft" data-en="Try the demo">体验示例</button></div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title"><div class="body">
+ <div class="between"><h2 id="title"></h2><button id="done" class="close"></button></div>
+ <div id="panel"></div>
+ <p id="warning" class="error" hidden role="alert"></p>
+</div></dialog>
+<dialog id="busy" aria-labelledby="activity"><div class="body"><h2 id="activity"></h2><progress id="bar"></progress><div class="between"><span class="hint" id="status"></span><button id="cancel" data-en="Cancel">取消</button></div></div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../handout/vendor/pdf-lib.js"></script>
+<script src="engine.js"></script>
+<script src="press.js"></script>
+<script src="inspect.js"></script>
+<script src="demo.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

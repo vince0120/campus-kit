@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ gutter:['双面打印的报告靠书脊太近，怎么给内侧留白','What margins should I leave near the spine when printing my thesis?'],
  rank:['学生填了项目志愿，如何考虑老师的名额上限','Can I assign projects by preference with shared supervisor quotas?'],
  xref:['Word 里的表格报错未找到引用源','How can I repair broken cross-references in my DOCX?'],
  gap:['上课录音有好多长停顿，想把时间缩短','How do I remove long pauses in a lecture recording?'],

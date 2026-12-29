@@ -24,10 +24,13 @@ run(async({base,page,fits})=>{
  a.deepEqual(await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),['folio/','handout/','delta/','cue/','ocr/','mask/','notes/']);
  await p.fill('#find','录屏 课件 PDF');a.equal(await p.locator('.tile:visible').getAttribute('href'),'cue/');
  await p.fill('#find','ＰＤＦ 讲义 搜索');a.deepEqual(await p.locator('.tile:visible').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),['folio/','ocr/']);
- await p.fill('#find','打印 双面');a.equal(await p.locator('.tile:visible').getAttribute('href'),'handout/');
+ await p.fill('#find','打印 双面');
+ a.deepEqual(await p.locator('.tile:visible').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),['handout/','gutter/']);
+ await p.fill('#find','讲义 双面 拼印');a.equal(await p.locator('.tile:visible').getAttribute('href'),'handout/');
  await p.fill('#find','换班 志愿');a.equal(await p.locator('.tile:visible').getAttribute('href'),'swap/');
  await p.fill('#find','海报 分印');a.equal(await p.locator('.tile:visible').getAttribute('href'),'poster/');
  await p.fill('#find','选题 导师 志愿');a.equal(await p.locator('.tile:visible').getAttribute('href'),'rank/');
+ await p.fill('#find','装订 双面 书脊');a.equal(await p.locator('.tile:visible').getAttribute('href'),'gutter/');
  await p.fill('#find','交叉 引用 Word');a.equal(await p.locator('.tile:visible').getAttribute('href'),'xref/');
  await p.fill('#find','跳过 停顿');a.equal(await p.locator('.tile:visible').getAttribute('href'),'gap/');
  await p.fill('#find','不存在的内容');await p.click('#unfilter');

@@ -27,6 +27,7 @@ test('Additional paraphrases and out-of-scope requests stay separated',()=>{
 test('Word boundaries, punctuation, plural forms and mixed scripts',()=>{
  for(const [q,k] of [['Where can I study?','rooms'],['哪天都有空','meet'],['同学有空吗','meet'],
    ['对比两版ＰＤＦ','delta'],['Arrange slides for double-sided printing!','handout'],
+   ['一张纸印多页课件','handout'],['给论文加装订边','gutter'],['Check binding margins before duplex printing','gutter'],
    ['Did the calendar miss any classes?','audit'],['Compare slides in a revised PDF','delta'],
    ['Lectures, keywords & PＤＦs','folio'],['谁没交作业？','collect']])a.equal(ids(q)[0],k);
  for(const q of ['Which classification?','subtitle','teammate','复习','课件','pdf','目录','a','Ⅳ',null,[],{},'©  <>','照片'.repeat(2000)])a.deepEqual(ids(q),[],String(q).slice(0,32));

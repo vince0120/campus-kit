@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  gutter:['检查打印件的装订边，试着补空白面','Check binding margins and add a blank verso',
+    '装订边|装订线|装订预检|双面装订|装订留白|书脊留白|打印留白|内侧留白|论文打印|打印论文|毕业论文装订|打印边距|奇偶页|给封面留白|镜像页边距|binding margins|binding edge|margin for binding|gutter margin|add a blank page|start on a right page|print my thesis|mirrored margins|add gutter|thesis binding',
+    '打印|双面|论文|封面|报告|pdf|装订|印刷|print|printing|cover|thesis|report|dissertation|duplex',
+    '靠边|留白|页边距|补白|空白页|订住|正反面|反面|正面开始|错边|书脊|内侧|gutter|bind|binding|margin|margins|blank|verso|recto|spine'],
   rank:['按志愿试分课题和导师名额','Compare project assignments under shared limits',
     '选题分配|分配选题|选题志愿|选题试分|分配课题|课题分配|志愿分配|分配志愿|选导师|导师名额|毕业设计选题|项目志愿|按志愿分|project allocation|allocate projects|assign projects|project preferences|project assignment|project choices|supervisor capacity',
     '选题|课题|毕业设计|课程设计|导师|项目|project|projects|supervisor|supervisors|topics|thesis',
@@ -122,7 +126,7 @@ const CampusFind=(()=>{
 
   handout:['把多页课件拼到一张纸上','Arrange several slides on one printed sheet',
     '一纸多页|多页合一|一张纸印|讲义打印|双面打印|拼印|duplex|n up|double sided printing|per sheet',
-    '讲义|课件|一张纸|幻灯片|pdf|slide|handout|page',
+    '讲义|课件|一张纸|幻灯片|pdf|slide|slides|handout|page',
     '双面|多合一|缩印|六页|四页|留白|节省纸|打印|装订|print|note space|on one page'],
   peer:['分配互评，避开同组同学','Assign reviewers outside each team',
     '作业互评|同伴互评|分配互评|分配评阅|互批|peer review|peer reviewer|peer assessment',

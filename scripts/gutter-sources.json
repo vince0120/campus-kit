@@ -1,0 +1,101 @@
+[
+  {
+    "key": "jl-one",
+    "repo": "maxuewei2/JLUThesis2020",
+    "sha": "520a2d2693870c095c57c8549b4224726c14c34a",
+    "file": "example_files/amd-ebook-oneside.pdf",
+    "size": 645378,
+    "hash": "fb64b0746805a10114a0ec4696b209e1048fb94ec0f6bd1282fad34b11422daa",
+    "pages": 25
+  },
+  {
+    "key": "jl-two",
+    "repo": "maxuewei2/JLUThesis2020",
+    "sha": "520a2d2693870c095c57c8549b4224726c14c34a",
+    "file": "example_files/pmd-hardcopy-twoside.pdf",
+    "size": 650860,
+    "hash": "01656833fdaaba446c18ea23ffeb32812b163dcb7a900872125dc091d1999467",
+    "pages": 38
+  },
+  {
+    "key": "jl-tight",
+    "repo": "maxuewei2/JLUThesis2020",
+    "sha": "520a2d2693870c095c57c8549b4224726c14c34a",
+    "file": "example_files/pmd-hardcopy-twoside-noBlankPages.pdf",
+    "size": 647544,
+    "hash": "33ed0fedad0ab8642182b5e92c886fbc7f3cb9f4ea334e478eee5e7cc101fa4b",
+    "pages": 25
+  },
+  {
+    "key": "jl-phd",
+    "repo": "maxuewei2/JLUThesis2020",
+    "sha": "520a2d2693870c095c57c8549b4224726c14c34a",
+    "file": "example_files/phdplain-hardcopy.pdf",
+    "size": 655486,
+    "hash": "e824e160b20521538a9d2b036ecd5d5e97d10158b78b2cd87be00495cc8e02a2",
+    "pages": 38
+  },
+  {
+    "key": "jl-cover",
+    "repo": "maxuewei2/JLUThesis2020",
+    "sha": "520a2d2693870c095c57c8549b4224726c14c34a",
+    "file": "example_files/phdplain-hardcopy-twoSideCover-onlyCover.pdf",
+    "size": 340088,
+    "hash": "be2b955102ccb045101e45cc4867af2239e5a79ae4fe00a52198cabf8d3c3f0d",
+    "pages": 1
+  },
+  {
+    "key": "sd",
+    "repo": "GrooveSino/unofficial-sdu-thesis",
+    "sha": "8c442b2fcf556d6967da836274803cbf57e10e8d",
+    "file": "src/latest/template/thesis.pdf",
+    "size": 2549346,
+    "hash": "4a3fc9698d2fa8bb1d17c8fd9a4b85507d26afb7e30b8a282009d91d5f865084",
+    "pages": 14
+  },
+  {
+    "key": "sysu",
+    "repo": "sysu-thesis/sysu-thesis",
+    "sha": "e7622ca0133de891d0433979f5e180a8a4a64825",
+    "file": "main.pdf",
+    "size": 2006368,
+    "hash": "9cbbe3dd63afcdaaf3dd4a5af65df53559004ca1d22801fdb80cb2cc5af3da45",
+    "pages": 23
+  },
+  {
+    "key": "bit-guide",
+    "repo": "BIT-thesis/LaTeX-template",
+    "sha": "b4605edd4f3fb93f698e9eb9e6d8e94ac7ff189b",
+    "file": "BIT-thesis-manual/manual.pdf",
+    "size": 1497788,
+    "hash": "945a2a266acb46df93d291b6a341ff0e599b9608f5461fb1ff2b6daddaa8033e",
+    "pages": 48
+  },
+  {
+    "key": "bit-grad",
+    "repo": "BIT-thesis/LaTeX-template",
+    "sha": "b4605edd4f3fb93f698e9eb9e6d8e94ac7ff189b",
+    "file": "BIT-thesis-template-grd/demo.pdf",
+    "size": 298208,
+    "hash": "5352a0130b43a6ffe5c000b21a353e9e9d85bdeee8680c00d45a9c3e46c0d90f",
+    "pages": 20
+  },
+  {
+    "key": "bit-phd",
+    "repo": "BIT-thesis/LaTeX-template",
+    "sha": "b4605edd4f3fb93f698e9eb9e6d8e94ac7ff189b",
+    "file": "示例-博士学位论文.pdf",
+    "size": 281350,
+    "hash": "b6e0b0fed2e0579ed50e4fd818a8d380b95e1e950a0df60f8843299bccd67f69",
+    "pages": 19
+  },
+  {
+    "key": "bit-master",
+    "repo": "BIT-thesis/LaTeX-template",
+    "sha": "b4605edd4f3fb93f698e9eb9e6d8e94ac7ff189b",
+    "file": "示例-硕士学位论文.pdf",
+    "size": 281368,
+    "hash": "54de98377104d3305de0f0e5c4cc9e4b6c208fa690667e802d7fa9dafa358bbb",
+    "pages": 19
+  }
+]

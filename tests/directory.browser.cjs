@@ -59,7 +59,14 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();
    await r.waitForSelector('[data-stat] b');await fits(r);
    a.equal(await r.locator('[data-stat] b').first().textContent(),'11');
-   a.ok(r.url().endsWith('rank/'+query));await r.close();
+   a.ok(r.url().endsWith('rank/'+query));
+   const thesis=['cite','xref','delta','gutter'];
+   await r.goto(base+query+'#kit='+thesis.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Thesis hand-in kit':'论文交稿工具单');
+   a.deepEqual(await ordered(r),thesis);await fits(r);
+   await r.locator('.tile:visible').last().click();
+   await r.waitForSelector('#work[data-ready=yes] .folio',{timeout:15000});await fits(r);
+   a.ok(r.url().endsWith('gutter/'+query));await r.close();
  }
  console.log('Directory: ordered presets, sharing, private search, valid paths, mobile layout and back navigation passed');
 });

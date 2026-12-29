@@ -85,6 +85,7 @@
 | [课间空档](https://vince0120.github.io/campus-kit/#kit=audit,shuttle,rooms,review) | 核对当天的课 → 查跨区班车 → 找自习教室 → 安排复习任务 |
 | [开学选课](https://vince0120.github.io/campus-kit/#kit=credits,plan,audit,due) | 查学分缺口 → 比较课表 → 核对日历漏课与重复 → 记选课截止日期 |
 | [课程项目](https://vince0120.github.io/campus-kit/#kit=rank,meet,notebook,cite,xref,pitch,deck,peer) | 分配选题 → 约讨论 → 打包代码和数据 → 核对引文 → 查 Word 书签 → 彩排 → 换机试播 → 互评 |
+| [论文交稿](https://vince0120.github.io/campus-kit/#kit=cite,xref,delta,gutter) | 核对 LaTeX 引文或 Word 书签 → 对比两版 PDF → 查装订边并试印一张 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch,deck) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 → 换机检查 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,burst,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 活动选片 → 检查照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,plot,calibrate,uncertainty,pair,cite,bind) | 视频取点 → 图表读数 → 标定反算 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
@@ -173,6 +174,7 @@
 | [跳过停顿](guides/gap.md) | 缩短课堂录音的停顿，按字幕和笔记保护原声，双向查时间 | [试听停顿](https://vince0120.github.io/campus-kit/gap/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-gap.html) |
 | [找回引用](guides/xref.md) | Word 图表改号后，跟旧稿对照失效的交叉引用，补回书签并另存副本 | [查书签](https://vince0120.github.io/campus-kit/xref/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-xref.html) |
 | [选题试分](guides/rank.md) | 按志愿、题目名额和导师上限试排，对比两种规则并核对候补原因 | [试分选题](https://vince0120.github.io/campus-kit/rank/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rank.html) |
+| [装订预检](guides/gutter.md) | 双面 PDF 逐页量装订边，核对章节正反面，试印一张或另存整份副本 | [翻开报告](https://vince0120.github.io/campus-kit/gutter/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-gutter.html) |
 
 ## 数据与离线使用
 

@@ -599,3 +599,6 @@ html[lang=en] .categories button{font-size:13px}
 .topicSketch b{position:absolute;top:29px;right:27px;width:54px;line-height:44px;color:white;font-size:22px;text-align:center;border-radius:11px;background:#155246}
 .topicSketch b+b{top:93px}
 .topicSketch em{position:absolute;top:116px;right:1px;font:700 17px/31px "Segoe UI",sans-serif;width:42px;color:#62400d;background:#ffd077;text-align:center;border-radius:9px;transform:rotate(12deg);border:3px solid #fff}
+
+.gutterArt{--art:#cee7df;--brand:#285f53;--tint:#d8f1e7}
+.gutterBook{transform:rotate(-5deg);filter:drop-shadow(0 7px 6px #1a5d4d25)}

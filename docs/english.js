@@ -58,7 +58,8 @@ const CampusEnglish=(()=>{
    poster:['Poster Tiles','Print a large poster on ordinary sheets. Move joins away from QR codes and replace one tile at a time.','tile printing poster split print A4 A3 overlap large format trim PDF image assembly calibration',true],
    gap:['Pause Skipper','Shorten long pauses in a recording. Retime captions and notes, then trace any moment back to the original.','lecture audio recording silence skip silence remove pauses trim gaps shorten recording transcript retime export WAV MP3 M4A SRT VTT timestamps bookmarks',true],
    xref:['Reference Rescue','Check Word cross-references against an older draft. Restore lost bookmarks in a copy without changing the original text.','Word docx bookmark cross-reference captions reference source not found broken link field report table pageref',true],
-   rank:['Topic Match','Assign projects from ranked choices, compare two rules and see which extra seat can shorten the waitlist.','project allocation preference ranking supervisor course assignment capacity wait list waitlist shared quota',true]
+   rank:['Topic Match','Assign projects from ranked choices, compare two rules and see which extra seat can shorten the waitlist.','project allocation preference ranking supervisor course assignment capacity wait list waitlist shared quota',true],
+   gutter:['Binding Proof','Check the inner margins of facing PDF pages, start chapters on a front and test both sides of one sheet.','binding thesis print margins gutter double sided printing odd even blank pages duplex proof sheets',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

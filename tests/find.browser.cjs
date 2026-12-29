@@ -33,7 +33,8 @@ run(async({page,base,fits})=>{
  a.ok(await p.evaluate(()=>!JSON.stringify([localStorage,sessionStorage]).includes('ABC123')));
  await p.fill('#find','');const english=Object.keys(E.cards).filter(E.available);
  a.deepEqual((await visible(p)).slice(0,english.length),english);
- await p.fill('#find','打印 双面');a.deepEqual(await visible(p),['handout']);
+ await p.fill('#find','打印 双面');a.deepEqual(await visible(p),['gutter','handout']);
+ await p.fill('#find','装订边 书脊');a.deepEqual(await visible(p),['gutter']);
  a.ok(await p.isHidden('#suggestion'));
  const q=await page(320);await q.goto(base+'#kit=cue,meet,board');
  await q.fill('#find','想查漏课再找自习室');a.ok(await q.isVisible('#expand'));a.deepEqual(await visible(q),[]);

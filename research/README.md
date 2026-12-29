@@ -686,3 +686,11 @@
 [选题试分](../guides/rank.md)在同一张表上对照两种规则。点同一位同学可以看到谁会跟着改题。出现候补时可以查看受哪些名额限制、哪一处加座才有效，或先征求本人同意增填志愿。还可以把[课程项目工具单](https://vince0120.github.io/campus-kit/#kit=rank,meet,notebook,cite,xref,pitch,deck,peer)分享给同学。
 
 用 [PrefLib 00038](https://preflib.github.io/PrefLib-Jekyll/dataset/00038) 的八届公开选题数据和两种截短对照试算。原始志愿下可安排 309 人。只保留前两项时合计 42 人候补，只保留第一项时 105 人候补。独立 CP-SAT 模型核对了两种目标、6,896 次个人去向判断和 2,028 次单处加座试验。[数据出处、署名与验证](rank-study.md) · [算法测试](../tests/rank.test.cjs) · [浏览器测试](../tests/rank.browser.cjs)
+
+## 58 · 装订预检
+
+[12 月 29 日榜单](trending-2026-12-29.md)上的 [MinerU](https://github.com/opendatalab/MinerU)关注页面上的信息。拿着报告去打印店时，内容离书脊有多远也很重要。[thuthesis #543](https://github.com/tuna/thuthesis/issues/543) 和 [#545](https://github.com/tuna/thuthesis/issues/545) 两条已关闭的讨论提到，封面后少了空白面，正文可能整段换边。[fduthesis #87](https://github.com/stone-zeng/fduthesis/issues/87) 则记录了纸本和电子交稿对空白页的不同要求。
+
+[装订预检](../guides/gutter.md)翻开 PDF 看相邻两页，试印时取同一张纸的正反面。补一面空白前，可以先看后面哪些页会换边。打印时另存副本，原稿不变。[论文交稿工具单](https://vince0120.github.io/campus-kit/#kit=cite,xref,delta,gutter)
+
+用 11 份公开 PDF、270 页比较两种缩放方式。另用 102 页已知位置和颜色的标记验证旋转、裁剪与空白面。独立渲染器复核了内容边界，还要在实际设备上试印。[样本与测量记录](gutter-study.md) · [算法测试](../tests/gutter.test.cjs) · [浏览器测试](../tests/gutter.browser.cjs)
