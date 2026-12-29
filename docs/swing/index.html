@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="从手机陀螺仪和加速度 CSV 中找摆动周期，比较两个通道，检查半周期误读和采样中断。Check swing periods in local gyroscope and acceleration logs.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/swing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/swing/">
+<meta property="og:title" content="单摆周期 · Swing Check | CampusKit">
+<meta property="og:description" content="同一只摆，为什么一条曲线多出一倍的峰？用传感器 CSV 或视频取点表，按轮核对。 One swing or two? Compare periods in sensor logs and video tracks. Inspect each interval and mark gaps.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/swing.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 单摆周期 · Swing Check。同一只摆下方画着两条曲线，绿色的一轮往返对应橙色的两个峰。单摆往返一次，怎么有两个峰？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>单摆周期 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="swing.css">
+</head>
+<body data-app="单摆周期">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Swing Check">单摆周期</h1>
+   <p id="subtitle"></p>
+  </div>
+  <div class="actions">
+   <button id="examples" data-en="Examples">示例</button>
+   <button id="paste" data-en="Paste">粘贴表格</button>
+   <button id="upload" class="primary"><span data-en="Open CSV">导入 CSV</span></button>
+   <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/tab-separated-values" hidden>
+   <button id="save"><span data-en="Export">导出</span></button>
+  </div>
+ </div>
+ <div id="work">
+  <div class="desk">
+   <section class="card graph">
+    <div class="between chartHead">
+     <div id="labels" class="grow"></div>
+     <small id="relative" data-en="Time within cycle">本轮计时</small>
+     <button id="guide" class="link" data-en="Timing lines">计时线</button>
+     <button id="fields" class="soft" data-en="Channels">换列</button>
+    </div>
+    <div id="zoom" class="zoom">
+     <svg id="wave" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+    </div>
+    <div id="guideInfo" class="hint" hidden></div>
+    <div class="row playback">
+     <button id="play" class="soft"></button>
+     <input type="range" min="0" max="1000" id="cursor" value="0">
+     <span id="clock"></span>
+     <button id="reset" class="link"></button>
+    </div>
+    <div class="between rangeLine">
+     <b id="rangeLabel"></b>
+     <button id="window" class="link" data-en="Select range">选取时段</button>
+    </div>
+    <div id="whole" class="track">
+     <svg id="overview" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+    </div>
+    <div class="between scale" id="dataInfo"></div>
+   </section>
+   <aside class="card summary">
+    <div id="challenge">
+     <div class="between">
+      <b data-en="When does it return?">多久回到出发点？</b>
+      <span class="tag" data-en="Simulation">模拟</span>
+     </div>
+     <div id="swing">
+      <svg viewBox="0 0 292 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <path d="M94 10H198" stroke="#9eb5aa" stroke-linecap="round" stroke-width="5"/>
+       <path d="M146 12V118M106.68 110.44L146 12 185.32 110.44" stroke="#9ebbb1" stroke-dasharray="4 4" fill="none"/>
+       <path d="M106.68 110.44Q146 126.1 185.32 110.44" stroke="#8faa9f" stroke-dasharray="3 4" fill="none"/>
+       <circle cx="106.68" cy="110.44" r="11.8" fill="#ecf7ee" stroke="#40826c" stroke-dasharray="3 3"/>
+       <circle cx="185.32" cy="110.44" r="11.8" fill="#ecf7ee" stroke="#40826c" stroke-dasharray="3 3"/>
+       <g id="pendulum" transform="rotate(21.77 146 12)">
+        <path d="M146 12v106" stroke="#155d50" stroke-width="2.4"/>
+        <circle cx="146" cy="118" r="13.5" fill="#0f725e" stroke="#094d41" stroke-width="1.5"/>
+        <circle cx="141.5" cy="113.5" r="3.4" fill="#a0dcc4"/>
+       </g>
+       <circle cx="146" cy="12" r="5" fill="#153b35"/>
+       <g font-size="13" text-anchor="middle" fill="#37594b">
+        <text x="48" y="115" id="left"></text><text x="244" y="115" id="right"></text>
+       </g>
+      </svg>
+     </div>
+     <div class="row quiz">
+      <button id="half" class="grow">0.90 s</button><button id="full" class="grow">1.80 s</button>
+     </div>
+     <div id="answer" role="status"></div>
+    </div>
+    <div id="metrics"></div>
+    <div id="relation"></div>
+   </aside>
+  </div>
+  <section class="card records">
+   <div class="between wrap">
+    <div class="row">
+     <h2 data-en="Cycle by cycle">逐轮核对</h2>
+     <div class="switch" id="channels"><button id="chooseA">A</button><button id="chooseB">B</button></div>
+    </div>
+    <div class="row small">
+     <button class="link" id="sense"></button>
+     <button id="propose" class="soft" data-en="Find a steady stretch">找稳定段</button>
+    </div>
+   </div>
+   <div id="cautions" role="status"></div>
+   <div class="band">
+    <div id="bars"></div>
+    <div id="legend" class="row wrap"></div>
+   </div>
+   <div id="readout" class="between wrap"></div>
+   <div class="between wrap stats">
+    <div id="stats" class="row wrap"></div>
+    <button id="all" class="link" data-en="Review all cycles">查看全部记录</button>
+   </div>
+  </section>
+  <p id="privacy" class="hint"></p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title"><div class="body">
+ <div class="between"><h2 id="title"></h2><button class="close" id="done"></button></div>
+ <div id="panel"></div><p id="warning" class="error" role="alert" hidden></p>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="ingest.js"></script>
+<script src="meter.js"></script>
+<script src="../motion/kinematics.js"></script>
+<script src="demo.js"></script>
+<script src="words.js"></script>
+<script src="draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

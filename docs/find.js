@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  swing:['核对单摆周期和传感器波形','Check pendulum periods and sensor traces',
+    '单摆周期|单摆实验|摆动周期|半周期|物理摆|简谐运动|陀螺仪|摆球|phyphox|pendulum|gyroscope|swing period|oscillation period',
+    '摆动|摆角|振动|角速度|传感器|加速度计|振子|单摆|oscillations|swing|accelerometer|sensor',
+    '周期|间隔|频率|过零|曲线|波峰|峰值|角度|频谱|对照|csv|记录|波形|period|frequency|time|peaks|cycles|data|samples'],
   flow:['检查双栏简历的文字顺序','Trace the reading order of a résumé',
     '简历读序|读序|阅读顺序|双栏简历|复制简历|简历解析|简历复制|简历排版|文字串栏|两栏串行|网申回填|简历顺序|resume parsing|resume pdf|cv parser|résumé order|resume order|reading order|mix columns|two column cv|resume columns|ATS',
     '简历|PDF|双栏|分栏|两栏|校招|网申|resume|résumé|cv|columns|ats',

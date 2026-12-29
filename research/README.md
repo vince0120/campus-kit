@@ -726,3 +726,11 @@
 [简历读序](../guides/flow.md)在原页上标出提取顺序。两份长得一样的虚构简历，一份在两栏间切换 23 次，一份只换 1 次。[对比 A 和 B](https://vince0120.github.io/campus-kit/flow/) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch)
 
 144 页生成样本核对规范化全文，50 页浏览器打印样本核对标签序列，另用两份公开模板检查局限。这里没有测试真实招聘平台。[方法与结果](flow-study.md) · [算法测试](../tests/flow.test.cjs) · [浏览器测试](../tests/flow.browser.cjs)
+
+## 63 · 单摆周期
+
+[日榜第 5 的 NVIDIA Warp](trending-2026-12-29.md)启发了可视化演示。[手机传感器到实验笔记的需求](https://github.com/harveymarshall/cosmos-notebook/issues/50)和[单摆数据集的讨论](https://github.com/taspinar/physics-by-construction/issues/437)把问题缩小到一次具体核对。表格里相隔 0.9 秒的两个峰，实际经过了几个来回？
+
+[单摆周期](../guides/swing.md)同步回放两个信号，按方向计时，显示每轮的起止行号与去留原因。[试一道题](https://vince0120.github.io/campus-kit/swing/) · [实验报告工具单](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)
+
+45 组阻尼摆记录对照同侧极值，15 组手机记录对照实验作者的报告值。手机记录整段有 3 组未通过稳定性检查，选窗会改变结果。[方法与局限](swing-study.md) · [算法测试](../tests/swing.test.cjs) · [浏览器测试](../tests/swing.browser.cjs)

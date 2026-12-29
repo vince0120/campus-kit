@@ -7,7 +7,7 @@ const Directory=(()=>{
    ['开学选课',['credits','plan','audit','due']],
    ['小组汇报',['meet','survey','cite','pitch','deck']],
    ['社团活动',['meet','slots','rota','share','receipt','burst','scrub']],
-   ['实验报告',['motion','plot','calibrate','uncertainty','pair','cite','bind']],
+   ['实验报告',['motion','swing','plot','calibrate','uncertainty','pair','cite','bind']],
    ['文献综述',['dedupe','screen','cite','pitch']],
    ['助教上课',['links','handout','mix','vote','board','bubble','collect','peer']],
    ['双语课堂',['links','views','mix','vote','board','plot','uncertainty','delta']],
@@ -37,6 +37,7 @@ const Directory=(()=>{
    const legacy={'credits,plan,due':'开学选课','board,folio,sync,replay':'听课补记','board,folio,delta,sync,replay':'听课补记','links,handout,vote,board,bubble,collect,peer':'助教上课',
      'links,views,vote,board,plot,uncertainty':'双语课堂','grade,review,folio,replay,due':'期末复习','meet,rota,share,scrub':'社团活动',
      'audit,rooms,review':'课间空档','meet,slots,rota,share,receipt,scrub':'社团活动','motion,plot,uncertainty,pair,cite,bind':'实验报告',
+     'motion,plot,calibrate,uncertainty,pair,cite,bind':'实验报告',
      'motion,uncertainty,pair,cite,bind':'实验报告','handout,vote,bubble,collect,peer':'助教上课','views,vote,uncertainty':'双语课堂',
      'motion,pair,cite,bind':'实验报告','review,folio,replay,due':'期末复习','grade,review,folio,replay,bubble,due':'期末复习'};
    const label=legacy[list.join(',')]||presets.find(([,items])=>items.join(',')===list.join(','))?.[0];

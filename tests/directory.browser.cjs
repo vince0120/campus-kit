@@ -81,6 +81,13 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#floor svg');
    a.match(await r.innerText('#verdict'),/46/);await fits(r);
    a.ok(r.url().endsWith('dorm/'+query));
+   const lab=['motion','swing','plot','calibrate','uncertainty','pair','cite','bind'];
+   await r.goto(base+query+'#kit='+lab.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Lab report kit':'实验报告工具单');
+   a.deepEqual(await ordered(r),lab);await fits(r);
+   await r.locator('.tile:visible').nth(1).click();await r.waitForSelector('#work[data-ready=yes] #pendulum');
+   await r.click('#half');a.equal(await r.innerText('#clock'),'0.90 s');await fits(r);
+   a.ok(r.url().endsWith('swing/'+query));
    const jobs=['flow','scrub','bind','apply','pitch'];
    await r.goto(base+query+'#kit='+jobs.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Internship kit':'实习投递工具单');

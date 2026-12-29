@@ -6,7 +6,7 @@
 
 一次位移实验在 0、2、4、6、8、10 mm 各测 3 次。给定新的 235、238、235 mV，先用 18 次标定读数拟合电压随位移的变化，再用 236 mV 反求位移。模拟例子给出约 **5.025 mm**，单次 95% 区间约 **4.962 至 5.088 mm**。点「查看反算步骤」还能对照只测一次时区间有多宽。
 
-[试试高 R² 陷阱](https://vince0120.github.io/campus-kit/calibrate/#curve) · [对比往返行程](https://vince0120.github.io/campus-kit/calibrate/#sweeps) · [实验报告工具单](https://vince0120.github.io/campus-kit/#kit=motion,plot,calibrate,uncertainty,pair,cite,bind)
+[试试高 R² 陷阱](https://vince0120.github.io/campus-kit/calibrate/#curve) · [对比往返行程](https://vince0120.github.io/campus-kit/calibrate/#sweeps) · [实验报告工具单](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)
 
 ![标定反算](../research/calibrate.png)
 

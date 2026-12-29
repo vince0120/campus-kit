@@ -614,3 +614,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .flowArt{--art:#d2eee4;--brand:#1b6554;--tint:#dff4ed}
 .flowDoc{filter:drop-shadow(0 7px 4px #214c3927)}
+
+.swingArt{--art:#c9eadd;--brand:#126752;--tint:#e1f4e9}
+.swingTile{filter:drop-shadow(0 8px 4px #22463524);transform:rotate(-5deg)}

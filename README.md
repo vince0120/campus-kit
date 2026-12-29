@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | [简历 A 还是 B →](https://vince0120.github.io/campus-kit/flow/) | 两份 PDF 外观一样，哪份会把「教育经历」插进联系方式？ | [看看三种读法](guides/flow.md) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch) |
 | [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle) |
-| [听 24 秒 →](https://vince0120.github.io/campus-kit/gap/?listen=1) | 单摆实验里那句很轻的提醒，你听到了吗？ | [跳过停顿，保留笔记时间](guides/gap.md) |
+| [听 24 秒 →](https://vince0120.github.io/campus-kit/gap/?listen=1) | 单摆实验里那句很轻的提醒，你听到了吗？ | [跳过停顿](guides/gap.md) · [0.90 秒走完一轮了吗？](https://vince0120.github.io/campus-kit/swing/) |
 | [课间答 4 题 →](https://vince0120.github.io/campus-kit/tour.html#quiz) | 食堂调查怎么算？波形图上的箭头代表什么？ | [错题重练与四款自测工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo) |
 
 在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[把带图表格打包成 Anki 卡片](https://vince0120.github.io/campus-kit/stack/)、[把讲义高亮变成自测题](https://vince0120.github.io/campus-kit/mask/)、[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[给扫描件加可搜索文字层](guides/ocr.md)。
@@ -91,7 +91,7 @@
 | [论文交稿](https://vince0120.github.io/campus-kit/#kit=cite,xref,delta,gutter) | 核对 LaTeX 引文或 Word 书签 → 对比两版 PDF → 查装订边并试印一张 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch,deck) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 → 换机检查 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,burst,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 活动选片 → 检查照片 |
-| [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,plot,calibrate,uncertainty,pair,cite,bind) | 视频取点 → 图表读数 → 标定反算 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
+| [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind) | 视频取点 → [单摆计时](https://vince0120.github.io/campus-kit/swing/) → 图表读数 → 标定反算 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
 | [双语课堂](https://vince0120.github.io/campus-kit/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) | 资料链接卡 → 三视图练习 → 讨论换组 → 举卡投票 → 补板书 → 取数 → 不确定度 → 查课件变化 |
 | [助教带课](https://vince0120.github.io/campus-kit/#kit=links,handout,mix,vote,board,bubble,collect,peer) | 发链接 → 拼印 → 换组 → 投票 → 整理板书 → 自测 → 核对收件 → 互评 |
@@ -182,6 +182,7 @@
 | [宿舍试摆](guides/dorm.md) | 按尺寸试摆家具，核对开门和柜前留空，比较行李路线和挪动方案 | [试摆宿舍](https://vince0120.github.io/campus-kit/dorm/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dorm.html) |
 | [实习回信](guides/apply.md) | 同一家公司投多个岗位，在本机核对回信并导出跟进待办 | [试三封回信](https://vince0120.github.io/campus-kit/apply/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-apply.html) |
 | [简历读序](guides/flow.md) | 看双栏简历复制后有没有串行，按栏整理，再核对网申表回填的文字 | [试一对简历](https://vince0120.github.io/campus-kit/flow/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-flow.html) |
+| [单摆周期](guides/swing.md) | 同一只摆为什么读出两个周期？对照两列传感器或视频数据，逐轮查回原表 | [看摆球走一轮](https://vince0120.github.io/campus-kit/swing/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-swing.html) |
 
 ## 数据与离线使用
 
