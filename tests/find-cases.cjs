@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ hours:['助教答疑排队中途有课可以暂离吗','Can I leave an office hours queue and return after class?'],
  duplex:['作业正反面分开扫描，漏掉一页如何交错合并','I scanned fronts and backs separately. One side is missing.'],
  meter:['室友提前搬走，电表里剩下的钱和电费怎么分','How should we split prepaid electricity when one roommate moves out?'],
  swing:['单摆来回一次为什么记录了两个波峰','How do I measure a pendulum period from phone sensor data?'],
@@ -81,6 +82,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ hours:'轮到我之前暂时离开，助教怎么叫号',
  duplex:'扫描仪把背面倒序了，怎么配对',
  meter:'退宿时剩余的电费和同学怎么分',
  meet:'组员都有哪几段时间没课',due:'把微信群里通知的 DDL 存起来',replay:'想听英语课某一段反复跟着读',

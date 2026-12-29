@@ -160,6 +160,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Swing Check](https://vince0120.github.io/campus-kit/swing/?lang=en) | Why does one swing give two periods? Compare sensor or video traces and inspect the source rows for every cycle. [Guide](guides/swing.md#swing-check) |
 | [Dorm Power](https://vince0120.github.io/campus-kit/meter/?lang=en) | Split prepaid electricity around a move and reconcile deposits, refunds and credit. [Guide](guides/meter.md#dorm-power) |
 | [Duplex Check](https://vince0120.github.io/campus-kit/duplex/?lang=en) | Match fronts and backs, inspect duplicate scans and restore a missing side before exporting a PDF. [Guide](guides/duplex.md#duplex-check) |
+| [Office Hours](https://vince0120.github.io/campus-kit/hours/?lang=en) | Try a break, compare how many turns fit and manage a local queue with opt-in groups and a ticket display. [Guide](guides/hours.md#office-hours) |
 
 ## Privacy
 

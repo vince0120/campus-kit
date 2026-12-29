@@ -33,6 +33,7 @@ run(async({base,page,fits})=>{
  await p.fill('#find','装订 双面 书脊');a.equal(await p.locator('.tile:visible').getAttribute('href'),'gutter/');
  await p.fill('#find','训练 续跑 TensorBoard');a.equal(await p.locator('.tile:visible').getAttribute('href'),'curve/');
  await p.fill('#find','宿舍 摆 家具');a.equal(await p.locator('.tile:visible').getAttribute('href'),'dorm/');
+ await p.fill('#find','答疑 排队');a.equal(await p.locator('.tile:visible').getAttribute('href'),'hours/');
  await p.fill('#find','漏扫 配页');a.equal(await p.locator('.tile:visible').getAttribute('href'),'duplex/');
  await p.fill('#find','宿舍 电费 充值');a.equal(await p.locator('.tile:visible').getAttribute('href'),'meter/');
  await p.fill('#find','校招 投递 邮件');a.equal(await p.locator('.tile:visible').getAttribute('href'),'apply/');

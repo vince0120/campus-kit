@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ hours:['还剩 24 分钟，4 人都排得上吗？','两人自愿合讲，桌牌显示 2 号、3 号，下面是 1 号和暂离的 4 号'],
  duplex:['四张纸，漏扫了哪一面？','正面 1、3、5、7 和背面 2、6、8 排成两行，第 4 面用加号和虚线框标出'],
  meter:['住了四晚，要补三十元电费吗？','预付电表上显示六十元，下面用分段彩条画出换宿前后各人的入住时间'],
  flow:['两份简历，为什么只有一份读乱了？','双栏简历上的绿色和橙色序号沿文字提取顺序在左右栏间来回跳动'],

@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  hours:['保留暂离顺序，比较结束前能问几轮','Hold a place in an office hours queue and compare waits',
+    '答疑候场|助教答疑|答疑排队|排队答疑|答疑取号|排队叫号|暂离保号|同题合讲|课后答疑|office hours|ta queue|help queue|ticket queue|help desk queue|queue for help',
+    '助教|答疑|提问|问题|排队|office|ta|tickets|waiting|queue|tutoring',
+    '等候|排队|轮到|叫号|暂离|回来|追问|合讲|保号|回队|取号|waiting|line|queue|wait|return|group|hold|turn'],
   duplex:['把正反面扫描件配成对，检查漏扫和重复','Match scanned fronts and backs and rescan a missing side',
     '配页核对|漏扫|补扫|单面扫描仪|双面扫描|扫描双面|正反面分开|先扫正面|交错合并|扫描背面|漏掉背面|背面倒序|重复扫描|duplex scan|duplex scanning|scanned fronts|backs separately|fronts and backs|interleave scans|interleave pdf|missing scan|one sided scanner|single sided scanner|scan both sides',
     '扫描件|扫描仪|两摞|正面|背面|反面|scan|scanned|scanner|fronts|backs|stacks',

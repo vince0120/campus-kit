@@ -633,6 +633,24 @@
     "c42b536b27e23cd03a5a1eedc72859d0284640945a7bda09e14606ce00316fc9"
    ]
   },
+  "hours": {
+   "files": [
+    "hours/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "hours/hours.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "hours/line.js",
+    "hours/display.js",
+    "hours/words.js",
+    "hours/app.js"
+   ],
+   "packed": [
+    97635,
+    "08d068f3751c79b7729d62794edaf3ca2c97cd999335e16d09621fb92539bf18"
+   ]
+  },
   "links": {
    "files": [
     "links/index.html",
@@ -656,8 +674,8 @@
     "links/app.js"
    ],
    "packed": [
-    434958,
-    "455f0aa115319995a0c571703c0a06ccabcbd8d8a2d759eae5f4eb24aecc738b"
+    435253,
+    "46e954480a3dd0a44cf0a651dc5fa5df40afac3103459e2a14b5732aa98b8165"
    ]
   },
   "mask": {
@@ -2352,6 +2370,30 @@
    15115,
    "ff5903bb20fb9105e5caf4eaad35494c6f1852009dd3e3cb7250ce9928cdb36a"
   ],
+  "hours/index.html": [
+   4560,
+   "cb1998226d314be77a212fb1e393f443c54900f43a2220ecbde1694a2d5478bf"
+  ],
+  "hours/hours.css": [
+   13147,
+   "fb031aff82e89f05824b07023487d132599157d15ed5494fb38a11faef5dd3fe"
+  ],
+  "hours/line.js": [
+   13617,
+   "9680dd68e9c60cd50130d8e163cba66c49428ecaddd397661efcad7f5d866ddd"
+  ],
+  "hours/display.js": [
+   5991,
+   "6b6ffd159019c8471c56d7f29566d511eac1e27964084c710189a03d10ddd818"
+  ],
+  "hours/words.js": [
+   4166,
+   "3069d67ad7d35a897e27bdd52abe43c159a374ae59477dfcc2fa119d780e9770"
+  ],
+  "hours/app.js": [
+   40487,
+   "78a50e70e475d8a4d0008009fb1a431aaca8f2b550feaec4c1d9660ea5a29684"
+  ],
   "links/index.html": [
    8132,
    "a17437a7443f323c4a1bbbc6e36184bfc4b18b39a1e0f48893a7c506cc1cf4a6"
@@ -2361,12 +2403,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4215,
-   "cffc81ce22dd98c3ed62e6af7e309d0ad99be250a1972ccfdd12d202c579dca6"
+   4300,
+   "42271904ee24b0fc567725dd2659c5757f129d8126b56753da5e117b67989fbf"
   ],
   "english.js": [
-   16567,
-   "70c6e0faf0d85eb54eaf20de659553331092ac41022a15b4c837d917abc56775"
+   16777,
+   "37a5984f62094499dfae1ac4f0e8b1feef0474fa9360c636ca0cdcbf4badcfa8"
   ],
   "links/vendor/jsQR.js": [
    268479,

@@ -192,6 +192,7 @@
 | [单摆周期](guides/swing.md) | 同一只摆为什么读出两个周期？对照两列传感器或视频数据，逐轮查回原表 | [看摆球走一轮](https://vince0120.github.io/campus-kit/swing/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-swing.html) |
 | [宿舍电账](guides/meter.md) | 换宿前后，按入住、充值和两块表的余额核对每人还差多少 | [算四晚电费](https://vince0120.github.io/campus-kit/meter/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meter.html) |
 | [配页核对](guides/duplex.md) | 正反面分开扫，按原纸查缺页、比重复，补一面再合并 PDF | [找漏扫的一面](https://vince0120.github.io/campus-kit/duplex/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-duplex.html) |
+| [答疑候场](guides/hours.md) | 暂离保留顺序，比较不同用时下的叫号安排，确认后才同题合讲 | [试算还能问几轮](https://vince0120.github.io/campus-kit/hours/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-hours.html) |
 
 ## 数据与离线使用
 

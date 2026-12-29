@@ -26,12 +26,12 @@ module.exports=async function capture({slug,labels,css,ready,width=1120,height=7
      await caption.locator('strong').evaluate((e,v)=>e.textContent=v,'CampusKit · '+t(...labels));
      const frames=[],delay=[];
      const title=(a,b)=>caption.locator('span').evaluate((e,v)=>e.textContent=v,t(a,b));
-     const snap=async(ms,name='')=>{
+     const snap=async(ms,name='',animations='disabled')=>{
        await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
        assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1),'horizontal overflow');
        assert.ok(await caption.evaluate(()=>document.body.scrollWidth<=innerWidth),'long caption');
        const top=await caption.screenshot({animations:'disabled'});
-       const view=await p.screenshot({animations:'disabled'});
+       const view=await p.screenshot({animations});
        const frame=await sharp(view).extend({top:bar}).composite([{input:top,top:0,left:0}]).png().toBuffer();
        if(name&&process.env.PREVIEW_DIR)
          await fs.writeFile(path.join(process.env.PREVIEW_DIR,slug+'-'+(en?'en-':'')+name+'.png'),frame);

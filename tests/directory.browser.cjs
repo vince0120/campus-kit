@@ -74,6 +74,13 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #plot svg');
    a.match(await r.innerText('#best'),/95\.28%/);await fits(r);
    a.ok(r.url().endsWith('curve/'+query));
+   const queue=['hours','links','folio','board'];
+   await r.goto(base+query+'#kit='+queue.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Office hours kit':'课后答疑工具单');
+   a.deepEqual(await ordered(r),queue);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #group');
+   await r.click('#group');await r.click('#applyPool');a.match(await r.innerText('#modepace'),/4 \/ 4/);
+   a.ok(r.url().endsWith('hours/'+query));await fits(r);
    const paper=['bind','duplex','gutter','collect'];
    await r.goto(base+query+'#kit='+paper.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Paper homework kit':'纸质作业工具单');

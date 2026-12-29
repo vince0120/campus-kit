@@ -38,7 +38,7 @@ run(async({page,base,fits})=>{
  await p.waitForURL(base+'?lang=en',{waitUntil:'domcontentloaded'});
  a.equal(await p.getAttribute('html','lang'),'en');
  await mock(p);
- await p.click('#buildSet');await p.click('[data-preset="7"]');
+ await p.click('#buildSet');await p.getByRole('button',{name:'Bilingual class',exact:true}).click();
  a.ok(await p.locator('#custom').evaluate(el=>el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight));
  await p.click('#picked [data-slug="vote"][data-action="up"]');
  const picked=['links','views','vote','mix','board','plot','uncertainty','delta'];
@@ -56,7 +56,7 @@ run(async({page,base,fits})=>{
  await q.goto(base+'?lang=en#kit=unknown');a.match(await q.textContent('#badSet'),/could not/);
  await q.click('#mode');await fits(q);
  await q.setViewportSize({width:701,height:321});await q.click('#buildSet');
- await q.click('[data-preset="6"]');await q.click('#previewSet');
+ await q.getByRole('button',{name:'Teaching',exact:true}).click();await q.click('#previewSet');
  a.match(await q.textContent('#setName'),/Teaching/);await fits(q);
  console.log('English home: language filters, referrals, privacy, localized navigation, presets and shared kits passed');
 });

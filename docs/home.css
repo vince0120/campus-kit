@@ -669,3 +669,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .duplexArt{--art:#d7e8ed;--brand:#325c7b;--tint:#e8f2f6}
 .duplexTile{filter:drop-shadow(0 5px 4px #17405b2b);transform:rotate(-4deg)}
+
+.hoursArt{--art:#cee8db;--brand:#1a645d;--tint:#e0f4ed}
+.hoursTile{filter:drop-shadow(0 6px 4px #174b4627);transform:rotate(-4deg)}

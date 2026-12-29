@@ -756,3 +756,11 @@
 [Stirling-PDF #414](https://github.com/Stirling-Tools/Stirling-PDF/issues/414) 提到正面顺扫、背面倒扫的两份 PDF。[NAPS2 #313](https://github.com/cyanfish/naps2/issues/313) 记录了提前删除空白背面造成的错配。作业要求也各不相同，有的课程要求保留模板里的空白。这里按原纸保留位置，先配对，再由使用者决定补扫、补白、略过还是把重复件暂放一旁。
 
 独立枚举 21,844 种单摞安排。用 [MIT 8.01SC 的 12 份习题](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/download/)做两轮已知位置的补扫测试，154 页与各自的输入页逐一核对。相同表格上只改一个勾也会被标成相似，因此提供差异预览，保留人工判断。
+
+## 66 · 答疑候场
+
+[试试 2 号暂离 15 分钟](https://vince0120.github.io/campus-kit/hours/) · [图解](../guides/hours.md) · [方法和验证](hours-study.md) · [第六轮榜单](trending-2026-12-29-pm.md)
+
+[illinois/queue #327](https://github.com/illinois/queue/issues/327) 提到上课时恰好被叫到、回来又得重排。[office-hours #747](https://github.com/sandboxnu/office-hours/issues/747) 要求合讲由本人选择。我们让助教给暂离者留号，把预计回来的时间放入两份试算，回到现场才可以叫号。同题合讲要经每个人同意，叫号前再确认。换规则前可逐号看谁提前、谁延后。
+
+独立逐分钟模拟核对了 4,608 份计划和 22,440 次回队试算。演练里每轮 8 分钟时，合讲让 1 号有机会追问。若每轮花 12 分钟，能多排进来的变成了 4 号。验证只针对排队规则，实际用时需要现场观察。

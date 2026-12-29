@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="下课前还有几轮答疑？暂离保序，同题自愿合讲，比较不同用时，投屏只显示号码。Manage an office hours queue locally, compare wait scenarios and project ticket numbers.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/hours/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/hours/">
+<meta property="og:title" content="答疑候场 · Office Hours | CampusKit">
+<meta property="og:description" content="暂离 15 分钟，回来还能问到吗？试算剩余轮次，同题自愿合讲，投屏只看号码。 Can I step away for 15 minutes? Compare waits, group tickets by consent and project numbers only.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/hours.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 答疑候场 · Office Hours。两人自愿合讲，桌牌显示 2 号、3 号，下面是 1 号和暂离的 4 号。还剩 24 分钟，4 人都排得上吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>答疑候场 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="hours.css">
+</head>
+<body data-app="答疑候场">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <div class="row"><h1 data-en="Office Hours">答疑候场</h1><span id="kind" class="tag"></span></div>
+   <p data-en="Keep a place during class. Check how many turns still fit.">中途去上课，回来还能接着排。先看看下课前能问几轮。</p>
+  </div>
+  <div class="actions">
+   <button id="undo" data-en="Undo">撤销</button>
+   <button id="files" data-en="Records">记录</button>
+   <button id="board" data-en="Project" class="soft">号码投屏</button>
+   <button id="new" class="primary" data-en="New session">新开一场</button>
+  </div>
+ </div>
+ <div id="work">
+  <section id="host" class="card">
+   <div id="ticker"></div>
+   <div id="desks"></div>
+  </section>
+  <section id="people" class="card pad">
+   <div class="between wrap">
+    <h2 data-en="Tickets">我的队列</h2>
+    <div class="row">
+     <button class="link" id="intake"></button>
+     <button class="primary" id="join" data-en="+ Add ticket">＋ 取号</button>
+    </div>
+   </div>
+   <div id="control">
+    <div id="tabs" class="row" role="group"></div>
+    <input type="search" id="search" maxlength="6" inputmode="numeric" autocomplete="off">
+   </div>
+   <div id="list"></div>
+   <p id="queueInfo" class="hint"></p>
+  </section>
+  <aside id="rail">
+   <section id="challenge" class="card pad" hidden></section>
+   <section id="plan" class="card pad">
+    <div class="between wrap">
+     <h2 data-en="Before closing">结束前能问到吗</h2>
+     <button class="link" id="rules" data-en="Settings">设置</button>
+    </div>
+    <div id="modes"></div>
+    <div id="timeline"></div>
+    <div id="unplaced"></div>
+    <p id="limits" class="hint"></p>
+    <button id="try" class="full soft" data-en="Compare staffing and grouping">比较加桌、合讲与排队规则</button>
+   </section>
+  </aside>
+ </div>
+ <p class="hint" id="privacy" data-en="One device, one operator. Only project the number display. Save a private backup before leaving this page.">一台设备由一人操作。请只投放号码窗口，离开页面前自行保存私有备份。</p>
+</main>
+<footer></footer>
+<dialog id="dialog" aria-labelledby="heading">
+ <div class="body">
+  <div class="between"><h2 id="heading"></h2><button id="close" class="close"></button></div>
+  <div id="content"></div>
+  <p id="error" hidden role="alert" class="error"></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<dialog id="audience"></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="line.js"></script>
+<script src="display.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
