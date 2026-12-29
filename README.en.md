@@ -136,6 +136,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Section Swap](https://vince0120.github.io/campus-kit/swap/?lang=en) | Match linked section swaps, check clashes and preview withdrawals before classmates agree. |
 | [Poster Tiles](https://vince0120.github.io/campus-kit/poster/?lang=en) | Print a poster across ordinary sheets, keep QR codes intact and replace just one damaged tile. |
 | [Pause Skipper](https://vince0120.github.io/campus-kit/gap/?lang=en) | Shorten lecture pauses, protect captions and notes, and trace review times back to the original. |
+| [Reference Rescue](https://vince0120.github.io/campus-kit/xref/?lang=en) | Check Word cross-references against an earlier draft and restore missing bookmarks in a copy. |
 
 ## Privacy
 

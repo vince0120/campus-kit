@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  xref:['找回 Word 交叉引用丢失的书签','Restore missing Word cross-reference targets',
+    '交叉引用|未找到引用源|找不到引用源|未定义书签|引用源不存在|修复书签|找回书签|文内链接|题注编号|cross references|cross reference|reference source not found|bookmark not defined|missing bookmarks|broken bookmark|pageref|noteref',
+    'word|docx|题注|文档|报告|caption|captions|word document',
+    '书签|引用源|图编号|表编号|图表编号|断了的链接|跳转|更新域|引用错|bookmark|bookmarks|internal links|field codes|update fields|broken links'],
   gap:['缩短录音停顿，查回原声时间','Skip long pauses while keeping the original clock',
     '缩短停顿|跳过停顿|剪掉停顿|跳过静音|去掉静音|跳过空白|去掉停顿|去掉空白段|剪掉空白|remove silence|skip silence|trim silence|skip pauses|shorten pauses|dead air',
     '录音|上课|听课|原声|精听|音频|听力|wav|mp3|m4a|recording|lecture|audio|podcast',

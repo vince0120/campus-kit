@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="检查 Word 报告里的交叉引用、书签和文内链接。用旧稿找回目标，在副本补回书签。Check DOCX cross-references, compare an older draft and restore missing bookmarks locally.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/xref/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/xref/">
+<meta property="og:title" content="找回引用 · Reference Rescue | CampusKit">
+<meta property="og:description" content="Word 里还写着「表 1」，它指向哪一张？对照旧稿找回书签，在副本中修补文内引用。 Check Word cross-references against an older draft. Restore lost bookmarks in a copy without changing the original text.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/xref.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 找回引用 · Reference Rescue。一页报告上，箭头从旧编号 1 指向新编号 2，右上角有绿色书签。交稿前，查查「表 1」还指向哪儿">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>找回引用 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="xref.css">
+</head>
+<body data-app="找回引用">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Reference Rescue">找回引用</h1>
+   <p data-en="Check cross-references in a Word report. Use an older draft to find lost targets.">检查 Word 报告里的交叉引用，对照旧稿，找回改稿时丢失的书签。</p>
+  </div>
+  <div class="actions">
+   <button id="open" class="primary"><span data-en="Open DOCX">打开 DOCX</span></button>
+   <button id="report"><span data-en="Export list">导出清单</span></button>
+  </div>
+ </div>
+ <p id="error" class="error" hidden role="alert"></p>
+ <div id="work" hidden>
+  <section class="summary card">
+   <div class="docBox">
+    <svg viewBox="0 0 55 66" width="52" height="61" aria-hidden="true">
+     <path d="M6 5h29l14 14v42H6z" fill="#f8f4e4" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+     <path d="M35 5v14h14" fill="#b8d7cb"/>
+     <path d="M15 22h12M15 31h24M15 39h19M15 47h15" fill="none" stroke="#597874" stroke-width="3" stroke-linecap="round"/>
+     <path d="M31 33h15v29l-7-6-8 6z" fill="#f3985d"/>
+    </svg>
+    <div class="grow">
+     <div class="row"><span id="demo" class="tag" data-en="Demo">示例</span><b id="label"></b></div>
+     <p id="meta"></p>
+    </div>
+   </div>
+   <div id="metrics" class="row"></div>
+  </section>
+  <div id="context" class="between wrap">
+   <div class="row wrap">
+    <button class="link" id="compare"></button>
+    <button class="link" id="forget" hidden></button>
+   </div>
+   <button class="link" id="scope"></button>
+  </div>
+  <div class="warning" id="blocked" hidden></div>
+  <div class="desk">
+   <section class="queue card">
+    <div class="between wrap">
+     <h2 id="listTitle" data-en="References">引用位置</h2>
+     <button class="link" id="all"></button>
+    </div>
+    <div class="row search">
+     <input type="search" id="search" aria-label="搜索正文、书签或域" placeholder="搜索正文、书签或域" autocomplete="off">
+     <select id="types" aria-label="引用类型"></select>
+    </div>
+    <div id="items"></div>
+    <div class="between" id="pager" hidden></div>
+   </section>
+   <div id="focusPane" class="stack">
+    <section class="card detail" id="detail" aria-live="polite"></section>
+    <section class="card plan">
+     <div class="between wrap">
+      <div>
+       <h3 id="number"></h3>
+       <p id="planned" class="hint"></p>
+      </div>
+      <button class="primary" id="save"></button>
+     </div>
+     <div class="between wrap tools" id="tools">
+      <button class="link" id="undo" data-en="Undo selection">撤销选择</button>
+      <button class="link" id="pending" data-en="Review choices">查看已选</button>
+     </div>
+    </section>
+   </div>
+  </div>
+  <section class="after between wrap" id="after">
+   <div class="row">
+    <span class="seal" aria-hidden="true">↻</span>
+    <p data-en="The copy adds bookmarks only. Update fields in Word before checking the numbers and exporting a PDF.">修补副本只新增书签。请在 Word 中更新域，复查编号，再转成 PDF。</p>
+   </div>
+   <button class="link" id="steps" data-en="How to refresh">如何更新域</button>
+  </section>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="heading">
+ <div class="body">
+  <div class="between"><h2 id="heading"></h2><button id="close" aria-label="关闭"></button></div>
+  <div class="stack" id="panel"></div>
+  <p id="warning" class="error" hidden role="alert"></p>
+  <div id="actions" class="actions"></div>
+ </div>
+</dialog>
+<dialog id="busy" aria-labelledby="status"><div class="body">
+ <h2 id="status"></h2><progress id="progress" max="1"></progress>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../deck/package.js"></script>
+<script src="core.js"></script>
+<script src="alias.js"></script>
+<script src="read.js"></script>
+<script src="example.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

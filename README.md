@@ -170,6 +170,7 @@
 | [换班试排](guides/swap.md) | 几门课一起换，找互换搭档或多人轮换，先看有人退出会怎样 | [试试换班](https://vince0120.github.io/campus-kit/swap/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-swap.html) |
 | [海报分印](guides/poster.md) | 把大图分到几张 A4 上印，接缝绕开二维码，单独补印损坏的一片 | [试试分印](https://vince0120.github.io/campus-kit/poster/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-poster.html) |
 | [跳过停顿](guides/gap.md) | 缩短课堂录音的停顿，按字幕和笔记保护原声，双向查时间 | [试听停顿](https://vince0120.github.io/campus-kit/gap/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-gap.html) |
+| [找回引用](guides/xref.md) | Word 图表改号后，跟旧稿对照失效的交叉引用，补回书签并另存副本 | [查书签](https://vince0120.github.io/campus-kit/xref/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-xref.html) |
 
 ## 数据与离线使用
 

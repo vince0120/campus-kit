@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ xref:['Word 里的表格报错未找到引用源','How can I repair broken cross-references in my DOCX?'],
  gap:['上课录音有好多长停顿，想把时间缩短','How do I remove long pauses in a lecture recording?'],
  poster:['把社团招新海报分成几张 A4 纸怎么印','How can I split a poster over four A4 sheets?'],
  swap:['两门实验课需要跟同学一起换班','Can three of us swap tutorial sections together?'],

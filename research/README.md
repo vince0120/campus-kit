@@ -670,3 +670,11 @@
 [Audacity](https://manual.audacityteam.org/man/truncate_silence.html)能按阈值缩短静音。[跳过停顿](../guides/gap.md)让学生对照原声与精听版，按原课字幕和笔记保护声音，并在离线时间表里查回原句。无需转写。内置单摆实验用原创英语合成语音，制作时插入停顿并调低了一句话的音量。
 
 [验证记录](gap-study.md)包含 32 名留出说话者的 2,105 段公开英语朗读，叠加三种条件。较强噪声下自动处理仍碰到 8 个词的对齐区间。在约 40 分钟未加停顿的普通话讲述里只缩短了 19.27 秒。另检查了导出文件、90 分钟压力样例、浏览器解码和离线互查。[算法测试](../tests/gap.test.cjs) · [浏览器测试](../tests/gap.browser.cjs)
+
+## 56 · 找回引用
+
+[12 月 29 日榜单](trending-2026-12-29.md)里 [MinerU](https://github.com/opendatalab/MinerU) 关注文档内容提取。对学生而言，报告里的题注和引用关系也值得保留。微软的[书签排错说明](https://support.microsoft.com/zh-cn/word/troubleshoot-bookmarks)记录了引用目标丢失的情形。[Pandoc #11943](https://github.com/jgm/pandoc/issues/11943) 和 [docx4j #708](https://github.com/plutext/docx4j/issues/708) 分别提醒我们处理损坏的域结构和多余的目录书签，两条历史问题都已关闭。
+
+[找回引用](../guides/xref.md)在旧稿按书签名找到原指向，回到当前稿按题注和标记位置核对。用户可一次核对所有同名引用，确认后只在副本里添加书签。域内容保留原样，最后仍需[在 Word 里更新](https://support.microsoft.com/zh-cn/word/update-fields)。
+
+[验证记录](xref-study.md)覆盖 247 份公开测试文档中的 384 处文内引用。另做 113 个改名对照，107 例给出唯一正确建议，6 例没有唯一候选。按已知映射核对了 87 份修补副本。真实改稿时还可能出现题注重写和同名异义。[算法测试](../tests/xref.test.cjs) · [浏览器测试](../tests/xref.browser.cjs)

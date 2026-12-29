@@ -579,3 +579,13 @@ html[lang=en] .categories button{font-size:13px}
 .skipMini{padding:10px 13px 14px;background:linear-gradient(140deg,#1a5950,#0d322d);border-radius:14px;transform:rotate(-6deg);position:relative;box-shadow:0 5px #70a38b,0 18px 22px #123a242e}
 .skipMini svg{display:block}
 .skipMini b{position:absolute;bottom:-14px;right:3px;font:700 16px/1.4 system-ui,sans-serif;transform:rotate(8deg);background:#e2fa8d;color:#0d4538;padding:5px 11px;border-radius:7px;box-shadow:0 3px #93b96a}
+
+.xrefArt{--art:#f1e4ce;--tint:#fff1d4;--brand:#795420}
+.xrefSheet{position:relative;width:183px;height:146px;background:white;border-radius:8px;box-shadow:0 8px 12px #76461816;display:flex;flex-direction:column;align-items:start;padding:19px 16px;gap:13px;transform:rotate(-5deg)}
+.xrefSheet>i{width:80px;height:7px;background:#47645c;border-radius:6px;margin-bottom:3px}
+.xrefSheet div{display:flex;align-items:center;width:137px;gap:12px;padding:5px 8px;border-radius:6px;background:#fce1d3;color:#a13f21}
+.xrefSheet div+div{background:#d7f3dd;color:#185f4b}
+.xrefSheet b{font:750 25px/1.05 Georgia,serif;width:18px;text-align:center}
+.xrefSheet div i{width:77px;height:6px;background:currentColor;border-radius:3px;opacity:.65;box-shadow:0 9px 0 -1px currentColor;transform:translateY(-4px)}
+.xrefSheet svg{position:absolute;width:136px;left:43px;top:45px}
+.xrefSheet em{position:absolute;top:0;right:24px;width:23px;height:34px;background:#168068;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
