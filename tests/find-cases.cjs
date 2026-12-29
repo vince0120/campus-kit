@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ dorm:['想布置宿舍，怎么知道衣柜会不会挡门','Will my suitcase fit between the beds in a dorm room?'],
  curve:['断点续训后怎样接上两次实验的曲线','How do I handle duplicate steps in training logs?'],
  gutter:['双面打印的报告靠书脊太近，怎么给内侧留白','What margins should I leave near the spine when printing my thesis?'],
  rank:['学生填了项目志愿，如何考虑老师的名额上限','Can I assign projects by preference with shared supervisor quotas?'],

@@ -19,10 +19,11 @@ run(async({page,fits})=>{
    await p.fill('#find','从视频测加速度');
    a.equal(await p.locator('.tile:visible').getAttribute('href'),'CampusKit-motion.html');
    await p.fill('#find','');
-   for(let i=0;i<4;i++){
+   for(let i=0;i<5;i++){
      const demos=await p.locator('#demos a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
      a.equal(demos.length,3);
-     for(const demo of demos)a.ok(files.has(demo.split('#')[0]));
+     for(const demo of demos)a.ok(files.has(demo.split(/[?#]/)[0]));
+     if(i===4)a.deepEqual(demos,['CampusKit-dorm.html?challenge=1','CampusKit-gap.html?listen=1','CampusKit-curve.html']);
      await p.click('#nextDemo');
    }
    await p.click('#buildSet');await p.click('[data-preset="0"]');await p.click('#previewSet');

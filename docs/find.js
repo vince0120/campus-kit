@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  dorm:['画宿舍平面图，试走行李路线','Plan a dorm and test a suitcase route',
+    '宿舍布局|摆家具|宿舍试摆|布置宿舍|寝室布局|寝室家具|家具摆放|摆放家具|宿舍平面图|试摆家具|行李箱能过|寝室摆放|房间布局|宿舍搬家|家具挡门|dorm layout|dorm room|furniture layout|arrange furniture|suitcase fit|door swing|room planner|furniture placement|move furniture',
+    '宿舍|寝室|房间|床边|行李箱|衣柜|书桌|床架|furniture|wardrobe|suitcase|dorm|desk|bed',
+    '搬|摆放|尺寸|通道|开门|留空|挡门|通过|挪|布局|door|fit|layout|clearance|aisle|move|arrange|across'],
   curve:['接起中断前后的训练曲线','Reconnect training logs after a restart',
     '续跑曲线|续跑日志|断点续训|续训|断点续跑|训练中断|训练日志|训练曲线|训练步数|恢复训练|模型重启|重启训练|tensorboard|tfevents|mlflow|trainer_state|training logs|training curve|training curves|resumed training|training resumed|restart training|resume from checkpoint',
     '训练|模型|实验|checkpoint|training|metrics|loss|accuracy|steps',

@@ -702,3 +702,11 @@
 [续跑曲线](../guides/curve.md)把问题放到实验课的报告里。旧分支在第 340 步拿到 95.83%，最终分支只走到第 240 步。逐条追溯实际采用的记录，才知道这个分支的最高值是第 180 步的 95.28%。[模型实验工具单](https://vince0120.github.io/campus-kit/#kit=curve,pair,notebook,plot)
 
 用 TensorBoard、tensorboardX 和 MLflow 本地生成日志，核对 9 种恢复顺序和 60 组同一步冲突。另有 500 组随机接续对照。[实验与验证](curve-study.md) · [算法测试](../tests/curve.test.cjs) · [浏览器测试](../tests/curve.browser.cjs)
+
+## 60 · 宿舍试摆
+
+[GitHub 日榜第 7 位](trending-2026-12-29.md)的 [OR-Tools](https://github.com/google/or-tools) 让我们关注约束下的物件摆放。[vernacular #1391](https://github.com/drmrd/vernacular/issues/1391) 讨论门扇扫过的范围，[mutinybim #2304](https://github.com/permitzip/mutinybim/issues/2304) 提醒门打开后还会占据通道。参考[学勤书院的家具清单](https://diligentia.cuhk.edu.cn/page/958)，我们构造了一间虚拟宿舍。
+
+[宿舍试摆](../guides/dorm.md)同时检查摆放和行李路线。54 cm 的箱子能过 90 cm 的门，但到床边还差 8 cm。试着左挪收纳箱，或在门外转向。[来做挪动挑战](https://vince0120.github.io/campus-kit/dorm/?challenge=1) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle)
+
+用独立的半厘米网格法核对 652 个几何场景，179 个可达，473 个不可达。检查 416 段行李轨迹。结论只针对行李的平面占地。[示例与验证](dorm-study.md) · [算法测试](../tests/dorm.test.cjs) · [浏览器测试](../tests/dorm.browser.cjs)

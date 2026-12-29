@@ -4,9 +4,11 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
-[**Try the 24-second listening quiz →**](https://vince0120.github.io/campus-kit/gap/?lang=en&listen=1) Can you catch the quiet reminder in a pendulum experiment? [See how the original timestamps survive the edit.](guides/gap.md#pause-skipper)
-
-[**Take the four-question quiz →**](https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz) Read a lunch survey, name a part of a neuron, interpret a wave and find a missing word. Try missed questions again or [open the four study tools](https://vince0120.github.io/campus-kit/?lang=en#kit=notes,mask,stack,duo).
+| Short challenge | Try it | Next step |
+| --- | --- | --- |
+| [Move-in day →](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) | The door is 90 cm wide. Where does a 54 cm suitcase get stuck? | [Compare two routes](guides/dorm.md#dorm-layout) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,rota,share,shuttle) |
+| [Listen for 24 seconds →](https://vince0120.github.io/campus-kit/gap/?lang=en&listen=1) | Can you catch the quiet reminder in the pendulum experiment? | [Skip pauses and keep your timestamps](guides/gap.md#pause-skipper) |
+| [Answer four questions →](https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz) | Read a lunch survey, label a neuron and interpret a wave. | [Try the study kit](https://vince0120.github.io/campus-kit/?lang=en#kit=notes,mask,stack,duo) |
 
 Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Turn Excel pictures into Anki cards](https://vince0120.github.io/campus-kit/stack/?lang=en) · [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Quiz yourself on PDF highlights](https://vince0120.github.io/campus-kit/mask/?lang=en)
 
@@ -144,6 +146,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Topic Match](https://vince0120.github.io/campus-kit/rank/?lang=en) | Compare average and worst ranks, inspect waitlist alternatives and test project or supervisor limits. |
 | [Binding Proof](https://vince0120.github.io/campus-kit/gutter/?lang=en) | Check facing PDF pages, reserve space at the spine and print a proof sheet before binding. |
 | [Training Curves](https://vince0120.github.io/campus-kit/curve/?lang=en) | Reconnect logs from resumed training. Trace old peaks and conflicting steps, then export an SVG, CSV and audit. [Example and guide](guides/curve.md#training-curves) |
+| [Dorm Layout](https://vince0120.github.io/campus-kit/dorm/?lang=en) | Arrange furniture to scale and test a suitcase route. [Try the challenge](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) · [Guide](guides/dorm.md#dorm-layout) |
 
 ## Privacy
 

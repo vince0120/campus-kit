@@ -60,7 +60,8 @@ const CampusEnglish=(()=>{
    xref:['Reference Rescue','Check Word cross-references against an older draft. Restore lost bookmarks in a copy without changing the original text.','Word docx bookmark cross-reference captions reference source not found broken link field report table pageref',true],
    rank:['Topic Match','Assign projects from ranked choices, compare two rules and see which extra seat can shorten the waitlist.','project allocation preference ranking supervisor course assignment capacity wait list waitlist shared quota',true],
    gutter:['Binding Proof','Check the inner margins of facing PDF pages, start chapters on a front and test both sides of one sheet.','binding thesis print margins gutter double sided printing odd even blank pages duplex proof sheets',true],
-   curve:['Training Curves','Reconnect logs after a restart. Trace discarded peaks and export the chart with an audit of every observation.','TensorBoard MLflow training step resume checkpoint csv JSONL trainer_state loss accuracy tfevents',true]
+   curve:['Training Curves','Reconnect logs after a restart. Trace discarded peaks and export the chart with an audit of every observation.','TensorBoard MLflow training step resume checkpoint csv JSONL trainer_state loss accuracy tfevents',true],
+   dorm:['Dorm Layout','Drag furniture to scale. Check the door swing, try a suitcase route and compare a small shift with turning the bag.','student housing room plan move in clearance wardrobe moving boxes layout floor plan',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

@@ -605,3 +605,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .curveArt{--art:#d6e9ef;--brand:#185963;--tint:#e2f1f6}
 .runSketch{transform:rotate(4deg);filter:drop-shadow(0 8px 6px #16536a21)}
+
+.dormArt{--art:#fae3bd;--brand:#88471f;--tint:#ffeed5}
+.dormRoom{transform:rotate(-5deg);filter:drop-shadow(0 6px 4px #76502c22)}

@@ -14,7 +14,7 @@
    study:['选课复习','plan','replay','folio','views','due','cite','pair','review','credits','survey','grade','handout','bubble','dedupe','screen','vote','uncertainty','sync','changes','board','plot','links','mix','delta','audit','rooms','cue','calibrate','shuttle','deck','notebook','fit','spread','ocr','grid','mask','stack','duo','notes','swap','poster','gap','xref','rank','gutter','curve'],
    lab:['作业实验','bind','motion','views','collect','folio','cite','pair','survey','handout','peer','dedupe','screen','uncertainty','board','plot','calibrate','notebook','fit','circuit','ocr','xref','gutter','curve'],
    team:['组队汇报','meet','pitch','due','share','collect','cite','pair','scrub','survey','peer','dedupe','screen','vote','receipt','slots','links','mix','burst','deck','circuit','swap','poster','rank'],
-   life:['校园生活','rota','share','meet','plan','due','review','credits','scrub','grade','receipt','slots','links','rooms','burst','shuttle','grid','swap','poster']
+   life:['校园生活','rota','share','meet','plan','due','review','credits','scrub','grade','receipt','slots','links','rooms','burst','shuttle','grid','swap','poster','dorm']
  };
  groups.english=['中英双语',...Object.keys(E.cards).filter(E.available)];
  const groupNames={'':'All',study:'Study',lab:'Labs & work',team:'Teams',life:'Campus',english:'English UI'};
@@ -99,13 +99,15 @@
    [['board','补全板书','Recover notes'],['cue','定位录屏','Find a slide'],['burst','对比连拍','Pick a shot']],
    [['views','搭三视图','Build in 3D','#TV1-2-22-22-f'],['mix','轮换分组','Rotate groups','#class=32-8-10'],['vote','举卡投票','Scan cards']],
    [['plot','曲线取数','Read a plot'],['calibrate','标定反算','Fit a sensor','#curve'],['uncertainty','误差传播','Shared error','#example=gum']],
-   [['delta','对比讲义','Diff slides'],['audit','检查漏课','Check classes'],['rooms','找自习室','Find a room']]
+   [['delta','对比讲义','Diff slides'],['audit','检查漏课','Check classes'],['rooms','找自习室','Find a room']],
+   [['dorm','挪动挑战','Move a trunk','?challenge=1'],['gap','听力挑战','Listening quiz','?listen=1'],['curve','验证高分','Trace a peak']]
  ];
  let demoPage=0;
  function demoLinks(){
    $('demos').replaceChildren(...samples[demoPage].map(([slug,zh,eng,hash])=>{
      const a=document.createElement('a'),item=known.get(slug);
-     a.href=item.node.getAttribute('href')+(hash||'');
+     const address=item.node.getAttribute('href');
+     a.href=address+(hash?.startsWith('?')&&address.includes('?')?'&'+hash.slice(1):hash||'');
      a.textContent=t(zh,eng);a.title=item.name;
      return a;
    }));

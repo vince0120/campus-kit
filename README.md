@@ -12,9 +12,11 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
-[**24 秒听力挑战 →**](https://vince0120.github.io/campus-kit/gap/?listen=1) 单摆实验中，有一句提醒特别轻。听完试三道题，再[看看停顿剪掉后，原来的笔记怎么用](guides/gap.md)。
-
-[**课间来答 4 道题 →**](https://vince0120.github.io/campus-kit/tour.html#quiz) 食堂排队的调查结果怎么算？波形图上的箭头代表什么？每题都能看解析，答完可以只练错题，或[带走四款练习工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo)。
+| 课间挑战 | 先试一道 | 接着用 |
+| --- | --- | --- |
+| [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle) |
+| [听 24 秒 →](https://vince0120.github.io/campus-kit/gap/?listen=1) | 单摆实验里那句很轻的提醒，你听到了吗？ | [跳过停顿，保留笔记时间](guides/gap.md) |
+| [课间答 4 题 →](https://vince0120.github.io/campus-kit/tour.html#quiz) | 食堂调查怎么算？波形图上的箭头代表什么？ | [错题重练与四款自测工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo) |
 
 在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[把带图表格打包成 Anki 卡片](https://vince0120.github.io/campus-kit/stack/)、[把讲义高亮变成自测题](https://vince0120.github.io/campus-kit/mask/)、[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[给扫描件加可搜索文字层](guides/ocr.md)。
 
@@ -176,6 +178,7 @@
 | [选题试分](guides/rank.md) | 按志愿、题目名额和导师上限试排，对比两种规则并核对候补原因 | [试分选题](https://vince0120.github.io/campus-kit/rank/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rank.html) |
 | [装订预检](guides/gutter.md) | 双面 PDF 逐页量装订边，核对章节正反面，试印一张或另存整份副本 | [翻开报告](https://vince0120.github.io/campus-kit/gutter/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-gutter.html) |
 | [续跑曲线](guides/curve.md) | 按检查点接起训练日志，查出旧分支上的高分，导出曲线和逐条去留记录 | [核对高分](https://vince0120.github.io/campus-kit/curve/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-curve.html) |
+| [宿舍试摆](guides/dorm.md) | 按尺寸试摆家具，核对开门和柜前留空，比较行李路线和挪动方案 | [试摆宿舍](https://vince0120.github.io/campus-kit/dorm/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dorm.html) |
 
 ## 数据与离线使用
 

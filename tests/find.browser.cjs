@@ -48,17 +48,18 @@ run(async({page,base,fits})=>{
  await q.fill('#find','');await q.click('[data-group=""]');await q.click('#langHome');
  await q.waitForSelector('#quick');
  const demos=[];
- for(let i=0;i<4;i++){
+ for(let i=0;i<5;i++){
    await fits(q);
    const urls=await q.locator('#demos a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
    a.equal(urls.length,3);
+   if(i===4)a.deepEqual(urls,['dorm/?lang=en&challenge=1','gap/?lang=en&listen=1','curve/?lang=en']);
    for(const url of urls){
      a.ok(url.includes('/?lang=en'));const slug=url.split('/')[0];a.ok(E.available(slug));
      demos.push(slug);
    }
    await q.click('#nextDemo');
  }
- a.equal(new Set(demos).size,12);
+ a.equal(new Set(demos).size,15);
  await q.locator('#demos a').nth(1).tap();await q.waitForURL(base+'cue/?lang=en');
  a.equal(await q.getAttribute('html','lang'),'en');await fits(q);
  console.log('Find: curated questions, exclusions, scopes, privacy, literal queries and touch demos passed');

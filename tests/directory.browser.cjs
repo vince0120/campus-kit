@@ -73,7 +73,14 @@ run(async({base,page,fits})=>{
    a.deepEqual(await ordered(r),training);await fits(r);
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #plot svg');
    a.match(await r.innerText('#best'),/95\.28%/);await fits(r);
-   a.ok(r.url().endsWith('curve/'+query));await r.close();
+   a.ok(r.url().endsWith('curve/'+query));
+   const move=['dorm','rota','share','shuttle'];
+   await r.goto(base+query+'#kit='+move.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Move-in kit':'宿舍入住工具单');
+   a.deepEqual(await ordered(r),move);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#floor svg');
+   a.match(await r.innerText('#verdict'),/46/);await fits(r);
+   a.ok(r.url().endsWith('dorm/'+query));await r.close();
  }
  console.log('Directory: ordered presets, sharing, private search, valid paths, mobile layout and back navigation passed');
 });

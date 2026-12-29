@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="按实测尺寸摆宿舍家具，检查开门和柜前空间，试走一只行李箱。Plan a dorm room, check the door swing and trace a suitcase around furniture.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/dorm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/dorm/">
+<meta property="og:title" content="宿舍试摆 · Dorm Layout | CampusKit">
+<meta property="og:description" content="按尺寸拖动家具，给房门和抽屉留位置。试试行李能否从门口一路挪到床边。 Drag furniture to scale. Check the door swing, try a suitcase route and compare a small shift with turning the bag.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/dorm.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 宿舍试摆 · Dorm Layout。俯视双人宿舍，行李路线沿着床和收纳箱之间的窄口拐弯。门够宽，行李怎么还过不去？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>宿舍试摆 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="dorm.css">
+</head>
+<body data-app="宿舍试摆">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Dorm Layout">宿舍试摆</h1>
+   <p data-en="Try the furniture and the move-in route before you unpack.">先摆家具，再试一次从门口到床边的行李路线。</p>
+  </div>
+  <div class="actions">
+   <input id="file" type="file" accept=".json,application/json" hidden>
+   <button id="fresh"><span data-en="New room">新建房间</span></button>
+   <button id="load" data-en="Open">打开方案</button>
+   <button id="output" class="primary"><span data-en="Save">保存方案</span></button>
+  </div>
+ </div>
+ <div class="desk" id="work">
+  <section class="card canvas">
+   <div class="between bar">
+    <div class="row"><b id="dims"></b><span id="sample" class="tag" data-en="Example">示例</span></div>
+    <div class="row">
+     <button id="room" class="link" data-en="Room &amp; door">房间与门</button>
+     <button id="add" class="soft"><span data-en="Add">添家具</span></button>
+    </div>
+   </div>
+   <div class="blueprint">
+    <div id="floor" tabindex="0" role="group"></div>
+    <div class="history">
+     <button id="undo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4 4 10l6 6M5 10h8q7 0 7 9"/></svg></button>
+     <button id="redo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m14 4 6 6-6 6M19 10h-8q-7 0-7 9"/></svg></button>
+    </div>
+    <div class="layers">
+     <button id="names" data-en="Labels">名称</button>
+     <button id="zones" data-en="Zones">留空区</button>
+    </div>
+    <p id="notice" role="status" hidden></p>
+   </div>
+   <div id="selected"></div>
+   <div id="mobile"></div>
+  </section>
+  <div class="rail">
+   <section class="card result" id="verdict" aria-live="polite"></section>
+   <section class="card options" id="choices"></section>
+   <div id="tools" class="between wrap">
+    <button id="compare" class="link" data-en="Compare with start">与初始摆法对照</button>
+    <button id="reset" class="link" data-en="Reset example">还原示例</button>
+    <button id="puzzle" class="link" data-en="Try the challenge">挪动挑战</button>
+   </div>
+  </div>
+ </div>
+ <section class="card inventory">
+  <div class="between wrap">
+   <div><h2 data-en="Furniture &amp; fixed objects">家具和固定物</h2>
+    <p class="hint" data-en="Drag an unlocked object or use its exact position from the top left. Dimensions are in cm.">直接拖动未锁定的物件，或从房间左上角量出坐标。尺寸单位均为厘米。</p></div>
+   <button id="info" class="link" data-en="How measurements work">怎么看尺寸</button>
+  </div>
+  <div id="items"></div>
+ </section>
+ <div class="fine">
+  <p data-en="Plan view only. The bag enters straight and slides without turning inside. Check your measurements and housing rules in person. This does not assess pedestrian access, moving safety or emergency routes.">只估算俯视平面。箱子直进门，进屋后保持朝向平移。请现场复量并核对宿舍规定。结果不用于判断人员通行、搬运安全或疏散条件。</p>
+  <p id="credit"></p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title"><div class="body">
+ <div class="between"><h2 id="title"></h2><button id="done" class="close"></button></div>
+ <div id="panel"></div>
+ <p id="warning" class="error" hidden role="alert"></p>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="draw.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
