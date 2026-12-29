@@ -90,6 +90,12 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #fix');
    await r.click('#fix');a.match(await r.innerText('#left'),/3 \/ 18/);
    a.ok(r.url().endsWith('split/'+query));await fits(r);
+   const talk=['backrow','deck','pitch','lines','copycheck'];
+   await r.goto(base+query+'#kit='+talk.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Talk prep kit':'答辩准备工具单');
+   a.deepEqual(await ordered(r),talk);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #busB');
+   await r.click('#busB');a.match(await r.innerText('#quiz'),/答对|Correct/);await fits(r);
    const handoff=['copycheck','deck','notice','scrub'];
    await r.goto(base+query+'#kit='+handoff.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'File handoff kit':'资料交接工具单');

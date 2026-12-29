@@ -89,6 +89,10 @@ Extract the ZIP to one folder and open `index.html`. Choose **English** in the t
 
 [Course project kit](https://vince0120.github.io/campus-kit/?lang=en#kit=rank,meet,notebook,cite,xref,pitch,deck,peer) · Compare allocations, find a meeting time, package a notebook, check citations and Word bookmarks, rehearse a talk, check the slide deck and assign peer reviews.
 
+[Talk prep kit](https://vince0120.github.io/campus-kit/?lang=en#kit=backrow,deck,pitch,lines,copycheck) · [Try the last seat](guides/backrow.md#back-row), check media, rehearse, label curves and verify your files.
+
+[File handoff kit](https://vince0120.github.io/campus-kit/?lang=en#kit=copycheck,deck,notice,scrub) · [Compare two folders](guides/copycheck.md#copy-check), check media links, review a revised notice and inspect photo metadata.
+
 [Thesis hand-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=cite,xref,delta,gutter) · Check LaTeX citations or Word bookmarks, compare two PDF versions and print one proof sheet.
 
 Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/?lang=en#kit=changes,grade,review,folio,replay,bubble,due), [course selection](https://vince0120.github.io/campus-kit/?lang=en#kit=credits,plan,audit,due), [lecture notes](https://vince0120.github.io/campus-kit/?lang=en#kit=board,folio,delta,mend,gap,sync,cue,replay), [time between classes](https://vince0120.github.io/campus-kit/?lang=en#kit=audit,shuttle,rooms,review), [group presentations](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,survey,cite,pitch,deck), [club events](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,slots,rota,share,receipt,burst,scrub) or [lab reports](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind). [Project a QR card for an English class](https://vince0120.github.io/campus-kit/links/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) or choose **Build a kit** on the English home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
@@ -168,6 +172,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Line Labels](https://vince0120.github.io/campus-kit/lines/?lang=en) | Label each line, preserve data gaps and compare runs in panels with shared axes. Export SVG, PNG or a figure with tables. [Guide](guides/lines.md#line-labels) |
 | [Notice Diff](https://vince0120.github.io/campus-kit/notice/?lang=en) | Compare two announcements, check links and same-name attachments, then save reviewed actions. [Guide](guides/notice.md#notice-diff) |
 | [Copy Check](https://vince0120.github.io/campus-kit/copycheck/?lang=en) | Compare folders or SHA-256 lists and pack just the missing paths. [Guide](guides/copycheck.md#copy-check) |
+| [Back Row](https://vince0120.github.io/campus-kit/backrow/?lang=en) | Check a projected slide from the last seat and make close-up pages. [Guide](guides/backrow.md#back-row) |
 
 ## Privacy
 

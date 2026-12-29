@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  backrow:['按座位距离试读，放大课件上的细节','Try the last seat and enlarge slide details',
+    '后排试读|后排看|投影太小|投影看不清|最后一排|投影字号|课件字号|幻灯片字|后排能|讲解页|back row|back of the room|last row|projector readability|projected slides|slide readability',
+    '投影|幻灯片|课件|ppt|答辩|汇报|后排|大屏幕|投屏|projector|projected|slides|slide|presentation|projecting',
+    '字号|图例|字太小|看不清|看得清|能看清|试读|可读|放大|后面|坐多远|座位|distance|seat|font|readable|legible|too small|can read|see the labels|zoom'],
   copycheck:['核对文件夹和清单，找出漏拷的路径','Check a folder or manifest for missing copies',
     '拷贝核对|对比文件夹|两个文件夹|文件夹比对|拷齐|拷全|漏拷|补拷|sha256sum|copy check|check my backup|compare folders|verify transfer|missing files|folder comparison|compare two folders',
     '拷贝|文件夹|备份|目录|u盘|移动硬盘|文件清单|复制|folder|folders|directory|directories|backup|usb|manifest|flash drive',

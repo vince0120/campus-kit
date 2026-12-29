@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ backrow:['坐到最后一排，图例还能看清吗？','投影仪幕布上有折线，放大镜在右侧的图例上'],
  copycheck:['都是六个文件，拷齐了吗？','两只文件夹之间有双向箭头，右边的文件夹有一个勾'],
  notice:['两个截止日都在，谁要提前交？','两份通知并排，旧版中的一行被划掉，新版中的一行打了勾'],
  lines:['黑白打印后，哪条线是你的？','三条折线配圆点、方块和三角标记，各自的名称在线尾分开排放'],

@@ -57,6 +57,33 @@
     "e4273d4680acb61daba56127fde4c8c9b47abba496abd277c55aadb816ec2155"
    ]
   },
+  "backrow": {
+   "files": [
+    "backrow/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "backrow/backrow.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "handout/vendor/pdf-lib.js",
+    "duplex/prepare.js",
+    "folio/reader.js",
+    "scrub/inspect.js",
+    "backrow/geometry.js",
+    "backrow/text.js",
+    "backrow/demo.js",
+    "backrow/media.js",
+    "backrow/ui.js",
+    "backrow/menus.js",
+    "backrow/stage.js",
+    "backrow/app.js"
+   ],
+   "packed": [
+    3866154,
+    "bb28276d73d6cbbde9aa99ccbdacf01ecdac0c1310d263f1b44bc963343b700e"
+   ]
+  },
   "bind": {
    "files": [
     "bind/index.html",
@@ -727,8 +754,8 @@
     "links/app.js"
    ],
    "packed": [
-    436788,
-    "f575390021f2b188881d4ce1066adeeaba3eafca0ce1ae2383bb1eaacfd387d5"
+    437123,
+    "3c1c42a36d453575fdac1b4fdb2b02537bf1f83072f6479fecdcd9626d82e2ac"
    ]
   },
   "mask": {
@@ -1644,6 +1671,66 @@
    44322,
    "0e617129fc8472647d4d091271c09daed175d4f237b6d6892ef03aea4c0454bc"
   ],
+  "backrow/index.html": [
+   6168,
+   "c41efea24243c7e56e594f7a0715e125f9deb3666535a3e8368caf29c6e7f566"
+  ],
+  "backrow/backrow.css": [
+   8855,
+   "441dc1ca8478ad1dfd10397cbe0f067eab1a0e8efa25077709596816a7505762"
+  ],
+  "folio/vendor/pdfjs.js": [
+   3223719,
+   "6b6c2ac9f6b4049b6efd0c5d0d94088fea8ea1f0d9cd87537445ffb1206d9284"
+  ],
+  "handout/vendor/pdf-lib.js": [
+   543198,
+   "d7c63b06e733579ce7a314168e9d5ac8ae3764d175997741657bf798af1b7810"
+  ],
+  "duplex/prepare.js": [
+   1526,
+   "81d5b33247993e2837aff9b804d6f167b36c4a8ace637a9a0997b232eb9259f0"
+  ],
+  "folio/reader.js": [
+   3578,
+   "26ed2dbe85f09fa2b1a2870f98fe0e24b59c6ab120f6eda04969e801e5345f72"
+  ],
+  "scrub/inspect.js": [
+   9382,
+   "69b120df3f748d806a91dbaee7ee3d65430a8bc1efec3c03d6bab5d1983becbd"
+  ],
+  "backrow/geometry.js": [
+   4622,
+   "8c3ec2fca79554e394a43752e7e28579b6415bbd967dd524459a999b7ddd7037"
+  ],
+  "backrow/text.js": [
+   2261,
+   "369a0aae784a80a67be6b7b88e6acf387341b23e45580ab34f03278468b6815d"
+  ],
+  "backrow/demo.js": [
+   3215,
+   "a5f2336e90faae2b386950d2b6c6e6280f8a9852478768d609d0a003b93c56f6"
+  ],
+  "backrow/media.js": [
+   6191,
+   "856ce907a8f65c9cb66cfea6ba2588d5d05289cfe18747e180ae6d53020dad0f"
+  ],
+  "backrow/ui.js": [
+   5716,
+   "8df25e7f81e9777c1d45d584886ca0880f29fadd461a6607476ae5a81ba49eec"
+  ],
+  "backrow/menus.js": [
+   9256,
+   "4d4033a5b14892d8a0ce41fa011b00b240567b1b2fc81dd2f3a283de016ba236"
+  ],
+  "backrow/stage.js": [
+   7274,
+   "65bcfd07b4a2446f2af97f44237ce71eab676ab60da729412a81b0ae02a2933c"
+  ],
+  "backrow/app.js": [
+   15635,
+   "042e885611ac4792454d118ccba76eb7d358ef62ecea2f5f932a72ccb051df6d"
+  ],
   "bind/index.html": [
    5642,
    "aca254ddbcb414a6d1673faf165974d317a7477436106d300492be25cbb680f5"
@@ -1667,10 +1754,6 @@
   "board/board.css": [
    8238,
    "fac9d2353adecd91a050f901f0c8b95bfdd3491fe07fd7ec95ec7a2c5bf23ecb"
-  ],
-  "scrub/inspect.js": [
-   9382,
-   "69b120df3f748d806a91dbaee7ee3d65430a8bc1efec3c03d6bab5d1983becbd"
   ],
   "scrub/render.js": [
    3158,
@@ -1976,14 +2059,6 @@
    9282,
    "cbd704196c868ce4a5422488fb0b28266f002c9d3d131be32576be5b4daea1f1"
   ],
-  "folio/vendor/pdfjs.js": [
-   3223719,
-   "6b6c2ac9f6b4049b6efd0c5d0d94088fea8ea1f0d9cd87537445ffb1206d9284"
-  ],
-  "folio/reader.js": [
-   3578,
-   "26ed2dbe85f09fa2b1a2870f98fe0e24b59c6ab120f6eda04969e801e5345f72"
-  ],
   "replay/transcript.js": [
    8699,
    "f7f2b9bae520ae12f44c9b2b5cb84f3dcef1f0acd82d8a121d574460dda5529c"
@@ -2128,10 +2203,6 @@
    8279,
    "b4a3d6271486f06c4325a6f8d8d2e73ffeef302d33d0ea7aeb2f521151eefa4a"
   ],
-  "handout/vendor/pdf-lib.js": [
-   543198,
-   "d7c63b06e733579ce7a314168e9d5ac8ae3764d175997741657bf798af1b7810"
-  ],
   "delta/match.js": [
    11114,
    "d4b41eaa48436709f604df2b0619fc77a5ede9738a7c9e4c0134708e2ba1f853"
@@ -2247,10 +2318,6 @@
   "duplex/duplex.css": [
    10784,
    "7fce03787ff08ad919994eea06e7ad3215a5f1f4490d1c9241e3308ad82d9ab7"
-  ],
-  "duplex/prepare.js": [
-   1526,
-   "81d5b33247993e2837aff9b804d6f167b36c4a8ace637a9a0997b232eb9259f0"
   ],
   "duplex/pair.js": [
    8563,
@@ -2637,12 +2704,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4660,
-   "f7930f0c8820a86e093321726e778a339b30c6370a9412226b4680a7511b7f87"
+   4755,
+   "6a62845686d0bc8abb98417e44498cd9752c3e08c3d961a7c52bba48ad2e0be8"
   ],
   "english.js": [
-   17952,
-   "8293184e547cc29b1047d50f6a7a5d22a049fd511bdc0ea2b7da1d13b0e730f7"
+   18192,
+   "688765b8bf887df5008e7233be36344b9221ac4cdcc052f8aa7f9b2758b5776c"
   ],
   "links/vendor/jsQR.js": [
    268479,

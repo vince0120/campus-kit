@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:">
+<meta name="description" content="答辩时后排读得清吗？按幕布宽度和座位距离预览 PDF 或截图，找小字、框选图例、导出放大讲解页。Check projected slides from the back row and export close-ups of hard-to-read details.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/backrow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/backrow/">
+<meta property="og:title" content="后排试读 · Back Row | CampusKit">
+<meta property="og:description" content="按教室尺寸试读课件，点开小字或框选图例，导出带放大细节的讲解页。 Check your slides from the last seat. Find small text, select a chart detail and export close-up pages.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/backrow.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 后排试读 · Back Row。投影仪幕布上有折线，放大镜在右侧的图例上。坐到最后一排，图例还能看清吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>后排试读 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="backrow.css">
+</head>
+<body data-app="后排试读">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Back Row">后排试读</h1>
+   <p data-en="Try the view from the last seat. Zoom in on a label, then save a close-up for your talk.">答辩时，最后一排能看清图例吗？按教室尺寸试读，把细节单独放大讲。</p>
+  </div>
+  <div class="actions">
+   <button id="practice" class="link" data-en="Practice">练习</button>
+   <button id="room" data-en="Room &amp; ruler">教室与标尺</button>
+   <button id="open" class="primary" data-en="Open PDF or image">导入 PDF 或图片</button>
+   <input type="file" id="source" hidden accept=".pdf,.jpg,.jpeg,.png,.webp">
+  </div>
+ </div>
+ <p id="error" class="error" role="alert" hidden></p>
+ <div id="work">
+  <section id="theatre" class="card">
+   <div class="bar between wrap">
+    <div class="row nav">
+     <button id="prev"></button>
+     <button id="pages"></button>
+     <button id="next"></button>
+    </div>
+    <div class="row modes">
+     <button id="whole" data-en="Whole slide">整页</button>
+     <button id="detail" data-en="Close-up">局部放大</button>
+    </div>
+   </div>
+   <div id="screen">
+    <div id="above" class="between wrap">
+     <span id="badge"></span>
+     <button id="trial" data-en="Larger view ↗">大屏试读 ↗</button>
+    </div>
+    <div id="view">
+     <canvas id="projection"></canvas>
+    </div>
+    <div id="ratio" class="between wrap"></div>
+   </div>
+   <div class="dist">
+    <div class="between wrap">
+     <label for="seat" data-en="Seat to screen">座位到幕布</label>
+     <strong id="distance"></strong>
+    </div>
+    <input type="range" id="seat" min="1" max="36" step=".1" value="12">
+    <div class="between" id="seats"></div>
+    <div id="calibration" class="between wrap"></div>
+   </div>
+  </section>
+  <div id="side">
+   <section id="quiz" class="card" hidden></section>
+   <section id="edit" class="card">
+    <div class="between wrap">
+     <h2 data-en="Choose a detail">框选细节</h2>
+     <b id="gain" class="tag"></b>
+    </div>
+    <p class="hint" data-en="Drag a box on the original. Tap to move it or use the controls below.">在原图上拖出选框。轻点移到该处，或用下方按钮微调。</p>
+    <div id="map">
+     <canvas id="thumb"></canvas>
+     <span id="area"></span>
+    </div>
+    <div class="between wrap scales">
+     <div class="row">
+      <button id="out">−</button><button id="in">+</button>
+      <button id="precise" class="link" data-en="Fine-tune">微调</button>
+     </div>
+     <button id="suggest" class="link" data-en="Reset box">重置选框</button>
+    </div>
+    <div class="actions add">
+     <button id="store" class="primary"></button>
+     <button id="export" data-en="Export">导出</button>
+    </div>
+    <p class="hint" id="sharpness"></p>
+   </section>
+  </div>
+  <section id="inspect" class="card pad">
+   <div class="between wrap">
+    <h2 data-en="Small text to try">试读小字</h2>
+    <button id="limit" class="link"></button>
+   </div>
+   <p id="metric"></p>
+   <div id="runs"></div>
+   <div id="range" class="between" hidden>
+    <button id="earlier" data-en="Back">上组</button>
+    <small id="offset"></small>
+    <button id="later" data-en="Next">下组</button>
+   </div>
+   <p id="ruleNote" class="hint"></p>
+  </section>
+  <section id="progress" class="card pad"></section>
+  <div id="tips" class="between wrap"></div>
+ </div>
+ <span class="sr-only" role="status" id="announce"></span>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close"></button></div>
+  <div id="content"></div>
+  <p id="problem" class="error" role="alert" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<!-- duplex libraries -->
+<script src="../duplex/prepare.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="geometry.js"></script>
+<script src="text.js"></script>
+<script src="demo.js"></script>
+<script src="media.js"></script>
+<script src="ui.js"></script>
+<script src="menus.js"></script>
+<script src="stage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

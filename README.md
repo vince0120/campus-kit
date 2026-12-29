@@ -99,6 +99,8 @@
 | [课程项目](https://vince0120.github.io/campus-kit/#kit=rank,meet,notebook,cite,xref,pitch,deck,peer) | 分配选题 → 约讨论 → 打包代码和数据 → 核对引文 → 查 Word 书签 → 彩排 → 换机试播 → 互评 |
 | [论文交稿](https://vince0120.github.io/campus-kit/#kit=cite,xref,delta,gutter) | 核对 LaTeX 引文或 Word 书签 → 对比两版 PDF → 查装订边并试印一张 |
 | [小组汇报](https://vince0120.github.io/campus-kit/#kit=meet,survey,cite,pitch,deck) | 找空档 → 核对问卷 → 检查引文 → 分段试讲 → 换机检查 |
+| [答辩准备](https://vince0120.github.io/campus-kit/#kit=backrow,deck,pitch,lines,copycheck) | [从最后一排看图例](guides/backrow.md) → 换机检查 → 掐表彩排 → 给曲线加标签 → 核对 U 盘 |
+| [资料交接](https://vince0120.github.io/campus-kit/#kit=copycheck,deck,notice,scrub) | [核对两份文件夹](guides/copycheck.md) → 检查外链媒体 → 对照新版通知 → 查看照片位置标签 |
 | [社团活动](https://vince0120.github.io/campus-kit/#kit=meet,slots,rota,share,receipt,burst,scrub) | 约时间 → 排面试 → 排值班 → 分账 → 报销对票 → 活动选片 → 检查照片 |
 | [实验报告](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind) | 视频取点 → [单摆计时](https://vince0120.github.io/campus-kit/swing/) → 图表读数 → 标定反算 → 检查不确定度 → 实验对照 → 核对引文 → 整理图片交件 |
 | [文献综述](https://vince0120.github.io/campus-kit/#kit=dedupe,screen,cite,pitch) | 合并检索结果 → 分头初筛 → 核对正文引用 → 汇报彩排 |
@@ -200,6 +202,7 @@
 | [曲线直标](guides/lines.md) | 给折线直接标上名字，保留缺测和早停，导出黑白分图 | [读六站曲线](https://vince0120.github.io/campus-kit/lines/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-lines.html) |
 | [通知对版](guides/notice.md) | 按事项对照两版通知，找改期、换链接和同名附件差异 | [查哪项提前交](https://vince0120.github.io/campus-kit/notice/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notice.html) |
 | [拷贝核对](guides/copycheck.md) | 核对机房、U 盘与宿舍的文件夹或清单，找出漏拷和同名改动，按需导出补拷包。 | [验备份](https://vince0120.github.io/campus-kit/copycheck/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-copycheck.html) |
+| [后排试读](guides/backrow.md) | 按座位距离预览 PDF 或截图，试读小字，把图例和单位单独放大讲。 | [坐到后排](https://vince0120.github.io/campus-kit/backrow/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-backrow.html) |
 
 ## 数据与离线使用
 

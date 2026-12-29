@@ -802,3 +802,9 @@
 [工具](https://vince0120.github.io/campus-kit/copycheck/) · [中英文示例](../guides/copycheck.md) · [测试数据与复现](copycheck-study.md)
 
 从 [3FS 的周榜记录](trending-2026-12-29-pm.md) 回到机房里常见的交接问题。用相对路径核对文件，再用未分配的内容逐份找回移动项。15,376 对小文件夹中有 561 对读数完整、内容份数足够，却缺原路径或同路径内容不同。真实两个 CampusKit 发布目录对照出 67 份原路径一致、3 份改变、1 份缺失，补拷包只带走那 1 份。[对照脚本](../scripts/check-copycheck-releases.cjs)
+
+## 72 · 后排试读
+
+[试读时刻表](https://vince0120.github.io/campus-kit/backrow/) · [操作演示](../guides/backrow.md) · [三份课件与复核脚本](backrow-study.md) · [晚间榜单](trending-2026-12-29-night.md)
+
+[课堂投影反馈](https://github.com/lukasSchweiger/data-to-service/issues/5)提到图表标记、表格和页脚在教室后排可能太小。用标尺换算观看角度，按个人参考线找文字段，框选讲解细节。179 页公开课件中 172 页有可测文字，其余 7 页单列人工检查。两套解析器对宽屏条件下的逐页候选标记一致。使用者需到实际场地确认。

@@ -23,7 +23,7 @@ const KitPack=(()=>{
    const get=s=>read(resolve(page,s));
    ensure(safe(page));
    let source=read(page);
-   if(page==='duplex/index.html'){
+   if(page==='duplex/index.html'||page==='backrow/index.html'){
      const marker='<!-- duplex libraries -->';
      ensure(source.includes(marker));
      source=source.replace(marker,'<script src="../folio/vendor/pdfjs.js"></script>\n<script src="../handout/vendor/pdf-lib.js"></script>');
