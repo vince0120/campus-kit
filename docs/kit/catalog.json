@@ -10,7 +10,8 @@
   "stack": "SQLJS-NOTICES.txt",
   "swap": "HIGHS-NOTICES.txt",
   "apply": "POSTAL-MIME-NOTICES.txt",
-  "copycheck": "SHA256-NOTICES.txt"
+  "copycheck": "SHA256-NOTICES.txt",
+  "shelf": "MARKDOWN-NOTICES.txt"
  },
  "tools": {
   "apply": {
@@ -374,8 +375,8 @@
     "deck/app.js"
    ],
    "packed": [
-    894697,
-    "f6ea6c2ff13116a9f93694bda0bad7ced1be7576ecd87c02edc29e5b5c271c10"
+    895059,
+    "a03411abc4ccdbf0a533c4fdaa92a77a2c02b3f5ed48d4d185b3fcb48b49d5e5"
    ]
   },
   "dedupe": {
@@ -754,8 +755,8 @@
     "links/app.js"
    ],
    "packed": [
-    437755,
-    "c09cba870b8794823549443eacfb37625469327d10e524cf2634be4aee37f0cb"
+    438096,
+    "c36417ce1aaf55f4c66acaf6f98f02a8609afaef6be6aac5061fee208a5daab7"
    ]
   },
   "loop": {
@@ -933,8 +934,8 @@
     "notebook/app.js"
    ],
    "packed": [
-    335202,
-    "8511401792fdb97cb497aab28a47ea1f77b1f790c8605af5cf7f04c3192e95c0"
+    335564,
+    "76888926d9b7916e82ddc9fdf36b9412edc54c16a6d357fd677e6fb795470d80"
    ]
   },
   "notes": {
@@ -963,8 +964,8 @@
     "notes/app.js"
    ],
    "packed": [
-    3379915,
-    "31d6181894677ec35b81c7b9ccfd65340ea6146e6409da77ef87c09e779480ce"
+    3380277,
+    "4c4fd82f9329ac049870582656b3f64af78ffbf31bcc128b2b476b34b36d7370"
    ]
   },
   "notice": {
@@ -1353,6 +1354,35 @@
     "0ea13511163b869f750498a1c67bd26e564135b1874292c768bcfc2751d36f89"
    ]
   },
+  "shelf": {
+   "files": [
+    "shelf/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "shelf/shelf.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "deck/package.js",
+    "shelf/vendor/syntax.js",
+    "shelf/parse.js",
+    "shelf/paths.js",
+    "shelf/reader.js",
+    "shelf/check.js",
+    "shelf/demo.js",
+    "shelf/ui.js",
+    "shelf/words.js",
+    "shelf/preview.js",
+    "shelf/panel.js",
+    "shelf/save.js",
+    "shelf/project.js",
+    "shelf/app.js"
+   ],
+   "packed": [
+    324933,
+    "86e7ae5bfee20427693a7d74cc200167287f25acbf7c172165d9aebf64b92684"
+   ]
+  },
   "shuttle": {
    "files": [
     "shuttle/index.html",
@@ -1627,8 +1657,8 @@
     "xref/app.js"
    ],
    "packed": [
-    284808,
-    "474e86b4cecf0c536d29662f35d56937b6b75b02299b362381e302976b143606"
+    285170,
+    "0fc0aeee3ae438914d569422ce37c8eca94d1263484b0d9921fffb97c10365eb"
    ]
   }
  },
@@ -2190,8 +2220,8 @@
    "4596a5b9d5c69fd88be7602cc6beb7068554adb14865069636f83c0dce4eb364"
   ],
   "deck/package.js": [
-   7331,
-   "f4277bfae29231e4cc3897ac28423ead86f2e422ac689b4668afc26d8d81c016"
+   7693,
+   "7f6ac07695c15f4deff7b8c48b944a29ef839fd188ba0a434d50af8d481cb691"
   ],
   "deck/media.js": [
    3749,
@@ -2762,12 +2792,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4936,
-   "06a0d93f6cfa57e7be417ea55c40d31241dce78ecb5467a8b37e59fa0628469b"
+   5033,
+   "1e6d1e89a49207b1e2ca2f6197147f6b4ff67ccfc6d925e936e3b8fa7663a00d"
   ],
   "english.js": [
-   18643,
-   "c52adcd81b2d3a1cdcc23127f25e14febda3c195f0f583646a7c72de61da3573"
+   18887,
+   "7e6c6205fa4d9fc28c6a98e1b3d59de92c8824a397be778f003395f6c1be6fc6"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -3581,6 +3611,66 @@
    15822,
    "8103be8037a16f0d0f6b8d73d3208287bcf013db3909a1dca859d43f0aa66c5c"
   ],
+  "shelf/index.html": [
+   4251,
+   "0d6918a719939b218972ac814a6bea12ce468d7d56f2048772662e4c82e6b8d7"
+  ],
+  "shelf/shelf.css": [
+   8395,
+   "84888ca239eb3c8aec4e49646c87869ff7c60cac948816d1a33c62d759c1932c"
+  ],
+  "shelf/vendor/syntax.js": [
+   222416,
+   "e76fe63e629437f61a483de1e847ba2818f1ed5fbf90eb32da2794b5925065ad"
+  ],
+  "shelf/parse.js": [
+   6791,
+   "43c1f059474d3b9b873c20f53f465bf567f61fefd9c6c77bcf372f2b5e25d2a1"
+  ],
+  "shelf/paths.js": [
+   3348,
+   "75a3704f159b86a35ea247a4c6056b2fcec18dec0a2dabd17c7578038d0d9418"
+  ],
+  "shelf/reader.js": [
+   3976,
+   "ecde9f1ad1aac2e2a3ff135b8a5439f2467f2a8283f08270cdba1fa19d9739fb"
+  ],
+  "shelf/check.js": [
+   7196,
+   "a615332fa06afebdc1b83df1304c5a606386eebb0c87afc0c1d7b8d482f6e9d1"
+  ],
+  "shelf/demo.js": [
+   3462,
+   "4d39df3776dc1eeabb072fd2f4b9b1707f4adc3377de55921cb19e1459cf8a0c"
+  ],
+  "shelf/ui.js": [
+   6104,
+   "e765ae58d33121a50c5d6916de916305e86c608ec0da6630a1324b215d35c0bf"
+  ],
+  "shelf/words.js": [
+   4598,
+   "38ab4030ebd5fe8f837f01e9bd78c9665af10d3c214238e5c8b4838c8674ada7"
+  ],
+  "shelf/preview.js": [
+   2953,
+   "177ece2a7ad73029488c61e2ba55e3b86b1647b79cb7a9f4c603715e2c509ebf"
+  ],
+  "shelf/panel.js": [
+   9787,
+   "860123ea7cce79e3ac38186fe4a9c6d520f561bd9198c56e839cef814e4ea878"
+  ],
+  "shelf/save.js": [
+   4305,
+   "5bddb5c09fa39d6eb73f3742bf2510dd65cc26ea54878cd057e7a72efce04de8"
+  ],
+  "shelf/project.js": [
+   6994,
+   "66edff8af94ad68b7f82c0b9655464901d99c1d18605b4d40006ac88edc8f65e"
+  ],
+  "shelf/app.js": [
+   4120,
+   "c7c258abc35e84c14cbce7fd19c235e1eb1991df0363ddd2678dc5030b9f4ec2"
+  ],
   "shuttle/index.html": [
    6648,
    "eaddd313d7e46e04f5276a14ee8b301996594e9c4b40c901c66f8666119e122a"
@@ -4000,6 +4090,10 @@
   "copycheck/vendor/LICENSES.txt": [
    1188,
    "665234e5208462bea6973e31d65790878abc01b494bcabe79f4a75880e013d54"
+  ],
+  "shelf/vendor/LICENSES.txt": [
+   4441,
+   "0332f38cb742f7d155ac2459606e942eb8e84a7f423360abd5322e6007ae65eb"
   ]
  }
 }

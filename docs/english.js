@@ -75,7 +75,8 @@ const CampusEnglish=(()=>{
    copycheck:['Copy Check','Compare folders or SHA-256 lists. Find changed, renamed and missing files, then pack just the missing paths.','backup transfer USB SHA256SUMS manifest checksum directories copies duplicate moved',true],
    backrow:['Back Row','Check your slides from the last seat. Find small text, select a chart detail and export close-up pages.','readability fonts classroom projection PDF slide deck label back seat projector audience display zoom',true],
    loop:['Loop Cards','Follow answers from card to card. Make a classroom loop, print stations and check for misplaced strips.','quiz activity classroom game circuit scavenger hunt print cards trail station answers',true],
-   quote:['Quote Check','Match draft quotes to source PDFs. Inspect changed numbers, omitted words and page labels.','quotation citations direct quote verify source references page number compare omitted ellipsis hyphen',true]
+   quote:['Quote Check','Match draft quotes to source PDFs. Inspect changed numbers, omitted words and page labels.','quotation citations direct quote verify source references page number compare omitted ellipsis hyphen',true],
+   shelf:['README Check','Check local paths, images and headings against a project folder or ZIP. Save a corrected copy.','github git markdown relative links file case screenshots submit capstone assignment repository missing untracked',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

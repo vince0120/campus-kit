@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; font-src 'self'; img-src blob: data: 'self'">
+<meta name="description" content="打开课程项目文件夹或 ZIP，查 README 缺图、路径大小写、章节链接和 Git 清单，预览改动后下载副本。Check a README against local files, fix paths and inspect section links before submitting a project.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/shelf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/shelf/">
+<meta property="og:title" content="仓库查链 · README Check | CampusKit">
+<meta property="og:description" content="检查 README 缺图、路径和章节，选择正确文件并下载修改稿。 Check local paths, images and headings against a project folder or ZIP. Save a corrected copy.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/shelf.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 仓库查链 · README Check。文档里的图片和文件夹用一段勾选的连线相接。README 里的图，交上去能打开吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>仓库查链 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="shelf.css">
+</head>
+<body data-app="仓库查链">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="README Check">仓库查链</h1>
+   <p data-en="Catch broken images, files and section links before submitting your README.">交课程项目之前，检查 README 里的截图、附件和章节链接。</p></div>
+  <div class="actions">
+   <button id="sample" class="link" data-en="Sample">示例</button>
+   <button id="export" data-en="Review &amp; save">预览与导出</button>
+   <button id="open" class="primary" data-en="Open project">打开项目</button>
+  </div>
+ </div>
+ <p id="error" class="error" hidden role="alert"></p>
+ <div id="work" data-ready="no">
+  <div id="project" class="between wrap"></div>
+  <p id="warning" class="error" hidden></p>
+  <section id="rail" class="card" aria-labelledby="links">
+   <div class="between wrap">
+    <h2 id="links" data-en="Destinations">文档中的地址</h2>
+    <span class="hint" id="counter"></span>
+   </div>
+   <div id="filters"></div>
+   <div id="list"></div>
+   <div id="jump"></div>
+  </section>
+  <section id="main" class="card" aria-labelledby="heading">
+   <div id="intro"></div>
+   <div id="detail"></div>
+   <div id="action"></div>
+  </section>
+  <div id="scope" class="between wrap"></div>
+ </div>
+ <span id="announce" role="status" class="sr-only"></span>
+ <input id="picker" type="file" webkitdirectory multiple hidden>
+ <input id="archive" type="file" accept=".zip,application/zip" hidden>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close"></button></div>
+  <div id="content"></div>
+  <p id="problem" role="alert" class="error" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../deck/package.js"></script>
+<script src="vendor/syntax.js"></script>
+<script src="parse.js"></script>
+<script src="paths.js"></script>
+<script src="reader.js"></script>
+<script src="check.js"></script>
+<script src="demo.js"></script>
+<script src="ui.js"></script>
+<script src="words.js"></script>
+<script src="preview.js"></script>
+<script src="panel.js"></script>
+<script src="save.js"></script>
+<script src="project.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

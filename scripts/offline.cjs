@@ -12,7 +12,8 @@ const {asPart,standalone}=KitPack;
 const notices={
   folio:'PDFJS-NOTICES.txt',handout:'PDF-LIB-NOTICES.txt',links:'QR-NOTICES.txt',
   notebook:'LEZER-NOTICES.txt',ocr:'OCR-NOTICES.txt',stack:'SQLJS-NOTICES.txt',
-  swap:'HIGHS-NOTICES.txt',apply:'POSTAL-MIME-NOTICES.txt',copycheck:'SHA256-NOTICES.txt'
+  swap:'HIGHS-NOTICES.txt',apply:'POSTAL-MIME-NOTICES.txt',copycheck:'SHA256-NOTICES.txt',
+  shelf:'MARKDOWN-NOTICES.txt'
 };
 function catalog(){
  const book={format:1,license:utf8(path.resolve(root,'..','LICENSE')),notices,tools:{},files:{}};

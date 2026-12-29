@@ -12,6 +12,8 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
+**准备用 GitHub 交作业？** [试着修好一份有 6 处问题的 README](https://vince0120.github.io/campus-kit/shelf/)。图就在电脑里，为什么别人看不到？两个同名的 `daily.csv`，该交哪一个？[看操作](guides/shelf.md) · [项目提交工具单](https://vince0120.github.io/campus-kit/#kit=shelf,notebook,deck,copycheck)
+
 **上课的地方没网？** [把 8 款实验工具装进约 705 KB 的 ZIP](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)，解压后打开 `index.html`。[看三步图解](guides/offline-kits.md) · [断线后接着打包](research/offline-recovery.md)
 
 **[早八几点下课？点图走完六站](https://vince0120.github.io/campus-kit/loop/)**　·　[试试实验室八问](https://vince0120.github.io/campus-kit/loop/?v=1&set=lab&round=1&start=1)　·　[自编题卡给全班玩](guides/loop.md)　·　[课堂接龙工具单](https://vince0120.github.io/campus-kit/#kit=loop,links,vote,bubble)
@@ -19,10 +21,11 @@
 [![校园早八第 1 站。08:00 上两节 45 分钟的课，课间 10 分钟，几点下课？点图开始，或用手机扫码。](research/loop-invite.png)](https://vince0120.github.io/campus-kit/loop/)
 
 <details>
-<summary>再挑一道课间挑战 · 7 道题</summary>
+<summary>再挑一道课间挑战 · 8 道题</summary>
 
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
+| [18 还是 1.8 分钟 →](https://vince0120.github.io/campus-kit/quote/) | 原句一字不差，为什么还需要修改这条引文？ | [回查两份报告](guides/quote.md) · [引文核对工具单](https://vince0120.github.io/campus-kit/#kit=quote,folio,dedupe,cite,xref) |
 | [谁要提前交 →](https://vince0120.github.io/campus-kit/notice/) | 两版通知都有 10 日和 12 日，哪份作业少了两天？ | [看同名附件怎么比](guides/notice.md) · [课程变更工具单](https://vince0120.github.io/campus-kit/#kit=notice,due,changes,delta,audit) |
 | [87.96% 和 95.78% →](https://vince0120.github.io/campus-kit/split/?quiz=1) | 同一批 3,645 条记录，哪个成绩测的是从没见过的人？ | [复现实验](research/split-study.md) · [模型实验工具单](https://vince0120.github.io/campus-kit/#kit=split,curve,lines,pair,notebook,plot) |
 | [四张纸，七面扫描件 →](https://vince0120.github.io/campus-kit/duplex/) | 漏扫了哪一面？如果有八张扫描件，能保证没漏吗？ | [看补扫演示](guides/duplex.md) · [纸质作业工具单](https://vince0120.github.io/campus-kit/#kit=bind,duplex,gutter,collect) |
@@ -214,6 +217,7 @@
 | [后排试读](guides/backrow.md) | 按座位距离预览 PDF 或截图，试读小字，把图例和单位单独放大讲。 | [坐到后排](https://vince0120.github.io/campus-kit/backrow/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-backrow.html) |
 | [解题接龙](guides/loop.md) | 按答案走六站，或自编题卡检查错贴的答案条 | [玩一圈](https://vince0120.github.io/campus-kit/loop/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-loop.html) |
 | [引文回查](guides/quote.md) | 对照 PDF 核实原话、数字、省略处和出处页码 | [核实原句](https://vince0120.github.io/campus-kit/quote/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-quote.html) |
+| [仓库查链](guides/shelf.md) | 检查 README 的截图、文件、章节和 Git 清单，下载修改稿 | [试改](https://vince0120.github.io/campus-kit/shelf/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-shelf.html) |
 
 ## 数据与离线使用
 

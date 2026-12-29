@@ -4,6 +4,8 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
+**Submitting a GitHub project?** [Find six problems in a student README](https://vince0120.github.io/campus-kit/shelf/?lang=en). Why is the chart missing? Which of the two `daily.csv` files belongs in the report? [Walkthrough](guides/shelf.md#readme-check) · [Project submission kit](https://vince0120.github.io/campus-kit/?lang=en#kit=shelf,notebook,deck,copycheck)
+
 **No Wi-Fi in the lab?** [Take eight tools in a 705 KB ZIP](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind). Extract it and open `index.html`. [See how it works](guides/offline-kits.md#take-a-kit-offline) · [Resume a transfer](research/offline-recovery.md#retry-a-download)
 
 **[When does the second class end? Play all six stops](https://vince0120.github.io/campus-kit/loop/?lang=en)** · [Eight lab stops](https://vince0120.github.io/campus-kit/loop/?lang=en&v=1&set=lab&round=1&start=1) · [Make your own](guides/loop.md#loop-cards) · [Classroom loop kit](https://vince0120.github.io/campus-kit/?lang=en#kit=loop,links,vote,bubble)
@@ -11,10 +13,11 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 [![Classes start at 08:00. Two 45-minute classes with a 10-minute break. When does the second one end? Click the card or scan to play.](research/loop-invite-en.png)](https://vince0120.github.io/campus-kit/loop/?lang=en)
 
 <details>
-<summary>Seven more short challenges</summary>
+<summary>Eight more short challenges</summary>
 
 | Short challenge | Try it | Next step |
 | --- | --- | --- |
+| [18 or 1.8 minutes? →](https://vince0120.github.io/campus-kit/quote/?lang=en) | The quote is word for word. Is it from the right paper? | [Compare two reports](guides/quote.md#quote-check) · [Citation kit](https://vince0120.github.io/campus-kit/?lang=en#kit=quote,folio,dedupe,cite,xref) |
 | [Due earlier →](https://vince0120.github.io/campus-kit/notice/?lang=en) | Both notices list June 10 and 12. Which assignment lost two days? | [Check attachments](guides/notice.md#notice-diff) · [Class updates kit](https://vince0120.github.io/campus-kit/?lang=en#kit=notice,due,changes,delta,audit) |
 | [87.96% or 95.78% →](https://vince0120.github.io/campus-kit/split/?lang=en&quiz=1) | Same 3,645 windows. Which score measured performance on unseen people? | [Reproduce](research/split-study.md#reproduction) · [Model training kit](https://vince0120.github.io/campus-kit/?lang=en#kit=split,curve,lines,pair,notebook,plot) |
 | [Four sheets, seven scans →](https://vince0120.github.io/campus-kit/duplex/?lang=en) | Which side is missing? Can eight scans still hide a gap? | [Watch a repair](guides/duplex.md#duplex-check) · [Paper homework kit](https://vince0120.github.io/campus-kit/?lang=en#kit=bind,duplex,gutter,collect) |
@@ -184,6 +187,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Back Row](https://vince0120.github.io/campus-kit/backrow/?lang=en) | Check a projected slide from the last seat and make close-up pages. [Guide](guides/backrow.md#back-row) |
 | [Loop Cards](https://vince0120.github.io/campus-kit/loop/?lang=en) | Follow answers to the next stop. Print cards, find split loops and check group routes. [Guide](guides/loop.md#loop-cards) |
 | [Quote Check](https://vince0120.github.io/campus-kit/quote/?lang=en) | Check quotations against PDFs. Compare numbers, omissions, printed labels and PDF order. [Guide](guides/quote.md#quote-check) |
+| [README Check](https://vince0120.github.io/campus-kit/shelf/?lang=en) | Find missing files, broken section links and case mismatches in a local folder or ZIP. [Guide](guides/shelf.md#readme-check) |
 
 ## Privacy
 

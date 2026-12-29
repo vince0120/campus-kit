@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  shelf:['检查 README 中缺失的图片、路径和章节','Find missing README images, paths and headings',
+    '仓库查链|readme|md 链接|markdown 链接|项目缺图|仓库缺图|说明文档缺图|git 清单|git ls-files|github 截图|github 图片|相对路径|大小写不对|章节链接|repo links|missing screenshots|broken image paths|markdown links|untracked file|github readme|link to a heading',
+    '仓库|github|开源|git|课程项目|项目说明|说明文档|markdown|目录锚点|repo|repository|capstone',
+    '图片|缺图|截图|链接|大小写|地址|打不开|路径|断链|跳转|找不到|空格|文件名|检查|章节|链接失效|附件|漏交|锚点|missing|case|broken|paths|image|anchor|links|screenshot|file|submission|appendix'],
   quote:['对照文献原文、页码和省略内容','Check quoted wording, numbers and source pages',
     '引文回查|直接引语|逐字核对|原文出处|核对原句|引文页码|引号里的|引文原文|查引文|核实引文|查证引文|引文中的|省略号|direct quote|direct quotation|quote check|verify a quote|check a quote|verify quotes|quoted passage|page of a quote|omitted text',
     '引文|原句|引语|原话|引用的|引用了|引用原文|这句话|quotation|quoted|quote|quotes|quotations',

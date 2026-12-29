@@ -12,9 +12,9 @@ const DeckPackage=((P)=>{
    const v=new DataView(arr.buffer,arr.byteOffset,arr.byteLength);
    return [i=>v.getUint16(i,true),i=>v.getUint32(i,true)];
  }
- function valid(name){
+ function valid(name,repository=false){
    const p=name.endsWith('/')?name.slice(0,-1):name;
-   return !!p&&name.length<=768&&!/[\x00-\x1f\\:?#\x7f]/.test(p)&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');
+   return !!p&&name.length<=768&&!/[\x00-\x1f\\:\x7f]/.test(p)&&(repository||!/[?#]/.test(p))&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');
  }
  function relative(owner,target){
    if(!target||/^(?:[a-z][\w+.-]*:|\/\/|\\\\)/i.test(target))return null;
@@ -66,7 +66,8 @@ const DeckPackage=((P)=>{
    check(pos===size);
    return result;
  }
- async function open(file){
+ // Project ZIPs keep case-distinct Git paths and literal ?/# names. OPC rules stay strict.
+ async function open(file,{repository=false}={}){
    check(file?.size>=22);
    check(file.size<=MAX_FILE,'size');
    const end=await bytes(file.slice(Math.max(0,file.size-65557)));
@@ -86,8 +87,12 @@ const DeckPackage=((P)=>{
      check(pos+step<=length&&len>0&&len<=2048&&local+30+size<=offset&&!positions.has(local));
      check(!(flags&0x41)&&(method===0||method===8)&&raw!==0xffffffff&&size!==0xffffffff,'compression');
      const name=decode(central.subarray(pos+46,pos+46+len));
-     const key=name.normalize('NFC').toLowerCase();
-     check(valid(name)&&!caseNames.has(key));
+     const key=repository?name:name.normalize('NFC').toLowerCase();
+     check(valid(name,repository)&&!caseNames.has(key));
+     if(repository){
+       const type=(long(pos+38)>>>16)&0xf000;
+       check(!type||type===0x8000||type===0x4000,'special');
+     }
      if(method===0)check(size===raw);
      entries.set(name,{name,method,crc,size,raw,local});caseNames.add(key);positions.add(local);
      pos+=step;
@@ -156,6 +161,7 @@ const DeckPackage=((P)=>{
      check(entry?.method===0,'verify');
      return compressed(entry);
    }
+   if(repository)return {entries,read};
    return {file,entries,read,text,rebuild,stored};
  }
  return {open,valid,relative,relsPath,lookup,fail,check,bytes,MiB,MAX_FILE};

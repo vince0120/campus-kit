@@ -96,6 +96,12 @@ run(async({base,page,fits})=>{
    a.deepEqual(await ordered(r),talk);await fits(r);
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #busB');
    await r.click('#busB');a.match(await r.innerText('#quiz'),/答对|Correct/);await fits(r);
+   const submit=['shelf','notebook','deck','copycheck'];
+   await r.goto(base+query+'#kit='+submit.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Project submission kit':'项目提交工具单');
+   a.deepEqual(await ordered(r),submit);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#photo canvas');
+   await r.click('#accept');await r.waitForSelector('#undo');await fits(r);
    const quotations=['quote','folio','dedupe','cite','xref'];
    await r.goto(base+query+'#kit='+quotations.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Citation review kit':'引文核对工具单');
