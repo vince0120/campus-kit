@@ -4,7 +4,7 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
-**No Wi-Fi in the lab?** [Take eight tools in a 705 KB ZIP](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind). Extract it and open `index.html`. [See how it works](guides/offline-kits.md#take-a-kit-offline)
+**No Wi-Fi in the lab?** [Take eight tools in a 705 KB ZIP](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind). Extract it and open `index.html`. [See how it works](guides/offline-kits.md#take-a-kit-offline) · [Resume a transfer](research/offline-recovery.md#retry-a-download)
 
 | Short challenge | Try it | Next step |
 | --- | --- | --- |

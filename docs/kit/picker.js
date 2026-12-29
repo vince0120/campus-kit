@@ -1,22 +1,25 @@
 'use strict';
 const KitPicker=(()=>{
  const local=/* local inventory */null;
- const {$,h,icon}=Kit,{size}=KitShelf;
+ const {$,h,icon}=Kit;
  async function open(list,known,en,scope){
+   // Dynamic scripts may finish in any order. Read peers only after the
+   // directory loader has awaited the whole set, including retries.
+   const {size}=KitShelf;
    const dialog=$('kitZip'),panel=$('zipBody');
    const t=(zh,eng)=>en?eng:zh;
    const title=Directory.title(list,en);
    let recipe,shelf,source,step,attempt=0,assetUrl;
-   const cache=new Map();
+   const cache=new Map(),parts=new Map();
    const live=()=>!scope.aborted&&dialog.open;
    scope.addEventListener('abort',()=>{
-     step?.abort();cache.clear();
+     step?.abort();cache.clear();parts.clear();
      if(assetUrl)URL.revokeObjectURL(assetUrl);
    },{once:true});
    const hint=t('解压后打开 index.html。','Extract all files and open index.html.');
    const errorText=key=>({
      abort:t('已取消，未生成 ZIP。','Canceled. No ZIP was created.'),
-     network:t('文件没能取全。检查网络后重试，本次已校验的文件可以继续用。','Some files did not arrive. Check the connection and retry. Verified files will be reused.'),
+     network:t('文件没能取全。保留窗口重试，可以复用已校验的文件，并尝试从大文件中断处继续。','Keep this dialog open and retry. Verified files will be reused. Large files may resume where they stopped.'),
      version:local?t('所选文件与这个目录版本不同或已损坏。请使用解压此目录时的原始整包。','The files do not match this directory. Choose the original full ZIP it came from.'):
        t('有文件与清单不符，可能正在更新。重试可以重新取清单。','Some files do not match the catalog. Retry to check for an update.'),
      zip:t('请重新选择下载的 CampusKit-offline.zip 整包，保留原有格式。','Select the original CampusKit-offline.zip in its downloaded format.'),
@@ -95,7 +98,7 @@ const KitPicker=(()=>{
        }else{
          const files=await KitFetch.collect(recipe,cache,signal,(loaded,total,n,count)=>{
            set(.8*loaded/total,t('读取并校验','Loading and checking')+' · '+size(loaded)+' / '+size(total)+' · '+n+' / '+count);
-         },attempt++>0);
+         },attempt++>0,parts);
          packed=await KitPack.assemble(recipe,files,(n,total)=>set(.8+.1*n/total,t('生成离线页面','Building pages')+' · '+n+' / '+total),signal);
        }
        const zip=await KitPack.bundle(recipe,packed,shelf.index,shelf.start,Packet.archive,(n,total)=>{
@@ -103,7 +106,7 @@ const KitPicker=(()=>{
        },signal);
        if(!live())return;
        if(signal.aborted)throw Error('abort');
-       cache.clear();
+       cache.clear();parts.clear();
        $('zipStop').hidden=true;$('zipProgress').hidden=true;
        const save=$('zipSave');
        assetUrl=URL.createObjectURL(zip);

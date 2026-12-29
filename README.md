@@ -12,7 +12,7 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
-**上课的地方没网？** [把 8 款实验工具装进约 705 KB 的 ZIP](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)，解压后打开 `index.html`。[看三步图解](guides/offline-kits.md)
+**上课的地方没网？** [把 8 款实验工具装进约 705 KB 的 ZIP](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)，解压后打开 `index.html`。[看三步图解](guides/offline-kits.md) · [断线后接着打包](research/offline-recovery.md)
 
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
