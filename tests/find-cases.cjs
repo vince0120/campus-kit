@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ meter:['室友提前搬走，电表里剩下的钱和电费怎么分','How should we split prepaid electricity when one roommate moves out?'],
  swing:['单摆来回一次为什么记录了两个波峰','How do I measure a pendulum period from phone sensor data?'],
  flow:['双栏简历粘贴到网申框怎么左右混在一起','Why is the reading order of my résumé scrambled when I paste it?'],
  apply:['同一家公司投了两个岗位，哪份收到面试邀请','Which internship does my recruiter email refer to?'],
@@ -69,6 +70,7 @@ const questions={
 
 // Extra paraphrases and unsupported requests exposed gaps during development.
 const outside=[
+ '寝室电费查询入口','帮我交宿舍电费','实时监控宿舍用电','Pay my dorm electricity bill',
  '帮我申请助学金','怎么预约一间空教室','帮我在学校图书馆预约座位','查宿舍电费','打卡签到','预测期末考试题目',
  '识别照片中的板书文字','给上课录音自动生成字幕','可以把演讲稿翻译成法语吗','怎么把照片去水印','压缩现成的PDF到500KB',
  '我想看看这张照片的清晰度','查询五一放假安排','小组作业代写','帮我查找最近的论文','对比三家餐厅的价格',
@@ -78,6 +80,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ meter:'退宿时剩余的电费和同学怎么分',
  meet:'组员都有哪几段时间没课',due:'把微信群里通知的 DDL 存起来',replay:'想听英语课某一段反复跟着读',
  bind:'拍的作业图太大交不了',rota:'室友轮流值日怎么公平一点',folio:'某个定义出自哪份课件',collect:'收上来一堆压缩包，找漏掉的同学',
  share:'宿舍聚会花的钱大家怎么摊',views:'Can you reconstruct cubes from side and front projections?',

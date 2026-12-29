@@ -38,7 +38,7 @@ test('Reorder, remove and capacity keep a valid unique sequence',()=>{
 test('older kit links keep their titles and original tools',()=>{
  for(const [name,old] of [['Exam week','grade,review,folio,replay,due'],['Exam week','grade,review,folio,replay,bubble,due'],
     ['Lab report','motion,uncertainty,pair,cite,bind'],['Teaching','handout,vote,bubble,collect,peer'],
-    ['Lab report','motion,plot,calibrate,uncertainty,pair,cite,bind'],
+    ['Lab report','motion,plot,calibrate,uncertainty,pair,cite,bind'],['Move-in','dorm,rota,share,shuttle'],
     ['Lecture notes','board,folio,sync,replay'],['Teaching','links,handout,vote,board,bubble,collect,peer'],
     ['Bilingual class','links,views,vote,board,plot,uncertainty'],['Between classes','audit,rooms,review'],
     ['Club event','meet,rota,share,scrub'],['Bilingual class','views,vote,uncertainty']]){

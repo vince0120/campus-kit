@@ -209,6 +209,7 @@
  };
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
  $('help').onclick=()=>show('分摊规则',
+   '<p>预付电表里还有钱，室友中途换宿？<a id="meterTool" href="'+h(Kit.toolLink('meter'))+'" target="_blank" rel="noopener">按入住日期算宿舍电账 ↗</a></p>'+
    '<p>新建活动后，每个项目单独记账。把每位垫付人的实付金额填入同一笔消费，没参加的人取消勾选。可按整数份数分摊。</p>'+
    '<p>按分计算，除不尽的尾差按小数余量从大到小分配，余量相同按消费顺序轮换起点。原单退款按每个人剩余分摊额抵扣。</p>'+
    '<p>待收余额 = 垫付 − 实收退款 − 净分摊 + 已转出 − 已收转账。余额为负时需要补给别人。建议按全组净额结算，可能与原来垫钱的人不同。</p>'+

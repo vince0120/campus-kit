@@ -74,13 +74,17 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #plot svg');
    a.match(await r.innerText('#best'),/95\.28%/);await fits(r);
    a.ok(r.url().endsWith('curve/'+query));
-   const move=['dorm','rota','share','shuttle'];
+   const move=['dorm','meter','rota','share','shuttle'];
    await r.goto(base+query+'#kit='+move.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Move-in kit':'宿舍入住工具单');
    a.deepEqual(await ordered(r),move);await fits(r);
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#floor svg');
    a.match(await r.innerText('#verdict'),/46/);await fits(r);
    a.ok(r.url().endsWith('dorm/'+query));
+   await r.goto(base+query+'#kit='+move.join(','));await r.waitForSelector('#setBanner');
+   await r.locator('.tile:visible').nth(1).click();await r.waitForSelector('#work[data-ready=yes] #zero');
+   await r.click('#zero');a.match(await r.innerText('#answer'),/10/);await fits(r);
+   a.ok(r.url().endsWith('meter/'+query));
    const lab=['motion','swing','plot','calibrate','uncertainty','pair','cite','bind'];
    await r.goto(base+query+'#kit='+lab.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Lab report kit':'实验报告工具单');

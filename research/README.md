@@ -707,7 +707,7 @@
 
 [GitHub 日榜第 7 位](trending-2026-12-29.md)的 [OR-Tools](https://github.com/google/or-tools) 让我们关注约束下的物件摆放。[vernacular #1391](https://github.com/drmrd/vernacular/issues/1391) 讨论门扇扫过的范围，[mutinybim #2304](https://github.com/permitzip/mutinybim/issues/2304) 提醒门打开后还会占据通道。参考[学勤书院的家具清单](https://diligentia.cuhk.edu.cn/page/958)，我们构造了一间虚拟宿舍。
 
-[宿舍试摆](../guides/dorm.md)同时检查摆放和行李路线。54 cm 的箱子能过 90 cm 的门，但到床边还差 8 cm。试着左挪收纳箱，或在门外转向。[来做挪动挑战](https://vince0120.github.io/campus-kit/dorm/?challenge=1) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle)
+[宿舍试摆](../guides/dorm.md)同时检查摆放和行李路线。54 cm 的箱子能过 90 cm 的门，但到床边还差 8 cm。试着左挪收纳箱，或在门外转向。[来做挪动挑战](https://vince0120.github.io/campus-kit/dorm/?challenge=1) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,meter,rota,share,shuttle)
 
 用独立的半厘米网格法核对 652 个几何场景，179 个可达，473 个不可达。检查 416 段行李轨迹。结论只针对行李的平面占地。[示例与验证](dorm-study.md) · [算法测试](../tests/dorm.test.cjs) · [浏览器测试](../tests/dorm.browser.cjs)
 
@@ -740,3 +740,11 @@
 [Kolibri 的资料导出流程](https://kolibri.readthedocs.io/en/latest/manage/resources.html)允许选择课程资源并带到另一台设备。[下载请求显示过早成功的问题](https://github.com/learningequality/kolibri/issues/15254)也提示我们，要让同学区分「正在准备」「可以保存」和已经保存到自己的设备。CampusKit 把这两个细节用在静态工具单上。
 
 [选中需要的网页和许可文件](../guides/offline-kits.md)，可以直接从在线版生成 ZIP，也可以断网从同版本整包提取。两种途径生成的实验报告工具单经浏览器逐字节对比。还检查了同长度文件被改动、取消和重试、包外链接、语言切换与清单中非法路径。[实现与数据](offline-kits.md) · [规则测试](../tests/subset.test.cjs) · [浏览器测试](../tests/subset.browser.cjs)
+
+## 64 · 宿舍电账
+
+[试试四晚电费怎么算](https://vince0120.github.io/campus-kit/meter/) · [使用指南](../guides/meter.md) · [样例和验证方法](meter-study.md)
+
+[day-in-school #37](https://github.com/yellowpeachxgp/day-in-school/issues/37) 提出室友中途搬走后按入住时间分账，[mini-hbut #1455](https://github.com/superdaobo/mini-hbut/issues/1455) 提到照明、空调分表和轮流充值。把余额与充值分开后，就能比较一次换宿时有没有读数对个人分摊的影响。示例里同样住了 4 晚，差了 2 元。
+
+每块表按各自的抄表日分段，结清时只把真正留在表里的钱带入下一期。用独立分数算法核对 2,240 份模拟账，包含 9,726 个区间。没有使用学生账单或校园账号。

@@ -64,7 +64,8 @@ const CampusEnglish=(()=>{
    dorm:['Dorm Layout','Drag furniture to scale. Check the door swing, try a suitcase route and compare a small shift with turning the bag.','student housing room plan move in clearance wardrobe moving boxes layout floor plan',true],
    apply:['Application Inbox','Two roles at one company? Match replies by application ID, role and thread before recording a change.','internships offers recruiter email application log EML follow-ups job hunt',true],
    flow:['Résumé Order','Compare two visually identical PDFs. Follow the text across columns, reorder lines and check what a form pasted.','résumé resume cv ats text extraction PDF order layout job applications internship columns read flow clipboard',true],
-   swing:['Swing Check','One swing or two? Compare periods in sensor logs and video tracks. Inspect each interval and mark gaps.','physics lab pendulum oscillation swing period csv data phyphox gyroscope accelerometer acceleration tracker video time gaps cycles frequency',true]
+   swing:['Swing Check','One swing or two? Compare periods in sensor logs and video tracks. Inspect each interval and mark gaps.','physics lab pendulum oscillation swing period csv data phyphox gyroscope accelerometer acceleration tracker video time gaps cycles frequency',true],
+   meter:['Dorm Power','Splitting prepaid electricity after a move? Check who covered each stay and who keeps the remaining credit.','campus dorm electricity bills electric meter utilities roommates balance reading split top-ups refund move out air conditioning power kwh',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

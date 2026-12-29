@@ -630,8 +630,8 @@
     "links/app.js"
    ],
    "packed": [
-    434309,
-    "bfeb4cbb559fee4278e277b7f9cbbe6945512b1b14e8c24c45ed48874460c021"
+    434638,
+    "16873dd9e7d1936daea0d1675bb60531066dc9c606cabe6301181a600fc63f55"
    ]
   },
   "mask": {
@@ -673,6 +673,25 @@
    "packed": [
     61742,
     "5b7e4e1d149e8a17dabae0b45d247a7e18316bedfb33a627caf09277be2d2cb0"
+   ]
+  },
+  "meter": {
+   "files": [
+    "meter/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "meter/meter.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "share/ledger.js",
+    "meter/account.js",
+    "meter/report.js",
+    "meter/words.js",
+    "meter/app.js"
+   ],
+   "packed": [
+    114706,
+    "bd1d1aae85acb5a76a05a6dac546c32c038c8b2b7677dadcc4ef6fbc56e8e9b1"
    ]
   },
   "mix": {
@@ -1095,8 +1114,8 @@
     "share/app.js"
    ],
    "packed": [
-    48283,
-    "1745e8d67bf798fffd4dfb7ed4706c8112d6d62a561ae85d9c5212cf1eb09bf3"
+    48468,
+    "0ea13511163b869f750498a1c67bd26e564135b1874292c768bcfc2751d36f89"
    ]
   },
   "shuttle": {
@@ -2276,12 +2295,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4076,
-   "4acae4353a7194380c31584d7df2ac5ac5936696486cf5dd420dc5e51350af81"
+   4125,
+   "8767aff018b1bc62016ef7d04dc77bf043322d3f99652dbe82356bcfc5473940"
   ],
   "english.js": [
-   16057,
-   "a025991c00aad7970db6e1ad25bd2494ff4b10ccdbb895068d6ff2ea83524375"
+   16337,
+   "c2e565c57413c85fc6faf5f766d25475865d9b78f8e85ac03fd90f3051a1eb71"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -2358,6 +2377,34 @@
   "meet/app.js": [
    20131,
    "7e105b175f65221e9c4c1d8f72071acf887bca2202612aec495926f6dcbe9ce2"
+  ],
+  "meter/index.html": [
+   5882,
+   "f9143472c0641ccc1202c916534cd617aa7d5de200354c4d6345a875e2a4f8c7"
+  ],
+  "meter/meter.css": [
+   11640,
+   "84741306311c0f4c929752ab02afc88a81e19585aeaebb54ab80cfedb65a183a"
+  ],
+  "share/ledger.js": [
+   8499,
+   "75d07f7e2877bfb37de04027a8b86994ad7a01b5dcb2316ea7e81c69e844611e"
+  ],
+  "meter/account.js": [
+   14448,
+   "9941df521dcd487532a88565c4f30f20b5458bdc6a294fe8bcb8594610adfa5b"
+  ],
+  "meter/report.js": [
+   5243,
+   "3974bac92c3fe22578bf4824055a05439622247746c09e63f403483644857b8b"
+  ],
+  "meter/words.js": [
+   5638,
+   "4e7e7276bdc41fa99a5f42db52f69f60585243ce82021aee2d5385059119ebd9"
+  ],
+  "meter/app.js": [
+   47714,
+   "3c07709ada138dbdac91447a0f0a24bd95185444aa393ff50c05aef077ff24ef"
   ],
   "mix/index.html": [
    9867,
@@ -2859,13 +2906,9 @@
    4689,
    "0c683743af0a8aee52cf640bb865ef55cb0bc4cd4a3aaf9072c313d074ece5c9"
   ],
-  "share/ledger.js": [
-   8499,
-   "75d07f7e2877bfb37de04027a8b86994ad7a01b5dcb2316ea7e81c69e844611e"
-  ],
   "share/app.js": [
-   15637,
-   "02fe0cb0138fbe468c1c34951e2ef73685e82473369af22836bb0a1d44ef9779"
+   15822,
+   "8103be8037a16f0d0f6b8d73d3208287bcf013db3909a1dca859d43f0aa66c5c"
   ],
   "shuttle/index.html": [
    6648,

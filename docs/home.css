@@ -663,3 +663,6 @@ html[lang=en] .categories button{font-size:13px}
  .topbar .brand svg{width:24px}
  .topbar .hub,#langHome{padding-inline:5px}
 }
+
+.meterArt{--art:#f9e5b7;--brand:#805421;--tint:#fff3d8}
+.meterTile{filter:drop-shadow(0 8px 5px #673f1e24);transform:rotate(-5deg)}

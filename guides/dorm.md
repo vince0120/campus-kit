@@ -20,7 +20,7 @@
 5. 点「修改尺寸」，填行李轮廓与希望每侧保留的空间。再点「点选终点」。查看路程、转弯和最大可通过尺寸。小屏幕上点平面图下的提示可跳到结果。
 6. 「保存方案」里的 JSON 可下次打开继续编辑。PNG 和 SVG 适合拿给室友讨论，路线 CSV 记录每个转弯的坐标与累计距离。图片包含摆放和可见名称，分享前请检查。分享挑战只发送公开示例的网址。
 
-[完整截图](../research/dorm.png) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle) · [尺寸来源与计算验证](../research/dorm-study.md)
+[完整截图](../research/dorm.png) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,meter,rota,share,shuttle) · [尺寸来源与计算验证](../research/dorm-study.md)
 
 ## 结果怎么理解
 
@@ -31,7 +31,7 @@
 
 ## Dorm Layout
 
-[Try the move-in challenge](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) · [Room editor](https://vince0120.github.io/campus-kit/dorm/?lang=en) · [Offline HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dorm.html) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,rota,share,shuttle)
+[Try the move-in challenge](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) · [Room editor](https://vince0120.github.io/campus-kit/dorm/?lang=en) · [Offline HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dorm.html) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,meter,rota,share,shuttle)
 
 A suitcase fits through the doorway but gets stuck by the bed. Try shifting the trunk 8 cm left. Scrub through the path, apply the change and compare layouts. Then undo and turn the suitcase before entering instead.
 

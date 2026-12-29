@@ -17,7 +17,7 @@
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
 | [简历 A 还是 B →](https://vince0120.github.io/campus-kit/flow/) | 两份 PDF 外观一样，哪份会把「教育经历」插进联系方式？ | [看看三种读法](guides/flow.md) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch) |
-| [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle) |
+| [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,meter,rota,share,shuttle) |
 | [听 24 秒 →](https://vince0120.github.io/campus-kit/gap/?listen=1) | 单摆实验里那句很轻的提醒，你听到了吗？ | [跳过停顿](guides/gap.md) · [0.90 秒走完一轮了吗？](https://vince0120.github.io/campus-kit/swing/) |
 | [课间答 4 题 →](https://vince0120.github.io/campus-kit/tour.html#quiz) | 食堂调查怎么算？波形图上的箭头代表什么？ | [错题重练与四款自测工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo) |
 
@@ -189,6 +189,7 @@
 | [实习回信](guides/apply.md) | 同一家公司投多个岗位，在本机核对回信并导出跟进待办 | [试三封回信](https://vince0120.github.io/campus-kit/apply/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-apply.html) |
 | [简历读序](guides/flow.md) | 看双栏简历复制后有没有串行，按栏整理，再核对网申表回填的文字 | [试一对简历](https://vince0120.github.io/campus-kit/flow/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-flow.html) |
 | [单摆周期](guides/swing.md) | 同一只摆为什么读出两个周期？对照两列传感器或视频数据，逐轮查回原表 | [看摆球走一轮](https://vince0120.github.io/campus-kit/swing/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-swing.html) |
+| [宿舍电账](guides/meter.md) | 换宿前后，按入住、充值和两块表的余额核对每人还差多少 | [算四晚电费](https://vince0120.github.io/campus-kit/meter/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meter.html) |
 
 ## 数据与离线使用
 

@@ -3,6 +3,7 @@ run(async({base,page,offline,fits})=>{
  const p=await page(1280);
  await p.goto(base+'share/');
  await fits(p);a.equal(await p.innerText('#net'),'¥278.90');
+ await p.click('#help');a.equal(await p.getAttribute('#meterTool','href'),'../meter/');await p.click('#close');
  await p.click('#share');a.doesNotMatch(await p.innerText('#content'),/林遥|徒步/);
  await p.uncheck('#anon');a.match(await p.innerText('#content'),/林遥/);await p.click('#close');
  await p.click('[data-entry="1"]');a.ok(await p.isDisabled('#remove'));await p.click('#close');

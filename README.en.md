@@ -9,7 +9,7 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 | Short challenge | Try it | Next step |
 | --- | --- | --- |
 | [Résumé A or B →](https://vince0120.github.io/campus-kit/flow/?lang=en) | Two PDFs look identical. Which puts Education inside Contact? | [See three reading orders](guides/flow.md#reading-order) · [Internship kit](https://vince0120.github.io/campus-kit/?lang=en#kit=flow,scrub,bind,apply,pitch) |
-| [Move-in day →](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) | The door is 90 cm wide. Where does a 54 cm suitcase get stuck? | [Compare two routes](guides/dorm.md#dorm-layout) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,rota,share,shuttle) |
+| [Move-in day →](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) | The door is 90 cm wide. Where does a 54 cm suitcase get stuck? | [Compare two routes](guides/dorm.md#dorm-layout) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,meter,rota,share,shuttle) |
 | [Listen for 24 seconds →](https://vince0120.github.io/campus-kit/gap/?lang=en&listen=1) | Can you catch the quiet reminder in the pendulum experiment? | [Skip pauses](guides/gap.md#pause-skipper) · [A full swing in 0.90 s?](https://vince0120.github.io/campus-kit/swing/?lang=en) |
 | [Answer four questions →](https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz) | Read a lunch survey, label a neuron and interpret a wave. | [Try the study kit](https://vince0120.github.io/campus-kit/?lang=en#kit=notes,mask,stack,duo) |
 
@@ -157,6 +157,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Application Inbox](https://vince0120.github.io/campus-kit/apply/?lang=en) | File internship replies by role, check ambiguous matches and export follow-up tasks. [Guide](guides/apply.md#application-inbox) |
 | [Résumé Order](https://vince0120.github.io/campus-kit/flow/?lang=en) | Watch a PDF switch columns, rearrange lines and compare the text a form filled in. [Guide](guides/flow.md#reading-order) |
 | [Swing Check](https://vince0120.github.io/campus-kit/swing/?lang=en) | Why does one swing give two periods? Compare sensor or video traces and inspect the source rows for every cycle. [Guide](guides/swing.md#swing-check) |
+| [Dorm Power](https://vince0120.github.io/campus-kit/meter/?lang=en) | Split prepaid electricity around a move and reconcile deposits, refunds and credit. [Guide](guides/meter.md#dorm-power) |
 
 ## Privacy
 

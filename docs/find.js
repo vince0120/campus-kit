@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  meter:['按入住日期和余额分摊宿舍电费','Split prepaid electricity around a roommate change',
+    '宿舍电费|电账|寝室电费|空调费|电费分摊|分摊电费|预付电费|电费余额|剩余电费|交电费|分电费|退电费|电费退款|电表余额|电表读数|electricity bill|power bill|prepaid power|prepaid electricity|electricity credit|split electricity|dorm power|top-ups',
+    '寝室|宿舍|室友|换宿|退宿|搬走|合租|用电|电费|kwh|dorm|flatmates|roommate|roommates|electricity',
+    '空调|照明|充值|退费|分摊|电费|电表|余额|抄表|top up|split|utilities|meter|balance|credit|refund'],
   swing:['核对单摆周期和传感器波形','Check pendulum periods and sensor traces',
     '单摆周期|单摆实验|摆动周期|半周期|物理摆|简谐运动|陀螺仪|摆球|phyphox|pendulum|gyroscope|swing period|oscillation period',
     '摆动|摆角|振动|角速度|传感器|加速度计|振子|单摆|oscillations|swing|accelerometer|sensor',
@@ -305,6 +309,10 @@ const CampusFind=(()=>{
    const ranked=[];
    for(const {slug,labels,groups} of rules){
      if(scope&&!scope.has(slug))continue;
+     // This book works from the occupant's entries. It cannot access an
+     // account or pay a bill on the school's website.
+     if(slug==='meter'&&/(?:查(?:询|看|一下)?|代缴|在线缴|帮我交|自动交|自动充|充值入口|监控|实时).{0,8}(?:电费|余额|电表|用电)|(?:电费|电表|余额).{0,4}(?:查询|充值入口|监控|实时)|\b(?:look up|pay my|pay our|monitor|live balance|current balance|automatically pay)\b/.test(q)&&
+        !/(?:分摊|怎么分|平分|核对|对账|split|divide)/.test(q))continue;
      const phrase=match(groups[0],q),clues=[];
      for(const list of groups.slice(1)){
        const span=match(list,q,clues);

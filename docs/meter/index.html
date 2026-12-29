@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="宿舍中途换人，已充的电费应该怎么分？按入住夜数和两块电表的余额记录分段核对，结转或登记实际退款。Split prepaid dorm electricity across move-in dates, readings and refunds.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/meter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/meter/">
+<meta property="og:title" content="宿舍电账 · Dorm Power | CampusKit">
+<meta property="og:description" content="只住了 4 晚，充值的 120 元怎么分？按入住和抄表记录核对消耗，算清谁接手余额。 Splitting prepaid electricity after a move? Check who covered each stay and who keeps the remaining credit.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/meter.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 宿舍电账 · Dorm Power。预付电表上显示六十元，下面用分段彩条画出换宿前后各人的入住时间。住了四晚，要补三十元电费吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>宿舍电账 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="meter.css">
+</head>
+<body data-app="宿舍电账">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <div class="row"><h1 data-en="Dorm Power">宿舍电账</h1><span class="tag" id="demo" data-en="Sample">示例</span></div>
+   <p id="period"></p>
+  </div>
+  <div class="actions">
+   <button id="examples" data-en="Examples">示例</button>
+   <button id="new" data-en="New">新建</button>
+   <button id="load" data-en="Restore">恢复</button>
+   <button id="backup" data-en="Save">保存</button>
+   <button id="export" class="primary" data-en="Export">导出对账单</button>
+   <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+ </div>
+ <div id="work">
+  <section id="sum" aria-live="polite"></section>
+  <div class="leftPane">
+   <section class="card pad" id="occupancy">
+    <div class="between wrap">
+     <h2 data-en="Who stayed each night?">每晚谁住在这里</h2>
+     <div class="row"><button class="link" id="undo" disabled data-en="Undo">撤销</button><button id="roommates" class="soft" data-en="Roommates">管理室友</button></div>
+    </div>
+    <div id="calendar"></div>
+    <div class="between wrap modeRow">
+     <div class="toggle"><button id="nights" data-en="Person-nights">按人夜</button><button id="daily" data-en="Split each night">逐晚均分</button></div>
+     <button id="rules" class="link" data-en="Compare rules">对比两种分法</button>
+    </div>
+    <p id="ruleNote" class="hint"></p>
+   </section>
+   <section class="card pad" id="billing">
+    <div class="between wrap"><h2 data-en="Prepaid meters">预付电表</h2><button class="link" id="addMeter" data-en="Add meter">添加电表</button><button id="topup" class="soft" data-en="Add top-up">记充值</button></div>
+    <div id="meters"></div>
+    <div class="between wrap meterFoot">
+     <button class="link" id="convert" data-en="Balance in kWh?">余额显示的是度数？</button>
+     <button id="compare" data-en="Compare without readings">只看头尾会怎样？</button>
+    </div>
+   </section>
+  </div>
+  <div class="rightPane">
+   <section class="card pad" id="quiz" hidden>
+    <h2 data-en="Does June owe ¥30 for four nights?">小乔只住了 4 晚，要补 30 元吗？</h2>
+    <p data-en="Pick the amount due after her opening credit." class="question">算上她原有的 10 元余额，猜猜还要补多少。</p>
+    <div class="answers">
+     <button id="zero">¥0</button><button id="two">¥2</button><button id="thirty">¥30</button>
+    </div>
+    <div id="answer" aria-live="polite" hidden></div>
+   </section>
+   <section class="card pad" id="summary">
+    <div class="between wrap">
+     <h2 data-en="Roommate balances">每人还差多少</h2>
+     <span id="status" class="tag"></span>
+    </div>
+    <div id="problems" aria-live="polite"></div>
+    <div id="people"></div>
+   </section>
+   <section class="card pad" id="payment">
+    <div class="between wrap"><h2 data-en="Settle up">结算核对</h2><button id="addPayment" class="link" data-en="Past transfers">已转记录</button></div>
+    <div id="route"></div>
+    <button class="full soft" id="renew" data-en="Start next period">结转到下一期</button>
+   </section>
+  </div>
+ </div>
+ <p class="hint" id="privacy" data-en="Local estimates only. No payments or school account access. Save a backup before closing.">仅在本机试算，不连接校园账户，不发起付款。关页前请保存账本。</p>
+</main>
+<footer></footer>
+<dialog id="dialog" aria-labelledby="heading">
+ <div class="body">
+  <div class="between"><h2 id="heading"></h2><button id="done" class="close"></button></div>
+  <div id="panel"></div>
+  <p id="error" class="error" hidden role="alert"></p>
+  <div class="bar" id="bottom"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../share/ledger.js"></script>
+<script src="account.js"></script>
+<script src="report.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
