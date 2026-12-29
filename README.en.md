@@ -132,6 +132,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Parallel Captions](https://vince0120.github.io/campus-kit/duo/?lang=en) | Pair two existing subtitle tracks. Hide a side for dictation and export bilingual notes, worksheets or flashcards. |
 | [Slide Notes](https://vince0120.github.io/campus-kit/notes/?lang=en) | Match PPTX speaker notes with PDF slides, add personal questions and export an editable Word handout. |
 | [Section Swap](https://vince0120.github.io/campus-kit/swap/?lang=en) | Match linked section swaps, check clashes and preview withdrawals before classmates agree. |
+| [Poster Tiles](https://vince0120.github.io/campus-kit/poster/?lang=en) | Print a poster across ordinary sheets, keep QR codes intact and replace just one damaged tile. |
 
 ## Privacy
 

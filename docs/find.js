@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  poster:['把大海报分到几张小纸上印','Print a poster across ordinary sheets',
+    '海报分印|海报打印|打印海报|打印大图|拼接海报|海报拼接|海报分割|避开接缝|分块打印|分片打印|分割打印|分张打印|poster printing|tile a poster|print a poster|poster tiles|tiled printing|split a poster',
+    '大图|大幅|海报|展板|展架|a0|a1|a2|poster|large drawing|large image|large page',
+    '几张纸|多张|打印|分开印|重叠|接缝|a4|分成|分割|几张|裁切|print|sheets|pieces|tile|split|overlap|seams'],
   swap:['按完整志愿找换班搭档','Match linked requests for section swaps',
     '换班|互换班|换教学班|换实验班|对换课|班级互换|调班|换课搭档|section swap|swap sections|swap class|swap tutorial|switch tutorial|lab swap|swap lab|exchange sections',
     '班级|课程|实验课|实验班|教学班|习题课|课表|class|course|section|tutorial|lab',

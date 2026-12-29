@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ poster:['四张 A4 印海报，怎样避开二维码？','观星活动的蓝色海报分成四块，橙色行星穿过中间的拼接线'],
  swap:['两门课要一起换，谁能和我调班？','上排绿色 A、B、C 三个教学班接力轮换，下排橙色 1、2 两个班互换'],
  notes:['想把讲者备注印在课件旁边？','两张带绿色和橙色条形图的课件图，右边对应两栏备注文字，右下角写着 W'],
  duo:['两份字幕，分句对不上？','上方英文 measure a shadow 分成两段，下方中文量一量影子对应一段紫色色条'],

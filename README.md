@@ -166,6 +166,7 @@
 | [双语对读](guides/duo.md) | 两份字幕配成双语笔记，逐句听写、核对和导出闪卡 | [试试测树高](https://vince0120.github.io/campus-kit/duo/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-duo.html) |
 | [随页笔记](guides/notes.md) | 把 PPTX 讲者备注和自己的疑问排在课件旁，配 PDF 原图后导出 Word | [试试排讲义](https://vince0120.github.io/campus-kit/notes/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notes.html) |
 | [换班试排](guides/swap.md) | 几门课一起换，找互换搭档或多人轮换，先看有人退出会怎样 | [试试换班](https://vince0120.github.io/campus-kit/swap/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-swap.html) |
+| [海报分印](guides/poster.md) | 把大图分到几张 A4 上印，接缝绕开二维码，单独补印损坏的一片 | [试试分印](https://vince0120.github.io/campus-kit/poster/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-poster.html) |
 
 ## 数据与离线使用
 

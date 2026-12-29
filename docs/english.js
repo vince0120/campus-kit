@@ -54,7 +54,8 @@ const CampusEnglish=(()=>{
    stack:['Flashcard Pack','Build an Anki deck from a spreadsheet. Check pictures, missing answers and duplicate IDs.','apkg anki deck flashcards csv tsv xlsx excel picture questions answers recall sheet',true],
    duo:['Parallel Captions','Pair two existing subtitle tracks, hide a side for dictation and export bilingual notes.','captions listening practice worksheet dual subtitles srt vtt shadowing',true],
    notes:['Slide Notes','Put PowerPoint speaker notes and your own questions in an editable Word handout. Add a PDF for pictures.','pptx speaker notes two slides per page lecture notes docx print',true],
-   swap:['Section Swap','Find reciprocal swaps or rotations for linked classes. Preview who is affected if someone withdraws.','tutorial lab course section change swap class exchange switch timetable rotation',true]
+   swap:['Section Swap','Find reciprocal swaps or rotations for linked classes. Preview who is affected if someone withdraws.','tutorial lab course section change swap class exchange switch timetable rotation',true],
+   poster:['Poster Tiles','Print a large poster on ordinary sheets. Move joins away from QR codes and replace one tile at a time.','tile printing poster split print A4 A3 overlap large format trim PDF image assembly calibration',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

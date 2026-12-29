@@ -26,6 +26,7 @@ run(async({base,page,fits})=>{
  await p.fill('#find','ＰＤＦ 讲义 搜索');a.deepEqual(await p.locator('.tile:visible').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),['folio/','ocr/']);
  await p.fill('#find','打印 双面');a.equal(await p.locator('.tile:visible').getAttribute('href'),'handout/');
  await p.fill('#find','换班 志愿');a.equal(await p.locator('.tile:visible').getAttribute('href'),'swap/');
+ await p.fill('#find','海报 分印');a.equal(await p.locator('.tile:visible').getAttribute('href'),'poster/');
  await p.fill('#find','不存在的内容');await p.click('#unfilter');
  a.equal(await p.locator('.tile:visible').count(),tools.length);
  await p.fill('#find','学号');await p.locator('.tile:visible').click();

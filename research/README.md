@@ -654,3 +654,11 @@
 [换班试排](../guides/swap.md)把一整份组合当作一个选择。它先核对所填的课时与忙时，找出互换或多人轮换，再把需要一起征得同意的人连起来。退出一位同学后，仍换到同一个班的人也可能要换搭档。应用前展示变化，按组重新确认。所有结果都是协商草案。
 
 [公开课时验证](swap-study.md)用了 113 个真实班次、100 张模拟志愿表。两种规则下的 200 个目标值均与独立 OR-Tools 模型一致。另列出大规模合成输入的搜索上限。[算法测试](../tests/swap.test.cjs) · [浏览器测试](../tests/swap.browser.cjs)
+
+## 54 · 海报分印
+
+从[文档处理的热门项目](trending-2026-12-28-noon.md)追到校园展示环节。[斯坦福 GRID](https://gridlab.stanford.edu/making-posters/poster-design-tips)讨论了展板的设计与打印。[PdfCraft #10981](https://github.com/storytold/pdfcraft/issues/10981) 希望自己设定边距，让四张 A4 容纳一张 A2。[Open PDF Studio #855](https://github.com/OpenAEC-Foundation/open-pdf-studio/issues/855) 则显示了对 A1 和 A3 关系的误解。按[标准纸幅](https://www.adobe.com/uk/creativecloud/design/discover/guide-paper-sizes.html)，两张 A3 的长边相加仍少 1 mm。不能默认两者等长。
+
+[Acrobat 的海报打印](https://helpx.adobe.com/acrobat/desktop/print-documents/booklets-posters-banners/posters-banners.html)可设缩放、重叠和裁切标记。[海报分印](../guides/poster.md)再从两个实际限制出发。纸张数已定，成品能有多大？二维码正好在接缝上，移动接缝要牺牲多少宽度？用户可以先比较两种尺寸，再选需要补印的分片。
+
+[验证记录](poster-study.md)含 22 份公开 PDF、132 张分片、4 种旋转方向、独立二维码识别和接缝计算对照。测试在浏览器和文件上完成，未做实物打印。[算法测试](../tests/poster.test.cjs) · [浏览器测试](../tests/poster.browser.cjs)

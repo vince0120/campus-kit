@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ poster:['把社团招新海报分成几张 A4 纸怎么印','How can I split a poster over four A4 sheets?'],
  swap:['两门实验课需要跟同学一起换班','Can three of us swap tutorial sections together?'],
  notes:['把幻灯片下面的备注也一起印进讲义','How do I print several slides with speaker notes on a page?'],
  duo:['两份字幕分句不同，怎么做成听写练习','Can I pair two subtitle files for dictation?'],

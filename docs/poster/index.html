@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; media-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="把大海报 PDF 或图片拆成多张 A4，按实测尺寸校准，预览重叠和裁切标记，按编号只补印损坏的一张。Print a poster on ordinary sheets with overlap, trim guides and reprints.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/poster/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/poster/">
+<meta property="og:title" content="海报分印 · Poster Tiles | CampusKit">
+<meta property="og:description" content="一张大海报拆成多张 A4，调整接缝避开二维码，按编号单独补印。 Print a large poster on ordinary sheets. Move joins away from QR codes and replace one tile at a time.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/poster.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 海报分印 · Poster Tiles。观星活动的蓝色海报分成四块，橙色行星穿过中间的拼接线。四张 A4 印海报，怎样避开二维码？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>海报分印 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="poster.css">
+</head>
+<body data-app="海报分印">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+    <h1 data-en="Poster Tiles">海报分印</h1>
+    <p data-en="Turn one large page into ordinary printouts. Trim, overlap and join.">一张大海报，分到几张小纸上打印，沿标记裁好再拼起来。</p>
+  </div>
+  <div class="actions tools">
+   <button id="open" data-en="Open PDF or image">打开 PDF 或图片</button>
+   <button id="export" class="primary" data-en="Export tiles" disabled>导出分片 PDF</button>
+  </div>
+ </div>
+ <div id="notice" role="alert" class="error" hidden></div>
+ <div id="work" hidden>
+  <section class="card" id="canvas">
+    <div class="bar between wrap">
+      <div class="row file"><span class="tag" id="sample" data-en="Sample">示例</span><b id="filename"></b>
+       <button id="change" class="link" hidden></button>
+      </div>
+      <div class="switch" id="views">
+        <button id="tiles" aria-pressed="true" data-en="Sheets">分片</button>
+        <button id="whole" aria-pressed="false" data-en="Assembled">拼接预览</button>
+      </div>
+    </div>
+    <div id="board"><div id="art"></div></div>
+    <div class="between wrap" id="selection">
+      <div><h3 id="tileName"></h3><p class="hint" id="tileHint"></p></div>
+      <div class="actions"><button class="link" id="all" data-en="All sheets">全选</button>
+        <button id="detail" class="soft" data-en="Inspect sheet">查看单张</button>
+      </div>
+    </div>
+  </section>
+  <section class="card" id="settings">
+    <div id="summary" role="status"></div>
+    <div class="pad controls">
+     <div class="between"><h2 data-en="Print size">成品尺寸</h2><button id="reset" class="link" data-en="Reset">恢复默认</button></div>
+     <div class="switch" id="modes">
+       <button id="budget" data-en="Sheet limit">限张数</button><button id="actual" data-en="Actual">原尺寸</button>
+       <button id="custom" data-en="Custom">自定尺寸</button>
+     </div>
+     <div id="setBudget" class="row">
+       <label for="limit" data-en="Use up to">最多用</label>
+       <div class="step"><button id="minus" aria-label="少一张" data-aria="One fewer sheet">−</button>
+        <input id="limit" type="number" value="4" min="1" max="100" inputmode="numeric">
+        <button id="plus" aria-label="多一张" data-aria="One more sheet">+</button></div>
+       <span data-en="sheets">张纸</span>
+     </div>
+     <div id="setCustom" class="row" hidden>
+       <select id="axis" aria-label="尺寸方式" data-aria="Set size by"><option value="width" data-en="Width (mm)">宽度 (mm)</option><option value="height" data-en="Height (mm)">高度 (mm)</option><option value="scale" data-en="Scale (%)">缩放 (%)</option></select>
+       <input type="number" id="value" min="0.1" max="10000" step="any" aria-label="尺寸值" data-aria="Value">
+     </div>
+     <div id="compare" class="hint"></div>
+     <div class="avoid"><button class="soft" id="protect" data-en="Avoid seams">避开接缝</button><span id="protected" class="hint"></span></div>
+     <hr class="rule">
+     <div class="between"><h2 data-en="Printer">打印机</h2><button id="measure" class="link" data-en="Test &amp; calibrate">试印校准</button></div>
+     <div class="fields">
+       <label class="field"><span data-en="Paper">纸张</span>
+        <select id="paper">
+          <option>A4</option><option>A3</option><option>A5</option><option>Letter</option><option>Legal</option>
+          <option>Tabloid</option><option value="custom" data-en="Custom">自定义</option>
+        </select>
+       </label>
+       <label class="field"><span data-en="Orientation">纸张方向</span>
+        <select id="turn">
+         <option value="auto" data-en="Auto">自动选择</option><option value="portrait" data-en="Portrait">纵向</option><option value="landscape" data-en="Landscape">横向</option>
+        </select>
+       </label>
+     </div>
+     <div id="paperSize" class="fields" hidden>
+       <label class="field"><span data-en="Side 1 (mm)">边一 (mm)</span><input type="number" min="120" max="650" step="any" id="paperW" value="210"></label>
+       <label class="field"><span data-en="Side 2 (mm)">边二 (mm)</span><input type="number" min="120" max="650" step="any" id="paperH" value="297"></label>
+     </div>
+     <div class="fields">
+       <label class="field"><span data-en="Overlap (mm)">重叠 (mm)</span><input type="number" min="0" max="50" step="any" id="overlap" value="8"></label>
+       <label class="field"><span data-en="Margins (mm)">边距 (mm)</span><input type="number" min="0" max="100" step="any" id="margin" value="5"></label>
+     </div>
+     <label class="check"><input type="checkbox" id="sides"><span data-en="Set each margin separately">分别设定四边</span></label>
+     <div id="edges" class="fields" hidden></div>
+     <div>
+       <label class="check"><input type="checkbox" id="marks" checked><span data-en="Trim marks and tile IDs">裁切线与分片编号</span></label>
+       <p class="hint" id="space"></p>
+     </div>
+     <div class="between wrap" id="calState" hidden></div>
+     <div class="error" id="issue" role="alert" hidden></div>
+    </div>
+  </section>
+ </div>
+ <div id="bottom" class="between wrap"><p data-en="Print the exported PDF at actual size (100%). Turn off automatic fitting and duplex printing.">打印导出的 PDF 时选「实际大小」或 100%，关闭自动适应和双面打印。</p>
+   <button id="assembly" class="link" data-en="Assembly guide">拼接说明</button>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="heading"><div class="body">
+ <div class="between"><h2 id="heading"></h2><button id="close" class="close" aria-label="关闭" data-aria="Close">×</button></div>
+ <div id="panel" class="stack"></div>
+ <div class="error" id="warning" hidden role="alert"></div>
+ <div class="actions" id="actions"></div>
+</div></dialog>
+<dialog id="working" aria-labelledby="progress"><div class="body"><h2 id="progress" role="status"></h2><progress></progress>
+ <button id="cancel" data-en="Cancel">取消</button>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="../links/vendor/qrcode.js"></script>
+<script src="../links/vendor/jsQR.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="../handout/vendor/pdf-lib.js"></script>
+<script src="layout.js"></script>
+<script src="seams.js"></script>
+<script src="guard.js"></script>
+<script src="compose.js"></script>
+<script src="files.js"></script>
+<script src="example.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
