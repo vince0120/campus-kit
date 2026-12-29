@@ -589,3 +589,13 @@ html[lang=en] .categories button{font-size:13px}
 .xrefSheet div i{width:77px;height:6px;background:currentColor;border-radius:3px;opacity:.65;box-shadow:0 9px 0 -1px currentColor;transform:translateY(-4px)}
 .xrefSheet svg{position:absolute;width:136px;left:43px;top:45px}
 .xrefSheet em{position:absolute;top:0;right:24px;width:23px;height:34px;background:#168068;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+
+.topicArt{--art:#d9ebec;--brand:#29665a;--tint:#e4f6ef}
+.topicSketch{position:relative;width:242px;height:166px;border:1px solid #c7e1db;border-radius:22px;background:white;box-shadow:0 12px 20px #1d535711;transform:rotate(-4deg)}
+.topicSketch svg{position:absolute;inset:16px auto auto 8px}
+.topicSketch span{position:absolute;display:grid;gap:6px;top:17px;left:21px}
+.topicSketch i{font:700 14px/28px "Segoe UI",sans-serif;width:28px;height:28px;background:#d3efd9;color:#185845;border-radius:50%;text-align:center}
+.topicSketch i:last-child{background:#ffdfa5;color:#91480d}
+.topicSketch b{position:absolute;top:29px;right:27px;width:54px;line-height:44px;color:white;font-size:22px;text-align:center;border-radius:11px;background:#155246}
+.topicSketch b+b{top:93px}
+.topicSketch em{position:absolute;top:116px;right:1px;font:700 17px/31px "Segoe UI",sans-serif;width:42px;color:#62400d;background:#ffd077;text-align:center;border-radius:9px;transform:rotate(12deg);border:3px solid #fff}

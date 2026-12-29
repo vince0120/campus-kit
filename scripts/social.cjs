@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ rank:['多一个名额，给哪里才有用？','四位学生连向 A、B 两项课题，其中一条虚线通向新增的一个名额'],
  xref:['交稿前，查查「表 1」还指向哪儿','一页报告上，箭头从旧编号 1 指向新编号 2，右上角有绿色书签'],
  gap:['40 秒听完一段课，能省下多少停顿？','深绿色录音波形，高亮两段停顿，精听版缩至 23.86 秒'],
  poster:['四张 A4 印海报，怎样避开二维码？','观星活动的蓝色海报分成四块，橙色行星穿过中间的拼接线'],

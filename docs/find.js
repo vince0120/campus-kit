@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  rank:['按志愿试分课题和导师名额','Compare project assignments under shared limits',
+    '选题分配|分配选题|选题志愿|选题试分|分配课题|课题分配|志愿分配|分配志愿|选导师|导师名额|毕业设计选题|项目志愿|按志愿分|project allocation|allocate projects|assign projects|project preferences|project assignment|project choices|supervisor capacity',
+    '选题|课题|毕业设计|课程设计|导师|项目|project|projects|supervisor|supervisors|topics|thesis',
+    '名额|按志愿|分配|顺位|分到|志愿表|候补|限额|ranked|preference|preferences|allocate|assign|capacity|quota|waitlist'],
   xref:['找回 Word 交叉引用丢失的书签','Restore missing Word cross-reference targets',
     '交叉引用|未找到引用源|找不到引用源|未定义书签|引用源不存在|修复书签|找回书签|文内链接|题注编号|cross references|cross reference|reference source not found|bookmark not defined|missing bookmarks|broken bookmark|pageref|noteref',
     'word|docx|题注|文档|报告|caption|captions|word document',

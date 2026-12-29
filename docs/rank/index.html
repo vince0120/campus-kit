@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="课程选题与导师名额分配。比较志愿顺位，找出候补原因，试算增加名额后的名单。Compare two ways to allocate student projects with shared quotas and see which extra seat helps.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/rank/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/rank/">
+<meta property="og:title" content="选题试分 · Topic Match | CampusKit">
+<meta property="og:description" content="把志愿排进题目和导师名额。比较两种分法，看看哪个上限多放一人，候补就能少一个。 Assign projects from ranked choices, compare two rules and see which extra seat can shorten the waitlist.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/rank.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 选题试分 · Topic Match。四位学生连向 A、B 两项课题，其中一条虚线通向新增的一个名额。多一个名额，给哪里才有用？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>选题试分 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="rank.css">
+</head>
+<body data-app="选题试分">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Topic Match">选题试分</h1>
+   <p data-en="Compare two ways to assign projects. Find the quota that would let one more student in.">按志愿分配课程选题。比一比两种分法，再看看哪里加一个名额才有用。</p>
+  </div>
+  <div class="actions">
+   <button class="primary" id="edit"><span data-en="Enter choices">录入志愿</span></button>
+   <button id="export"><span data-en="Export">导出方案</span></button>
+  </div>
+ </div>
+ <p id="error" class="error" hidden role="alert"></p>
+ <div id="workspace" hidden>
+  <section class="roll card">
+   <div class="identity">
+    <div class="row wrap"><span id="demo" class="tag" data-en="Demo">示例</span><b id="classTitle"></b></div>
+    <div id="meta"></div>
+   </div>
+   <div id="stats"></div>
+  </section>
+  <div class="between wrap ruleHead">
+   <h2 data-en="Choose a rule">选一种分法</h2>
+   <button id="explain" class="link"></button>
+  </div>
+  <div id="policies"></div>
+  <div id="trial" class="card" hidden></div>
+  <div class="desk">
+   <aside class="stack" id="insight">
+    <section class="card" id="cut"></section>
+    <section class="card" id="room"></section>
+   </aside>
+   <section class="card roster" id="roster">
+    <div class="between wrap"><h2 id="heading"></h2><button class="link" id="compare"></button></div>
+    <div class="row filters">
+     <input id="search" type="search" autocomplete="off" placeholder="搜学生代号、题号或题名" aria-label="搜索名单">
+     <select id="filter" aria-label="筛选名单"></select>
+    </div>
+    <div id="rows"></div>
+    <div class="between wrap" id="pager" hidden></div>
+    <div class="hint" id="tip"></div>
+   </section>
+  </div>
+  <div class="between wrap under">
+   <p data-en="Planning only. Review the rules with the class before confirming placements. No assignments are sent.">仅供试排。公布结果前请确认规则并征求同学意见。页面不会发送或登记分配结果。</p>
+   <button class="link" id="reset" data-en="Load demo">载入示例</button>
+  </div>
+  <p id="announce" class="sr-only" role="status"></p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+ <div class="body">
+  <div class="between"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭"></button></div>
+  <div class="stack" id="panel"></div>
+  <p id="warning" class="error" hidden role="alert"></p>
+  <div id="actions" class="actions"></div>
+ </div>
+</dialog>
+<dialog id="busy" aria-labelledby="status"><div class="body">
+ <h2 id="status"></h2><progress></progress>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="../changes/workbook.js"></script>
+<script src="engine.js"></script>
+<script src="input.js"></script>
+<script src="words.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

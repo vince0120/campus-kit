@@ -75,6 +75,8 @@ Start with keywords or a short question. If keywords find no matches, local rule
 
 Extract the ZIP to one folder and open `index.html`. Choose **English** in the top bar. Use the CampusKit link to return to the local directory.
 
+[Course project kit](https://vince0120.github.io/campus-kit/?lang=en#kit=rank,meet,notebook,cite,xref,pitch,deck,peer) · Compare allocations, find a meeting time, package a notebook, check citations and Word bookmarks, rehearse a talk, check the slide deck and assign peer reviews.
+
 Share a shortlist for [exam week](https://vince0120.github.io/campus-kit/?lang=en#kit=changes,grade,review,folio,replay,bubble,due), [course selection](https://vince0120.github.io/campus-kit/?lang=en#kit=credits,plan,audit,due), [lecture notes](https://vince0120.github.io/campus-kit/?lang=en#kit=board,folio,delta,sync,cue,replay), [time between classes](https://vince0120.github.io/campus-kit/?lang=en#kit=audit,shuttle,rooms,review), [group presentations](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,survey,cite,pitch,deck), [club events](https://vince0120.github.io/campus-kit/?lang=en#kit=meet,slots,rota,share,receipt,burst,scrub) or [lab reports](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,plot,calibrate,uncertainty,pair,cite,bind). [Project a QR card for an English class](https://vince0120.github.io/campus-kit/links/?lang=en#kit=links,views,mix,vote,board,plot,uncertainty,delta) or choose **Build a kit** on the English home page to arrange up to eight tools. Only tool names appear in the link. Use your browser’s Back button to return to your list.
 
 Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a page range to see the original slides. If your lecturer posts a revision, [find the new pages](https://vince0120.github.io/campus-kit/delta/?lang=en) and update your notes. In [Submission Check](https://vince0120.github.io/campus-kit/collect/), inspect the revised file and choose which version to keep. The examples use fictional data.
@@ -137,6 +139,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Poster Tiles](https://vince0120.github.io/campus-kit/poster/?lang=en) | Print a poster across ordinary sheets, keep QR codes intact and replace just one damaged tile. |
 | [Pause Skipper](https://vince0120.github.io/campus-kit/gap/?lang=en) | Shorten lecture pauses, protect captions and notes, and trace review times back to the original. |
 | [Reference Rescue](https://vince0120.github.io/campus-kit/xref/?lang=en) | Check Word cross-references against an earlier draft and restore missing bookmarks in a copy. |
+| [Topic Match](https://vince0120.github.io/campus-kit/rank/?lang=en) | Compare average and worst ranks, inspect waitlist alternatives and test project or supervisor limits. |
 
 ## Privacy
 

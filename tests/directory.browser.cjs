@@ -36,6 +36,7 @@ run(async({base,page,fits})=>{
  await p.click('#clearSet');await p.click('[data-preset="3"]');
  await p.click('#previewSet');a.match(await p.textContent('#setName'),/社团活动/);
  await p.click('.tile[href="meet/"]');a.ok(p.url().endsWith('meet/'));
+ await p.waitForSelector('.pick');a.equal(await p.locator('.pick').count(),3);
  await p.goBack();await p.waitForSelector('#setBanner');a.deepEqual(await ordered(p),['meet','slots','rota','share','receipt','burst','scrub']);
  const legacy=['meet','slots','rota','share','receipt','scrub'];
  await p.goto(base+'#kit='+legacy.join(','));a.match(await p.textContent('#setName'),/社团活动/);
@@ -49,5 +50,16 @@ run(async({base,page,fits})=>{
  await q.click('#previewSet');await q.click('[data-group="team"]');a.ok(!await q.isVisible('#setBanner'));
  await q.setViewportSize({width:660,height:320});await q.click('#buildSet');await q.click('[data-preset="0"]');await q.click('#previewSet');
  a.match(await q.textContent('#setName'),/期末/);await fits(q);
+ const course=['rank','meet','notebook','cite','xref','pitch','deck','peer'];
+ for(const [query,title] of [['','课程项目工具单'],['?lang=en','Course project kit']]){
+   const r=await page(320);
+   await r.goto(base+query+'#kit='+course.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),title);
+   a.deepEqual(await ordered(r),course);await fits(r);
+   await r.locator('.tile:visible').first().click();
+   await r.waitForSelector('[data-stat] b');await fits(r);
+   a.equal(await r.locator('[data-stat] b').first().textContent(),'11');
+   a.ok(r.url().endsWith('rank/'+query));await r.close();
+ }
  console.log('Directory: ordered presets, sharing, private search, valid paths, mobile layout and back navigation passed');
 });

@@ -678,3 +678,11 @@
 [找回引用](../guides/xref.md)在旧稿按书签名找到原指向，回到当前稿按题注和标记位置核对。用户可一次核对所有同名引用，确认后只在副本里添加书签。域内容保留原样，最后仍需[在 Word 里更新](https://support.microsoft.com/zh-cn/word/update-fields)。
 
 [验证记录](xref-study.md)覆盖 247 份公开测试文档中的 384 处文内引用。另做 113 个改名对照，107 例给出唯一正确建议，6 例没有唯一候选。按已知映射核对了 87 份修补副本。真实改稿时还可能出现题注重写和同名异义。[算法测试](../tests/xref.test.cjs) · [浏览器测试](../tests/xref.browser.cjs)
+
+## 57 · 选题试分
+
+[12 月 29 日榜单](trending-2026-12-29.md)的 [OR-Tools](https://github.com/google/or-tools) 有[最小费用流分配示例](https://developers.google.com/optimization/flow/assignment_min_cost_flow)。大学选题时，实际争议往往是该优化什么。Moodle 的 [Fair Allocation](https://teachinghub.bath.ac.uk/guide/what-is-moodle-fair-allocation/) 有三条相关讨论。[#331](https://github.com/learnweb/moodle-mod_ratingallocate/issues/331) 追问平均满意度与最差结果的区别，[#165](https://github.com/learnweb/moodle-mod_ratingallocate/issues/165) 希望区分未填与候补，[#104](https://github.com/learnweb/moodle-mod_ratingallocate/issues/104) 希望先知道需要开放多少选项。
+
+[选题试分](../guides/rank.md)在同一张表上对照两种规则。点同一位同学可以看到谁会跟着改题。出现候补时可以查看受哪些名额限制、哪一处加座才有效，或先征求本人同意增填志愿。还可以把[课程项目工具单](https://vince0120.github.io/campus-kit/#kit=rank,meet,notebook,cite,xref,pitch,deck,peer)分享给同学。
+
+用 [PrefLib 00038](https://preflib.github.io/PrefLib-Jekyll/dataset/00038) 的八届公开选题数据和两种截短对照试算。原始志愿下可安排 309 人。只保留前两项时合计 42 人候补，只保留第一项时 105 人候补。独立 CP-SAT 模型核对了两种目标、6,896 次个人去向判断和 2,028 次单处加座试验。[数据出处、署名与验证](rank-study.md) · [算法测试](../tests/rank.test.cjs) · [浏览器测试](../tests/rank.browser.cjs)
