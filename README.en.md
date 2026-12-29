@@ -4,6 +4,8 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
+[**Try the 24-second listening quiz →**](https://vince0120.github.io/campus-kit/gap/?lang=en&listen=1) Can you catch the quiet reminder in a pendulum experiment? [See how the original timestamps survive the edit.](guides/gap.md#pause-skipper)
+
 [**Take the four-question quiz →**](https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz) Read a lunch survey, name a part of a neuron, interpret a wave and find a missing word. Try missed questions again or [open the four study tools](https://vince0120.github.io/campus-kit/?lang=en#kit=notes,mask,stack,duo).
 
 Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Turn Excel pictures into Anki cards](https://vince0120.github.io/campus-kit/stack/?lang=en) · [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Quiz yourself on PDF highlights](https://vince0120.github.io/campus-kit/mask/?lang=en)
@@ -133,6 +135,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Slide Notes](https://vince0120.github.io/campus-kit/notes/?lang=en) | Match PPTX speaker notes with PDF slides, add personal questions and export an editable Word handout. |
 | [Section Swap](https://vince0120.github.io/campus-kit/swap/?lang=en) | Match linked section swaps, check clashes and preview withdrawals before classmates agree. |
 | [Poster Tiles](https://vince0120.github.io/campus-kit/poster/?lang=en) | Print a poster across ordinary sheets, keep QR codes intact and replace just one damaged tile. |
+| [Pause Skipper](https://vince0120.github.io/campus-kit/gap/?lang=en) | Shorten lecture pauses, protect captions and notes, and trace review times back to the original. |
 
 ## Privacy
 

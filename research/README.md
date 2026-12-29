@@ -662,3 +662,11 @@
 [Acrobat 的海报打印](https://helpx.adobe.com/acrobat/desktop/print-documents/booklets-posters-banners/posters-banners.html)可设缩放、重叠和裁切标记。[海报分印](../guides/poster.md)再从两个实际限制出发。纸张数已定，成品能有多大？二维码正好在接缝上，移动接缝要牺牲多少宽度？用户可以先比较两种尺寸，再选需要补印的分片。
 
 [验证记录](poster-study.md)含 22 份公开 PDF、132 张分片、4 种旋转方向、独立二维码识别和接缝计算对照。测试在浏览器和文件上完成，未做实物打印。[算法测试](../tests/poster.test.cjs) · [浏览器测试](../tests/poster.browser.cjs)
+
+## 55 · 跳过停顿
+
+[12 月 29 日 GitHub 榜单](trending-2026-12-29.md)里有本地会议记录项目 [anarlog](https://github.com/fastrepl/anarlog)。回听课堂录音时，还有一道难题。停顿缩短了，纸质笔记上的原始时间如何查？[Auto-Editor #270](https://github.com/WyattBlue/auto-editor/issues/270) 提到剪辑后定位原时间，[#582](https://github.com/WyattBlue/auto-editor/issues/582) 提到轻声词尾。两条历史讨论都已关闭。
+
+[Audacity](https://manual.audacityteam.org/man/truncate_silence.html)能按阈值缩短静音。[跳过停顿](../guides/gap.md)让学生对照原声与精听版，按原课字幕和笔记保护声音，并在离线时间表里查回原句。无需转写。内置单摆实验用原创英语合成语音，制作时插入停顿并调低了一句话的音量。
+
+[验证记录](gap-study.md)包含 32 名留出说话者的 2,105 段公开英语朗读，叠加三种条件。较强噪声下自动处理仍碰到 8 个词的对齐区间。在约 40 分钟未加停顿的普通话讲述里只缩短了 19.27 秒。另检查了导出文件、90 分钟压力样例、浏览器解码和离线互查。[算法测试](../tests/gap.test.cjs) · [浏览器测试](../tests/gap.browser.cjs)

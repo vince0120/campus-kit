@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; media-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="缩短课堂录音里过长的停顿，在原声和精听版之间查时间。保护字幕和笔记，离线导出 WAV。Shorten pauses in lecture audio while keeping captions and bookmarks in sync.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/gap/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/gap/">
+<meta property="og:title" content="跳过停顿 · Pause Skipper | CampusKit">
+<meta property="og:description" content="缩短录音里的长停顿，字幕和笔记一起跟着走。输入精听时间还能查回原声。 Shorten long pauses in a recording. Retime captions and notes, then trace any moment back to the original.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/gap.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 跳过停顿 · Pause Skipper。深绿色录音波形，高亮两段停顿，精听版缩至 23.86 秒。40 秒听完一段课，能省下多少停顿？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>跳过停顿 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="gap.css">
+</head>
+<body data-app="跳过停顿">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Pause Skipper">跳过停顿</h1>
+    <p data-en="Shorten long pauses in a lecture. Keep captions, notes and a way back to the original.">缩短课堂录音里的长停顿，保留字幕和笔记，随时查回原声。</p>
+  </div>
+  <div class="actions">
+   <button id="open"><span data-en="Open recording">打开录音</span></button>
+   <button id="export" class="primary" disabled><span data-en="Export review">导出精听版</span></button>
+  </div>
+ </div>
+ <p class="error" role="alert" id="error" hidden></p>
+ <div id="desk" hidden>
+  <section class="card player">
+   <div class="between wrap">
+    <div class="row title">
+     <button type="button" class="sample" id="badge" data-en="Try quiz">听力挑战</button><b id="fileName"></b>
+    </div>
+    <div class="toggle">
+     <button id="raw" data-en="Original">原声</button>
+     <button id="short" aria-pressed="true" data-en="Review">精听版</button>
+    </div>
+   </div>
+   <div class="comparison" id="comparison" hidden></div>
+   <div class="chart">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <i id="needle"></i>
+    <input id="seek" type="range" min="0" max="1" step="1" value="0" data-aria="Seek on original timeline" aria-label="按原录音时间定位">
+   </div>
+   <div class="between ruler" id="ruler"></div>
+   <div class="between playRow">
+    <div class="row transport">
+     <button id="play" aria-label="播放"></button>
+     <button id="back5" aria-label="倒退五秒" data-aria="Back five seconds">−5s</button>
+     <button id="next5" aria-label="前进五秒" data-aria="Forward five seconds">+5s</button>
+     <div class="clock"><b id="now">00:00</b><span id="end"></span></div>
+    </div>
+    <button id="bookmark"><span data-en="Mark">记一笔</span></button>
+   </div>
+   <div class="between caption">
+    <button id="prevCue" aria-label="上一句" data-aria="Previous caption"></button>
+    <div id="line"></div>
+    <button id="nextCue" aria-label="下一句" data-aria="Next caption"></button>
+   </div>
+   <div class="between legend wrap">
+    <span data-en="Original timeline">原声时间轴</span>
+    <div class="row wrap"><span class="key skip" data-en="Skipped">跳过</span><span class="key keep" data-en="Kept">保留</span><span class="key noteKey" data-en="Bookmark">笔记</span></div>
+   </div>
+  </section>
+  <aside class="stack">
+   <section class="card settings">
+    <div id="score" role="status"></div>
+    <div class="stack options">
+     <div class="between"><h2 data-en="Pause settings">停顿设置</h2><button class="link" id="defaults" data-en="Reset">恢复默认</button></div>
+     <div class="pair">
+      <label class="field"><span data-en="Minimum pause">停顿至少</span><select id="minimum"></select></label>
+      <label class="field"><span data-en="Leave behind">合计保留</span><select id="keep"></select></label>
+     </div>
+     <div class="between">
+      <label for="auto" class="row"><input type="checkbox" checked id="auto"><span data-en="Auto threshold">自动判断音量</span></label>
+      <output for="threshold" id="db"></output>
+     </div>
+     <div id="tuning" hidden>
+      <input id="threshold" type="range" min="-78" max="-18" step="1" value="-48" aria-label="音量阈值" data-aria="Silence threshold">
+      <div class="between hint"><span data-en="Fewer cuts">少剪</span><span data-en="More cuts">多剪</span></div>
+     </div>
+     <p id="caution" class="hint"></p>
+     <p id="codec" class="hint amber" hidden data-en="This timeline uses browser-decoded audio. Check an early and a late caption for codec offsets.">时间按浏览器解码后的音频计算。压缩格式可能有偏移，请试听开头和结尾的字幕。</p>
+     <div class="between support">
+      <div id="locked"></div>
+      <button id="text" class="soft" data-en="Captions & notes">字幕和笔记</button>
+     </div>
+    </div>
+   </section>
+   <section class="card stack finder">
+    <div class="between"><h2 data-en="Find a time">时间互查</h2><button class="link" id="useNow" data-en="Use current">用当前时间</button></div>
+    <div class="row">
+     <select id="lookupKind" data-aria="Look up a time from" aria-label="从哪版查">
+      <option value="source" data-en="Original">原声</option>
+      <option value="review" data-en="Review">精听版</option>
+     </select>
+     <input id="lookupTime" value="00:00" autocomplete="off" data-aria="Minutes and seconds" aria-label="分秒或总秒数">
+     <button id="lookup" class="soft" data-en="Find">查询</button>
+    </div>
+    <div id="answer" aria-live="polite"></div>
+   </section>
+   <div class="between wrap more"><button id="savePlan" class="link" data-en="Save edits">保存编辑记录</button><button id="loadPlan" class="link" data-en="Restore edits">恢复记录</button></div>
+  </aside>
+  <section class="card list">
+   <div class="between wrap">
+    <div id="tabs">
+     <button id="gaps"></button>
+     <button id="subtitles"></button>
+     <button id="notes"></button>
+    </div>
+    <button class="link" id="undo"></button>
+   </div>
+   <div id="tools" class="between wrap"></div>
+   <div id="rows"></div>
+   <div id="pager" class="between"></div>
+  </section>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="heading"><div class="body">
+ <div class="between"><h2 id="heading"></h2><button class="close" id="close" data-aria="Close" aria-label="关闭"></button></div>
+ <div class="stack" id="panel"></div>
+ <p class="error" role="alert" id="warning" hidden></p>
+ <div class="actions" id="actions"></div>
+</div></dialog>
+<dialog id="busy" aria-labelledby="status"><div class="body">
+ <h2 id="status"></h2><progress id="progress" max="1"></progress>
+ <button id="cancel" data-en="Cancel">取消</button>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../sync/timing.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="sample.js"></script>
+<script src="plan.js"></script>
+<script src="keeps.js"></script>
+<script src="sheet.js"></script>
+<script src="wave.js"></script>
+<script src="player.js"></script>
+<script src="words.js"></script>
+<script src="quiz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

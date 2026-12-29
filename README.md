@@ -12,6 +12,8 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
+[**24 秒听力挑战 →**](https://vince0120.github.io/campus-kit/gap/?listen=1) 单摆实验中，有一句提醒特别轻。听完试三道题，再[看看停顿剪掉后，原来的笔记怎么用](guides/gap.md)。
+
 [**课间来答 4 道题 →**](https://vince0120.github.io/campus-kit/tour.html#quiz) 食堂排队的调查结果怎么算？波形图上的箭头代表什么？每题都能看解析，答完可以只练错题，或[带走四款练习工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo)。
 
 在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[把带图表格打包成 Anki 卡片](https://vince0120.github.io/campus-kit/stack/)、[把讲义高亮变成自测题](https://vince0120.github.io/campus-kit/mask/)、[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[给扫描件加可搜索文字层](guides/ocr.md)。
@@ -167,6 +169,7 @@
 | [随页笔记](guides/notes.md) | 把 PPTX 讲者备注和自己的疑问排在课件旁，配 PDF 原图后导出 Word | [试试排讲义](https://vince0120.github.io/campus-kit/notes/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notes.html) |
 | [换班试排](guides/swap.md) | 几门课一起换，找互换搭档或多人轮换，先看有人退出会怎样 | [试试换班](https://vince0120.github.io/campus-kit/swap/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-swap.html) |
 | [海报分印](guides/poster.md) | 把大图分到几张 A4 上印，接缝绕开二维码，单独补印损坏的一片 | [试试分印](https://vince0120.github.io/campus-kit/poster/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-poster.html) |
+| [跳过停顿](guides/gap.md) | 缩短课堂录音的停顿，按字幕和笔记保护原声，双向查时间 | [试听停顿](https://vince0120.github.io/campus-kit/gap/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-gap.html) |
 
 ## 数据与离线使用
 

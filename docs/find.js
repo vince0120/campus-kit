@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  gap:['缩短录音停顿，查回原声时间','Skip long pauses while keeping the original clock',
+    '缩短停顿|跳过停顿|剪掉停顿|跳过静音|去掉静音|跳过空白|去掉停顿|去掉空白段|剪掉空白|remove silence|skip silence|trim silence|skip pauses|shorten pauses|dead air',
+    '录音|上课|听课|原声|精听|音频|听力|wav|mp3|m4a|recording|lecture|audio|podcast',
+    '停顿|没声音的地方|静音|空白段|长空白|空白时间|缩短时长|安静的部分|原声时间|pause|pauses|silence|long gaps|silent parts|silent sections'],
   poster:['把大海报分到几张小纸上印','Print a poster across ordinary sheets',
     '海报分印|海报打印|打印海报|打印大图|拼接海报|海报拼接|海报分割|避开接缝|分块打印|分片打印|分割打印|分张打印|poster printing|tile a poster|print a poster|poster tiles|tiled printing|split a poster',
     '大图|大幅|海报|展板|展架|a0|a1|a2|poster|large drawing|large image|large page',

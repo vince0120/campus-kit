@@ -55,7 +55,8 @@ const CampusEnglish=(()=>{
    duo:['Parallel Captions','Pair two existing subtitle tracks, hide a side for dictation and export bilingual notes.','captions listening practice worksheet dual subtitles srt vtt shadowing',true],
    notes:['Slide Notes','Put PowerPoint speaker notes and your own questions in an editable Word handout. Add a PDF for pictures.','pptx speaker notes two slides per page lecture notes docx print',true],
    swap:['Section Swap','Find reciprocal swaps or rotations for linked classes. Preview who is affected if someone withdraws.','tutorial lab course section change swap class exchange switch timetable rotation',true],
-   poster:['Poster Tiles','Print a large poster on ordinary sheets. Move joins away from QR codes and replace one tile at a time.','tile printing poster split print A4 A3 overlap large format trim PDF image assembly calibration',true]
+   poster:['Poster Tiles','Print a large poster on ordinary sheets. Move joins away from QR codes and replace one tile at a time.','tile printing poster split print A4 A3 overlap large format trim PDF image assembly calibration',true],
+   gap:['Pause Skipper','Shorten long pauses in a recording. Retime captions and notes, then trace any moment back to the original.','lecture audio recording silence skip silence remove pauses trim gaps shorten recording transcript retime export WAV MP3 M4A SRT VTT timestamps bookmarks',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];
