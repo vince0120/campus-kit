@@ -6,7 +6,15 @@ const out=path.resolve(__dirname,'..','dist');
 const utf8=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
 function standalone(file){
  const read=s=>utf8(path.resolve(path.dirname(file),s));
- return read(path.basename(file)).replace('<html ','<html data-offline ')
+ let source=read(path.basename(file));
+ // Online examples have an exact view cache. Offline, both samples and
+ // user PDFs go straight through the fully embedded local parser.
+ if(path.basename(path.dirname(file))==='flow'){
+   const cached='<script src="demo-view.js"></script>';
+   if(!source.includes(cached))throw Error('Missing flow sample cache');
+   source=source.replace(cached,'<script src="../folio/vendor/pdfjs.js"></script>');
+ }
+ return source.replace('<html ','<html data-offline ')
   .replace(/<link rel="icon" href="([^"]+)">/,(_,f)=>'<link rel="icon" href="data:image/svg+xml;base64,'+Buffer.from(read(f)).toString('base64')+'">')
   .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,f)=>'<style>\n'+read(f)+'\n</style>')
   .replace(/<script src="([^"]+)"><\/script>/g,(_,f)=>'<script>\n'+read(f).replace(/<\/script/gi,'<\\/script')+'\n</script>');

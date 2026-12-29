@@ -50,12 +50,19 @@
 
 初版在第一份模板上把左栏日期误分到右边。调整对窄栏和日期的处理后把分隔线从 26.5% 移到 35.5%。图标可能来自私用区字体，提取后的字符未必可用。对这些文件做的是逐页观察和交互测试，未设全文金标准。
 
+## 慢网与离线版
+
+首次在线访问若要先下载完整的解析组件，示例也会一起等待。在一次限速明显的实际连接上，约 3.22 MB 的脚本花了 131 秒才下载完。线上版现在先用[生成脚本](../scripts/sample-flow-view.cjs)从同一组虚构简历保存文字坐标和无损预览。按栏整理、路径和粘贴结果仍由本机实时计算。预览缓存约 269 KB，另有可下载的示例 PDF 数据。
+
+页面启动后会在后台准备固定的本站 PDF.js 组件，与选择的文件无关。组件没加载好也可以切换示例、取消等待或重试。用户选择的 PDF 始终交给本机 PDF.js 解析。单文件离线版用内嵌的完整组件处理示例和用户文档，不需要预览缓存。浏览器回归中专门让首次组件下载挂起、失败，再重试成功，断网后重新解析示例原件，检查读序一致。
+
 ## 复现
 
 用 Node、Playwright 和 Chromium。如使用已安装的 Chrome，请设置环境变量 CHANNEL 为 chrome。Python 测试环境包含 reportlab 4.4.10、fonttools 4.55.3、pypdf 6.16.2 和 PyMuPDF 1.28.2。
 
 ~~~sh
 python scripts/sample-flow.py
+node scripts/sample-flow-view.cjs
 python scripts/eval-flow.py
 node scripts/print-flow.cjs
 node --test tests/flow.test.cjs
@@ -64,6 +71,8 @@ node tests/flow.browser.cjs
 ~~~
 
 第一条命令用固定版本与哈希的 Noto Sans SC 生成四份示例。也可传入本地字体文件和输出文件夹，额外得到四份 PDF 和两个期望顺序 JSON。用第二个参数指定文件夹不会覆盖项目内置示例。生成器用 [SIL OFL 1.1 授权的 Noto Sans SC](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/OFL.txt)，仅在示例 PDF 中嵌入子集。
+
+重建预览还需 sharp。这个脚本只读取内置示例，用本地 PDF.js 提取文字坐标、渲染两种语言的原页并核对无损编码前后的像素。
 
 ## Scope
 

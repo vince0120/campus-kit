@@ -38,6 +38,12 @@
    <button id="output" disabled><span data-en="Export text">导出文字</span></button>
   </div>
  </div>
+ <div class="row wrap hint" id="loading" role="status" hidden>
+  <span id="notice"></span>
+  <button id="retry" class="link" data-en="Retry">重新下载组件</button>
+  <a href="https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-flow.html" data-en="Offline file">离线版</a>
+ </div>
+ <p id="startup" class="note" role="status">正在准备两份示例简历…　Preparing the two examples…</p>
  <div class="desk" id="work" data-ready="no" hidden>
   <section class="card viewer">
    <div class="between wrap head">
@@ -117,11 +123,12 @@
 </div></dialog>
 <script src="../shared/common.js"></script>
 <script src="../shared/shell.js"></script>
-<script src="../folio/vendor/pdfjs.js"></script>
+<script src="demo-view.js"></script>
 <script src="../folio/reader.js"></script>
 <script src="engine.js"></script>
 <script src="demo.js"></script>
 <script src="words.js"></script>
+<script src="prepare.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

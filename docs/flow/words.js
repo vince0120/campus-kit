@@ -40,6 +40,7 @@ const FlowLabels=(()=>{
  function error(e){
    return ({
      size:t('页面尺寸超出预览范围','Unsupported page dimensions.'),
+     parser:t('PDF 组件尚未下载成功。请重试或使用离线版。','Could not load the PDF reader. Retry or use the offline edition.'),
      file:t('请选择 25 MiB 以内的 PDF。','Choose a PDF up to 25 MiB.'),
      pages:t('一次可读 1 至 20 页，请先选取需要的页面。','Please select a PDF of 1–20 pages.'),
      limit:t('这份文件的文字太密，请先拆分页面。','This document is too dense. Try fewer or simpler pages.'),

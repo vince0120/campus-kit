@@ -44,6 +44,30 @@ async function drag(p,id,dx,dy){
  await send('touchEnd',[]);await c.detach();
 }
 run(async({base,page,offline,fits})=>{
+ const slow=await page(390);
+ let unblock,requests=0;
+ const delayed=new Promise(resolve=>{unblock=resolve;});
+ await slow.route('**/folio/vendor/pdfjs.js',async route=>{
+   if(++requests===1){await delayed;await route.abort();}
+   else await route.continue();
+ });
+ await slow.goto(base+'flow/',{waitUntil:'domcontentloaded'});await ready(slow);
+ await slow.waitForSelector('html[data-parser="loading"]');
+ a.equal(await slow.evaluate(()=>typeof PdfBundle),'undefined');
+ const cached=await hash(slow);
+ await tap(slow,'#caseB');a.equal(await hash(slow),cached);
+ const original=await dl(slow,'#example');
+ const sampleOrder=await order(slow);
+ await slow.setInputFiles('#file',{name:'demo.pdf',mimeType:'application/pdf',buffer:original});
+ await slow.waitForSelector('#busy');await slow.click('#cancel');await ready(slow);
+ await slow.click('#language');await ready(slow);unblock();
+ await slow.waitForSelector('#retry');await fitsPage(slow,fits);
+ await slow.click('#retry');await slow.waitForSelector('html[data-parser="ready"]');
+ a.equal(requests,2);a.ok(await slow.isHidden('#loading'));
+ await slow.context().setOffline(true);
+ await open(slow,original);a.deepEqual(await order(slow),sampleOrder);
+ a.ok(await slow.isVisible('#paging'));a.ok(await slow.isHidden('#pair'));
+ await slow.close();
  const p=await page(1366);p.setDefaultTimeout(16000);
  await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>{window.copied=s;}}}));
  await p.goto(base+'flow/');await ready(p);await fitsPage(p,fits);

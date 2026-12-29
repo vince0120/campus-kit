@@ -14,7 +14,7 @@
  const small=window.matchMedia('(max-width:840px)');
  const marks=/[\u0080-\u009f\ufffd\uE000-\uF8FF]/u;
  let source=null,at=0,mode='file',chosen=0,lines=[],analysis=null;
- let timer=0,guide=true,adjust=false,gesture=null,working=false,cancel=false;
+ let timer=0,guide=true,adjust=false,gesture=null,working=false,cancel=false,interrupt=null;
  const current=()=>source.pages[at];
  const size=()=>lines.length;
  const base=()=>current().page;
@@ -54,22 +54,38 @@
    try{
      if(!file?.size||file.size>25*1024*1024)throw Error('file');
      progress(0,1);busy.showModal();
-     doc=await Reader.open(file);check();
-     if(doc.numPages>20||doc.numPages<1)throw Error('pages');
-     const pages=[];let count=0,length=0;
-     for(let n=1;n<=doc.numPages;n++){
-       const p=await doc.getPage(n);check();
-       try{
-         const v=p.getViewport({scale:1});
-         const page=F.geometry({w:v.width,h:v.height,mat:v.transform},await p.getTextContent());
-         count+=page.words.length;length+=page.total;
-         if(count>35000||length>450000)throw Error('limit');
-         const layout=F.suggest(page);
-         pages.push({page,layout,result:F.build(page,layout),order:null,undo:null,pasted:''});
-       }finally{p.cleanup();}
-       progress(n,doc.numPages);await new Promise(done=>setTimeout(done,0));check();
+     const visual=tag?await FlowBoot.sample(t('zh','en'),tag):null;check();
+     let canvas;const pages=[];
+     if(visual){
+       const page=F.geometry(visual.view,visual.content),layout=F.suggest(page);
+       pages.push({page,layout,result:F.build(page,layout),order:null,undo:null,pasted:''});
+       canvas=visual.canvas;
+     }else{
+       if(!FlowBoot.ready()){
+         $('activity').textContent=t('等待 PDF 组件下载，文件留在本机','Loading the reader. Your file stays here.');
+         $('progress').removeAttribute('value');
+         const stopped=new Promise(resolve=>{interrupt=()=>resolve(false);});
+         const available=await Promise.race([FlowBoot.start(),stopped]);
+         interrupt=null;check();if(!available)throw Error('parser');
+         progress(0,1);
+       }
+       doc=await Reader.open(file);check();
+       if(doc.numPages>20||doc.numPages<1)throw Error('pages');
+       let count=0,length=0;
+       for(let n=1;n<=doc.numPages;n++){
+         const p=await doc.getPage(n);check();
+         try{
+           const v=p.getViewport({scale:1});
+           const page=F.geometry({w:v.width,h:v.height,mat:v.transform},await p.getTextContent());
+           count+=page.words.length;length+=page.total;
+           if(count>35000||length>450000)throw Error('limit');
+           const layout=F.suggest(page);
+           pages.push({page,layout,result:F.build(page,layout),order:null,undo:null,pasted:''});
+         }finally{p.cleanup();}
+         progress(n,doc.numPages);await new Promise(done=>setTimeout(done,0));check();
+       }
+       canvas=await bitmap(doc,1);check();
      }
-     const canvas=await bitmap(doc,1);check();
      const prev=source?.doc;
      source={doc,pages,tag,file};doc=null;at=0;mode='file';chosen=tag?2:0;guide=true;adjust=false;
      replaceCanvas(canvas,base());
@@ -80,7 +96,7 @@
      if(doc)await Reader.close(doc).catch(()=>{});
      busy.close();if(!cancel)warn(e);
      else toast(t('已取消','Cancelled'));
-   }finally{busy.close();working=false;}
+   }finally{$('startup').hidden=true;busy.close();working=false;}
  }
  async function turn(n){
    if(working||n===at||!source.pages[n])return;
@@ -411,7 +427,8 @@
  for(const [id,sym] of [['prev','left'],['next','right'],['minus','left'],['plus','right'],['done','close']])$(id).innerHTML=icon(sym,18);
  for(const [id,sym] of [['output','download'],['upload','upload'],['check','check']])$(id).insertAdjacentHTML('afterbegin',icon(sym,16));
  on('help',help);on('done',close);modal.oncancel=e=>{e.preventDefault();close();};
- on('cancel',()=>{cancel=true;});busy.oncancel=e=>{e.preventDefault();cancel=true;};
+ function abort(){cancel=true;interrupt?.();}
+ on('cancel',abort);busy.oncancel=e=>{e.preventDefault();abort();};
  on('prev',()=>turn(at-1));on('next',()=>turn(at+1));
  on('minus',()=>{stop();select(chosen-1);});on('plus',()=>{stop();select(chosen+1);});
  on('step',()=>{stop();select(Number($('step').value)-1);},'input');
@@ -470,7 +487,7 @@
    if(files.length!==1)toast(t('一次选择一份 PDF','Open one PDF at a time'));else replace(files[0]);
  });
  on('language',()=>{
-   stop();toggle();
+   stop();toggle();FlowBoot.display();
    if(!source)return;
    if(source.tag&&!source.pages.some(s=>s.order||s.undo||s.pasted)){
      const view=mode,i=chosen;
