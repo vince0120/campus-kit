@@ -764,3 +764,11 @@
 [illinois/queue #327](https://github.com/illinois/queue/issues/327) 提到上课时恰好被叫到、回来又得重排。[office-hours #747](https://github.com/sandboxnu/office-hours/issues/747) 要求合讲由本人选择。我们让助教给暂离者留号，把预计回来的时间放入两份试算，回到现场才可以叫号。同题合讲要经每个人同意，叫号前再确认。换规则前可逐号看谁提前、谁延后。
 
 独立逐分钟模拟核对了 4,608 份计划和 22,440 次回队试算。演练里每轮 8 分钟时，合讲让 1 号有机会追问。若每轮花 12 分钟，能多排进来的变成了 4 号。验证只针对排队规则，实际用时需要现场观察。
+
+## 67 · 划分体检
+
+[87.96% 和 95.78%，哪个能代表新同学？](https://vince0120.github.io/campus-kit/split/?quiz=1) · [动图与清单](../guides/split.md) · [对照与复现](split-study.md)
+
+[第六轮周榜](trending-2026-12-29-pm.md)的 [MLflow](https://github.com/mlflow/mlflow) 引出一个实验前的问题。数据分过了，训练和验证真的来自不同的人吗？[scikit-learn #12076](https://github.com/scikit-learn/scikit-learn/issues/12076) 还提到整组分开后某个类别可能只留在一边。工具可以沿多个编号追查间接重合，固定测试集，比较保留类别和减少移动两种方案。
+
+在 [UCI HAR](https://doi.org/10.24432/C54S4K) 的训练分区内，固定 3,645 条测验记录和两组训练的类别数量。最近邻分类器见过同一人的其他片段时多答对 285 条。时间窗也可能重叠。这是一次具体对照。另用 7,352 行练习表检验划分方案，独立穷举 2,097,150 种非空分法。

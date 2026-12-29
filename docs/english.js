@@ -67,7 +67,8 @@ const CampusEnglish=(()=>{
    swing:['Swing Check','One swing or two? Compare periods in sensor logs and video tracks. Inspect each interval and mark gaps.','physics lab pendulum oscillation swing period csv data phyphox gyroscope accelerometer acceleration tracker video time gaps cycles frequency',true],
    meter:['Dorm Power','Splitting prepaid electricity after a move? Check who covered each stay and who keeps the remaining credit.','campus dorm electricity bills electric meter utilities roommates balance reading split top-ups refund move out air conditioning power kwh',true],
    duplex:['Duplex Check','Match scans of fronts and backs by sheet. Check duplicates and insert a missing side before merging the PDF.','duplex scanning interleave rescan reverse missing back blank order sheet assignment',true],
-   hours:['Office Hours','Can I step away for 15 minutes? Compare waits, group tickets by consent and project numbers only.','queue office hours help TA line desk call away return hours grouping opt in',true]
+   hours:['Office Hours','Can I step away for 15 minutes? Compare waits, group tickets by consent and project numbers only.','queue office hours help TA line desk call away return hours grouping opt in',true],
+   split:['Split Check','Are the same subjects in training and validation? Trace shared sources, regroup rows and keep test data fixed.','dataset train test split leakage group stratification model audit machine learning',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

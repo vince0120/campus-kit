@@ -672,3 +672,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .hoursArt{--art:#cee8db;--brand:#1a645d;--tint:#e0f4ed}
 .hoursTile{filter:drop-shadow(0 6px 4px #174b4627);transform:rotate(-4deg)}
+
+.splitArt{--art:#deecea;--brand:#175668;--tint:#e4f3f4}
+.splitTile{filter:drop-shadow(0 6px 5px #133e4626);transform:rotate(-5deg)}

@@ -16,6 +16,7 @@
 
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
+| [87.96% 和 95.78% →](https://vince0120.github.io/campus-kit/split/?quiz=1) | 同一批 3,645 条记录，哪个成绩测的是从没见过的人？ | [复现实验](research/split-study.md) · [模型实验工具单](https://vince0120.github.io/campus-kit/#kit=split,curve,pair,notebook,plot) |
 | [四张纸，七面扫描件 →](https://vince0120.github.io/campus-kit/duplex/) | 漏扫了哪一面？如果有八张扫描件，能保证没漏吗？ | [看补扫演示](guides/duplex.md) · [纸质作业工具单](https://vince0120.github.io/campus-kit/#kit=bind,duplex,gutter,collect) |
 | [简历 A 还是 B →](https://vince0120.github.io/campus-kit/flow/) | 两份 PDF 外观一样，哪份会把「教育经历」插进联系方式？ | [看看三种读法](guides/flow.md) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch) |
 | [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,meter,rota,share,shuttle) |
@@ -193,6 +194,7 @@
 | [宿舍电账](guides/meter.md) | 换宿前后，按入住、充值和两块表的余额核对每人还差多少 | [算四晚电费](https://vince0120.github.io/campus-kit/meter/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-meter.html) |
 | [配页核对](guides/duplex.md) | 正反面分开扫，按原纸查缺页、比重复，补一面再合并 PDF | [找漏扫的一面](https://vince0120.github.io/campus-kit/duplex/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-duplex.html) |
 | [答疑候场](guides/hours.md) | 暂离保留顺序，比较不同用时下的叫号安排，确认后才同题合讲 | [试算还能问几轮](https://vince0120.github.io/campus-kit/hours/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-hours.html) |
+| [划分体检](guides/split.md) | 沿样本来源查训练与验证重合，保留测试集，按组调整划分并复核 | [查同源记录](https://vince0120.github.io/campus-kit/split/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-split.html) |
 
 ## 数据与离线使用
 

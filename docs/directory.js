@@ -18,7 +18,7 @@ const Directory=(()=>{
    ['课后自测',['notes','mask','stack','duo']],
    ['课程项目',['rank','meet','notebook','cite','xref','pitch','deck','peer']],
    ['论文交稿',['cite','xref','delta','gutter']],
-   ['模型实验',['curve','pair','notebook','plot']],
+   ['模型实验',['split','curve','pair','notebook','plot']],
    ['宿舍入住',['dorm','meter','rota','share','shuttle']],
    ['实习投递',['flow','scrub','bind','apply','pitch']],
    ['纸质作业',['bind','duplex','gutter','collect']]
@@ -38,6 +38,7 @@ const Directory=(()=>{
  }
  function title(list,en=false){
    const legacy={'credits,plan,due':'开学选课','board,folio,sync,replay':'听课补记','board,folio,delta,sync,replay':'听课补记','links,handout,vote,board,bubble,collect,peer':'助教上课',
+     'curve,pair,notebook,plot':'模型实验',
      'links,views,vote,board,plot,uncertainty':'双语课堂','grade,review,folio,replay,due':'期末复习','meet,rota,share,scrub':'社团活动',
      'audit,rooms,review':'课间空档','meet,slots,rota,share,receipt,scrub':'社团活动','motion,plot,uncertainty,pair,cite,bind':'实验报告',
      'motion,plot,calibrate,uncertainty,pair,cite,bind':'实验报告','dorm,rota,share,shuttle':'宿舍入住',

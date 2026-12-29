@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="训练集和验证集有没有同一个人、同一个片段？追查关联、保护测试集、按组重排并核对类别。Audit train and validation overlap by source and build a grouped holdout locally.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/split/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/split/">
+<meta property="og:title" content="划分体检 · Split Check | CampusKit">
+<meta property="og:description" content="想测新同学，训练集里却见过同一个人？沿编号查重合，保护测试集，按组重排。 Are the same subjects in training and validation? Trace shared sources, regroup rows and keep test data fixed.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/split.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 划分体检 · Split Check。验证记录 B03 经同一原片连到 B02，再经参与者编号连到训练记录 B01。训练和验证，真的是两批人吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>划分体检 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="split.css">
+</head>
+<body data-app="划分体检">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <div class="row wrap"><h1 data-en="Split Check">划分体检</h1><span id="kind" class="tag"></span></div>
+   <p data-en="Testing on new people? Check how many are in training too.">想测新同学？先看看训练集里有没有同一个人。</p>
+  </div>
+  <div class="actions">
+   <button id="examples" data-en="Examples">换个例子</button>
+   <button id="import" class="primary" data-en="Import table">导入清单</button>
+  </div>
+ </div>
+ <div id="work">
+  <section id="source" class="between wrap"></section>
+  <div id="dash">
+   <section id="diagnosis" class="card"></section>
+   <section id="proof" class="card"></section>
+  </div>
+  <div id="bar" class="between wrap">
+   <div id="pages" role="group"></div>
+   <button id="outputs" class="link" data-en="Export">导出记录</button>
+  </div>
+  <div id="panels">
+   <section class="card pad" id="left"></section>
+   <section class="card pad" id="right"></section>
+  </div>
+  <p id="privacy" class="hint" data-en="Use a metadata table. No raw images or names needed. Processing stays on this device. Save the plan before closing.">只用元数据表，无需原图或姓名。数据在本机处理，关闭前请保存方案。</p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close" class="close"></button></div>
+  <div id="content"></div>
+  <p id="error" role="alert" class="error" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="input.js"></script>
+<script src="graph.js"></script>
+<script src="solve.js"></script>
+<script src="report.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ split:['同一个人同时在训练集和验证集，如何查数据泄漏','Do I have the same subjects in training and validation sets?'],
  hours:['助教答疑排队中途有课可以暂离吗','Can I leave an office hours queue and return after class?'],
  duplex:['作业正反面分开扫描，漏掉一页如何交错合并','I scanned fronts and backs separately. One side is missing.'],
  meter:['室友提前搬走，电表里剩下的钱和电费怎么分','How should we split prepaid electricity when one roommate moves out?'],
@@ -82,6 +83,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ split:'视频抽帧后怎样按来源分组切分',
  hours:'轮到我之前暂时离开，助教怎么叫号',
  duplex:'扫描仪把背面倒序了，怎么配对',
  meter:'退宿时剩余的电费和同学怎么分',

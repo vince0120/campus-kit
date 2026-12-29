@@ -8,6 +8,7 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 
 | Short challenge | Try it | Next step |
 | --- | --- | --- |
+| [87.96% or 95.78% →](https://vince0120.github.io/campus-kit/split/?lang=en&quiz=1) | Same 3,645 windows. Which score measured performance on unseen people? | [Reproduce](research/split-study.md#reproduction) · [Model training kit](https://vince0120.github.io/campus-kit/?lang=en#kit=split,curve,pair,notebook,plot) |
 | [Four sheets, seven scans →](https://vince0120.github.io/campus-kit/duplex/?lang=en) | Which side is missing? Can eight scans still hide a gap? | [Watch a repair](guides/duplex.md#duplex-check) · [Paper homework kit](https://vince0120.github.io/campus-kit/?lang=en#kit=bind,duplex,gutter,collect) |
 | [Résumé A or B →](https://vince0120.github.io/campus-kit/flow/?lang=en) | Two PDFs look identical. Which puts Education inside Contact? | [See three reading orders](guides/flow.md#reading-order) · [Internship kit](https://vince0120.github.io/campus-kit/?lang=en#kit=flow,scrub,bind,apply,pitch) |
 | [Move-in day →](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) | The door is 90 cm wide. Where does a 54 cm suitcase get stuck? | [Compare two routes](guides/dorm.md#dorm-layout) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,meter,rota,share,shuttle) |
@@ -161,6 +162,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Dorm Power](https://vince0120.github.io/campus-kit/meter/?lang=en) | Split prepaid electricity around a move and reconcile deposits, refunds and credit. [Guide](guides/meter.md#dorm-power) |
 | [Duplex Check](https://vince0120.github.io/campus-kit/duplex/?lang=en) | Match fronts and backs, inspect duplicate scans and restore a missing side before exporting a PDF. [Guide](guides/duplex.md#duplex-check) |
 | [Office Hours](https://vince0120.github.io/campus-kit/hours/?lang=en) | Try a break, compare how many turns fit and manage a local queue with opt-in groups and a ticket display. [Guide](guides/hours.md#office-hours) |
+| [Split Check](https://vince0120.github.io/campus-kit/split/?lang=en) | Trace sources shared by train and validation, hold out test-linked rows and compare grouped splits. [Guide](guides/split.md#split-check) |
 
 ## Privacy
 

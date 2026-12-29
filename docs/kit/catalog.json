@@ -674,8 +674,8 @@
     "links/app.js"
    ],
    "packed": [
-    435253,
-    "46e954480a3dd0a44cf0a651dc5fa5df40afac3103459e2a14b5732aa98b8165"
+    435538,
+    "5757f1f5c38878783fc0d4c5df65f838bf0386563930bbb4d5b21d68095c5b22"
    ]
   },
   "mask": {
@@ -1203,6 +1203,26 @@
    "packed": [
     125809,
     "200df442e80892f44606a6707510637f6250438946ea43c0940f99a864a9c78a"
+   ]
+  },
+  "split": {
+   "files": [
+    "split/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "split/split.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "split/input.js",
+    "split/graph.js",
+    "split/solve.js",
+    "split/report.js",
+    "split/words.js",
+    "split/app.js"
+   ],
+   "packed": [
+    107421,
+    "adc49ab871c1a43891cf746c23e24ed19afdea656d1cb4b8499ae67c755e2fb3"
    ]
   },
   "spread": {
@@ -2403,12 +2423,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4300,
-   "42271904ee24b0fc567725dd2659c5757f129d8126b56753da5e117b67989fbf"
+   4356,
+   "f8be78ce29cdb9d06292f3c3eb359bb86036035448ce81f21ac9141ccfc4d461"
   ],
   "english.js": [
-   16777,
-   "37a5984f62094499dfae1ac4f0e8b1feef0474fa9360c636ca0cdcbf4badcfa8"
+   17006,
+   "d9fd144918226e4a81e688803faafaa7e87b2fea2b784ea358cd89f78905640f"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -3069,6 +3089,38 @@
   "slots/app.js": [
    39362,
    "8c6fffbb703281ef1fa169991a0b42fb455f5bc160b229a34c13b955aab2c258"
+  ],
+  "split/index.html": [
+   3762,
+   "b972ac38140e0cfbad142b9e847b38605ca9a8fa1b12ba48e1063abd72b393a1"
+  ],
+  "split/split.css": [
+   14158,
+   "a41c6a3909cd33a4ff9e6a43f4fcd091a604c92b8132df58e64242762db86ec3"
+  ],
+  "split/input.js": [
+   6266,
+   "21a11ebe34f64ecde7e0db21bf09a03acf8a78a21080da90b6fe2982ba64022f"
+  ],
+  "split/graph.js": [
+   5441,
+   "69ca34c70126716a77a2b265bb4bbc6f57aa489e44b448c3721b2f9650c8c622"
+  ],
+  "split/solve.js": [
+   6541,
+   "05a73d6f266bc33549b53e889eaedb3943c9b2167aa3c9340546c59ea0577088"
+  ],
+  "split/report.js": [
+   6679,
+   "b53ad2043a832cfa5dacc80c5d3242fbafb70f96d5cbf42d8f076d411a07373c"
+  ],
+  "split/words.js": [
+   5643,
+   "066441a180a7fbb3def420e7d0f814aa00afd0a9f5d3dbb5f5a76bb5836a551e"
+  ],
+  "split/app.js": [
+   43290,
+   "206c6cbeb5a31941db7ed412ede528d260d17dd9c2d159a0a73453df821a5d06"
   ],
   "spread/index.html": [
    7202,

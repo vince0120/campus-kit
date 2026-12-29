@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  split:['按来源检查训练与验证重合，固定测试集','Trace shared sources in a train and validation split',
+    '划分体检|数据泄漏|数据泄露|数据集划分|训练集和验证集|训练验证划分|训练集验证集|同源泄漏|按人分组|训练测试划分|train test split|train val split|groupkfold|data leakage|dataset split|split dataset|train validation split|holdout set|training and validation sets|subject leakage',
+    '样本|抽帧|数据集|机器学习|训练集|验证集|受试者|参与者|dataset|sample|train|validation|training|holdout|subjects',
+    '验证|分层|划分|泄漏|同源|重合|训练|切分|拆分|分组|split|overlap|leak|stratify|leakage|groups|stratified|partition|shared|same'],
   hours:['保留暂离顺序，比较结束前能问几轮','Hold a place in an office hours queue and compare waits',
     '答疑候场|助教答疑|答疑排队|排队答疑|答疑取号|排队叫号|暂离保号|同题合讲|课后答疑|office hours|ta queue|help queue|ticket queue|help desk queue|queue for help',
     '助教|答疑|提问|问题|排队|office|ta|tickets|waiting|queue|tutoring',

@@ -74,6 +74,13 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #plot svg');
    a.match(await r.innerText('#best'),/95\.28%/);await fits(r);
    a.ok(r.url().endsWith('curve/'+query));
+   const grouped=['split',...training];
+   await r.goto(base+query+'#kit='+grouped.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Model training kit':'模型实验工具单');
+   a.deepEqual(await ordered(r),grouped);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #fix');
+   await r.click('#fix');a.match(await r.innerText('#left'),/3 \/ 18/);
+   a.ok(r.url().endsWith('split/'+query));await fits(r);
    const queue=['hours','links','folio','board'];
    await r.goto(base+query+'#kit='+queue.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Office hours kit':'课后答疑工具单');
