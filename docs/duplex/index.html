@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:">
+<meta name="description" content="单面扫描仪扫双面作业。按原纸检查漏扫、重复和空白背面，补扫后交错合并为 PDF。Rebuild a two-sided scan from fronts and backs. Check skipped sides and rescan missing work.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/duplex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/duplex/">
+<meta property="og:title" content="配页核对 · Duplex Check | CampusKit">
+<meta property="og:description" content="正面和背面分开扫，漏了一面怎么办？按原纸找空位，补扫后合并为 PDF。 Match scans of fronts and backs by sheet. Check duplicates and insert a missing side before merging the PDF.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/duplex.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 配页核对 · Duplex Check。正面 1、3、5、7 和背面 2、6、8 排成两行，第 4 面用加号和虚线框标出。四张纸，漏扫了哪一面？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>配页核对 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="duplex.css">
+</head>
+<body data-app="配页核对">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <div class="row"><h1 data-en="Duplex Check">配页核对</h1><span id="exampleTag" class="tag" data-en="Sample">示例</span></div>
+   <p data-en="Scanned the fronts and backs separately? Match each sheet before merging.">先扫正面，再扫背面。合并前，查查中间漏了哪一面。</p>
+  </div>
+  <div class="actions">
+   <button id="examples" data-en="Examples">示例</button>
+   <button id="undo" disabled data-en="Undo">撤销</button>
+   <button id="load" class="primary" data-en="Open scans">导入扫描件</button>
+  </div>
+ </div>
+ <div id="loader" class="note between wrap" hidden><span id="loadNote"></span><button id="retry" data-en="Retry" hidden>重新加载</button></div>
+ <div id="work">
+  <div class="leftCol">
+   <section class="card pad" id="piles">
+    <div class="between wrap">
+     <h2 data-en="Scan stacks">两摞扫描件</h2>
+     <button class="soft" id="sheetCount"></button>
+    </div>
+    <div id="pilesList"></div>
+    <p class="hint" data-en="Each row is a separate stack. Open a scan to rotate, move or set it aside.">每行单独排一摞。点扫描件可以放大、旋转、移动或暂放一旁。</p>
+    <div id="aside"></div>
+   </section>
+   <section class="card pad" id="output">
+    <div class="between wrap"><h2 data-en="Output order">合并后的页序</h2><span class="tag" id="outCount"></span></div>
+    <div id="sequence"></div>
+   </section>
+  </div>
+  <div class="rightCol">
+   <section class="card pad" id="challenge" hidden></section>
+   <section class="card pad" id="match">
+    <div class="between wrap"><h2 data-en="Pair by sheet">按原纸配对</h2><span id="ways" class="tag"></span></div>
+    <p id="explain" class="hint" aria-live="polite"></p>
+    <div id="slots"></div>
+    <div id="flags"></div>
+    <button id="export" class="primary full" data-en="Check and export PDF">核对并导出 PDF</button>
+    <p id="why" class="hint"></p>
+   </section>
+  </div>
+ </div>
+ <p class="hint" id="privacy" data-en="Local processing. Keep the originals. Verify the number of physical sheets and check both sides before submitting.">本机处理，原件不会改写。请清点实际纸张，交作业前逐面检查。</p>
+</main>
+<footer></footer>
+<dialog id="dialog" aria-labelledby="heading">
+ <div class="body">
+  <div class="between"><h2 id="heading"></h2><button id="close" class="close"></button></div>
+  <div id="content"></div>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<dialog id="busy" aria-labelledby="taskName">
+ <div class="body">
+  <h2 id="taskName"></h2>
+  <progress id="bar"></progress>
+  <p id="progressText" class="hint" role="status"></p>
+  <button id="cancel" data-en="Cancel">取消</button>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<!-- duplex libraries -->
+<script src="../folio/reader.js"></script>
+<script src="../scrub/inspect.js"></script>
+<script src="prepare.js"></script>
+<script src="pair.js"></script>
+<script src="scan.js"></script>
+<script src="press.js"></script>
+<script src="demo.js"></script>
+<script src="io.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

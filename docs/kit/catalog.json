@@ -428,6 +428,32 @@
     "772d732c81a98770c5fae3be11703d8fa9c9e2a4062b1faf703a43784492f97e"
    ]
   },
+  "duplex": {
+   "files": [
+    "duplex/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "duplex/duplex.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "handout/vendor/pdf-lib.js",
+    "folio/reader.js",
+    "scrub/inspect.js",
+    "duplex/prepare.js",
+    "duplex/pair.js",
+    "duplex/scan.js",
+    "duplex/press.js",
+    "duplex/demo.js",
+    "duplex/io.js",
+    "duplex/words.js",
+    "duplex/app.js"
+   ],
+   "packed": [
+    3896208,
+    "216da5553a0232e073346124569a0b3e483d438a68e1bfa3f2a931bfef41ff92"
+   ]
+  },
   "fit": {
    "files": [
     "fit/index.html",
@@ -630,8 +656,8 @@
     "links/app.js"
    ],
    "packed": [
-    434638,
-    "16873dd9e7d1936daea0d1675bb60531066dc9c606cabe6301181a600fc63f55"
+    434958,
+    "455f0aa115319995a0c571703c0a06ccabcbd8d8a2d759eae5f4eb24aecc738b"
    ]
   },
   "mask": {
@@ -2018,6 +2044,46 @@
    31244,
    "dcf207a69f1913d23444cf371d0792819b98391843296df386f5036add371e16"
   ],
+  "duplex/index.html": [
+   5184,
+   "9958a970cc26c5c19a8606b7a1e97d70335862182d7d28b2dab89c9b46bd0eab"
+  ],
+  "duplex/duplex.css": [
+   10784,
+   "7fce03787ff08ad919994eea06e7ad3215a5f1f4490d1c9241e3308ad82d9ab7"
+  ],
+  "duplex/prepare.js": [
+   1526,
+   "81d5b33247993e2837aff9b804d6f167b36c4a8ace637a9a0997b232eb9259f0"
+  ],
+  "duplex/pair.js": [
+   8563,
+   "8238a110ee10a9ac53720e25eef686d89d4717ce0d1ef0dd6038230739b33b75"
+  ],
+  "duplex/scan.js": [
+   6058,
+   "8026c25dce438f334afb1d5d912414df01b15d5b11b52285d400370e51239003"
+  ],
+  "duplex/press.js": [
+   4321,
+   "6abaad94b7a2b62476b02e2167c08fcc6f0d8dfbd82a2d15fdb44c1d70358fe0"
+  ],
+  "duplex/demo.js": [
+   3978,
+   "e17ea1090af14fd875573a475633abde4af4d690487f3c49473a52a4b30f5fb5"
+  ],
+  "duplex/io.js": [
+   8271,
+   "be896e5235888382929c9176b61cc440a001ea552a6a56b68fc5f7a07336649f"
+  ],
+  "duplex/words.js": [
+   6752,
+   "88f721cae8f6a645be517c67a088d392d781d7bfac5702bf9dcf0092dd17d523"
+  ],
+  "duplex/app.js": [
+   45308,
+   "9b30fda962eea3ed58507d6fc0ad6ca82e6b033ea2625d0c56ad7110eaf57482"
+  ],
   "fit/index.html": [
    7537,
    "d35fda03bf1304a0ac750b97b80151bebc6b64b4693e950bc12007db913cc643"
@@ -2295,12 +2361,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4125,
-   "8767aff018b1bc62016ef7d04dc77bf043322d3f99652dbe82356bcfc5473940"
+   4215,
+   "cffc81ce22dd98c3ed62e6af7e309d0ad99be250a1972ccfdd12d202c579dca6"
   ],
   "english.js": [
-   16337,
-   "c2e565c57413c85fc6faf5f766d25475865d9b78f8e85ac03fd90f3051a1eb71"
+   16567,
+   "70c6e0faf0d85eb54eaf20de659553331092ac41022a15b4c837d917abc56775"
   ],
   "links/vendor/jsQR.js": [
    268479,

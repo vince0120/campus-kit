@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ duplex:['作业正反面分开扫描，漏掉一页如何交错合并','I scanned fronts and backs separately. One side is missing.'],
  meter:['室友提前搬走，电表里剩下的钱和电费怎么分','How should we split prepaid electricity when one roommate moves out?'],
  swing:['单摆来回一次为什么记录了两个波峰','How do I measure a pendulum period from phone sensor data?'],
  flow:['双栏简历粘贴到网申框怎么左右混在一起','Why is the reading order of my résumé scrambled when I paste it?'],
@@ -80,6 +81,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ duplex:'扫描仪把背面倒序了，怎么配对',
  meter:'退宿时剩余的电费和同学怎么分',
  meet:'组员都有哪几段时间没课',due:'把微信群里通知的 DDL 存起来',replay:'想听英语课某一段反复跟着读',
  bind:'拍的作业图太大交不了',rota:'室友轮流值日怎么公平一点',folio:'某个定义出自哪份课件',collect:'收上来一堆压缩包，找漏掉的同学',

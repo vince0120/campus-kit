@@ -74,6 +74,13 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #plot svg');
    a.match(await r.innerText('#best'),/95\.28%/);await fits(r);
    a.ok(r.url().endsWith('curve/'+query));
+   const paper=['bind','duplex','gutter','collect'];
+   await r.goto(base+query+'#kit='+paper.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Paper homework kit':'纸质作业工具单');
+   a.deepEqual(await ordered(r),paper);await fits(r);
+   await r.locator('.tile:visible').nth(1).click();await r.waitForSelector('#work[data-ready=yes] #guess4');
+   await r.click('#guess4');await r.click('#recover');a.equal(await r.locator('.printed').count(),8);
+   a.ok(r.url().endsWith('duplex/'+query));await fits(r);
    const move=['dorm','meter','rota','share','shuttle'];
    await r.goto(base+query+'#kit='+move.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Move-in kit':'宿舍入住工具单');

@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  duplex:['把正反面扫描件配成对，检查漏扫和重复','Match scanned fronts and backs and rescan a missing side',
+    '配页核对|漏扫|补扫|单面扫描仪|双面扫描|扫描双面|正反面分开|先扫正面|交错合并|扫描背面|漏掉背面|背面倒序|重复扫描|duplex scan|duplex scanning|scanned fronts|backs separately|fronts and backs|interleave scans|interleave pdf|missing scan|one sided scanner|single sided scanner|scan both sides',
+    '扫描件|扫描仪|两摞|正面|背面|反面|scan|scanned|scanner|fronts|backs|stacks',
+    '配对|交错|倒序|漏掉|错位|反转|配页|缺一页|missing|interleave|reverse|duplicate|skipped|rescan'],
   meter:['按入住日期和余额分摊宿舍电费','Split prepaid electricity around a roommate change',
     '宿舍电费|电账|寝室电费|空调费|电费分摊|分摊电费|预付电费|电费余额|剩余电费|交电费|分电费|退电费|电费退款|电表余额|电表读数|electricity bill|power bill|prepaid power|prepaid electricity|electricity credit|split electricity|dorm power|top-ups',
     '寝室|宿舍|室友|换宿|退宿|搬走|合租|用电|电费|kwh|dorm|flatmates|roommate|roommates|electricity',

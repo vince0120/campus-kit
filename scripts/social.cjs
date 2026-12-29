@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ duplex:['四张纸，漏扫了哪一面？','正面 1、3、5、7 和背面 2、6、8 排成两行，第 4 面用加号和虚线框标出'],
  meter:['住了四晚，要补三十元电费吗？','预付电表上显示六十元，下面用分段彩条画出换宿前后各人的入住时间'],
  flow:['两份简历，为什么只有一份读乱了？','双栏简历上的绿色和橙色序号沿文字提取顺序在左右栏间来回跳动'],
  swing:['单摆往返一次，怎么有两个峰？','同一只摆下方画着两条曲线，绿色的一轮往返对应橙色的两个峰'],

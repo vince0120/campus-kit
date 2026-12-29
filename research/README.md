@@ -748,3 +748,11 @@
 [day-in-school #37](https://github.com/yellowpeachxgp/day-in-school/issues/37) 提出室友中途搬走后按入住时间分账，[mini-hbut #1455](https://github.com/superdaobo/mini-hbut/issues/1455) 提到照明、空调分表和轮流充值。把余额与充值分开后，就能比较一次换宿时有没有读数对个人分摊的影响。示例里同样住了 4 晚，差了 2 元。
 
 每块表按各自的抄表日分段，结清时只把真正留在表里的钱带入下一期。用独立分数算法核对 2,240 份模拟账，包含 9,726 个区间。没有使用学生账单或校园账号。
+
+## 65 · 配页核对
+
+[找回单摆报告漏扫的一面](https://vince0120.github.io/campus-kit/duplex/) · [图解](../guides/duplex.md) · [数据与复测](duplex-study.md) · [第六轮榜单](trending-2026-12-29-pm.md)
+
+[Stirling-PDF #414](https://github.com/Stirling-Tools/Stirling-PDF/issues/414) 提到正面顺扫、背面倒扫的两份 PDF。[NAPS2 #313](https://github.com/cyanfish/naps2/issues/313) 记录了提前删除空白背面造成的错配。作业要求也各不相同，有的课程要求保留模板里的空白。这里按原纸保留位置，先配对，再由使用者决定补扫、补白、略过还是把重复件暂放一旁。
+
+独立枚举 21,844 种单摞安排。用 [MIT 8.01SC 的 12 份习题](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/download/)做两轮已知位置的补扫测试，154 页与各自的输入页逐一核对。相同表格上只改一个勾也会被标成相似，因此提供差异预览，保留人工判断。

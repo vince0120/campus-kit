@@ -23,6 +23,11 @@ const KitPack=(()=>{
    const get=s=>read(resolve(page,s));
    ensure(safe(page));
    let source=read(page);
+   if(page==='duplex/index.html'){
+     const marker='<!-- duplex libraries -->';
+     ensure(source.includes(marker));
+     source=source.replace(marker,'<script src="../folio/vendor/pdfjs.js"></script>\n<script src="../handout/vendor/pdf-lib.js"></script>');
+   }
    if(page==='flow/index.html'){
      const cached='<script src="demo-view.js"></script>';
      ensure(source.includes(cached));

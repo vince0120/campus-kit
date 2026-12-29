@@ -8,6 +8,7 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 
 | Short challenge | Try it | Next step |
 | --- | --- | --- |
+| [Four sheets, seven scans →](https://vince0120.github.io/campus-kit/duplex/?lang=en) | Which side is missing? Can eight scans still hide a gap? | [Watch a repair](guides/duplex.md#duplex-check) · [Paper homework kit](https://vince0120.github.io/campus-kit/?lang=en#kit=bind,duplex,gutter,collect) |
 | [Résumé A or B →](https://vince0120.github.io/campus-kit/flow/?lang=en) | Two PDFs look identical. Which puts Education inside Contact? | [See three reading orders](guides/flow.md#reading-order) · [Internship kit](https://vince0120.github.io/campus-kit/?lang=en#kit=flow,scrub,bind,apply,pitch) |
 | [Move-in day →](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) | The door is 90 cm wide. Where does a 54 cm suitcase get stuck? | [Compare two routes](guides/dorm.md#dorm-layout) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,meter,rota,share,shuttle) |
 | [Listen for 24 seconds →](https://vince0120.github.io/campus-kit/gap/?lang=en&listen=1) | Can you catch the quiet reminder in the pendulum experiment? | [Skip pauses](guides/gap.md#pause-skipper) · [A full swing in 0.90 s?](https://vince0120.github.io/campus-kit/swing/?lang=en) |
@@ -158,6 +159,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Résumé Order](https://vince0120.github.io/campus-kit/flow/?lang=en) | Watch a PDF switch columns, rearrange lines and compare the text a form filled in. [Guide](guides/flow.md#reading-order) |
 | [Swing Check](https://vince0120.github.io/campus-kit/swing/?lang=en) | Why does one swing give two periods? Compare sensor or video traces and inspect the source rows for every cycle. [Guide](guides/swing.md#swing-check) |
 | [Dorm Power](https://vince0120.github.io/campus-kit/meter/?lang=en) | Split prepaid electricity around a move and reconcile deposits, refunds and credit. [Guide](guides/meter.md#dorm-power) |
+| [Duplex Check](https://vince0120.github.io/campus-kit/duplex/?lang=en) | Match fronts and backs, inspect duplicate scans and restore a missing side before exporting a PDF. [Guide](guides/duplex.md#duplex-check) |
 
 ## Privacy
 
@@ -177,7 +179,7 @@ After adding a tool to the directory, add its prompt and art description to `scr
 
 The [Japanese book evaluation table](research/spread-checks.json) is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with attribution to [NIJL and CODH](https://codh.rois.ac.jp/pmjt/). Source images are not bundled.
 
-CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts, Slide Changes, Spread Reader, Scan Finder and Recall Sheet also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.
+CampusKit code is [MIT licensed](LICENSE). PDF.js and its bundled assets have [separate license notices](docs/folio/vendor/LICENSES.txt). Lecture Handouts, Slide Changes, Spread Reader, Scan Finder, Recall Sheet and Duplex Check also bundle [pdf-lib and its dependencies](docs/handout/vendor/LICENSES.txt). Link Cards includes [qrcode-generator and jsQR](docs/links/vendor/LICENSES.txt). Study Stops also uses qrcode-generator.
 
 Scan Finder and Timetable Lens bundle Tesseract.js-core 7.0.0 and Simplified Chinese and English tessdata_fast models. See [sources and notices](docs/ocr/vendor/LICENSES.txt). To rebuild, use `python scripts/vendor-ocr.py` and `python scripts/layer-font.py` (FontTools for the invisible search layer). This software is based in part on the work of the Independent JPEG Group.
 

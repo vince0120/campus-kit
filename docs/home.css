@@ -666,3 +666,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .meterArt{--art:#f9e5b7;--brand:#805421;--tint:#fff3d8}
 .meterTile{filter:drop-shadow(0 8px 5px #673f1e24);transform:rotate(-5deg)}
+
+.duplexArt{--art:#d7e8ed;--brand:#325c7b;--tint:#e8f2f6}
+.duplexTile{filter:drop-shadow(0 5px 4px #17405b2b);transform:rotate(-4deg)}
