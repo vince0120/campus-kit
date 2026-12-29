@@ -754,8 +754,37 @@
     "links/app.js"
    ],
    "packed": [
-    437123,
-    "3c1c42a36d453575fdac1b4fdb2b02537bf1f83072f6479fecdcd9626d82e2ac"
+    437432,
+    "86b32855e88c145c8bc001294ee1ca4133cf5f98eafebdded1d8720cb623411a"
+   ]
+  },
+  "loop": {
+   "files": [
+    "loop/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "loop/loop.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "links/vendor/qrcode.js",
+    "links/vendor/jsQR.js",
+    "links/engine.js",
+    "handout/vendor/pdf-lib.js",
+    "loop/route.js",
+    "loop/set.js",
+    "loop/examples.js",
+    "loop/game.js",
+    "loop/ink.js",
+    "loop/paper.js",
+    "loop/invite.js",
+    "loop/ui.js",
+    "loop/class.js",
+    "loop/menu.js",
+    "loop/app.js"
+   ],
+   "packed": [
+    962957,
+    "55231244b989bb85b10ea7dd9c13cbc81d63f942d65add44bd4c74dad89b99a6"
    ]
   },
   "mask": {
@@ -2704,12 +2733,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4755,
-   "6a62845686d0bc8abb98417e44498cd9752c3e08c3d961a7c52bba48ad2e0be8"
+   4841,
+   "6aed5f0a57cfcf5dfbc2e01dcfc7f89d98287836d62af0ef00bcbbd9f993eea2"
   ],
   "english.js": [
-   18192,
-   "688765b8bf887df5008e7233be36344b9221ac4cdcc052f8aa7f9b2758b5776c"
+   18415,
+   "c43bca5210fd7e984ea4dd04254ccae7cffad83c3c5eb82fb88e135af61b073d"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -2738,6 +2767,58 @@
   "links/app.js": [
    18014,
    "f58614262bedcdf29212aa4b761fe8b3d83259c1234a3eb9502b2310c711faba"
+  ],
+  "loop/index.html": [
+   4382,
+   "364dbf032a94fe03b7addadf425723a6a369f4665a24a7fd57e0a296f2559042"
+  ],
+  "loop/loop.css": [
+   6327,
+   "d847f1e4f023f3c69d14b89d8f85708bdd61249e02f3c592aac1669340e97728"
+  ],
+  "loop/route.js": [
+   3610,
+   "f5479fbd2bc48b417d03178a8fda70c804328e481722db1ce308d2b4b537144c"
+  ],
+  "loop/set.js": [
+   4193,
+   "52c8e5811ee1853d3dd229691f5a85a8866809c7541ac8691220baec6d2c5920"
+  ],
+  "loop/examples.js": [
+   6341,
+   "6711d950fa12756d025dd47e70a92f215f8d470405af983a7e7cabdf9ad948b7"
+  ],
+  "loop/game.js": [
+   1437,
+   "ce1233fe441bac4da353d822357f6086597a6877b9bef48bd2ead63b58a05f48"
+  ],
+  "loop/ink.js": [
+   3278,
+   "10d7b1ac04ba0d4b0b74321954b1c37638d2813a78da89513482594c3d90d5f3"
+  ],
+  "loop/paper.js": [
+   5754,
+   "34af5cf58a19246300c7673ac3a50a27746fdef2caa966d9827a84ebbd89d2cc"
+  ],
+  "loop/invite.js": [
+   1862,
+   "0a230d878c6df2acb061b2138bb0d1b5c260518f5f84cb8eff01b076c6396a15"
+  ],
+  "loop/ui.js": [
+   6145,
+   "d3448047dca1b72f6d14c2c59a258e74116be377d6ab5b0940372467661dc6d1"
+  ],
+  "loop/class.js": [
+   9547,
+   "c5ee0fd58d33adf17879c8ef53ef6ca0bc057abce1ff2b3b62793a969809ae99"
+  ],
+  "loop/menu.js": [
+   11123,
+   "32c772a2494460e853827c07d5ea548a828858fe7e6d42f44e267a746a65c24f"
+  ],
+  "loop/app.js": [
+   7894,
+   "c6fb93742189baa9e2dcdb69d41666992333c8fcb1cc52490c2733f05a4be1b9"
   ],
   "mask/index.html": [
    8462,

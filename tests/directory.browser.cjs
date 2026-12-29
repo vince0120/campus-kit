@@ -96,6 +96,12 @@ run(async({base,page,fits})=>{
    a.deepEqual(await ordered(r),talk);await fits(r);
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #busB');
    await r.click('#busB');a.match(await r.innerText('#quiz'),/答对|Correct/);await fits(r);
+   const game=['loop','links','vote','bubble'];
+   await r.goto(base+query+'#kit='+game.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Classroom loop kit':'课堂接龙工具单');
+   a.deepEqual(await ordered(r),game);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #pick03');
+   await r.click('#pick03');a.match(await r.innerText('#play'),/答对|Correct/);await fits(r);
    const handoff=['copycheck','deck','notice','scrub'];
    await r.goto(base+query+'#kit='+handoff.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'File handoff kit':'资料交接工具单');

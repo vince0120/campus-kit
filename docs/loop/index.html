@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'self' data: blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="从校园早八出发，算对答案就去下一站。自编题目，打印纸质接龙卡，找出贴错的答案条。Play a quiz loop, print classroom stations and fix split routes.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/loop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/loop/">
+<meta property="og:title" content="解题接龙 · Loop Cards | CampusKit">
+<meta property="og:description" content="算出答案去下一站。自编一圈题卡，打印给全班，检查贴错的答案条。 Follow answers from card to card. Make a classroom loop, print stations and check for misplaced strips.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/loop.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 解题接龙 · Loop Cards。两张彩色题卡用箭头相连，右卡下方有对勾。你能用六道题走回起点吗？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>解题接龙 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="loop.css">
+</head>
+<body data-app="解题接龙">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Loop Cards">解题接龙</h1>
+   <p data-en="Your answer takes you to the next stop. Visit them all and get back to the start.">选出答案，它会带你去下一站。走完所有站，回到起点。</p>
+  </div>
+  <div class="actions">
+   <button id="choose" data-en="Choose a round">换一局</button>
+   <button id="edit" data-en="Make a set">自己出题</button>
+   <button id="print" class="primary" data-en="Print cards">打印题卡</button>
+  </div>
+ </div>
+ <p id="error" class="error" role="alert" hidden></p>
+ <div id="work">
+  <section id="board" class="card" aria-labelledby="question">
+   <div id="top">
+    <div id="head" class="between wrap"></div>
+    <h2 id="question" tabindex="-1"></h2>
+    <div id="meter"></div>
+   </div>
+   <div id="play"></div>
+  </section>
+  <aside id="side">
+   <section id="track" class="card pad"></section>
+   <section id="teacher" class="card pad">
+    <h2 data-en="For the classroom">带到课堂上</h2>
+    <p class="hint" data-en="Print a set, spread groups out and check the route on their slips.">贴好题卡，让各组从不同站出发。收回记录条，核对走法。</p>
+    <div class="rows">
+     <button id="audit" data-en="Check a group route">核对小组路线</button>
+     <button id="labels" data-en="Check the answer strips">检查答案条</button>
+    </div>
+   </section>
+  </aside>
+ </div>
+ <div id="bar" class="between wrap">
+  <span class="hint" id="local"></span>
+  <button id="share" class="link"></button>
+ </div>
+ <span class="sr-only" role="status" id="announce"></span>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close"></button></div>
+  <div id="content"></div>
+  <p id="problem" class="error" role="alert" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../links/vendor/qrcode.js"></script>
+<script src="../links/vendor/jsQR.js"></script>
+<script src="../links/engine.js"></script>
+<script src="../handout/vendor/pdf-lib.js"></script>
+<script src="route.js"></script>
+<script src="set.js"></script>
+<script src="examples.js"></script>
+<script src="game.js"></script>
+<script src="ink.js"></script>
+<script src="paper.js"></script>
+<script src="invite.js"></script>
+<script src="ui.js"></script>
+<script src="class.js"></script>
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

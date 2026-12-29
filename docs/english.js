@@ -73,7 +73,8 @@ const CampusEnglish=(()=>{
    lines:['Line Labels','Label each line, mark gaps and check a chart in black ink. Download SVG, PNG or a figure with tables.','direct labels legend series multiple curves line chart grayscale gaps labels print black and white SVG',true],
    notice:['Notice Diff','See what changed in two announcements. Check dates, links and same-name files. Save reviewed actions.','course news compare notices updated deadline room diff changed files identical copy text links reordering',true],
    copycheck:['Copy Check','Compare folders or SHA-256 lists. Find changed, renamed and missing files, then pack just the missing paths.','backup transfer USB SHA256SUMS manifest checksum directories copies duplicate moved',true],
-   backrow:['Back Row','Check your slides from the last seat. Find small text, select a chart detail and export close-up pages.','readability fonts classroom projection PDF slide deck label back seat projector audience display zoom',true]
+   backrow:['Back Row','Check your slides from the last seat. Find small text, select a chart detail and export close-up pages.','readability fonts classroom projection PDF slide deck label back seat projector audience display zoom',true],
+   loop:['Loop Cards','Follow answers from card to card. Make a classroom loop, print stations and check for misplaced strips.','quiz activity classroom game circuit scavenger hunt print cards trail station answers',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

@@ -14,6 +14,13 @@
 
 **上课的地方没网？** [把 8 款实验工具装进约 705 KB 的 ZIP](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)，解压后打开 `index.html`。[看三步图解](guides/offline-kits.md) · [断线后接着打包](research/offline-recovery.md)
 
+**[早八几点下课？点图走完六站](https://vince0120.github.io/campus-kit/loop/)**　·　[试试实验室八问](https://vince0120.github.io/campus-kit/loop/?v=1&set=lab&round=1&start=1)　·　[自编题卡给全班玩](guides/loop.md)　·　[课堂接龙工具单](https://vince0120.github.io/campus-kit/#kit=loop,links,vote,bubble)
+
+[![校园早八第 1 站。08:00 上两节 45 分钟的课，课间 10 分钟，几点下课？点图开始，或用手机扫码。](research/loop-invite.png)](https://vince0120.github.io/campus-kit/loop/)
+
+<details>
+<summary>再挑一道课间挑战 · 7 道题</summary>
+
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
 | [谁要提前交 →](https://vince0120.github.io/campus-kit/notice/) | 两版通知都有 10 日和 12 日，哪份作业少了两天？ | [看同名附件怎么比](guides/notice.md) · [课程变更工具单](https://vince0120.github.io/campus-kit/#kit=notice,due,changes,delta,audit) |
@@ -23,6 +30,8 @@
 | [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,meter,rota,share,shuttle) |
 | [听 24 秒 →](https://vince0120.github.io/campus-kit/gap/?listen=1) | 单摆实验里那句很轻的提醒，你听到了吗？ | [跳过停顿](guides/gap.md) · [0.90 秒走完一轮了吗？](https://vince0120.github.io/campus-kit/swing/) |
 | [课间答 4 题 →](https://vince0120.github.io/campus-kit/tour.html#quiz) | 食堂调查怎么算？波形图上的箭头代表什么？ | [错题重练与四款自测工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo) |
+
+</details>
 
 在[首页](https://vince0120.github.io/campus-kit/)直接输入一句话，比如「大家哪天都有空」。也可以试试[把带图表格打包成 Anki 卡片](https://vince0120.github.io/campus-kit/stack/)、[把讲义高亮变成自测题](https://vince0120.github.io/campus-kit/mask/)、[算期末要考几分](https://vince0120.github.io/campus-kit/grade/)、[从讲义跳到录屏](https://vince0120.github.io/campus-kit/cue/)或[给扫描件加可搜索文字层](guides/ocr.md)。
 
@@ -203,6 +212,7 @@
 | [通知对版](guides/notice.md) | 按事项对照两版通知，找改期、换链接和同名附件差异 | [查哪项提前交](https://vince0120.github.io/campus-kit/notice/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-notice.html) |
 | [拷贝核对](guides/copycheck.md) | 核对机房、U 盘与宿舍的文件夹或清单，找出漏拷和同名改动，按需导出补拷包。 | [验备份](https://vince0120.github.io/campus-kit/copycheck/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-copycheck.html) |
 | [后排试读](guides/backrow.md) | 按座位距离预览 PDF 或截图，试读小字，把图例和单位单独放大讲。 | [坐到后排](https://vince0120.github.io/campus-kit/backrow/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-backrow.html) |
+| [解题接龙](guides/loop.md) | 按答案走六站，或自编题卡检查错贴的答案条 | [玩一圈](https://vince0120.github.io/campus-kit/loop/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-loop.html) |
 
 ## 数据与离线使用
 

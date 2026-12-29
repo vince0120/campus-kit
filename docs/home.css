@@ -687,3 +687,5 @@ html[lang=en] .categories button{font-size:13px}
 .copyTile{filter:drop-shadow(0 6px 5px #2239271a)}
 .rowArt{--brand:#144754;--art:#dee9eb;--tint:#e2f1ef}
 .backTile{filter:drop-shadow(0 6px 4px #163b451c)}
+.loopArt{--brand:#17534e;--art:#dcf2ea;--tint:#e0f3ee}
+.loopTile{filter:drop-shadow(0 6px 4px #0d3d401b)}

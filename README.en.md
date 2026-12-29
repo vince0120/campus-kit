@@ -6,6 +6,13 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 
 **No Wi-Fi in the lab?** [Take eight tools in a 705 KB ZIP](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind). Extract it and open `index.html`. [See how it works](guides/offline-kits.md#take-a-kit-offline) · [Resume a transfer](research/offline-recovery.md#retry-a-download)
 
+**[When does the second class end? Play all six stops](https://vince0120.github.io/campus-kit/loop/?lang=en)** · [Eight lab stops](https://vince0120.github.io/campus-kit/loop/?lang=en&v=1&set=lab&round=1&start=1) · [Make your own](guides/loop.md#loop-cards) · [Classroom loop kit](https://vince0120.github.io/campus-kit/?lang=en#kit=loop,links,vote,bubble)
+
+[![Classes start at 08:00. Two 45-minute classes with a 10-minute break. When does the second one end? Click the card or scan to play.](research/loop-invite-en.png)](https://vince0120.github.io/campus-kit/loop/?lang=en)
+
+<details>
+<summary>Seven more short challenges</summary>
+
 | Short challenge | Try it | Next step |
 | --- | --- | --- |
 | [Due earlier →](https://vince0120.github.io/campus-kit/notice/?lang=en) | Both notices list June 10 and 12. Which assignment lost two days? | [Check attachments](guides/notice.md#notice-diff) · [Class updates kit](https://vince0120.github.io/campus-kit/?lang=en#kit=notice,due,changes,delta,audit) |
@@ -15,6 +22,8 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 | [Move-in day →](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) | The door is 90 cm wide. Where does a 54 cm suitcase get stuck? | [Compare two routes](guides/dorm.md#dorm-layout) · [Move-in kit](https://vince0120.github.io/campus-kit/?lang=en#kit=dorm,meter,rota,share,shuttle) |
 | [Listen for 24 seconds →](https://vince0120.github.io/campus-kit/gap/?lang=en&listen=1) | Can you catch the quiet reminder in the pendulum experiment? | [Skip pauses](guides/gap.md#pause-skipper) · [A full swing in 0.90 s?](https://vince0120.github.io/campus-kit/swing/?lang=en) |
 | [Answer four questions →](https://vince0120.github.io/campus-kit/tour.html?lang=en#quiz) | Read a lunch survey, label a neuron and interpret a wave. | [Try the study kit](https://vince0120.github.io/campus-kit/?lang=en#kit=notes,mask,stack,duo) |
+
+</details>
 
 Type “Where can I study?” in the [directory](https://vince0120.github.io/campus-kit/?lang=en) or jump to a demo. [Turn Excel pictures into Anki cards](https://vince0120.github.io/campus-kit/stack/?lang=en) · [Find a slide in a recording](https://vince0120.github.io/campus-kit/cue/?lang=en) · [Read values from a chart](https://vince0120.github.io/campus-kit/plot/?lang=en) · [Make scans searchable](guides/ocr.md#scan-finder) · [Quiz yourself on PDF highlights](https://vince0120.github.io/campus-kit/mask/?lang=en)
 
@@ -173,6 +182,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Notice Diff](https://vince0120.github.io/campus-kit/notice/?lang=en) | Compare two announcements, check links and same-name attachments, then save reviewed actions. [Guide](guides/notice.md#notice-diff) |
 | [Copy Check](https://vince0120.github.io/campus-kit/copycheck/?lang=en) | Compare folders or SHA-256 lists and pack just the missing paths. [Guide](guides/copycheck.md#copy-check) |
 | [Back Row](https://vince0120.github.io/campus-kit/backrow/?lang=en) | Check a projected slide from the last seat and make close-up pages. [Guide](guides/backrow.md#back-row) |
+| [Loop Cards](https://vince0120.github.io/campus-kit/loop/?lang=en) | Follow answers to the next stop. Print cards, find split loops and check group routes. [Guide](guides/loop.md#loop-cards) |
 
 ## Privacy
 

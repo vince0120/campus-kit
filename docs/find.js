@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  loop:['用答案串起下一站，打印一圈题卡','Follow answers around a loop of printable cards',
+    '解题接龙|答题接龙|答案条|一圈题卡|接龙题|题卡接力|校园早八|loop cards|question loop|quiz loop|scavenger hunt|answer strips|math loop|loop of cards',
+    '课堂|小组|班级|分组|练习|答题|题卡|环节|教室|同学|class|exercise|worksheet|quiz|card|activity|answer',
+    '接龙|串起来|绕圈|站点|分站|每站|下一站|寻宝|走一圈|找错卡|走一遍|loop|stations|next stop|chain|hunt'],
   backrow:['按座位距离试读，放大课件上的细节','Try the last seat and enlarge slide details',
     '后排试读|后排看|投影太小|投影看不清|最后一排|投影字号|课件字号|幻灯片字|后排能|讲解页|back row|back of the room|last row|projector readability|projected slides|slide readability',
     '投影|幻灯片|课件|ppt|答辩|汇报|后排|大屏幕|投屏|projector|projected|slides|slide|presentation|projecting',

@@ -808,3 +808,9 @@
 [试读时刻表](https://vince0120.github.io/campus-kit/backrow/) · [操作演示](../guides/backrow.md) · [三份课件与复核脚本](backrow-study.md) · [晚间榜单](trending-2026-12-29-night.md)
 
 [课堂投影反馈](https://github.com/lukasSchweiger/data-to-service/issues/5)提到图表标记、表格和页脚在教室后排可能太小。用标尺换算观看角度，按个人参考线找文字段，框选讲解细节。179 页公开课件中 172 页有可测文字，其余 7 页单列人工检查。两套解析器对宽屏条件下的逐页候选标记一致。使用者需到实际场地确认。
+
+## 73 · 解题接龙
+
+[从校园早八开始](https://vince0120.github.io/campus-kit/loop/) · [课堂用法](../guides/loop.md) · [46,230 种卡顶排列与打印核查](loop-study.md)
+
+六张卡、六个不同答案，贴错两条就可能走成两个小圈。对 3–8 站所有排列做独立广度优先搜索，最少交换次数逐一吻合。另从 32 个 PDF 里读回 112 个题卡二维码，检查内置邀请图的 96 种渲染结果。纸面打印和真实相机表现要另试。
