@@ -678,3 +678,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .mendArt{--art:#e0f1e9;--brand:#176556;--tint:#e3f3ed}
 .mendTile{filter:drop-shadow(0 7px 5px #123a362d);transform:rotate(-5deg)}
+
+.lineArt{--art:#e2eaf8;--brand:#315597;--tint:#eaf0fb}
+.linesTile{filter:drop-shadow(0 7px 5px #19334b20);transform:rotate(4deg)}

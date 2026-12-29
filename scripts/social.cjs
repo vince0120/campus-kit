@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ lines:['黑白打印后，哪条线是你的？','三条折线配圆点、方块和三角标记，各自的名称在线尾分开排放'],
  mend:['录音漏了一句，如何从备份补回来？','两路录音上下对齐，框出主录音的空白，箭头从下方的备份波形指向缺口'],
  split:['训练和验证，真的是两批人吗？','验证记录 B03 经同一原片连到 B02，再经参与者编号连到训练记录 B01'],
  hours:['还剩 24 分钟，4 人都排得上吗？','两人自愿合讲，桌牌显示 2 号、3 号，下面是 1 号和暂离的 4 号'],

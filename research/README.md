@@ -780,3 +780,11 @@
 [周榜](trending-2026-12-29-pm.md)上的 [anarlog](https://github.com/fastrepl/anarlog) 讨论过文字暂停时不应保证恢复内容。结合[大学录课故障](https://iet.ucdavis.edu/faculty-checklist-successful-lecture-recordings)和[设备时钟差](https://github.com/SebsCubs/Audio-synchro)，这里选择两份已有录音的场景。以主录音为准，只从备份借用听过并确认的一小段。
 
 [AMI](https://groups.inf.ed.ac.uk/ami/corpus/) 六场新会议对调主备后，36 处人工静音中有 33 处至少覆盖一半。12 个跳时和 12 个错配对照均未自动对齐。逐一导出后，选区外 33,059,840 个 16 位采样值全部保留。这些检查不判断一句话是否听清或是否该替换。
+
+## 69 · 曲线直标
+
+[谁漏测了两个小时？](https://vince0120.github.io/campus-kit/lines/) · [操作动图](../guides/lines.md) · [原始数据、布局与复现](lines-study.md)
+
+[周榜](trending-2026-12-29-pm.md)中的 [MLflow](https://github.com/mlflow/mlflow/issues/12992) 用户曾提出多条曲线难以靠颜色分辨。[adjustText #182](https://github.com/Phlya/adjustText/issues/182) 还提到标签移动后引线交叉。这里把名字放在线尾，同刻度分图保留缺测和早停，配合符号、黑白预览和数值表核对。
+
+用 [UCI 北京十二站](https://doi.org/10.24432/C5RK5G) 1,461 天的数据检查两种图宽。浏览器逐一测量 34,934 个标签，右侧文字无重叠，引线无交叉。单栏的 1,461 张图全都需要增高。这个检查不涉及图内曲线之间的交叉。

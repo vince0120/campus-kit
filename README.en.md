@@ -164,6 +164,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Office Hours](https://vince0120.github.io/campus-kit/hours/?lang=en) | Try a break, compare how many turns fit and manage a local queue with opt-in groups and a ticket display. [Guide](guides/hours.md#office-hours) |
 | [Split Check](https://vince0120.github.io/campus-kit/split/?lang=en) | Trace sources shared by train and validation, hold out test-linked rows and compare grouped splits. [Guide](guides/split.md#split-check) |
 | [Lecture Patch](https://vince0120.github.io/campus-kit/mend/?lang=en) | Align two recordings, listen to a missing sentence and patch it without shifting your notes. [Guide](guides/mend.md#lecture-patch) |
+| [Line Labels](https://vince0120.github.io/campus-kit/lines/?lang=en) | Label each line, preserve data gaps and compare runs in panels with shared axes. Export SVG, PNG or a figure with tables. [Guide](guides/lines.md#line-labels) |
 
 ## Privacy
 

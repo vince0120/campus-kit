@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  lines:['在线尾排标签，查缺测，预览黑白打印','Label lines directly and preview them in black ink',
+    '曲线直标|末端标注|末尾标注|线尾标签|曲线的名字|图例挤|线条分不清|折线标签|折线末端|direct labels|label my lines|line labels|label lines|end labels|grayscale chart',
+    '曲线|折线|图例|论文图|多条线|线型|图表|线条|折线图|lines|plot|legend|graph|chart|curves|series',
+    '标注|名字|线尾|挤|分不清|黑白|灰度|区分|打印|分图|重叠|label|black and white|tell apart|grayscale|overlap|distinguish|line style'],
   mend:['对齐两份录音，试听备份再补回缺句','Align two recordings and patch a missing sentence',
     '录音补句|备份录音|录音断了|缺了一句|录音突然没声|两份录音|两段录音对齐|录音缺了|漏录|录音掉音|双轨录音|lecture patch|audio dropout|backup recording|sync two recordings|align two recordings|patch a recording|sound cut out',
     '录课|声音|课堂录音|录音|麦克风|声轨|音频|audio|recording|microphone|lecture|recordings',

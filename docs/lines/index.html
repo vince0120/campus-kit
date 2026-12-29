@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="折线太多分不清？在曲线末尾放名字，缺测断线，同刻度分图。预览黑白印刷，导出 SVG、PNG 和数据表。Label lines directly and prepare a print figure with its data.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/lines/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/lines/">
+<meta property="og:title" content="曲线直标 · Line Labels | CampusKit">
+<meta property="og:description" content="多条曲线挤在一起？把名字放在线尾，保留缺测断点，打印前先看黑白效果。 Label each line, mark gaps and check a chart in black ink. Download SVG, PNG or a figure with tables.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/lines.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 曲线直标 · Line Labels。三条折线配圆点、方块和三角标记，各自的名称在线尾分开排放。黑白打印后，哪条线是你的？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>曲线直标 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="lines.css">
+</head>
+<body data-app="曲线直标">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <div class="row wrap"><h1 data-en="Line Labels">曲线直标</h1><button id="examples" class="soft" data-en="Examples">换个例子</button></div>
+   <p data-en="Label each line, keep gaps open and check the figure in black ink.">名字直接放在线尾。关掉颜色，也能看清哪条线是哪一组。</p>
+  </div>
+  <div class="actions">
+   <button id="open" data-en="Import table">导入数据</button>
+   <button id="output" class="primary" data-en="Export figure">导出图表</button>
+  </div>
+ </div>
+ <p class="error" id="error" hidden role="alert"></p>
+ <div id="work">
+  <div id="tools" class="between wrap">
+   <div class="row wrap">
+    <div class="switch" role="group" id="format">
+     <button id="paper" data-en="170 mm">双栏宽</button><button id="narrow" data-en="85 mm">单栏宽</button><button id="slide" data-en="Slides">汇报</button>
+    </div>
+    <div class="switch" role="group" id="mode">
+     <button id="together" data-en="Overlay">叠在一起</button><button id="facets" data-en="Panels">同刻度分图</button>
+    </div>
+   </div>
+   <div class="row wrap options">
+    <label><input type="checkbox" id="ink"><span data-en="Black ink">黑白打印</span></label>
+    <label><input type="checkbox" id="zero"><span data-en="Include zero">含零点</span></label>
+    <label><input type="checkbox" id="values"><span data-en="End values">末值</span></label>
+    <button id="edit" data-en="Text">编辑文字</button>
+   </div>
+  </div>
+  <div id="panels">
+   <div class="stack chartColumn">
+    <section class="card chart">
+     <div class="between wrap strip"><div id="summary"></div><button id="zoom" class="link"></button></div>
+     <div id="viewport"><div id="graph"></div></div>
+     <div class="read">
+      <div class="between wrap"><b id="time"></b><div class="row"><button id="prev">←</button><button id="next">→</button></div></div>
+      <input id="scrub" type="range" min="0" max="23" value="23" step="1">
+      <div class="between hint" id="extent"></div>
+     </div>
+    </section>
+    <section id="inspect" class="card pad"></section>
+   </div>
+   <div class="stack rail">
+    <section id="quiz" class="card pad" hidden></section>
+    <section id="valuesAt" class="card pad"></section>
+    <section id="about" class="card pad"></section>
+   </div>
+  </div>
+  <p class="hint" data-en="The browser works locally. Save a project before leaving. The report includes the plotted values.">本机处理，离开前请保存工程。图文版会附上所画数据。</p>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close" class="close"></button></div>
+  <div id="content"></div>
+  <p class="error" id="problem" hidden role="alert"></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../split/input.js"></script>
+<script src="data.js"></script>
+<script src="runs.js"></script>
+<script src="layout.js"></script>
+<script src="shape.js"></script>
+<script src="draw.js"></script>
+<script src="files.js"></script>
+<script src="example.js"></script>
+<script src="words.js"></script>
+<script src="ui.js"></script>
+<script src="menus.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
