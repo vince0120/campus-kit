@@ -12,6 +12,8 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
+**总评想拿 85，期末考 82 够吗？** [打开试算单](https://vince0120.github.io/campus-kit/grade/)，把「试算卷面分」从 82 改成 84。平时分还没出齐，也能看出什么分数能稳住目标。用得上就点右上角的 **Star**，下次考前从 GitHub 收藏里打开。
+
 **准备用 GitHub 交作业？** [试着修好一份有 6 处问题的 README](https://vince0120.github.io/campus-kit/shelf/)。图就在电脑里，为什么别人看不到？两个同名的 `daily.csv`，该交哪一个？[看操作](guides/shelf.md) · [项目提交工具单](https://vince0120.github.io/campus-kit/#kit=shelf,notebook,deck,copycheck)
 
 **上课的地方没网？** [把 8 款实验工具装进约 705 KB 的 ZIP](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)，解压后打开 `index.html`。[看三步图解](guides/offline-kits.md) · [断线后接着打包](research/offline-recovery.md)
@@ -136,7 +138,7 @@
 
 </details>
 
-如果它帮你省下了一次手动核对，欢迎点右上角的 **Star**。遇到漏识别的通知、特殊的课表，或想要一个新工具，欢迎[带着脱敏示例来讨论](https://github.com/vince0120/campus-kit/issues/new/choose)。
+遇到漏识别的通知、特殊的课表，或想要一个新工具，欢迎[带着脱敏示例来讨论](https://github.com/vince0120/campus-kit/issues/new/choose)。
 
 ## 选一个场景
 
@@ -228,7 +230,7 @@
 想一次带走全部工具，可以[下载离线 ZIP](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-offline.zip)，解压到同一个文件夹，打开 `index.html`。页面左上角的 CampusKit 可以返回本地目录。也可按场景分享[选课复习](https://vince0120.github.io/campus-kit/#study)、[作业实验](https://vince0120.github.io/campus-kit/#lab)、[组队汇报](https://vince0120.github.io/campus-kit/#team)或[校园生活](https://vince0120.github.io/campus-kit/#life)。
 
 - 在 [Releases](https://github.com/vince0120/campus-kit/releases/latest) 下载对应 HTML，直接用现代浏览器打开。离线文件可以独立运行。凑个空生成的邀请指向公开网页版，收件人打开它时需要网络。也可以由发起人离线手动填报。
-- 网页是静态文件。打开在线版会向 GitHub Pages 请求页面资源。工具代码不上传课表和填报内容，不调用第三方分析服务。文件版可断网运行。
+- 在线版通过 GitHub Pages 加载，工具输入和文件在本机处理。[使用统计](guides/usage.md)默认关闭。选择「允许统计」后只会向项目的 ChatGPT Sites 接收端发送工具代号、操作类别和首次使用标记。随时可在页脚退出。下载的离线工具不包含统计脚本。
 - 邀请链接包含活动名、日期、预计时长和随机编号。回执包含邀约编号、日期、称呼和空闲格子。它可读、可被修改，没有身份认证。只发给信任的人。请勿在标题或称呼里填写学号等敏感信息。
 - 凑个空只在发起人选择本机保存后保留最近一次邀约和回执。数据保存在当前浏览器，清除网站数据、切换设备或更换浏览器都可能使其不可见。公用电脑建议关闭保存选项。没有自动同步或自动发送。
 

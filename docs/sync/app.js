@@ -309,7 +309,7 @@
    $('map').value=S.sheet(doc,state);
    $('copy').onclick=async()=>{
      const t=$('map');
-     try{await navigator.clipboard.writeText(t.value);toast(tr('校准表已复制','Sheet copied'));}
+     try{await navigator.clipboard.writeText(t.value);/* browser event */document.dispatchEvent(new Event('campuskit:output'));toast(tr('校准表已复制','Sheet copied'));}
      catch{t.focus();t.select();warn($('modalError'),tr('请手动复制选中的表格。','Copy the selected text manually.'));}
    };
    $('dump').onclick=()=>{

@@ -247,7 +247,7 @@
    tr('打印','Print'),()=>{const yes=$('withKey').checked;dialog.close();prepareSheet(yes);window.print();});
  async function copy(value){
    if(!language.english)return Kit.copy(value);
-   try{await navigator.clipboard.writeText(value);toast('Copied');}
+   try{await navigator.clipboard.writeText(value);/* browser event */document.dispatchEvent(new Event('campuskit:output'));toast('Copied');}
    catch{
      dialogBox('Copy this text','<textarea id="clipboard" aria-label="Puzzle code or link" readonly>'+h(value)+'</textarea>','Done');
      $('clipboard').select();

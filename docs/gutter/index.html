@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="connect-src https://campus-kit-metrics-vince0120.glad-moose-5423.chatgpt.site/api/count; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <meta name="description" content="在浏览器里翻看双面报告，按页量装订边、补空白面，试印一张纸或导出另存的 PDF。Preview facing pages, measure binding margins and print a proof sheet.">
 <!-- link preview -->
 <link rel="canonical" href="https://vince0120.github.io/campus-kit/gutter/">
@@ -112,6 +112,7 @@
 <dialog id="busy" aria-labelledby="activity"><div class="body"><h2 id="activity"></h2><progress id="bar"></progress><div class="between"><span class="hint" id="status"></span><button id="cancel" data-en="Cancel">取消</button></div></div></dialog>
 <script src="../shared/common.js"></script>
 <script src="../shared/shell.js"></script>
+<script src="../shared/usage.js" data-online defer></script>
 <script src="../folio/vendor/pdfjs.js"></script>
 <script src="../folio/reader.js"></script>
 <script src="../handout/vendor/pdf-lib.js"></script>

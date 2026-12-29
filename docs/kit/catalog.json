@@ -1688,8 +1688,8 @@
  },
  "files": {
   "apply/index.html": [
-   4829,
-   "2faef20081f5a07de65063a07df87024383533598eb9ca1a83d8243d176e6654"
+   4959,
+   "408ccda9cb0a6728f10e829df64d81e4ad5ab4e072b4b3c8bf7ffe748bdcf721"
   ],
   "shared/mark.svg": [
    345,
@@ -1704,8 +1704,8 @@
    "594ffc2ab84c78abf5e4d360d158ba1c8966f383cbbd708da770f1eaac815526"
   ],
   "shared/common.js": [
-   5304,
-   "11b92f59b8d3cc48d1bc225df9dffa6034b25e06674ee06b61780904878190a4"
+   5450,
+   "477b2c81592b278b550799ff05c78b5de025b9040824d503f392dd412faa86ac"
   ],
   "shared/shell.js": [
    3888,
@@ -1736,8 +1736,8 @@
    "7db6020fe01cd4af9fcd9bb73b19e7034f201fd369376a850a0139a9ecc0af35"
   ],
   "audit/index.html": [
-   4444,
-   "cffa65a5a69ee1c41b706e4eed3a25e9d2bb8661d76f208b7a69e92f269b0f09"
+   4574,
+   "29d106a180440362ff92a5cf85c803d96dece4449df635bc04c2daf524e9590b"
   ],
   "audit/audit.css": [
    10116,
@@ -1784,8 +1784,8 @@
    "0e617129fc8472647d4d091271c09daed175d4f237b6d6892ef03aea4c0454bc"
   ],
   "backrow/index.html": [
-   6168,
-   "c41efea24243c7e56e594f7a0715e125f9deb3666535a3e8368caf29c6e7f566"
+   6298,
+   "8656f0e0f5a2a727d05818bb92bd9a8bc5be9b63d1bd292c5070888de899bbb3"
   ],
   "backrow/backrow.css": [
    8855,
@@ -1844,8 +1844,8 @@
    "042e885611ac4792454d118ccba76eb7d358ef62ecea2f5f932a72ccb051df6d"
   ],
   "bind/index.html": [
-   5642,
-   "aca254ddbcb414a6d1673faf165974d317a7477436106d300492be25cbb680f5"
+   5772,
+   "9061066c6a260c4d51980c8634dea5e84fbd930235144c591ad6aa8bd45c7662"
   ],
   "bind/bind.css": [
    4087,
@@ -1860,8 +1860,8 @@
    "eec572e17201aedbed3c79f04e78239722f6d09f5a9302285632a4af08e7cf17"
   ],
   "board/index.html": [
-   4739,
-   "4aabaaa2a5ff3a42f43a61aa02de95fb26ceeb4bff258f37ad6df3ced678f989"
+   4800,
+   "f93ea32688083c418d4c9f8eae996c430993ff204db8a9294c5a0075d17d5df0"
   ],
   "board/board.css": [
    8238,
@@ -1896,8 +1896,8 @@
    "cd21eaef8736b92001e4e5dabbacc40d9276ea71fce77435e13da53a53a96df5"
   ],
   "bubble/index.html": [
-   5687,
-   "62615ca49ff5c9b67b2e0cb506528a44d555a961712c643f2f5d6932c5e6914a"
+   5748,
+   "fea0c47e60f0bf7ec1773a22565f3e40628fd8212da9b60ec4f9405fc6c4c4b2"
   ],
   "bubble/bubble.css": [
    5871,
@@ -1924,8 +1924,8 @@
    "d4a8f24af0a8ce3e863b027cd6472c2f023667dd9fd4b93b43c38ecc7f90e9dc"
   ],
   "burst/index.html": [
-   4646,
-   "c30349e97932f0742cdd8abcdf77d6b54fa9648836036da1cbc4e5c8c29584a9"
+   4776,
+   "293fd7113ad0465ad7aaaa7cdec0856c732db03886b4810a669a8aaef99ade52"
   ],
   "burst/burst.css": [
    9541,
@@ -1964,8 +1964,8 @@
    "9eff3e35db6d24c05e2f155d72ba888150ca252d5bbe20c89ae57b45f3b7d938"
   ],
   "calibrate/index.html": [
-   3887,
-   "13c834de50e349b8333de821b3434553f377e9b2d6b6551f8c7be7b1779135d0"
+   4017,
+   "0959c9c8510ebabb79e0370d2757381e1fa5e9d08c429de3d1af44a470c817d8"
   ],
   "calibrate/lab.css": [
    8437,
@@ -1996,8 +1996,8 @@
    "26918d4329e4ea5f965381d312108318d3283d68aa293aa726e855649b3bb137"
   ],
   "changes/index.html": [
-   3710,
-   "ea0b11d35ecce2bbf1e4dd9dc90df7cb579888a2ef52267a74cc4be40d9d5db0"
+   3771,
+   "068ddcd442592e8a6ae664016903007b37b0479a1366ffae3671a6069b07290f"
   ],
   "changes/changes.css": [
    10758,
@@ -2020,8 +2020,8 @@
    "4644dca5b28764350c0bde9817744d5b91920f61708f9ec3868d57fe30b33c86"
   ],
   "circuit/index.html": [
-   5302,
-   "38e42300a4f961a2a9cd123f3b41c66d9c6f13616aa196666954dee4dd7814bd"
+   5432,
+   "a0776bd4d1eccbc5e0bdf8eb306e35c461f96ab81ec7f3d597115017aa637382"
   ],
   "circuit/circuit.css": [
    14568,
@@ -2048,8 +2048,8 @@
    "45b6ebaf86efffca548e9343368243d5943f9f48f9ba8fa82b5e0ba8bdfcbb0d"
   ],
   "cite/index.html": [
-   3626,
-   "6a3952dab89943c47e842f579a90171aa6ace2c5813624b035e27879b8f9bedc"
+   3687,
+   "8cd27215311af77def87f1a3d6fb09134b53eae4386af3e13190149266548732"
   ],
   "cite/cite.css": [
    5241,
@@ -2068,8 +2068,8 @@
    "d34493a8d1bc1b357211b5b21d2527c832c590134ff1b835e1202bc0a64cbf33"
   ],
   "collect/index.html": [
-   3894,
-   "d9d1cdbe0ecb9a6c8b254350b69b6a432e3a553a1d2996f1edfdf90b1cc4c6ad"
+   3955,
+   "3ebff4ca419454e8a8597b59df7fb4009cae5e64b3acc1ba9ca638e012043b7d"
   ],
   "collect/collect.css": [
    4172,
@@ -2084,8 +2084,8 @@
    "f3e0270f3c0a097e42e25b3c9bcbbadc267dd46c4a847275039068ed9bcfc69e"
   ],
   "copycheck/index.html": [
-   4933,
-   "cc4a0edce7d0ad23f6435b2801aad7092c1672494e7bb2f23f254ca097df9319"
+   5063,
+   "e528584eec5e886bed4e33f31c7133acd8fdcdfd96d78bd3b51347a9fd880e1c"
   ],
   "copycheck/copycheck.css": [
    7612,
@@ -2136,8 +2136,8 @@
    "b23c331b96036974a5f058c2dc9490eafef91f3aedfe60cd5832d75ad4444e44"
   ],
   "credits/index.html": [
-   4970,
-   "231dc55a3b2c22af76c17fba22bca30adada5a4f6802cf75e39d36c1e8ce266b"
+   5031,
+   "aff92aef551b738d2d41e50a46316bf87a1fea334327796dfa2e528b0f814fdf"
   ],
   "credits/credits.css": [
    7716,
@@ -2164,8 +2164,8 @@
    "304172ce95a6b8ec78e8d2a2458c2c7c378c7764f05d5c1144640424929bbe51"
   ],
   "cue/index.html": [
-   6226,
-   "9d8b946093b8c3e8b3e17537e3fc4cbafebc18632b23fee55842f38ecfa2d1dd"
+   6356,
+   "0b9a3489393179130ad869bb8386babace76529cd5c8c4a5472660393e4d2f6c"
   ],
   "cue/cue.css": [
    9282,
@@ -2200,8 +2200,8 @@
    "4217d46e869b0a547c6416d32e375943fe202081b4fd975b0f5e13d670abb811"
   ],
   "curve/index.html": [
-   5986,
-   "1229d2f1a00fd324011ed30dae084ad4b36ab978f13b498a9f73300c5bb30476"
+   6116,
+   "a5272ee51d5b2fbe029f5251f80af4e7825da8f12969e05d97660ffddc6824d1"
   ],
   "curve/curve.css": [
    9013,
@@ -2236,8 +2236,8 @@
    "b101e836787b95dbcf5bd4e9353c687117a9ae5787955a661a716b4daaa6f39f"
   ],
   "deck/index.html": [
-   4479,
-   "7adaa8c64f130626b6476246f7097754c526bbab861f02cb206a525911bf86c9"
+   4609,
+   "578b175f35064e22be4ab34895c75b6940f55c6ae5c93e71074617660f13398d"
   ],
   "deck/deck.css": [
    8341,
@@ -2276,8 +2276,8 @@
    "942317a3092284d0e62e852a1463b869aaaeae6a7bbdfa2a033c65cb42092744"
   ],
   "dedupe/index.html": [
-   4634,
-   "e2ad1357cc54a3aea649e37a36b2b6cdb7f32e0da3a95d8fa03fd6eb61f00a58"
+   4695,
+   "38d8cc4da971c026348a8e3c8a316f896b86f24221a2b9b8aad33968ef9b0353"
   ],
   "dedupe/dedupe.css": [
    8075,
@@ -2308,8 +2308,8 @@
    "1bfeed651736fa2e7aeda3ec7f6535bac5d82de11f2dfba601aad09a44413e27"
   ],
   "delta/index.html": [
-   9730,
-   "e599ef9be6e452368bbdd4965cfc9e25a06c09552d955d668e5d629065bae723"
+   9860,
+   "aad1567fec6b2f076c74b799911072dbb9c190a733d3e304cbf903ce3f1b2cab"
   ],
   "delta/delta.css": [
    8279,
@@ -2344,8 +2344,8 @@
    "62032d28e2d93b59fde17aaf16f7d7cb2fbd6369531c9298f66f3fea3c9d39f7"
   ],
   "dorm/index.html": [
-   5610,
-   "86472b4bcb8bed5d90e12e8c25c8515c578e79c004e370661c92c13be127ab26"
+   5740,
+   "30c03cf8b54a26bc557537f6a814bfc0ad039e0d0aa365e32302571edbdb5f60"
   ],
   "dorm/dorm.css": [
    9916,
@@ -2372,8 +2372,8 @@
    "228f7b010675da79c24e347c7c62b232117df2237b8f4467ec87e2fe8928102f"
   ],
   "due/index.html": [
-   4703,
-   "35b6508d445640a667f639aa8b86d771ffb647b902d077fdc977f5be14738acc"
+   4764,
+   "f426d86141e3e50baebfb7295d0a7c684174dcda1f812ab7166d545a590eae7f"
   ],
   "due/due.css": [
    3808,
@@ -2388,8 +2388,8 @@
    "43bcaa34615ee99f2e057bc97ff569cc7a615214229786f7ffbc7af4db9ef97b"
   ],
   "duo/index.html": [
-   7043,
-   "2a9aed1fc11bb01dbe57210fabbb04db7019439219409d257e81c5467ab08cfa"
+   7173,
+   "164da8dcdf511a486416b1daa90ff27c0f4c4cd09e1682dde28c5ef40788d15b"
   ],
   "duo/duo.css": [
    7723,
@@ -2424,8 +2424,8 @@
    "dcf207a69f1913d23444cf371d0792819b98391843296df386f5036add371e16"
   ],
   "duplex/index.html": [
-   5184,
-   "9958a970cc26c5c19a8606b7a1e97d70335862182d7d28b2dab89c9b46bd0eab"
+   5314,
+   "65b4c7de9df13f425d4c432819191605f24a147a4f1299e1760ec33e1a6517ac"
   ],
   "duplex/duplex.css": [
    10784,
@@ -2460,8 +2460,8 @@
    "9b30fda962eea3ed58507d6fc0ad6ca82e6b033ea2625d0c56ad7110eaf57482"
   ],
   "fit/index.html": [
-   7537,
-   "d35fda03bf1304a0ac750b97b80151bebc6b64b4693e950bc12007db913cc643"
+   7667,
+   "2f9a47d20e01e22033553ada39ba4bfd1a7b8e2621a76c787d9c82b6b7a76fe1"
   ],
   "fit/fit.css": [
    6923,
@@ -2496,8 +2496,8 @@
    "cbefd6bad8cefa31372ba33ed2ed0d480dc1727cf95255053ba38d782245f16f"
   ],
   "flow/index.html": [
-   6510,
-   "6851c1ab31da0af403ebe481b1f3123fcaa55c7b71af37e64a6d44e1ef6fb61d"
+   6640,
+   "b984993f0b9246b0e098303d471b27b548d4da13c6cbe91ea1d80bbeb4a6a91f"
   ],
   "flow/flow.css": [
    7869,
@@ -2524,8 +2524,8 @@
    "8a689024954b1dafb034e809a8185f08f044cad92480816b8d6df93e02d97039"
   ],
   "folio/index.html": [
-   5472,
-   "384441e99249c9e03d1a98b85e9dade4c5c900e15c11d16f2b72d00be4c8791a"
+   5602,
+   "1d2bca03b69d3c10c50826431187265a47edc56f0f89a14d34e0664aa3a77d4c"
   ],
   "folio/folio.css": [
    4585,
@@ -2544,8 +2544,8 @@
    "974e1e1c9ae90592da5e64510f2fd88de047b2cf65af34a23f2a0e60f7c4f575"
   ],
   "gap/index.html": [
-   8173,
-   "a4405cf53935a08aabb94c002dcdf2a6a3b8d49c2ac6d8e69781f828c7adc71c"
+   8303,
+   "cd756342097b9cc4470f7bf32c4dd89a47e25f4a9516d53f835eabc78c6b2f52"
   ],
   "gap/gap.css": [
    12252,
@@ -2588,8 +2588,8 @@
    "bed626d7e410463bbed45e6edc0fad70a460fb885b4733beaa9945eabe2fdf47"
   ],
   "grade/index.html": [
-   6317,
-   "bb8b5bcb316d3096b3e139c1b22c7afeaa68936edd20916da287d69eb6f9bbc1"
+   6378,
+   "99048d1ae01d2a153272a347a04c6b6a037a9b008c0fb9f2546f4d2fdd7f4b97"
   ],
   "grade/grade.css": [
    6061,
@@ -2608,8 +2608,8 @@
    "2b382b18aca29dc15392856bc1d1eaa9a6df782864b0efdb4041d767605fd575"
   ],
   "grid/index.html": [
-   5690,
-   "dcacd8c15e343f3e4a3f9cce24fafcd71e26be5ba1383514e5139a715413a73c"
+   5820,
+   "117e0c3d4b7431c87e5ca2fc64ec67db78cf6c5b6b2e54c9dac6465f4eadb784"
   ],
   "grid/grid.css": [
    14982,
@@ -2676,8 +2676,8 @@
    "7bb4315a42e22023c2e1a907026981a296c20c4dc4339407b9ce26ce965f5d1d"
   ],
   "gutter/index.html": [
-   7119,
-   "6fd83cd4629559fd7e7bdd8e5b09ce71d35dc6fcfe7ce9fb49d03fd23cba78a6"
+   7249,
+   "c892237e8422b20cf8d073f5b5ee6f61e776725e6b59984fdffe3bab81be7773"
   ],
   "gutter/gutter.css": [
    11800,
@@ -2708,8 +2708,8 @@
    "56795e976992acf5043cceefb9beaf29ee808f64d646ee39eda435836b749444"
   ],
   "handout/index.html": [
-   6513,
-   "b7cc619fd39f0999a985fa4fc12ff957aab3d1be898643e62f8d0af86d299720"
+   6574,
+   "c68df85b850d3c9eb15bd95e43cef2382dc1966c2345fa1b210a611e7fb6de91"
   ],
   "handout/handout.css": [
    4867,
@@ -2728,8 +2728,8 @@
    "ff5903bb20fb9105e5caf4eaad35494c6f1852009dd3e3cb7250ce9928cdb36a"
   ],
   "hours/index.html": [
-   4560,
-   "cb1998226d314be77a212fb1e393f443c54900f43a2220ecbde1694a2d5478bf"
+   4690,
+   "3eeee809f5e855fd6c2815668dbc3c50234219303565909d84dbf7df910df6bd"
   ],
   "hours/hours.css": [
    13147,
@@ -2752,8 +2752,8 @@
    "78a50e70e475d8a4d0008009fb1a431aaca8f2b550feaec4c1d9660ea5a29684"
   ],
   "lines/index.html": [
-   5243,
-   "374a1f6c3a9c4cb1394bb5c334181ab29e98001c692a99dded80833f4a3518da"
+   5373,
+   "942590326e08646ee562e2aac179dc703d721948f85f374e91972296576e489b"
   ],
   "lines/lines.css": [
    6355,
@@ -2808,8 +2808,8 @@
    "af520266fb54e0353f3ce857eac6e088b3840a65396013d3b3f35cf50bc36942"
   ],
   "links/index.html": [
-   8132,
-   "a17437a7443f323c4a1bbbc6e36184bfc4b18b39a1e0f48893a7c506cc1cf4a6"
+   8193,
+   "c27b237ad5562220caa098fe9a21641cdecc36ccd922c3c6bfdf1254f964bcb8"
   ],
   "links/links.css": [
    8042,
@@ -2852,8 +2852,8 @@
    "f58614262bedcdf29212aa4b761fe8b3d83259c1234a3eb9502b2310c711faba"
   ],
   "loop/index.html": [
-   4382,
-   "364dbf032a94fe03b7addadf425723a6a369f4665a24a7fd57e0a296f2559042"
+   4512,
+   "e4e50061889741cbee84bf27defaca6ccbd05fde6dbd7da765b3f3664e9fbe47"
   ],
   "loop/loop.css": [
    6327,
@@ -2904,8 +2904,8 @@
    "c6fb93742189baa9e2dcdb69d41666992333c8fcb1cc52490c2733f05a4be1b9"
   ],
   "mask/index.html": [
-   8462,
-   "d8fc478520b85d5c4dde8ea238ce3a509391748417ffe991c0e2db2c5da76ef5"
+   8523,
+   "e3290882911653b53bb4083cbecdabdb395a736bbd4230bf34bcdda56cbb03d1"
   ],
   "mask/mask.css": [
    9289,
@@ -2936,8 +2936,8 @@
    "eb6c702be571cd85d42db60c3f517e263cc1ea178c5ca6b09a92491849b9c9ae"
   ],
   "meet/index.html": [
-   5115,
-   "805331373dab24d06224a319b91ce108095476efc4830c813aae662e158c6600"
+   5176,
+   "14d3bb3dde084c1759a6ddaa669c288ac09b4dbb1e717d86ca316d94d5c0d2b8"
   ],
   "meet/meet.css": [
    5833,
@@ -2952,8 +2952,8 @@
    "7e105b175f65221e9c4c1d8f72071acf887bca2202612aec495926f6dcbe9ce2"
   ],
   "mend/index.html": [
-   5784,
-   "74b25fa06cfb2c504d07e7ea20daf1495abda0945d99b419f799fbf6d2ec00ab"
+   5914,
+   "f112e470022779a9d9bb72e1e5d1e1ac0e667846a7b55f05f9225a9fb851aa1d"
   ],
   "mend/mend.css": [
    7335,
@@ -3004,8 +3004,8 @@
    "0e483f1165a1921e8e78199e72c90035d47f402e07788a7f14e51018d1477b98"
   ],
   "meter/index.html": [
-   5882,
-   "f9143472c0641ccc1202c916534cd617aa7d5de200354c4d6345a875e2a4f8c7"
+   6012,
+   "8d714cf1c7b5a2e95a423217603c35eced3c1766e1d62ea5cfca50ab7da58901"
   ],
   "meter/meter.css": [
    11640,
@@ -3032,8 +3032,8 @@
    "3c07709ada138dbdac91447a0f0a24bd95185444aa393ff50c05aef077ff24ef"
   ],
   "mix/index.html": [
-   9867,
-   "36bf8254c1b7bf4abe9add7e7c68f8c88ca0605eed8b237afe05cac747ff191d"
+   9928,
+   "f063ae47915daff0c4312fa95a371bc8a0f70b0e69ad8872b7a46b2908b6199f"
   ],
   "mix/mix.css": [
    9887,
@@ -3060,8 +3060,8 @@
    "ed6886d94844d92ef9907ce4da799e9240dd26ae8425d8c918bd71ec25ff7c51"
   ],
   "motion/index.html": [
-   5822,
-   "94bbf8550eb8befe79dcd74adb9ae5bb9564a8beb29389f69a6b8de24ebb2198"
+   5883,
+   "c5c20563c6c0a1e4d1f44b4879485354182342c764cfce673faafac64633773b"
   ],
   "motion/motion.css": [
    4788,
@@ -3084,8 +3084,8 @@
    "74ae418dca983bfee078a170c04d026400145d110427f8fdacbfeffcd5077cf3"
   ],
   "notebook/index.html": [
-   5182,
-   "de761540fc66d23f0fc1f789f6eceab27f369e5fdabad173980e53f8c650ce16"
+   5312,
+   "4c22607f7fd8d4ff20568b94812e6692498f193cc8c16fa7c625b78a5ae38180"
   ],
   "notebook/notebook.css": [
    6535,
@@ -3124,8 +3124,8 @@
    "15dc6bb683ed78ba506597a5e6c2aeb5e7e91828349eb483a5006697077eefef"
   ],
   "notes/index.html": [
-   7658,
-   "7aea93009d229a0f992fbb1be8419bef8f3ffbb3876db2c6dfd36051c1d5c6c7"
+   7788,
+   "02c69e886191ade94b6043d572456a5df10b8f4a685dcc592443d07cfcc433f2"
   ],
   "notes/notes.css": [
    7675,
@@ -3168,8 +3168,8 @@
    "cd8108d27b4018610e0fb8c2bdefb169915c5f250ca774d6aa03fbbf16115623"
   ],
   "notice/index.html": [
-   4171,
-   "11d3e28088260bc4059e5fdc63f605e18d98c7f77e5dd1902ed7f117a706e962"
+   4301,
+   "0d02d6be43995fdd46f1e5beca9c30935a3a2e6cc2a5d9d7105f80acca76b62a"
   ],
   "notice/notice.css": [
    8579,
@@ -3216,8 +3216,8 @@
    "8ffdfcb2501aeb5aa5041d004a69baaaf9eaa48e88bd72b0c59cfa08523b4103"
   ],
   "ocr/index.html": [
-   6433,
-   "8b51afc64f7b7ae50f773126a6c3f7639175f006b9d52bfd6ab7fca2095d3ac4"
+   6563,
+   "3e2c01e9f3132c6812d2ca8089c99ad233810bf7e23ab2a2588fe09f915224fb"
   ],
   "ocr/ocr.css": [
    13325,
@@ -3248,8 +3248,8 @@
    "d2fddcdd744b22857f1be275d37f7562d3f324f0002495edbc9d7e2ddfb39b3c"
   ],
   "pair/index.html": [
-   6292,
-   "6ec921b139e0fa3fe1d7adfc36f17322c4e1aa9e1819795b8f719def57a9fb29"
+   6353,
+   "977ae2efdd7b4bc308aec576201448e83512d26648ee1e88e6e8fa969b7511be"
   ],
   "pair/pair.css": [
    6101,
@@ -3272,8 +3272,8 @@
    "8e23ff06bd4841faffe3cc33ac04f2ebf4bbfa865a1a8940bad69b910d9f6cd6"
   ],
   "peer/index.html": [
-   6023,
-   "649bd55e49953cd6756e3fa1e23a748785ee580b1f7e7c36c49afcbda5fca89d"
+   6084,
+   "9e45c2356c2e54b845b47054ffdc584978ffdd4fbbc649ef5f0918f1b672ed5d"
   ],
   "peer/peer.css": [
    7179,
@@ -3292,8 +3292,8 @@
    "216b370450f97a8fec4f0844b5527cf5fa2d716037800fb0edbb39f74d6a77d8"
   ],
   "pitch/index.html": [
-   6232,
-   "6e3c3d555b3ca16a4bb3760e8b0741ee32f3d62bcf3c0440d725dacd9b3b0dcf"
+   6293,
+   "d549c85d48336cb2af4686510013ec2c8d1db42488ed399e082a50de1f1c255d"
   ],
   "pitch/pitch.css": [
    7322,
@@ -3312,8 +3312,8 @@
    "75d00cce750a0bd46c96142e99905a9ac676d052496ec845068936f0ce383c79"
   ],
   "plan/index.html": [
-   4633,
-   "bb44ec45c4f55bb43beb586835ee5a6c5bddf03f14fb7f467601cf56072de024"
+   4694,
+   "b7353173bb62f3671792a994f00ec3c0dd579ff3e404966ce30ce836eac43d8e"
   ],
   "plan/plan.css": [
    7134,
@@ -3332,8 +3332,8 @@
    "abb10d209632640825ced778555cfd771be2f4554cbc0927082261c0a20727b6"
   ],
   "plot/index.html": [
-   5499,
-   "19de2a84d5ef449bf2155d5d6486d42ad6d7a20fe75330624761f489e0417f03"
+   5560,
+   "4fbf0ba7d3936d6ccba34e36c352e7cde9d69cc7dee097cf17e342db3fc0a558"
   ],
   "plot/plot.css": [
    6037,
@@ -3360,8 +3360,8 @@
    "0ce43924630493c896a86dca1691c510b05ce374bac7271a8cf351a1f2d48bab"
   ],
   "poster/index.html": [
-   8618,
-   "9e385ed638d558024f5247655ecedb62aa3c22ae085b42f405a0792af17b85c8"
+   8748,
+   "f773799ab1233406fa2607121d3c9a1dcf9ca72e8e76403bc1eb56c984126076"
   ],
   "poster/poster.css": [
    7295,
@@ -3400,8 +3400,8 @@
    "63ba3810cbac1507574f790111bb090e83f5e0d477578e196f694159d4a61b91"
   ],
   "quote/index.html": [
-   4008,
-   "226eb3b90744ab89460f7c1ed80e1c1d5e63dc6a9a0aff66d2019c00f91cd4e0"
+   4138,
+   "dd5d3d744b8aaec8a5505cb8352ad2742362a6a48bdafd2681f825a0f378a008"
   ],
   "quote/quote.css": [
    7608,
@@ -3452,8 +3452,8 @@
    "dc8b69ebd40181e76ce07328f15f89cb261ebc90a5999d1a3e886153246ce6a5"
   ],
   "rally/index.html": [
-   3739,
-   "d808d9b764bac1769ddc227790bd7db3c5352fc2892de9a99621573a199a3af9"
+   3869,
+   "3883726e1d1aa80a2d8762f80b329c9044573485a617eb8499012d8d82730dc3"
   ],
   "rally/rally.css": [
    12522,
@@ -3500,8 +3500,8 @@
    "0c1db7b070edb381b08bd994ec26bc1fe7d1b45894f31e789de10ad4753bdefa"
   ],
   "rank/index.html": [
-   4862,
-   "97d0821bf4c061b3588f71b460f45cbae081bc76d5a6f23e6b8eafd6bdc38722"
+   4992,
+   "671a2816832815f40ca62065189be63292d0d6f11103b4c09b5934a6ef14de75"
   ],
   "rank/rank.css": [
    11134,
@@ -3528,8 +3528,8 @@
    "f30cefdcb1bc5b9dbfbf39e46639f22cc13881a005d0d62d9acaff69692fbb42"
   ],
   "receipt/index.html": [
-   4204,
-   "02746d534625bd91a44d8cfc91f4b50f35e645b35aac13f68646ec9de4cf852c"
+   4265,
+   "9ef93c9a0fbac7ce40d08a36f91adcf85a27985ccaa1629f7afd15b39d015725"
   ],
   "receipt/receipt.css": [
    10801,
@@ -3552,8 +3552,8 @@
    "39b5494e196d52cc1c1c8d3fa2defd2818401dd65f4d577108152646c25e7835"
   ],
   "replay/index.html": [
-   6284,
-   "5259bcbec67c1ea265aef3de81cde32a9a5a84772f654fbd34f7f46150bbce8e"
+   6414,
+   "44ce18dc53bd56aef6819a3240c43a2af29147f9f0c7af13790fa077a7d2bd3c"
   ],
   "replay/replay.css": [
    4107,
@@ -3564,8 +3564,8 @@
    "c18888c9d4fa38feeca4f0007c3a3cc93b39c92168bb3ff22b4f1f207d9f9012"
   ],
   "review/index.html": [
-   4507,
-   "01f026e0ba17f6fea4a83b22891418d877acf2411917badb1adbf40db7041420"
+   4568,
+   "5051fc79d235ed257ba1260ffbb48ef49d98821c013eecc52eeeb18066d41bbf"
   ],
   "review/review.css": [
    8136,
@@ -3588,8 +3588,8 @@
    "4dad0bf15097d5309ea13f7250c905bfd183a124b5654749f817fe1f64d310d1"
   ],
   "rooms/index.html": [
-   5409,
-   "de4781079d05d05e9c37d85c718f16403f11033ed2bc145cacd594d6879b5b72"
+   5539,
+   "5cd6096bffd8d445ba36ca11940c255232d457ff36a1e146bcd1fd6b8bdbe4a7"
   ],
   "rooms/rooms.css": [
    10086,
@@ -3620,8 +3620,8 @@
    "ff969d83a444c5483d3c58c318afb4d0a67cea1f9ed682ffbf24a909dc7308c3"
   ],
   "rota/index.html": [
-   4346,
-   "111d60a1974763a923557277e51514585dc478a1deedaefc3a15c9cddb886c10"
+   4407,
+   "5e207541c782ce3cf5649cf7f0847e26125f49d4b4918c4e7c4a32708f37faa1"
   ],
   "rota/rota.css": [
    5701,
@@ -3636,8 +3636,8 @@
    "119a55206affeebac9ed8cade7b58a5295ccb47ebc48520de7320a0012a2e0aa"
   ],
   "screen/index.html": [
-   5820,
-   "df350b6f83327becbec27b73e254c4c1e503c827e64d99d316bbbc4a3a24d184"
+   5881,
+   "ee0dcd0d9ee222ee3863c39f97c21fb7cc3325b53f6d5516dce27bbb3fa120b2"
   ],
   "screen/screen.css": [
    6467,
@@ -3656,8 +3656,8 @@
    "895b738f2e99322fb60a3133566b07eefe49ecaedff01e4a7aafbf31caca5943"
   ],
   "scrub/index.html": [
-   5708,
-   "444f6ead7b2dab8cc6cb52f5b6c083bc1ce154e642d24de978e4b9701814098d"
+   5769,
+   "07139e8139c48e83b5e7452cc67b5e1d392ea25a6923a6a9702e0bf6873eab15"
   ],
   "scrub/scrub.css": [
    4343,
@@ -3672,8 +3672,8 @@
    "95f164f02bb092c5d25a9e377d516a42bf2b2cc7e75d882fdddcaf7581c886b8"
   ],
   "share/index.html": [
-   3765,
-   "920764348bb4a6874cfaf633dac5f6638ea0f011791395658a1881c0184fcfc1"
+   3826,
+   "c131f26c552e8dc653f3fdc7a4c572a8008c287dbdaace47a20e4ae78a390c42"
   ],
   "share/share.css": [
    4689,
@@ -3684,8 +3684,8 @@
    "8103be8037a16f0d0f6b8d73d3208287bcf013db3909a1dca859d43f0aa66c5c"
   ],
   "shelf/index.html": [
-   4251,
-   "0d6918a719939b218972ac814a6bea12ce468d7d56f2048772662e4c82e6b8d7"
+   4381,
+   "5401c5e460d473d1ae2514dcaf54f5651738783682f02623e9a9e0fc4f753c85"
   ],
   "shelf/shelf.css": [
    8395,
@@ -3744,8 +3744,8 @@
    "c7c258abc35e84c14cbce7fd19c235e1eb1991df0363ddd2678dc5030b9f4ec2"
   ],
   "shuttle/index.html": [
-   6648,
-   "eaddd313d7e46e04f5276a14ee8b301996594e9c4b40c901c66f8666119e122a"
+   6778,
+   "386cc1acb2504b3c91d4d93beff29266482ecd2ae20e0f05f6f3d974bf675d45"
   ],
   "shuttle/shuttle.css": [
    12691,
@@ -3772,8 +3772,8 @@
    "eca2cec068a890485bfeb840cceaadc64557d6fcf91609c9f0e1418de7469c38"
   ],
   "slots/index.html": [
-   3953,
-   "7e9d2cbd5e8ff554a0c8eae0af83c42dc5a1fb54ab293eb291179c99876d7e73"
+   4014,
+   "d718ce792218df388413b1c5b76f0291e2302ded18198d1a0fe5ff691d7565d3"
   ],
   "slots/slots.css": [
    12814,
@@ -3796,8 +3796,8 @@
    "8c6fffbb703281ef1fa169991a0b42fb455f5bc160b229a34c13b955aab2c258"
   ],
   "split/index.html": [
-   3762,
-   "b972ac38140e0cfbad142b9e847b38605ca9a8fa1b12ba48e1063abd72b393a1"
+   3892,
+   "9e7e5ef598728ccc77302307065bb750168accf4b73afcbfb916b5635dfc37e4"
   ],
   "split/split.css": [
    14158,
@@ -3824,8 +3824,8 @@
    "206c6cbeb5a31941db7ed412ede528d260d17dd9c2d159a0a73453df821a5d06"
   ],
   "spread/index.html": [
-   7202,
-   "714e6f4f5167a72b18327263ca6e2e53a55d242dea4e56502883719149278e97"
+   7332,
+   "987fb7d4a863155ec7bb5fd1cfb97ea8267b43a1d1b53a0502fcbc21dfffd8b0"
   ],
   "spread/spread.css": [
    11052,
@@ -3852,8 +3852,8 @@
    "7662dd7f78219b0af3204686044084d9c09b4e2c094d0a23d1609e8fb76da201"
   ],
   "stack/index.html": [
-   7246,
-   "d731234b5375a834d72629e54dd5f22ef26ae0d9800e88eb3933c7e16db8390b"
+   7307,
+   "54dbc2d3f2477fde6d3889f58f0486bee19ffb6742ceba067d58493afce86a6a"
   ],
   "stack/stack.css": [
    7836,
@@ -3896,8 +3896,8 @@
    "d360b92ccc36aa250931e4a2ab3f1a49fea146a9295850cf2473d9e6f207e939"
   ],
   "survey/index.html": [
-   5286,
-   "a728d062ef0a16c674206ebb04fa7356be1ea4e310bdfec31529dc67a6ec2dc0"
+   5347,
+   "e908f2dff386b19bed0a01e1d52c0b8645a73fe2e10903739e9fa09ee9f6265f"
   ],
   "survey/survey.css": [
    6315,
@@ -3920,8 +3920,8 @@
    "1cb69f90c7e023ebb3417de0c382ae4eb0920906a7de50bd4cb0d5c0756b31f4"
   ],
   "swap/index.html": [
-   5611,
-   "2204680d83287d7f80e15495e99b494b100c5ba612db8ba92ab107b23c7807ff"
+   5741,
+   "529676434313e9f0cedf20b141be18afe3c57ecefa93e621b521e596003b636f"
   ],
   "swap/swap.css": [
    10235,
@@ -3960,8 +3960,8 @@
    "716ef86d8204ccc5d60d6d12b60db87f34175e2e577e963d0b4cee2d4d2b98f7"
   ],
   "swing/index.html": [
-   6689,
-   "5718508cfea63e6bf63fe424c2149d8f5ad7ef09c94f35355a72ba0aefca6aa1"
+   6819,
+   "504719b32072bff9f0094e912369163848f99e8eb2d9655af654fd96cafd792e"
   ],
   "swing/swing.css": [
    8746,
@@ -3992,8 +3992,8 @@
    "6aef352455127a3e6cb58c6c77b800c3ce30888478a1af1fbe9d536231c79f97"
   ],
   "sync/index.html": [
-   5836,
-   "a5ee9ce35e23827e538c98c78303ac8d3e28aed951f43d31de1b712d160af4a6"
+   5897,
+   "91e07fbf2f9d0db1ceaf52c0b95c9fda125480c57467474048698af8d747c55d"
   ],
   "sync/sync.css": [
    6814,
@@ -4008,12 +4008,12 @@
    "9bb4bf53e037b5b73d1bf9098eb36049dacac5016cf3db52ccc37b288289ddb2"
   ],
   "sync/app.js": [
-   23758,
-   "7919c4570ad56a0e0e2194d75a7c02609f46667dfdb7300ac5e2e441cd571c0b"
+   23831,
+   "8493b446a841e96cb446ab38801fb6065bbe55cd25990883c7a51d254b3634f8"
   ],
   "uncertainty/index.html": [
-   3924,
-   "8a5e239fa5b9f1959ee25a1230d09765c63513f58b7cb04ccb3c129412fc2dc5"
+   3985,
+   "fe2b0cda2bd41fb6cf155e3b96ff1cfd68ad86615d2842a9c50e9bdeceb71a5a"
   ],
   "uncertainty/lab.css": [
    7316,
@@ -4040,12 +4040,12 @@
    "745aee2d4c9e839a6d3ece80da269cf3b0d4b69d3f723701207083785d901206"
   ],
   "uncertainty/app.js": [
-   31698,
-   "12987902ef27a03e80aa54d4b003d966e0c76dcc5e21130940cb514b80fd8ad5"
+   31771,
+   "5905fdda83a4faa2f6dd574ab1430b63df92682fbf77499d47d652b25e283616"
   ],
   "views/index.html": [
-   5180,
-   "6c88f85dfe6d6b4053fb14273a977dc3bbdf7c38cec5f673e3db9a1dedeaa8ea"
+   5241,
+   "b3bf02fb7b6eb769e73c648eae11fa750035e595b24dd7c978078aadd144fc85"
   ],
   "views/views.css": [
    7763,
@@ -4064,12 +4064,12 @@
    "643e0c0986b4539b043d9a8683a5fcd60288da2a3f365c07f264c60fb69354d6"
   ],
   "views/app.js": [
-   19702,
-   "f68a6896a8d97556352927aace8c288612326226485a34d4f3e3cea816a865b9"
+   19775,
+   "3bfd627abda387fd9d1e08681c2b06bea9c80c21fd4ec120d63f0ecb24fdde60"
   ],
   "vote/index.html": [
-   2939,
-   "4c84713080914d3be41ef4e3be2f3a82ca5ac513faff47b1daabcae821bc84fc"
+   3000,
+   "cbb93b6a6b3d62227771936c5940cab565c3208e888454a26ee03881d245176c"
   ],
   "vote/vote.css": [
    8491,
@@ -4096,8 +4096,8 @@
    "f7634e31b7744ec6f1d29b6fec7ef6f4dc4704e9f1fa0019917b95b4edca6007"
   ],
   "xref/index.html": [
-   5901,
-   "bee42f657eb764aede6d832969dd243c17495fbf23bcfe76c2da1870a1237634"
+   6031,
+   "a5e3380c7e5e81a3d1f4a49db93c00b1a2cadfa33512923f86463e164728761f"
   ],
   "xref/xref.css": [
    7287,

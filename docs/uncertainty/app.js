@@ -355,7 +355,7 @@
    if($('svg'))$('svg').onclick=()=>download('CampusKit-'+model.results[selected].name+'-budget.svg',LabPlot.chart(model.results[selected],L.en()),'image/svg+xml;charset=utf-8');
    const text=report();$('preview').value=text;
    $('copy').onclick=async()=>{
-     try{await navigator.clipboard.writeText(text);modal.close();toast(tr('结果已复制','Copied'));}
+     try{await navigator.clipboard.writeText(text);/* browser event */document.dispatchEvent(new Event('campuskit:output'));modal.close();toast(tr('结果已复制','Copied'));}
      catch{$('preview').select();$('copy').textContent=tr('请手动复制','Copy selection');}
    };
    $('txt').onclick=()=>download('CampusKit-Uncertainty.txt',text);

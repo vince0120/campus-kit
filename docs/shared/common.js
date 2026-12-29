@@ -30,7 +30,7 @@ const Kit = (() => {
   function download(name,data,type='text/plain;charset=utf-8') {
     const url = URL.createObjectURL(new Blob([data],{type}));
     const a=document.createElement('a');
-    a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();
+    a.href=url; a.download=name; document.body.append(a); a.click(); a.remove();/* browser event */document.dispatchEvent(new Event('campuskit:output'));
     setTimeout(()=> URL.revokeObjectURL(url),30000);
   }
   let timer;
@@ -41,7 +41,7 @@ const Kit = (() => {
     timer=setTimeout(()=>$('toast').hidden=true,3600);
   }
   async function copy(s,success='已复制') {
-    try { await navigator.clipboard.writeText(s); toast(success); }
+    try { await navigator.clipboard.writeText(s); toast(success);/* browser event */document.dispatchEvent(new Event('campuskit:output')); }
     catch {
       const dialog = document.createElement('dialog');
       dialog.innerHTML='<form method="dialog"><h2>请手动复制</h2><textarea rows="6" readonly aria-label="可复制内容"></textarea><button class="primary">完成</button></form>';

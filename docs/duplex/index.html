@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:">
+<meta http-equiv="Content-Security-Policy" content="connect-src https://campus-kit-metrics-vince0120.glad-moose-5423.chatgpt.site/api/count; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:">
 <meta name="description" content="单面扫描仪扫双面作业。按原纸检查漏扫、重复和空白背面，补扫后交错合并为 PDF。Rebuild a two-sided scan from fronts and backs. Check skipped sides and rescan missing work.">
 <!-- link preview -->
 <link rel="canonical" href="https://vince0120.github.io/campus-kit/duplex/">
@@ -87,6 +87,7 @@
 </dialog>
 <script src="../shared/common.js"></script>
 <script src="../shared/shell.js"></script>
+<script src="../shared/usage.js" data-online defer></script>
 <!-- duplex libraries -->
 <script src="../folio/reader.js"></script>
 <script src="../scrub/inspect.js"></script>

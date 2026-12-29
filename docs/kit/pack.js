@@ -20,9 +20,17 @@ const KitPack=(()=>{
    return name;
  }
  function standalone(page,read){
-   const get=s=>read(resolve(page,s));
+   // Omit the opt-in UI, its result signals and the narrow online CSP
+   // exception. This path is shared by downloaded and browser-built kits.
+   const get=s=>{
+     const contents=read(resolve(page,s));
+     if(!['../shared/common.js','shared/common.js','app.js'].includes(s))return contents;
+     return contents.replaceAll("/* browser event */document.dispatchEvent(new Event('campuskit:output'));",'');
+   };
    ensure(safe(page));
-   let source=read(page);
+   let source=read(page)
+     .replace(/<script src="(?:\.\.\/)?shared\/usage\.js" data-online defer><\/script>\r?\n/,'')
+     .replace(/connect-src https:\/\/[a-z0-9.-]+\/api\/count;/,"connect-src 'none';");
    if(page==='duplex/index.html'||page==='backrow/index.html'){
      const marker='<!-- duplex libraries -->';
      ensure(source.includes(marker));

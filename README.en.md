@@ -4,6 +4,8 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
+**Can a ruler's zero error cancel out?** [Open the ruler example](https://vince0120.github.io/campus-kit/uncertainty/?lang=en#example=ruler). In the shared source, change the first contribution from `0.20` to `-0.20` and see why the uncertainty grows. If this helps, **Star** the repository to find it again before your next lab.
+
 **Submitting a GitHub project?** [Find six problems in a student README](https://vince0120.github.io/campus-kit/shelf/?lang=en). Why is the chart missing? Which of the two `daily.csv` files belongs in the report? [Walkthrough](guides/shelf.md#readme-check) · [Project submission kit](https://vince0120.github.io/campus-kit/?lang=en#kit=shelf,notebook,deck,copycheck)
 
 **No Wi-Fi in the lab?** [Take eight tools in a 705 KB ZIP](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind). Extract it and open `index.html`. [See how it works](guides/offline-kits.md#take-a-kit-offline) · [Resume a transfer](research/offline-recovery.md#retry-a-download)
@@ -195,7 +197,9 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 
 Use **Copy tool link** in a tool’s footer to share only the public address and optional English language setting. This leaves out invitations, puzzle codes, settings and local paths. Use a dedicated invitation or puzzle button to share a specific activity.
 
-The online site loads static assets from GitHub Pages. The tools process input locally and include no analytics. The invitation link and response codes contain readable event or availability data. Share only with trusted participants. Downloaded project files may contain sensitive content. Clear saved drafts and remove personal downloads when using a shared computer.
+The website loads from GitHub Pages and processes your files and input locally. [Optional usage counts](guides/usage.md#usage-counts) are off by default. If you opt in, only tool and action codes and first-use flags go to a project counter hosted on ChatGPT Sites. You can withdraw in the footer. Downloaded tools omit the counting script.
+
+The invitation link and response codes contain readable event or availability data. Share only with trusted participants. Downloaded project files may contain sensitive content. Clear saved drafts and remove personal downloads when using a shared computer.
 
 ## Run locally
 
@@ -205,7 +209,7 @@ The offline build regenerates `docs/kit/catalog.json`. Commit this file with too
 
 After adding a tool to the directory, add its prompt and art description to `scripts/social.cjs`. Run `node scripts/social.cjs delta` with the new slug in place of `delta` to update its preview and the [sitemap](docs/sitemap.xml). Three-View Lab keeps its own puzzle artwork.
 
-[Report a reproducible bug or suggest a student workflow](https://github.com/vince0120/campus-kit/issues/new/choose). Please use synthetic examples. If this project helps, a star makes it easier to find again.
+[Report a reproducible bug or suggest a student workflow](https://github.com/vince0120/campus-kit/issues/new/choose). Please use synthetic examples.
 
 The [Japanese book evaluation table](research/spread-checks.json) is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with attribution to [NIJL and CODH](https://codh.rois.ac.jp/pmjt/). Source images are not bundled.
 

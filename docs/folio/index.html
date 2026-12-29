@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; worker-src blob:; font-src blob: data: 'self'; img-src blob: data: 'self'">
+<meta http-equiv="Content-Security-Policy" content="connect-src https://campus-kit-metrics-vince0120.glad-moose-5423.chatgpt.site/api/count; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; worker-src blob:; font-src blob: data: 'self'; img-src blob: data: 'self'">
 <meta name="description" content="一次检索多份 PDF 课件。按提纲查找知识点、核对原页、生成打印版复习索引。文件在浏览器本地处理。">
 <!-- link preview -->
 <link rel="canonical" href="https://vince0120.github.io/campus-kit/folio/">
@@ -74,6 +74,7 @@
 <dialog id="dialog"></dialog>
 <script src="../shared/common.js"></script>
 <script src="../shared/shell.js"></script>
+<script src="../shared/usage.js" data-online defer></script>
 <script src="indexer.js"></script>
 <script src="vendor/pdfjs.js"></script>
 <script src="reader.js"></script>
