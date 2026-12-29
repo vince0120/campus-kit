@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  flow:['检查双栏简历的文字顺序','Trace the reading order of a résumé',
+    '简历读序|读序|阅读顺序|双栏简历|复制简历|简历解析|简历复制|简历排版|文字串栏|两栏串行|网申回填|简历顺序|resume parsing|resume pdf|cv parser|résumé order|resume order|reading order|mix columns|two column cv|resume columns|ATS',
+    '简历|PDF|双栏|分栏|两栏|校招|网申|resume|résumé|cv|columns|ats',
+    '文字|提取|错位|复制|粘贴|顺序|混在一起|混乱|跳栏|回填|检查|串栏|order|paste|extract|mixed|layout|copy|read|parse|scrambled'],
   apply:['核对实习邮件对应的岗位，记录进度','Match a reply to an internship application',
     '实习回信|实习投递|投递进度|求职进度|校招进度|秋招进度|找实习|投了两个岗位|招聘邮件|求职邮件|面试邀请|拒信|岗位回信|申请编号|实习面试|实习申请|job application|internship application|interview invitation|track internship|recruiter email|job rejection|offer letter|job tracker|application inbox',
     '实习|校招|秋招|春招|应聘|求职|招聘|岗位|面试|笔试|offer|internship|recruiter|hiring|job|role',

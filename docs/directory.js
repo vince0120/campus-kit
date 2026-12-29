@@ -17,9 +17,10 @@ const Directory=(()=>{
    ['课程项目',['rank','meet','notebook','cite','xref','pitch','deck','peer']],
    ['论文交稿',['cite','xref','delta','gutter']],
    ['模型实验',['curve','pair','notebook','plot']],
-   ['宿舍入住',['dorm','rota','share','shuttle']]
+   ['宿舍入住',['dorm','rota','share','shuttle']],
+   ['实习投递',['flow','scrub','bind','apply','pitch']]
  ];
- const translations={'期末复习':'Exam week','开学选课':'Registration','小组汇报':'Group talk','社团活动':'Club event','实验报告':'Lab report','文献综述':'Literature review','助教上课':'Teaching','双语课堂':'Bilingual class','听课补记':'Lecture notes','课间空档':'Between classes','课后自测':'Study practice','课程项目':'Course project','论文交稿':'Thesis hand-in','模型实验':'Model training','宿舍入住':'Move-in'};
+ const translations={'期末复习':'Exam week','开学选课':'Registration','小组汇报':'Group talk','社团活动':'Club event','实验报告':'Lab report','文献综述':'Literature review','助教上课':'Teaching','双语课堂':'Bilingual class','听课补记':'Lecture notes','课间空档':'Between classes','课后自测':'Study practice','课程项目':'Course project','论文交稿':'Thesis hand-in','模型实验':'Model training','宿舍入住':'Move-in','实习投递':'Internship'};
  function encode(list,known){
    if(!Array.isArray(list)||!list.length||list.length>max||new Set(list).size!==list.length||
       list.some(slug=>typeof slug!=='string'||!/^[a-z][a-z0-9-]*$/.test(slug)||!known.has(slug)))throw Error('请选择 1 至 8 个不同的工具');

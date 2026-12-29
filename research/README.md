@@ -718,3 +718,11 @@
 [实习回信](../guides/apply.md)让学生只挑几封邮件，在本机对照申请编号、回复关系、公司与岗位。证据冲突时不预选，任何进度变化都要本人确认。[打开三封虚构回信](https://vince0120.github.io/campus-kit/apply/)
 
 32 种情形各生成 6 种邮件，共 192 封。60 封给出预期建议，132 封按预期保留人工判断。测试没有使用私人邮箱。[方法与限制](apply-study.md) · [算法测试](../tests/apply.test.cjs) · [浏览器测试](../tests/apply.browser.cjs)
+
+## 62 · 简历读序
+
+[GitHub 日榜第 10 位](trending-2026-12-29.md)的 [MinerU](https://github.com/opendatalab/MinerU) 有一条关于[跨栏内容打断读序的反馈](https://github.com/opendatalab/MinerU/issues/4219)。类似情况也在[简历模板的复制测试](https://github.com/cnotv/designo/issues/112)中出现过。投递前怎样发现这种问题？
+
+[简历读序](../guides/flow.md)在原页上标出提取顺序。两份长得一样的虚构简历，一份在两栏间切换 23 次，一份只换 1 次。[对比 A 和 B](https://vince0120.github.io/campus-kit/flow/) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch)
+
+144 页生成样本核对规范化全文，50 页浏览器打印样本核对标签序列，另用两份公开模板检查局限。这里没有测试真实招聘平台。[方法与结果](flow-study.md) · [算法测试](../tests/flow.test.cjs) · [浏览器测试](../tests/flow.browser.cjs)

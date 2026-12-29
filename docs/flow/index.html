@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:">
+<meta name="description" content="打开双栏简历 PDF，查看文字从哪一行跳到哪一栏，排好顺序再复制。Follow the reading order of a résumé PDF and check pasted text for missing or misplaced lines.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/flow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/flow/">
+<meta property="og:title" content="简历读序 · Résumé Order | CampusKit">
+<meta property="og:description" content="两份双栏简历看着一样，复制后顺序却不同。沿原页看文字怎么跳栏，整理后再粘贴到网申框。 Compare two visually identical PDFs. Follow the text across columns, reorder lines and check what a form pasted.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/flow.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 简历读序 · Résumé Order。双栏简历上的绿色和橙色序号沿文字提取顺序在左右栏间来回跳动。两份简历，为什么只有一份读乱了？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>简历读序 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="flow.css">
+</head>
+<body data-app="简历读序">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <h1 data-en="Résumé Order">简历读序</h1>
+   <p data-en="Two identical-looking PDFs. Which one mixes up the columns?">两份简历看起来一模一样，复制文字时哪份会串栏？</p>
+  </div>
+  <div class="actions top">
+   <input type="file" hidden accept="application/pdf,.pdf" id="file">
+   <button id="example"><span data-en="Examples">看示例</span></button>
+   <button id="upload" class="primary"><span data-en="Open PDF">打开 PDF</span></button>
+   <button id="output" disabled><span data-en="Export text">导出文字</span></button>
+  </div>
+ </div>
+ <div class="desk" id="work" data-ready="no" hidden>
+  <section class="card viewer">
+   <div class="between wrap head">
+    <div class="row" id="pair">
+     <b data-en="Example">示例简历</b>
+     <div class="tabs"><button id="caseA">A</button><button id="caseB">B</button></div>
+    </div>
+    <div class="row" id="paging" hidden>
+     <button id="prev"></button><span id="pageNo"></span><button id="next"></button>
+    </div>
+    <div class="row">
+     <button class="link" id="hide"></button>
+     <button id="adjust" class="soft"><span data-en="Columns">调分栏</span></button>
+    </div>
+   </div>
+   <div class="back">
+    <div id="paper">
+     <canvas id="pdf"></canvas>
+     <svg id="map" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+     <div id="grips" hidden>
+      <button class="grip" id="gX" data-key="x">↔</button>
+      <button class="grip" id="gTop" data-key="top">↕</button>
+      <button class="grip" id="gBottom" data-key="bottom">↕</button>
+     </div>
+    </div>
+   </div>
+   <div id="rulers" hidden>
+    <div class="between wrap">
+     <select id="columns"></select>
+     <button id="auto" class="link" data-en="Reset layout">自动分栏</button>
+    </div>
+    <div id="sliders"></div>
+    <p class="hint" data-en="Headings crossed by the guide start a new section. Check them on the page.">分隔线穿过文字时，该行会单独成段。请对照原页。</p>
+   </div>
+   <div class="row stepper">
+    <button id="play"></button>
+    <input type="range" min="1" max="2" value="1" id="step">
+    <span id="index"></span>
+    <button id="minus"></button><button id="plus"></button>
+   </div>
+   <div id="loupe" hidden>
+    <div><b data-en="On page">原页</b><div class="strip"><canvas id="crop"></canvas></div></div>
+    <div><b data-en="As text">提取</b><span id="reading" dir="auto"></span></div>
+   </div>
+  </section>
+  <section class="card reading">
+   <div class="between wrap head">
+    <h2 data-en="Reading path">文字顺序</h2>
+    <button id="check" class="link"><span data-en="Check pasted text">粘贴核对</span></button>
+   </div>
+   <div class="modes tabs">
+    <button id="fileMode" data-en="File order">文件顺序</button>
+    <button id="visualMode" data-en="By row">逐行读</button>
+    <button id="columnMode" data-en="By column">按栏整理</button>
+   </div>
+   <div id="report"></div>
+   <div id="match"></div>
+   <div id="list"></div>
+   <div class="between wrap bar">
+    <div class="row">
+     <button id="move" data-en="Move line">移动此行</button>
+     <button id="undo" class="link" data-en="Undo">撤销</button>
+    </div>
+    <button id="copy" class="primary"></button>
+   </div>
+  </section>
+ </div>
+ <p id="privacy" class="hint"></p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title"><div class="body">
+ <div class="between"><h2 id="title"></h2><button id="done" class="close"></button></div>
+ <div id="panel"></div><p id="warning" role="alert" class="error" hidden></p>
+</div></dialog>
+<dialog id="busy" aria-labelledby="activity"><div class="body">
+ <h2 id="activity"></h2><progress id="progress"></progress><button id="cancel" data-en="Cancel">取消</button>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../folio/vendor/pdfjs.js"></script>
+<script src="../folio/reader.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

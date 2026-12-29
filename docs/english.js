@@ -62,7 +62,8 @@ const CampusEnglish=(()=>{
    gutter:['Binding Proof','Check the inner margins of facing PDF pages, start chapters on a front and test both sides of one sheet.','binding thesis print margins gutter double sided printing odd even blank pages duplex proof sheets',true],
    curve:['Training Curves','Reconnect logs after a restart. Trace discarded peaks and export the chart with an audit of every observation.','TensorBoard MLflow training step resume checkpoint csv JSONL trainer_state loss accuracy tfevents',true],
    dorm:['Dorm Layout','Drag furniture to scale. Check the door swing, try a suitcase route and compare a small shift with turning the bag.','student housing room plan move in clearance wardrobe moving boxes layout floor plan',true],
-   apply:['Application Inbox','Two roles at one company? Match replies by application ID, role and thread before recording a change.','internships offers recruiter email application log EML follow-ups job hunt',true]
+   apply:['Application Inbox','Two roles at one company? Match replies by application ID, role and thread before recording a change.','internships offers recruiter email application log EML follow-ups job hunt',true],
+   flow:['Résumé Order','Compare two visually identical PDFs. Follow the text across columns, reorder lines and check what a form pasted.','résumé resume cv ats text extraction PDF order layout job applications internship columns read flow clipboard',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

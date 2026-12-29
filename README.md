@@ -14,6 +14,7 @@
 
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
+| [简历 A 还是 B →](https://vince0120.github.io/campus-kit/flow/) | 两份 PDF 外观一样，哪份会把「教育经历」插进联系方式？ | [看看三种读法](guides/flow.md) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch) |
 | [行李进宿舍 →](https://vince0120.github.io/campus-kit/dorm/?challenge=1) | 门宽 90 厘米，54 厘米的箱子卡在哪里？ | [找出两条路线](guides/dorm.md) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle) |
 | [听 24 秒 →](https://vince0120.github.io/campus-kit/gap/?listen=1) | 单摆实验里那句很轻的提醒，你听到了吗？ | [跳过停顿，保留笔记时间](guides/gap.md) |
 | [课间答 4 题 →](https://vince0120.github.io/campus-kit/tour.html#quiz) | 食堂调查怎么算？波形图上的箭头代表什么？ | [错题重练与四款自测工具](https://vince0120.github.io/campus-kit/#kit=notes,mask,stack,duo) |
@@ -180,6 +181,7 @@
 | [续跑曲线](guides/curve.md) | 按检查点接起训练日志，查出旧分支上的高分，导出曲线和逐条去留记录 | [核对高分](https://vince0120.github.io/campus-kit/curve/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-curve.html) |
 | [宿舍试摆](guides/dorm.md) | 按尺寸试摆家具，核对开门和柜前留空，比较行李路线和挪动方案 | [试摆宿舍](https://vince0120.github.io/campus-kit/dorm/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dorm.html) |
 | [实习回信](guides/apply.md) | 同一家公司投多个岗位，在本机核对回信并导出跟进待办 | [试三封回信](https://vince0120.github.io/campus-kit/apply/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-apply.html) |
+| [简历读序](guides/flow.md) | 看双栏简历复制后有没有串行，按栏整理，再核对网申表回填的文字 | [试一对简历](https://vince0120.github.io/campus-kit/flow/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-flow.html) |
 
 ## 数据与离线使用
 
@@ -222,7 +224,7 @@ node scripts/check.cjs --browser
 
 [古籍书页复查表](research/spread-checks.json) 的数据来源和 CC BY-SA 4.0 许可见[调研记录](research/README.md#46--分开读)。
 
-CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动、课件定位、分开读、扫页找词、遮住再想和口袋卡包内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印、课件找改动、分开读、扫页找词和遮住再想还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
+CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩排、讲义拼印、报销对票、课件找改动、课件定位、分开读、扫页找词、遮住再想、口袋卡包和简历读序内嵌 [PDF.js](https://github.com/mozilla/pdf.js) 的 pdfjs-dist 6.5.438 核心与工作线程模块，采用 Apache-2.0。字符映射、标准字体与图像解码组件的[第三方许可全文](docs/folio/vendor/LICENSES.txt)也保留在离线版内。用 Python 运行 `scripts/vendor-pdfjs.py` 可从固定版本的 npm 压缩包重新生成资源包，脚本验证上游完整性值。示例讲义由 `scripts/folio-samples.py` 生成，需另装 reportlab。讲义拼印、课件找改动、分开读、扫页找词和遮住再想还内嵌 pdf-lib 1.17.1，详见[许可和依赖](docs/handout/vendor/LICENSES.txt)。运行 `python scripts/vendor-handout.py` 可校验并重建该文件。
 
 课堂链接卡内嵌 qrcode-generator 2.0.4 和 jsQR 1.4.0。自习接力也使用同一份 qrcode-generator。见[许可及来源](docs/links/vendor/LICENSES.txt)。用 `python scripts/vendor-links.py` 从固定版本重建，生成脚本会逐一检查压缩包的 SHA-256。
 
@@ -235,3 +237,5 @@ CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩�
 重跑包使用 Lezer 的 Python 语法解析器。四个 MIT 组件的[版本、出处与许可](docs/notebook/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-notebook.py` 从固定版本重新生成，脚本核对每个压缩包的 SHA-512。
 
 实习回信使用本机打包的 postal-mime 4.3.1 解析邮件。参见 [MIT-0 许可和来源](docs/apply/vendor/LICENSES.txt)。运行 `python scripts/vendor-apply.py` 校验固定的 SHA-512 并重新打包。
+
+简历读序的四份虚构 PDF 在文档内嵌入了 Noto Sans SC 子集。参见[字体许可 SIL OFL 1.1](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notosanssc/OFL.txt) 和[示例生成脚本](scripts/sample-flow.py)。

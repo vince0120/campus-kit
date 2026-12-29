@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ flow:['双栏简历粘贴到网申框怎么左右混在一起','Why is the reading order of my résumé scrambled when I paste it?'],
  apply:['同一家公司投了两个岗位，哪份收到面试邀请','Which internship does my recruiter email refer to?'],
  dorm:['想布置宿舍，怎么知道衣柜会不会挡门','Will my suitcase fit between the beds in a dorm room?'],
  curve:['断点续训后怎样接上两次实验的曲线','How do I handle duplicate steps in training logs?'],

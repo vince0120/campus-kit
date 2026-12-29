@@ -611,3 +611,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .applyArt{--art:#dce6ff;--brand:#2b4d99;--tint:#e9efff}
 .applyMail{filter:drop-shadow(0 7px 5px #2e4b8026)}
+
+.flowArt{--art:#d2eee4;--brand:#1b6554;--tint:#dff4ed}
+.flowDoc{filter:drop-shadow(0 7px 4px #214c3927)}

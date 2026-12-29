@@ -80,7 +80,14 @@ run(async({base,page,fits})=>{
    a.deepEqual(await ordered(r),move);await fits(r);
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#floor svg');
    a.match(await r.innerText('#verdict'),/46/);await fits(r);
-   a.ok(r.url().endsWith('dorm/'+query));await r.close();
+   a.ok(r.url().endsWith('dorm/'+query));
+   const jobs=['flow','scrub','bind','apply','pitch'];
+   await r.goto(base+query+'#kit='+jobs.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Internship kit':'实习投递工具单');
+   a.deepEqual(await ordered(r),jobs);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #pdf',{timeout:15000});
+   a.match(await r.innerText('#report'),/23/);await fits(r);
+   a.ok(r.url().endsWith('flow/'+query));await r.close();
  }
  console.log('Directory: ordered presets, sharing, private search, valid paths, mobile layout and back navigation passed');
 });
