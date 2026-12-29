@@ -734,3 +734,9 @@
 [单摆周期](../guides/swing.md)同步回放两个信号，按方向计时，显示每轮的起止行号与去留原因。[试一道题](https://vince0120.github.io/campus-kit/swing/) · [实验报告工具单](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)
 
 45 组阻尼摆记录对照同侧极值，15 组手机记录对照实验作者的报告值。手机记录整段有 3 组未通过稳定性检查，选窗会改变结果。[方法与局限](swing-study.md) · [算法测试](../tests/swing.test.cjs) · [浏览器测试](../tests/swing.browser.cjs)
+
+### 工具单的离线版
+
+[Kolibri 的资料导出流程](https://kolibri.readthedocs.io/en/latest/manage/resources.html)允许选择课程资源并带到另一台设备。[下载请求显示过早成功的问题](https://github.com/learningequality/kolibri/issues/15254)也提示我们，要让同学区分「正在准备」「可以保存」和已经保存到自己的设备。CampusKit 把这两个细节用在静态工具单上。
+
+[选中需要的网页和许可文件](../guides/offline-kits.md)，可以直接从在线版生成 ZIP，也可以断网从同版本整包提取。两种途径生成的实验报告工具单经浏览器逐字节对比。还检查了同长度文件被改动、取消和重试、包外链接、语言切换与清单中非法路径。[实现与数据](offline-kits.md) · [规则测试](../tests/subset.test.cjs) · [浏览器测试](../tests/subset.browser.cjs)

@@ -4,6 +4,8 @@
 
 CampusKit is a set of browser tools for university students. Try a sample or download a tool as one self-contained HTML file. No account, API key or server is required. Search the catalog in English or Chinese. The **English UI** filter shows tools with both languages. Cards marked **Chinese UI** open in Simplified Chinese.
 
+**No Wi-Fi in the lab?** [Take eight tools in a 705 KB ZIP](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind). Extract it and open `index.html`. [See how it works](guides/offline-kits.md#take-a-kit-offline)
+
 | Short challenge | Try it | Next step |
 | --- | --- | --- |
 | [Résumé A or B →](https://vince0120.github.io/campus-kit/flow/?lang=en) | Two PDFs look identical. Which puts Education inside Contact? | [See three reading orders](guides/flow.md#reading-order) · [Internship kit](https://vince0120.github.io/campus-kit/?lang=en#kit=flow,scrub,bind,apply,pitch) |
@@ -73,6 +75,10 @@ Each round collected eleven cards. Ten appeared in both. The count for B rose fr
 </details>
 
 ## Find tools for a class
+
+Open a kit, choose **Get this kit ↓**, then **Prepare ZIP** and **Save ZIP**. You can also extract selected tools from the full archive while offline. Export personal data separately.
+
+[![Prepare a lab kit and open its offline index](research/offline-kit-en.png)](https://vince0120.github.io/campus-kit/?lang=en#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)
 
 Start with keywords or a short question. If keywords find no matches, local rules can suggest up to three tools in your current group or kit. Choose **Search all tools** on an empty result to keep the question and widen the search. The directory keeps your search terms out of shared links.
 
@@ -161,6 +167,8 @@ The online site loads static assets from GitHub Pages. The tools process input l
 ## Run locally
 
 Open `docs/index.html` or serve the `docs` directory locally. Run `node scripts/check.cjs` with Node.js 22 or later to build standalone files and run unit tests. For browser tests install Playwright and Chromium, then run `node scripts/check.cjs --browser`. Set `CHANNEL=chrome` to use an installed Chrome browser.
+
+The offline build regenerates `docs/kit/catalog.json`. Commit this file with tool changes. Serve the directory over HTTPS or localhost to test selective downloads.
 
 After adding a tool to the directory, add its prompt and art description to `scripts/social.cjs`. Run `node scripts/social.cjs delta` with the new slug in place of `delta` to update its preview and the [sitemap](docs/sitemap.xml). Three-View Lab keeps its own puzzle artwork.
 

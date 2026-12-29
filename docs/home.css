@@ -617,3 +617,49 @@ html[lang=en] .categories button{font-size:13px}
 
 .swingArt{--art:#c9eadd;--brand:#126752;--tint:#e1f4e9}
 .swingTile{filter:drop-shadow(0 8px 4px #22463524);transform:rotate(-5deg)}
+
+/* Custom offline kits */
+.lead .actions:not(:has(> :not([hidden]))){display:none}
+#kitZip[open]{display:flex;flex-direction:column;width:min(94vw,468px);padding:0;max-height:91dvh}
+#kitZip>.between{padding:16px 21px 12px;flex-shrink:0}
+#zipBody{display:flex;flex-direction:column;gap:14px;padding:0 21px 19px;min-height:0}
+.zipOverview{border-radius:15px;padding:14px 17px;background:#124f43;color:white}
+.zipOverview div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px;font-weight:650}
+.zipOverview strong{font-size:21px;letter-spacing:-.4px;color:var(--lime)}
+.zipOverview p{font-size:13px;color:#deefe7;line-height:1.45;margin-top:4px}
+#zipList{overflow:auto;min-height:55px;padding:0 5px;list-style:none}
+#zipList li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:14px;padding:8px 0}
+#zipList li:last-child{border:0}
+#zipList b{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+#zipList span{background:var(--tint);color:var(--brand);font-size:12px;font-weight:650;padding:4px 7px;border-radius:8px}
+#zipList small{color:#52665e;font-size:13px}
+.zipFoot{display:grid;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.zipFoot progress{display:block;width:100%;height:10px;accent-color:var(--brand)}
+.zipFoot .hint{color:#53685e;overflow-wrap:anywhere;font-size:13px}
+.zipFoot button,.zipFoot .btn{min-height:43px}
+@media(max-width:640px){
+ #actionsSet{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #shareSet{grid-column:1/-1}
+ #actionsSet button{padding:7px 6px}
+ #setBanner .actions{gap:6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+ #setBanner .actions button{padding:8px 4px;white-space:normal}
+ #setBanner #zipSet[hidden]+#copySet{grid-column:1/-1}
+ #kitZip>.between{padding:12px 14px 8px}
+ #zipBody{gap:9px;padding:0 14px 14px}
+ #zipList li{gap:8px}
+ .zipOverview{padding:12px}
+ .zipOverview div{font-size:14px;gap:2px 8px}
+ .zipOverview strong{font-size:17px}
+ .zipOverview p{font-size:12px}
+ .zipFoot{gap:8px;padding-top:9px}
+}
+@media(max-height:520px){
+ #kitZip[open]{display:block;overflow:auto}
+ #zipList{overflow:visible}
+}
+@media(max-width:310px){
+ .topbar{gap:4px}
+ .topbar .brand{gap:4px;font-size:16px}
+ .topbar .brand svg{width:24px}
+ .topbar .hub,#langHome{padding-inline:5px}
+}

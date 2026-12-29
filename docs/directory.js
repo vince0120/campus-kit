@@ -2,6 +2,7 @@
 // Only known tool slugs appear in share links. Keep free text out of the URL.
 const Directory=(()=>{
  const max=8,base='https://vince0120.github.io/campus-kit/';
+ const packer=['collect/zip.js','kit/pack.js','kit/shelf.js','kit/fetch.js','kit/picker.js'];
  const presets=[
    ['期末复习',['changes','grade','review','folio','replay','bubble','due']],
    ['开学选课',['credits','plan','audit','due']],
@@ -53,6 +54,6 @@ const Directory=(()=>{
    else if(i!==-1&&op==='down'&&i<next.length-1)[next[i],next[i+1]]=[next[i+1],next[i]];
    return next;
  }
- return {base,presets,max,encode,decode,title,change,translations};
+ return {base,presets,max,encode,decode,title,change,translations,packer};
 })();
 if(typeof module!=='undefined')module.exports=Directory;

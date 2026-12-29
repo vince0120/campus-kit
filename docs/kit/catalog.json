@@ -1,0 +1,3259 @@
+{
+ "format": 1,
+ "license": "MIT License\n\nCopyright (c) 2026 vince0120\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+ "notices": {
+  "folio": "PDFJS-NOTICES.txt",
+  "handout": "PDF-LIB-NOTICES.txt",
+  "links": "QR-NOTICES.txt",
+  "notebook": "LEZER-NOTICES.txt",
+  "ocr": "OCR-NOTICES.txt",
+  "stack": "SQLJS-NOTICES.txt",
+  "swap": "HIGHS-NOTICES.txt",
+  "apply": "POSTAL-MIME-NOTICES.txt"
+ },
+ "tools": {
+  "apply": {
+   "files": [
+    "apply/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "apply/apply.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "apply/vendor/postal.js",
+    "apply/letters.js",
+    "apply/engine.js",
+    "apply/demo.js",
+    "apply/words.js",
+    "apply/app.js"
+   ],
+   "packed": [
+    317566,
+    "001032c4439f9685e7455bc01e2ea34879ea37ee2d3a59ea6af269007ada6596"
+   ]
+  },
+  "audit": {
+   "files": [
+    "audit/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "audit/audit.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "audit/rules.js",
+    "audit/sheet.js",
+    "audit/compare.js",
+    "audit/sample.js",
+    "audit/project.js",
+    "audit/copy.js",
+    "audit/app.js"
+   ],
+   "packed": [
+    143858,
+    "e4273d4680acb61daba56127fde4c8c9b47abba496abd277c55aadb816ec2155"
+   ]
+  },
+  "bind": {
+   "files": [
+    "bind/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "bind/bind.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "bind/engine.js",
+    "bind/app.js"
+   ],
+   "packed": [
+    51169,
+    "9a3e2093e153e94c49e387603711c2399a73d5516a5199a4b33c2f0dfc8760ce"
+   ]
+  },
+  "board": {
+   "files": [
+    "board/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "board/board.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "scrub/inspect.js",
+    "scrub/render.js",
+    "bind/engine.js",
+    "board/pixels.js",
+    "board/edges.js",
+    "board/align.js",
+    "board/demo.js",
+    "board/language.js",
+    "board/app.js"
+   ],
+   "packed": [
+    112360,
+    "199c715cb441b6db4ad4d3e6f27daa0fe365a03d3e4fd30d560292ffc860a295"
+   ]
+  },
+  "bubble": {
+   "files": [
+    "bubble/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "bubble/bubble.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "scrub/inspect.js",
+    "bubble/form.js",
+    "bubble/scan.js",
+    "bubble/quiz.js",
+    "bubble/photo.js",
+    "bubble/app.js"
+   ],
+   "packed": [
+    77117,
+    "fb3c3f2397649ad610f92288794b7fdcedd8eb02bf89cce448e3a2d67eced198"
+   ]
+  },
+  "burst": {
+   "files": [
+    "burst/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "burst/burst.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "bind/engine.js",
+    "collect/zip.js",
+    "scrub/inspect.js",
+    "scrub/render.js",
+    "burst/group.js",
+    "burst/detail.js",
+    "burst/choices.js",
+    "burst/files.js",
+    "burst/ballot.js",
+    "burst/demo.js",
+    "burst/copy.js",
+    "burst/app.js"
+   ],
+   "packed": [
+    126622,
+    "e25e94fc4fea7addcbc92288c0f559d791207f9e0a2c9634fbcf79d937fea3ac"
+   ]
+  },
+  "calibrate": {
+   "files": [
+    "calibrate/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "calibrate/lab.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "calibrate/math.js",
+    "calibrate/records.js",
+    "calibrate/copy.js",
+    "calibrate/figure.js",
+    "calibrate/report.js",
+    "calibrate/app.js"
+   ],
+   "packed": [
+    122618,
+    "3d8975d5863c5e7c621b06506c596e922543101cc9be06b8733d3245eadfb45f"
+   ]
+  },
+  "changes": {
+   "files": [
+    "changes/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "changes/changes.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "changes/compare.js",
+    "changes/examples.js",
+    "changes/language.js",
+    "changes/app.js"
+   ],
+   "packed": [
+    91586,
+    "71ca91cc7b39ee261ae683ece046f3fc36678862666ca9a8b32d48e3c7dd8162"
+   ]
+  },
+  "circuit": {
+   "files": [
+    "circuit/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "circuit/circuit.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "links/vendor/qrcode.js",
+    "circuit/rotation.js",
+    "circuit/plan.js",
+    "circuit/words.js",
+    "circuit/app.js"
+   ],
+   "packed": [
+    149499,
+    "b12de9d8b7ad868558997319699c09a6168f58f214e016a4c91dd8a86a37402d"
+   ]
+  },
+  "cite": {
+   "files": [
+    "cite/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "cite/cite.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "cite/scan.js",
+    "cite/audit.js",
+    "cite/app.js"
+   ],
+   "packed": [
+    65164,
+    "0a41f89ca3547538caa4c07c0628714230bd7151eb964613ad076b464a4bbc32"
+   ]
+  },
+  "collect": {
+   "files": [
+    "collect/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "collect/collect.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/check.js",
+    "collect/zip.js",
+    "collect/app.js"
+   ],
+   "packed": [
+    50590,
+    "8d223472a4c8abadb6c81266199c3936bd8efe3eae534d6321e9f3b3255f04f8"
+   ]
+  },
+  "credits": {
+   "files": [
+    "credits/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "credits/credits.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "pair/input.js",
+    "credits/model.js",
+    "credits/solve.js",
+    "credits/io.js",
+    "credits/app.js"
+   ],
+   "packed": [
+    83869,
+    "26f39686dcdb3afda6a8ccb269b1ca44a3d50fd30a2084d0e38ed569c78edc88"
+   ]
+  },
+  "cue": {
+   "files": [
+    "cue/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "cue/cue.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "replay/transcript.js",
+    "cue/match.js",
+    "cue/indexer.js",
+    "cue/sample.js",
+    "cue/input.js",
+    "cue/copy.js",
+    "cue/app.js"
+   ],
+   "packed": [
+    4583471,
+    "b25abe4980a1cec3390967033770a410baf018d66ca654686887b68deacdf801"
+   ]
+  },
+  "curve": {
+   "files": [
+    "curve/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "curve/curve.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "curve/events.js",
+    "curve/input.js",
+    "curve/engine.js",
+    "curve/plot.js",
+    "curve/demo.js",
+    "curve/words.js",
+    "curve/app.js"
+   ],
+   "packed": [
+    121146,
+    "cd99c333e1d0b2518f5ca3120ccbd9b7e5f9f1f9158bcc53c85532400367011f"
+   ]
+  },
+  "deck": {
+   "files": [
+    "deck/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "deck/deck.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "deck/package.js",
+    "deck/media.js",
+    "deck/inspect.js",
+    "deck/embed.js",
+    "deck/summary.js",
+    "deck/demo.js",
+    "deck/copy.js",
+    "deck/app.js"
+   ],
+   "packed": [
+    894697,
+    "f6ea6c2ff13116a9f93694bda0bad7ced1be7576ecd87c02edc29e5b5c271c10"
+   ]
+  },
+  "dedupe": {
+   "files": [
+    "dedupe/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "dedupe/dedupe.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "pair/input.js",
+    "cite/scan.js",
+    "collect/zip.js",
+    "dedupe/read.js",
+    "dedupe/match.js",
+    "dedupe/desk.js",
+    "dedupe/write.js",
+    "dedupe/sample.js",
+    "dedupe/app.js"
+   ],
+   "packed": [
+    112185,
+    "78e07e2f2c74c2aff79a99f79f578040720651f385eb4c57927ba5ada0cbb494"
+   ]
+  },
+  "delta": {
+   "files": [
+    "delta/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "delta/delta.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "handout/vendor/pdf-lib.js",
+    "delta/match.js",
+    "delta/diff.js",
+    "delta/notes.js",
+    "delta/sample.js",
+    "delta/pdf.js",
+    "delta/copy.js",
+    "delta/app.js"
+   ],
+   "packed": [
+    3876723,
+    "0bc81a715247501db9ed551f8f0251a7fd0cbb99a394be5bf2f4be27e773444f"
+   ]
+  },
+  "dorm": {
+   "files": [
+    "dorm/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "dorm/dorm.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "dorm/engine.js",
+    "dorm/demo.js",
+    "dorm/draw.js",
+    "dorm/words.js",
+    "dorm/app.js"
+   ],
+   "packed": [
+    103462,
+    "c20bb7c5e016de2b65d3a5b0b65e775cea97cd44f2f9353521d3e22f3d7cde3d"
+   ]
+  },
+  "due": {
+   "files": [
+    "due/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "due/due.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "due/parse.js",
+    "due/app.js"
+   ],
+   "packed": [
+    57025,
+    "269e65950fbb77ebfe6e27cba43a1c3a9689aaaae73a9ebda8c6f91722cb9491"
+   ]
+  },
+  "duo": {
+   "files": [
+    "duo/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "duo/duo.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "sync/timing.js",
+    "duo/parallel.js",
+    "duo/example.js",
+    "duo/words.js",
+    "duo/practice.js",
+    "duo/player.js",
+    "duo/app.js"
+   ],
+   "packed": [
+    105522,
+    "772d732c81a98770c5fae3be11703d8fa9c9e2a4062b1faf703a43784492f97e"
+   ]
+  },
+  "fit": {
+   "files": [
+    "fit/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "fit/fit.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "fit/stl.js",
+    "fit/mesh.js",
+    "fit/pose.js",
+    "fit/examples.js",
+    "fit/view.js",
+    "fit/words.js",
+    "fit/app.js"
+   ],
+   "packed": [
+    79984,
+    "d6e0a04104d5fa2779dd896216814cd3d7d6f6a63f7e83e5969b27b6592220a9"
+   ]
+  },
+  "flow": {
+   "files": [
+    "flow/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "flow/flow.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "flow/engine.js",
+    "flow/demo.js",
+    "flow/words.js",
+    "flow/prepare.js",
+    "flow/app.js"
+   ],
+   "packed": [
+    3463658,
+    "22dbd46630c0f8d51624852426f2bcef1742584454ef8b4a3d5623216c55586c"
+   ]
+  },
+  "folio": {
+   "files": [
+    "folio/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "folio/folio.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/indexer.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "folio/sample.js",
+    "folio/app.js"
+   ],
+   "packed": [
+    3288727,
+    "d80699d48cd73c810a3d8045fe72a52796e665b1ed78b9befdd784f1c31993ec"
+   ]
+  },
+  "gap": {
+   "files": [
+    "gap/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "gap/gap.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "sync/timing.js",
+    "collect/zip.js",
+    "gap/sample.js",
+    "gap/plan.js",
+    "gap/keeps.js",
+    "gap/sheet.js",
+    "gap/wave.js",
+    "gap/player.js",
+    "gap/words.js",
+    "gap/quiz.js",
+    "gap/app.js"
+   ],
+   "packed": [
+    1109877,
+    "db4129d9e66e7fb55715017225d09930999a7368f91218640fed66c7b62934d8"
+   ]
+  },
+  "grade": {
+   "files": [
+    "grade/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "grade/grade.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "grade/engine.js",
+    "grade/output.js",
+    "grade/app.js"
+   ],
+   "packed": [
+    53563,
+    "016429e82dcbb82ac77d133c592c806a2c9f70595253987376236294af8bad19"
+   ]
+  },
+  "grid": {
+   "files": [
+    "grid/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "grid/grid.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "audit/rules.js",
+    "scrub/inspect.js",
+    "ocr/vendor/tess.js",
+    "ocr/engine.js",
+    "ocr/indexer.js",
+    "ocr/geometry.js",
+    "ocr/scan.js",
+    "grid/detect.js",
+    "grid/read.js",
+    "grid/model.js",
+    "grid/sample.js",
+    "grid/bells.js",
+    "grid/bell-panel.js",
+    "grid/language.js",
+    "grid/review.js",
+    "grid/calendar.js",
+    "grid/app.js"
+   ],
+   "packed": [
+    6624441,
+    "c95bc4427ad17597e79b98da0f3c570b2c1b6c1c032a3c46ead6379447268072"
+   ]
+  },
+  "gutter": {
+   "files": [
+    "gutter/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "gutter/gutter.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "handout/vendor/pdf-lib.js",
+    "gutter/engine.js",
+    "gutter/press.js",
+    "gutter/inspect.js",
+    "gutter/demo.js",
+    "gutter/words.js",
+    "gutter/app.js"
+   ],
+   "packed": [
+    3869662,
+    "281cae8c7914f5ea70f623418135cc2e04a38d77c3ed65858ebacc5e07b55855"
+   ]
+  },
+  "handout": {
+   "files": [
+    "handout/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "handout/handout.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "folio/sample.js",
+    "handout/vendor/pdf-lib.js",
+    "handout/layout.js",
+    "handout/compose.js",
+    "handout/app.js"
+   ],
+   "packed": [
+    3841710,
+    "c42b536b27e23cd03a5a1eedc72859d0284640945a7bda09e14606ce00316fc9"
+   ]
+  },
+  "links": {
+   "files": [
+    "links/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "links/links.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "directory.js",
+    "english.js",
+    "collect/zip.js",
+    "scrub/inspect.js",
+    "scrub/render.js",
+    "links/vendor/qrcode.js",
+    "links/vendor/jsQR.js",
+    "links/engine.js",
+    "links/art.js",
+    "links/copy.js",
+    "links/scan.js",
+    "links/paper.js",
+    "links/app.js"
+   ],
+   "packed": [
+    434309,
+    "bfeb4cbb559fee4278e277b7f9cbbe6945512b1b14e8c24c45ed48874460c021"
+   ]
+  },
+  "mask": {
+   "files": [
+    "mask/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "mask/mask.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "handout/vendor/pdf-lib.js",
+    "scrub/inspect.js",
+    "mask/recall.js",
+    "mask/sheets.js",
+    "mask/sample.js",
+    "mask/editor.js",
+    "mask/words.js",
+    "mask/app.js"
+   ],
+   "packed": [
+    3876282,
+    "701fb058d810b789e51dffffd87f28a96c60f8424c8c39c2f2f97c6fc92de6cb"
+   ]
+  },
+  "meet": {
+   "files": [
+    "meet/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "meet/meet.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "meet/engine.js",
+    "meet/app.js"
+   ],
+   "packed": [
+    61742,
+    "5b7e4e1d149e8a17dabae0b45d247a7e18316bedfb33a627caf09277be2d2cb0"
+   ]
+  },
+  "mix": {
+   "files": [
+    "mix/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "mix/mix.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "mix/designs.js",
+    "mix/scheduler.js",
+    "mix/records.js",
+    "mix/copy.js",
+    "mix/app.js"
+   ],
+   "packed": [
+    144679,
+    "025da3932df5f10274a6b1134b27b83ce5545c071375d0c46ed9ef3863e66bd9"
+   ]
+  },
+  "motion": {
+   "files": [
+    "motion/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "motion/motion.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "motion/kinematics.js",
+    "motion/chart.js",
+    "motion/input.js",
+    "motion/app.js"
+   ],
+   "packed": [
+    64206,
+    "82a569cfe6d257d377c63de172621609cb3358c692f3cba857c6184b9455a784"
+   ]
+  },
+  "notebook": {
+   "files": [
+    "notebook/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "notebook/notebook.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "deck/package.js",
+    "notebook/vendor/python.js",
+    "notebook/paths.js",
+    "notebook/parser.js",
+    "notebook/document.js",
+    "notebook/pack.js",
+    "notebook/demo.js",
+    "notebook/words.js",
+    "notebook/app.js"
+   ],
+   "packed": [
+    335202,
+    "8511401792fdb97cb497aab28a47ea1f77b1f790c8605af5cf7f04c3192e95c0"
+   ]
+  },
+  "notes": {
+   "files": [
+    "notes/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "notes/notes.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "deck/package.js",
+    "deck/media.js",
+    "deck/inspect.js",
+    "delta/match.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "notes/read.js",
+    "notes/pair.js",
+    "notes/images.js",
+    "notes/sheet.js",
+    "notes/word.js",
+    "notes/example.js",
+    "notes/words.js",
+    "notes/output.js",
+    "notes/app.js"
+   ],
+   "packed": [
+    3379915,
+    "31d6181894677ec35b81c7b9ccfd65340ea6146e6409da77ef87c09e779480ce"
+   ]
+  },
+  "ocr": {
+   "files": [
+    "ocr/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "ocr/ocr.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "scrub/inspect.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "handout/vendor/pdf-lib.js",
+    "ocr/vendor/tess.js",
+    "ocr/font.js",
+    "ocr/engine.js",
+    "ocr/indexer.js",
+    "ocr/geometry.js",
+    "ocr/scan.js",
+    "ocr/searchable.js",
+    "ocr/sample.js",
+    "ocr/words.js",
+    "ocr/setup.js",
+    "ocr/app.js"
+   ],
+   "packed": [
+    10344315,
+    "44c01e4df6e670d5aac51e27d7d97d1db7ea47e7aa048b07315461db3e3739be"
+   ]
+  },
+  "pair": {
+   "files": [
+    "pair/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "pair/pair.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "pair/input.js",
+    "pair/stats.js",
+    "pair/output.js",
+    "pair/demo.js",
+    "pair/app.js"
+   ],
+   "packed": [
+    70460,
+    "038daf2b3ba7685ed18d4d3c546a24e685aa597195215178dbbc2dd054bbb8ec"
+   ]
+  },
+  "peer": {
+   "files": [
+    "peer/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "peer/peer.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "peer/match.js",
+    "peer/ledger.js",
+    "peer/app.js"
+   ],
+   "packed": [
+    69526,
+    "50b3067661a7c1e5c49ff652ff17f41f722eb6b26e98bd8d2006a3422706276b"
+   ]
+  },
+  "pitch": {
+   "files": [
+    "pitch/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "pitch/pitch.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "replay/transcript.js",
+    "pitch/coach.js",
+    "pitch/screen.js",
+    "pitch/app.js"
+   ],
+   "packed": [
+    3303451,
+    "85cf6660a154fe2cab99975939b617e887612795cef624a5cb3ac177c2b4da85"
+   ]
+  },
+  "plan": {
+   "files": [
+    "plan/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "plan/plan.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "plan/terms.js",
+    "plan/search.js",
+    "plan/app.js"
+   ],
+   "packed": [
+    73723,
+    "d1f71cd9b1e8402780c355ac22a9dd1f3884d13f6636dcf26a5d45b48ebc4ce4"
+   ]
+  },
+  "plot": {
+   "files": [
+    "plot/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "plot/plot.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "scrub/inspect.js",
+    "scrub/render.js",
+    "board/pixels.js",
+    "plot/engine.js",
+    "plot/demo.js",
+    "plot/language.js",
+    "plot/surface.js",
+    "plot/app.js"
+   ],
+   "packed": [
+    111653,
+    "0b466b29f2a0586b8d6d895b626ebf6adf26119fb6cb42e9f7a0b434b35325ed"
+   ]
+  },
+  "poster": {
+   "files": [
+    "poster/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "poster/poster.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "scrub/inspect.js",
+    "links/vendor/qrcode.js",
+    "links/vendor/jsQR.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "handout/vendor/pdf-lib.js",
+    "poster/layout.js",
+    "poster/seams.js",
+    "poster/guard.js",
+    "poster/compose.js",
+    "poster/files.js",
+    "poster/example.js",
+    "poster/words.js",
+    "poster/app.js"
+   ],
+   "packed": [
+    4205871,
+    "6ef493dd8e006e6ecfca1d490f519d9faa9ffc24c03dfd4f81c8eda65ecc50bf"
+   ]
+  },
+  "rank": {
+   "files": [
+    "rank/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "rank/rank.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "rank/engine.js",
+    "rank/input.js",
+    "rank/words.js",
+    "rank/report.js",
+    "rank/app.js"
+   ],
+   "packed": [
+    122826,
+    "b1f61d1e39fad123e386d14db0b8f9804fa37d2de3961b12ebeda24d5f004a8d"
+   ]
+  },
+  "receipt": {
+   "files": [
+    "receipt/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "receipt/receipt.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "pair/input.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "collect/zip.js",
+    "receipt/match.js",
+    "receipt/records.js",
+    "receipt/language.js",
+    "receipt/app.js"
+   ],
+   "packed": [
+    3327645,
+    "51bbbcb65a0b3235d6508e4ce26e0c5cea59cf275b34cc3fd4402b440b5f9021"
+   ]
+  },
+  "replay": {
+   "files": [
+    "replay/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "replay/replay.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "replay/transcript.js",
+    "replay/app.js"
+   ],
+   "packed": [
+    54583,
+    "2c81f5bb11e3c48c794682af45b9749ef661ee956e1a09f124e9c0fa71cd92f7"
+   ]
+  },
+  "review": {
+   "files": [
+    "review/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "review/review.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "review/clock.js",
+    "review/flow.js",
+    "review/output.js",
+    "review/app.js"
+   ],
+   "packed": [
+    81892,
+    "1a0435f526fb12851bb81f207e334330b5b1570c54e80d4cc28a3699b639d5f8"
+   ]
+  },
+  "rooms": {
+   "files": [
+    "rooms/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "rooms/rooms.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "links/vendor/qrcode.js",
+    "rooms/routes.js",
+    "rooms/records.js",
+    "rooms/sample.js",
+    "rooms/card.js",
+    "rooms/copy.js",
+    "rooms/app.js"
+   ],
+   "packed": [
+    185108,
+    "dea645a5a5de6671d977def8bd9413127a88dab6f35e865ea3d88ebdb1bd5a35"
+   ]
+  },
+  "rota": {
+   "files": [
+    "rota/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "rota/rota.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "rota/solver.js",
+    "rota/app.js"
+   ],
+   "packed": [
+    58691,
+    "7d03b4d369996430bcdb785d472f0f0d39b086c8c97c82fccbd72de89da446e9"
+   ]
+  },
+  "screen": {
+   "files": [
+    "screen/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "screen/screen.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "pair/input.js",
+    "cite/scan.js",
+    "dedupe/read.js",
+    "dedupe/match.js",
+    "dedupe/desk.js",
+    "dedupe/write.js",
+    "screen/core.js",
+    "screen/sample.js",
+    "screen/app.js"
+   ],
+   "packed": [
+    119098,
+    "6e04de780b02103d1fef6ff2319033d0d076fa19ef1eafe487e8d13171740121"
+   ]
+  },
+  "scrub": {
+   "files": [
+    "scrub/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "scrub/scrub.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "bind/engine.js",
+    "collect/zip.js",
+    "scrub/inspect.js",
+    "scrub/demo.js",
+    "scrub/render.js",
+    "scrub/app.js"
+   ],
+   "packed": [
+    70707,
+    "5391a77af3f347d81d3db55255b86b5141a25b37e6bd9fb89079a984908aa6ab"
+   ]
+  },
+  "share": {
+   "files": [
+    "share/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "share/share.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "share/ledger.js",
+    "share/app.js"
+   ],
+   "packed": [
+    48283,
+    "1745e8d67bf798fffd4dfb7ed4706c8112d6d62a561ae85d9c5212cf1eb09bf3"
+   ]
+  },
+  "shuttle": {
+   "files": [
+    "shuttle/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "shuttle/shuttle.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "shuttle/routes.js",
+    "shuttle/records.js",
+    "shuttle/sample.js",
+    "shuttle/copy.js",
+    "shuttle/app.js"
+   ],
+   "packed": [
+    126313,
+    "f7dc57bb1152faa31a922e77e6f7e5d4b74055ee6186e324b24f22db38eddb2a"
+   ]
+  },
+  "slots": {
+   "files": [
+    "slots/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "slots/slots.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "shared/calendar.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "slots/match.js",
+    "slots/forms.js",
+    "slots/language.js",
+    "slots/app.js"
+   ],
+   "packed": [
+    125809,
+    "200df442e80892f44606a6707510637f6250438946ea43c0940f99a864a9c78a"
+   ]
+  },
+  "spread": {
+   "files": [
+    "spread/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "spread/spread.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "handout/vendor/pdf-lib.js",
+    "spread/split.js",
+    "spread/pdf.js",
+    "spread/sample.js",
+    "spread/words.js",
+    "spread/app.js"
+   ],
+   "packed": [
+    3859513,
+    "db057bafce936216fcbc07031a7caffd8820410c2a1ef9ebd1a451c287931e79"
+   ]
+  },
+  "stack": {
+   "files": [
+    "stack/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "stack/stack.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "scrub/inspect.js",
+    "mask/recall.js",
+    "mask/sheets.js",
+    "stack/vendor/sql.js",
+    "stack/package.js",
+    "stack/table.js",
+    "stack/pictures.js",
+    "stack/draft.js",
+    "stack/words.js",
+    "stack/example.js",
+    "stack/import.js",
+    "stack/app.js"
+   ],
+   "packed": [
+    4356384,
+    "f3ffcd19070ed5ff5d24f3dce67488b57738a9f77d460d35e921d08a5bfad064"
+   ]
+  },
+  "survey": {
+   "files": [
+    "survey/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "survey/survey.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "pair/input.js",
+    "survey/engine.js",
+    "survey/demo.js",
+    "survey/output.js",
+    "survey/app.js"
+   ],
+   "packed": [
+    65428,
+    "56adfcbd755c0673a523126f939ceca1d314b4a5e28b1922c46ba7997fe81350"
+   ]
+  },
+  "swap": {
+   "files": [
+    "swap/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "swap/swap.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "changes/workbook.js",
+    "delta/match.js",
+    "swap/vendor/highs.js",
+    "swap/input.js",
+    "swap/solve.js",
+    "swap/mip.js",
+    "swap/engine.js",
+    "swap/plan.js",
+    "swap/words.js",
+    "swap/app.js"
+   ],
+   "packed": [
+    5841795,
+    "08d8ff79742a53f2f9a4ae49ee9f3be6ca4f07547caad1004bb4e31a93833970"
+   ]
+  },
+  "swing": {
+   "files": [
+    "swing/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "swing/swing.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "swing/ingest.js",
+    "swing/meter.js",
+    "motion/kinematics.js",
+    "swing/demo.js",
+    "swing/words.js",
+    "swing/draw.js",
+    "swing/app.js"
+   ],
+   "packed": [
+    113438,
+    "6b085d6206f34c4f542ca80b4722a2de04f1d9d40a794bfc60b1d29617ba54eb"
+   ]
+  },
+  "sync": {
+   "files": [
+    "sync/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "sync/sync.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "sync/timing.js",
+    "sync/language.js",
+    "sync/visuals.js",
+    "sync/app.js"
+   ],
+   "packed": [
+    76932,
+    "fb0be125a8f2d59bc97e338c79ab79334ec91ec577e5fee273765ab2dce7dca9"
+   ]
+  },
+  "uncertainty": {
+   "files": [
+    "uncertainty/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "uncertainty/lab.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "uncertainty/math.js",
+    "uncertainty/model.js",
+    "uncertainty/examples.js",
+    "uncertainty/language.js",
+    "uncertainty/plot.js",
+    "uncertainty/app.js"
+   ],
+   "packed": [
+    93477,
+    "648ccf61ef8d3ccbd384b9a1e81bcf374369d0ed7cebe17a55fb2a68640d84f5"
+   ]
+  },
+  "views": {
+   "files": [
+    "views/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "views/views.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "views/solver.js",
+    "views/projector.js",
+    "views/language.js",
+    "views/app.js"
+   ],
+   "packed": [
+    58681,
+    "86ce4ea3b09b327d4011c50135495323b2e7c61479ce585a91201ac67379dd4e"
+   ]
+  },
+  "vote": {
+   "files": [
+    "vote/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "vote/vote.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "scrub/inspect.js",
+    "vote/card.js",
+    "vote/scan.js",
+    "vote/poll.js",
+    "vote/capture.js",
+    "vote/app.js"
+   ],
+   "packed": [
+    79529,
+    "7a41c2f1bbb791a766b64f6f4f85fd4a6fd650160ff31ef77428737a27ea87f7"
+   ]
+  },
+  "xref": {
+   "files": [
+    "xref/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "xref/xref.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "collect/zip.js",
+    "deck/package.js",
+    "xref/core.js",
+    "xref/alias.js",
+    "xref/read.js",
+    "xref/example.js",
+    "xref/words.js",
+    "xref/app.js"
+   ],
+   "packed": [
+    284808,
+    "474e86b4cecf0c536d29662f35d56937b6b75b02299b362381e302976b143606"
+   ]
+  }
+ },
+ "files": {
+  "apply/index.html": [
+   4829,
+   "2faef20081f5a07de65063a07df87024383533598eb9ca1a83d8243d176e6654"
+  ],
+  "shared/mark.svg": [
+   345,
+   "122a1ac76bc13c4e9cab6977fb2442c754d5dc86ac34356baa837b63d95f07f7"
+  ],
+  "shared/kit.css": [
+   6136,
+   "8829e3c72eb31cf8e7b0a646b75b8c2859f147c85b33933a6370cb43bd95cee9"
+  ],
+  "apply/apply.css": [
+   8588,
+   "594ffc2ab84c78abf5e4d360d158ba1c8966f383cbbd708da770f1eaac815526"
+  ],
+  "shared/common.js": [
+   5304,
+   "11b92f59b8d3cc48d1bc225df9dffa6034b25e06674ee06b61780904878190a4"
+  ],
+  "shared/shell.js": [
+   3888,
+   "67bc7f6d1ac558d7a4c174354d289892db29dc92d7239eefc296891e54ad99a7"
+  ],
+  "apply/vendor/postal.js": [
+   236505,
+   "0dfd3d2cdde6a41b66f1077a02fa5fed907fa05092c06f6465451047aa7164e5"
+  ],
+  "apply/letters.js": [
+   3264,
+   "8b9538aef9e4026a1ec7ef1eed9ef39e2e8a5262fb54c5a9443e1a2f44aab431"
+  ],
+  "apply/engine.js": [
+   10791,
+   "808a2437493a2591af8eda7bb64b117d1c22a01c06cccc0ced2820a27c119bb0"
+  ],
+  "apply/demo.js": [
+   2091,
+   "08a673fc6e4e2c622bd850b333e006cd7040c72cdc3fd2e0890ff592460de1c5"
+  ],
+  "apply/words.js": [
+   4570,
+   "6030ba3a9aa937b4d62c9d913cb6293b0abf51d8ae81363a61fcda13502e2c63"
+  ],
+  "apply/app.js": [
+   31296,
+   "7db6020fe01cd4af9fcd9bb73b19e7034f201fd369376a850a0139a9ecc0af35"
+  ],
+  "audit/index.html": [
+   4444,
+   "cffa65a5a69ee1c41b706e4eed3a25e9d2bb8661d76f208b7a69e92f269b0f09"
+  ],
+  "audit/audit.css": [
+   10116,
+   "36f8bf67ef5f90a3862122caa6b2d657a7e9126057bfa64b83d3d0950a8f60a7"
+  ],
+  "shared/calendar.js": [
+   9107,
+   "76c4cb46e5a15a34be3ee90e66caa4e241446d4ab6bfd7ee1d1e27696c941261"
+  ],
+  "collect/zip.js": [
+   3046,
+   "f37557ce23c1d3581e7345500c10a8d1a75e93101934aefa8b789998cf19818c"
+  ],
+  "changes/workbook.js": [
+   14596,
+   "1306ff3a4b39c9374d2e6499dcf3eab47ec52395eb17f473dd615eea41c32b52"
+  ],
+  "audit/rules.js": [
+   7253,
+   "40eb9f451299af8a743b40a3ed24b5891ba27caede07e8fca5a822148cd26ba4"
+  ],
+  "audit/sheet.js": [
+   9953,
+   "28d655f03feff274963678bcafefc73ba9fc0456f5d578486a364cf28336e6cb"
+  ],
+  "audit/compare.js": [
+   7217,
+   "b55f2ffebf82b8576a7ab3eccbaa54df81f1c12d13c5f5ff7d8e6504b814dd43"
+  ],
+  "audit/sample.js": [
+   2800,
+   "44581a5bfacd75eb5d49d6819fcb4d8e5bd90c5d4bd18c72774ef54de74f46a4"
+  ],
+  "audit/project.js": [
+   3127,
+   "3689979412e4415aa1aab21044f33d15010485b16660de011283597ad71a46b9"
+  ],
+  "audit/copy.js": [
+   12327,
+   "6833d8a8be19e3653f6bc003a5c08ef1c0fcb54790a8dd645051befe77bc03a4"
+  ],
+  "audit/app.js": [
+   44322,
+   "0e617129fc8472647d4d091271c09daed175d4f237b6d6892ef03aea4c0454bc"
+  ],
+  "bind/index.html": [
+   5642,
+   "aca254ddbcb414a6d1673faf165974d317a7477436106d300492be25cbb680f5"
+  ],
+  "bind/bind.css": [
+   4087,
+   "da59e1761c2fbf94e6f0ca4484726fff6611757c5f15b04aa2d296dd50df6787"
+  ],
+  "bind/engine.js": [
+   6612,
+   "f24f57c54e28e4aec27df7ed14e41bef7e08da79d489487441b12248837b4aca"
+  ],
+  "bind/app.js": [
+   19134,
+   "eec572e17201aedbed3c79f04e78239722f6d09f5a9302285632a4af08e7cf17"
+  ],
+  "board/index.html": [
+   4739,
+   "4aabaaa2a5ff3a42f43a61aa02de95fb26ceeb4bff258f37ad6df3ced678f989"
+  ],
+  "board/board.css": [
+   8238,
+   "fac9d2353adecd91a050f901f0c8b95bfdd3491fe07fd7ec95ec7a2c5bf23ecb"
+  ],
+  "scrub/inspect.js": [
+   9382,
+   "69b120df3f748d806a91dbaee7ee3d65430a8bc1efec3c03d6bab5d1983becbd"
+  ],
+  "scrub/render.js": [
+   3158,
+   "355a8da80720ea81c45acc0071b0054de80412a8f11a947e0889741d5f54a478"
+  ],
+  "board/pixels.js": [
+   7945,
+   "48255d168d782c32c2349917cf9c22f9498b3d800684379c10911b162221c14c"
+  ],
+  "board/edges.js": [
+   4507,
+   "c6e17011028dde3f49942fec48308096185358c3f5dae76f60ae58eb05e2c1f3"
+  ],
+  "board/align.js": [
+   7888,
+   "6ee3f048a3587f716efc9850c983e2870f5f02ce9e2c8b1317e5011c9c2d3d9d"
+  ],
+  "board/demo.js": [
+   6087,
+   "0edb02991a012742f2e42aeef1b86bed116f94876cded36270c5bc1da84da055"
+  ],
+  "board/language.js": [
+   5456,
+   "812208184e3559eb175c90c4fc669e0c2ba7aeb10a76b777c035bf69e965b243"
+  ],
+  "board/app.js": [
+   32778,
+   "cd21eaef8736b92001e4e5dabbacc40d9276ea71fce77435e13da53a53a96df5"
+  ],
+  "bubble/index.html": [
+   5687,
+   "62615ca49ff5c9b67b2e0cb506528a44d555a961712c643f2f5d6932c5e6914a"
+  ],
+  "bubble/bubble.css": [
+   5871,
+   "b77fe97060c0cb5577460f11faf3a7faedf62510c9f14212c5ada85175562156"
+  ],
+  "bubble/form.js": [
+   3155,
+   "7cc133635dd1496c8836872b22831c19ed49ef205d0ffc039a9ecf5aa9d779d2"
+  ],
+  "bubble/scan.js": [
+   10817,
+   "75878ee0e4107d10f2e44a7a7688b2686f0a4cd9d4cd6b048b7797994cb36bec"
+  ],
+  "bubble/quiz.js": [
+   4669,
+   "4b33c7a79204b76568cea0b761ae3787d44aceba8872ea8fd5fd67ef755ec3ea"
+  ],
+  "bubble/photo.js": [
+   3918,
+   "21873372c1723ce9ce7fe3584fc5df8db97780ee1f218e8edf138202589ece0e"
+  ],
+  "bubble/app.js": [
+   17985,
+   "d4a8f24af0a8ce3e863b027cd6472c2f023667dd9fd4b93b43c38ecc7f90e9dc"
+  ],
+  "burst/index.html": [
+   4646,
+   "c30349e97932f0742cdd8abcdf77d6b54fa9648836036da1cbc4e5c8c29584a9"
+  ],
+  "burst/burst.css": [
+   9541,
+   "d8a1d0c2705098aec56e2aa2b64dbe868fc88e47607d8c32283c30adf70e198d"
+  ],
+  "burst/group.js": [
+   5548,
+   "46915d41a77fb1b4577eae795c8c0a22ea7f9efda5651b1d68b8380f7702e398"
+  ],
+  "burst/detail.js": [
+   4067,
+   "27e2ec10d071819ea87ea9c1a1344856fb7b943f980184fa3e08704edbf886fc"
+  ],
+  "burst/choices.js": [
+   4999,
+   "6c9c92082fb31b3f26a4800eb291cc896fb5ccb58407c5af750f7a898bca2bc6"
+  ],
+  "burst/files.js": [
+   6078,
+   "034e4c8934ed436dd1d638537555b9ff393ebe4dd5cb1e163e6eeaa145b043df"
+  ],
+  "burst/ballot.js": [
+   5633,
+   "b999c9715a6536950fcacb186d888c4ee53553241281c842dee97a30d723afe5"
+  ],
+  "burst/demo.js": [
+   7774,
+   "0f4a0977dd129573a2d41e5b069769dc6ec7cb5c2053c399def7771f677a9e21"
+  ],
+  "burst/copy.js": [
+   10424,
+   "89e815bb2477ca5872eaf9e8d960a67e05a7fac58add95c3af88f792b3f616a5"
+  ],
+  "burst/app.js": [
+   30191,
+   "9eff3e35db6d24c05e2f155d72ba888150ca252d5bbe20c89ae57b45f3b7d938"
+  ],
+  "calibrate/index.html": [
+   3887,
+   "13c834de50e349b8333de821b3434553f377e9b2d6b6551f8c7be7b1779135d0"
+  ],
+  "calibrate/lab.css": [
+   8437,
+   "10a1a1699b327165299a15c09688e345f2642f61cb7d7aece22523a62926179e"
+  ],
+  "calibrate/math.js": [
+   7951,
+   "5f2523e8dec302d8de983d3c9b235379a83dcf6e2f8f42bed35c6986ef41db67"
+  ],
+  "calibrate/records.js": [
+   9316,
+   "cf100d15d4574f9c3f75d30def97abcf465d2ecf8bfb7780cf0dd40d19ae69b4"
+  ],
+  "calibrate/copy.js": [
+   12056,
+   "3da54e8afbe0d218f13d0aee8fb828ce3885a8ef76569d5f7295dd18821362e1"
+  ],
+  "calibrate/figure.js": [
+   8121,
+   "18e2f04164f1a0fcf08f0eae1fe6410f994c6d718fb4e3c54e9a202427fdfbb7"
+  ],
+  "calibrate/report.js": [
+   7101,
+   "2ad78ae66a51bf85a7e7f72dd57940f59f0db1e09db2fbf22ad9ec9fb5a44612"
+  ],
+  "calibrate/app.js": [
+   32514,
+   "26918d4329e4ea5f965381d312108318d3283d68aa293aa726e855649b3bb137"
+  ],
+  "changes/index.html": [
+   3710,
+   "ea0b11d35ecce2bbf1e4dd9dc90df7cb579888a2ef52267a74cc4be40d9d5db0"
+  ],
+  "changes/changes.css": [
+   10758,
+   "1fbb80b1f545c04c46e66cac3b749605437ce9ad698caa64e4321ccac5effe34"
+  ],
+  "changes/compare.js": [
+   8448,
+   "f47a3b1cdad07a581cf4ea4f046a3035f2e91bdddcfb8b568e3422c690f7bdbf"
+  ],
+  "changes/examples.js": [
+   2023,
+   "2a10a04f4dfb3a1772a233b85c828897cae7e2629517535909761c346d3c226b"
+  ],
+  "changes/language.js": [
+   6258,
+   "4f2622c49e58a02e1cdb988631f1b90b6ff4a8ceaabae67c4840272f47faf16d"
+  ],
+  "changes/app.js": [
+   27127,
+   "4644dca5b28764350c0bde9817744d5b91920f61708f9ec3868d57fe30b33c86"
+  ],
+  "circuit/index.html": [
+   5302,
+   "38e42300a4f961a2a9cd123f3b41c66d9c6f13616aa196666954dee4dd7814bd"
+  ],
+  "circuit/circuit.css": [
+   14568,
+   "162896314a72a124f02ca23e05914cdfe75dc8b295b37de5d2e8e02bba5aaa6b"
+  ],
+  "links/vendor/qrcode.js": [
+   58045,
+   "8c607b9b10588e982cc0bc847af866ae94f9d51ebc6d292134ce2c82fdd5ffac"
+  ],
+  "circuit/rotation.js": [
+   15298,
+   "22bca641031c52fd55ef03942db4b676f5c67b2ebabe92f1d5e30e3a28c29f0b"
+  ],
+  "circuit/plan.js": [
+   6094,
+   "60172e95b95e185d3e00a1160eb56a26185182dce321440f3cf4350e11e4b676"
+  ],
+  "circuit/words.js": [
+   5758,
+   "b6c20a740728ac9c0a43c5be9c3693b08bb1100ac80c4bdc82ab98c2cff87b53"
+  ],
+  "circuit/app.js": [
+   28800,
+   "45b6ebaf86efffca548e9343368243d5943f9f48f9ba8fa82b5e0ba8bdfcbb0d"
+  ],
+  "cite/index.html": [
+   3626,
+   "6a3952dab89943c47e842f579a90171aa6ace2c5813624b035e27879b8f9bedc"
+  ],
+  "cite/cite.css": [
+   5241,
+   "b505f528e189df579023262ddcafb3e427121ac8b2b272521e116d4e5d32420b"
+  ],
+  "cite/scan.js": [
+   9023,
+   "dbe6fff6e1c654c5aaf7e88fffcd630036c6e68519dab5fd6edfcbf30d786eb2"
+  ],
+  "cite/audit.js": [
+   9439,
+   "22427299dd1a7188ce9ee9088c28ab418785f4dabda750ffb3c0e89a07f93c8e"
+  ],
+  "cite/app.js": [
+   19128,
+   "d34493a8d1bc1b357211b5b21d2527c832c590134ff1b835e1202bc0a64cbf33"
+  ],
+  "collect/index.html": [
+   3894,
+   "d9d1cdbe0ecb9a6c8b254350b69b6a432e3a553a1d2996f1edfdf90b1cc4c6ad"
+  ],
+  "collect/collect.css": [
+   4172,
+   "708e74578203238fef44cd9e002b553c584427de51b06c99dd5a6a84ec3405e0"
+  ],
+  "collect/check.js": [
+   8487,
+   "fe890b86f5726c38ddc03fcffb5855ac0b8520de1c042c369a436797ac203b78"
+  ],
+  "collect/app.js": [
+   15310,
+   "f3e0270f3c0a097e42e25b3c9bcbbadc267dd46c4a847275039068ed9bcfc69e"
+  ],
+  "credits/index.html": [
+   4970,
+   "231dc55a3b2c22af76c17fba22bca30adada5a4f6802cf75e39d36c1e8ce266b"
+  ],
+  "credits/credits.css": [
+   7716,
+   "4ff7b89a8563d047f30b77fe13e32b92268f5068e95dc47a963a201d4f4d3580"
+  ],
+  "pair/input.js": [
+   8461,
+   "fe0ba97c350e7c272f2d65063d26967be590a6590f780d71fa337a08aa39fb51"
+  ],
+  "credits/model.js": [
+   5645,
+   "3c20a49b8ed5cda32a0ab15ca4d6f35f93edb04337777e716e08e3aeb93bd819"
+  ],
+  "credits/solve.js": [
+   6809,
+   "24c471e66cbc4907e7441355c8ee23f7c5d601c0032abac18f564cf9bc64e9ff"
+  ],
+  "credits/io.js": [
+   7826,
+   "96b73105d84c4e95254974918196474d360954ab4a9bd0622dc9763c42cdecab"
+  ],
+  "credits/app.js": [
+   26794,
+   "304172ce95a6b8ec78e8d2a2458c2c7c378c7764f05d5c1144640424929bbe51"
+  ],
+  "cue/index.html": [
+   6226,
+   "9d8b946093b8c3e8b3e17537e3fc4cbafebc18632b23fee55842f38ecfa2d1dd"
+  ],
+  "cue/cue.css": [
+   9282,
+   "cbd704196c868ce4a5422488fb0b28266f002c9d3d131be32576be5b4daea1f1"
+  ],
+  "folio/vendor/pdfjs.js": [
+   3223719,
+   "6b6c2ac9f6b4049b6efd0c5d0d94088fea8ea1f0d9cd87537445ffb1206d9284"
+  ],
+  "folio/reader.js": [
+   3578,
+   "26ed2dbe85f09fa2b1a2870f98fe0e24b59c6ab120f6eda04969e801e5345f72"
+  ],
+  "replay/transcript.js": [
+   8699,
+   "f7f2b9bae520ae12f44c9b2b5cb84f3dcef1f0acd82d8a121d574460dda5529c"
+  ],
+  "cue/match.js": [
+   7784,
+   "d4b8946592ef9a211b63a7cbbcfc0792a5ab01321ff42d859ca4c70d6d5cb8c1"
+  ],
+  "cue/indexer.js": [
+   11033,
+   "90462a60f7f01c997c5a139d10baae8597cfe09592a8a5921d816dbede4c8b73"
+  ],
+  "cue/sample.js": [
+   1243350,
+   "67d5299c7a0406c8903d4001adba677ea3a3787a76f2a7a37c98f5b89c17fc4e"
+  ],
+  "cue/input.js": [
+   7288,
+   "5ca096ba7bd461160cf9b81f6be6bd775fcb2da0d3e232eaf057a7f085973ca5"
+  ],
+  "cue/copy.js": [
+   9836,
+   "e5700f79bc6dc3f5574342c757bfb062837bc31eb59fa15da1ffb582c83fcab8"
+  ],
+  "cue/app.js": [
+   37114,
+   "4217d46e869b0a547c6416d32e375943fe202081b4fd975b0f5e13d670abb811"
+  ],
+  "curve/index.html": [
+   5986,
+   "1229d2f1a00fd324011ed30dae084ad4b36ab978f13b498a9f73300c5bb30476"
+  ],
+  "curve/curve.css": [
+   9013,
+   "c61f4c93786a719fa2bc96f8798f9dbac8a71f553d7d8f1b76b6ffea90aa0203"
+  ],
+  "curve/events.js": [
+   6613,
+   "9cb8f835511b328e23c5f5ff4c80efbe5af722650e0a3271f7aba8b0010d9d1c"
+  ],
+  "curve/input.js": [
+   8381,
+   "8f88a468ace17ce5d87a9218d7c9d0faaf765882766d3926f916a78a270bcc90"
+  ],
+  "curve/engine.js": [
+   9572,
+   "b4345bdd206df532425c39d9272c45350c433fe76aab6f21ee295f02239ba23a"
+  ],
+  "curve/plot.js": [
+   9653,
+   "70a6d5cdba3fa10e756d9f21481cb9cc83bf7d23d6ee399d20d8f63806a5d09d"
+  ],
+  "curve/demo.js": [
+   7318,
+   "3eba42b36243dfc1a15ddf17156cb8cca3744c4952a3de31cb9220f1629c8c89"
+  ],
+  "curve/words.js": [
+   7832,
+   "77ccf12e44eb7fc301664800fcde062a8302194cfa4851a485386906083446d3"
+  ],
+  "curve/app.js": [
+   38125,
+   "b101e836787b95dbcf5bd4e9353c687117a9ae5787955a661a716b4daaa6f39f"
+  ],
+  "deck/index.html": [
+   4479,
+   "7adaa8c64f130626b6476246f7097754c526bbab861f02cb206a525911bf86c9"
+  ],
+  "deck/deck.css": [
+   8341,
+   "4596a5b9d5c69fd88be7602cc6beb7068554adb14865069636f83c0dce4eb364"
+  ],
+  "deck/package.js": [
+   7331,
+   "f4277bfae29231e4cc3897ac28423ead86f2e422ac689b4668afc26d8d81c016"
+  ],
+  "deck/media.js": [
+   3749,
+   "18d162e4fb39f823edcf773d2e3cf954bbd5fbf1b71b08eae3d88ecc2f08bce6"
+  ],
+  "deck/inspect.js": [
+   12090,
+   "219e8f2725e2265714c9d8864f3be8d6ad21c788f5e843ce66ec75f323aa3416"
+  ],
+  "deck/embed.js": [
+   4731,
+   "c6703cf71683431913d10f61dd9c400b5307ede802f410d514317d6813c47c2f"
+  ],
+  "deck/summary.js": [
+   3585,
+   "fde20ba6b36be7b137302ef9386a726aae90bf737f98d7382a5cef8c4874f465"
+  ],
+  "deck/demo.js": [
+   801260,
+   "7a378f56b3f3c36f744eee63efbd4ee13d555a6da420ae05ab355404763ff749"
+  ],
+  "deck/copy.js": [
+   6530,
+   "7aed142e2b2925ffaecb4d776998bcb78e21ccca7930243322359299ef8c3bf4"
+  ],
+  "deck/app.js": [
+   23964,
+   "942317a3092284d0e62e852a1463b869aaaeae6a7bbdfa2a033c65cb42092744"
+  ],
+  "dedupe/index.html": [
+   4634,
+   "e2ad1357cc54a3aea649e37a36b2b6cdb7f32e0da3a95d8fa03fd6eb61f00a58"
+  ],
+  "dedupe/dedupe.css": [
+   8075,
+   "5aad5a4e70fc85a4edfefea1125420e8fde32bcdc19dc2cd709b5cb6490ac235"
+  ],
+  "dedupe/read.js": [
+   13037,
+   "09ea4d95891d96f364fc203b3dc54de84a55273b8cc385efb1cf395443184b59"
+  ],
+  "dedupe/match.js": [
+   8440,
+   "d41bfbc467e5ae7fec703431f5362af0bb92d3906539302413a2a0840e8eec26"
+  ],
+  "dedupe/desk.js": [
+   6656,
+   "6ab189bb4b1d6928917d851b4d3785b4b1e5dcd15fb7272103451918aaf2c04f"
+  ],
+  "dedupe/write.js": [
+   2392,
+   "017b893275d4f95cf8f579bfd6ed84d71ae07cdf77d02771d5ca533c80d75fd6"
+  ],
+  "dedupe/sample.js": [
+   2542,
+   "2c8a75d3ca20c5b2ed857cff34b94f58a94709d26f5f5c1952a28ef1afd5251c"
+  ],
+  "dedupe/app.js": [
+   30300,
+   "1bfeed651736fa2e7aeda3ec7f6535bac5d82de11f2dfba601aad09a44413e27"
+  ],
+  "delta/index.html": [
+   9730,
+   "e599ef9be6e452368bbdd4965cfc9e25a06c09552d955d668e5d629065bae723"
+  ],
+  "delta/delta.css": [
+   8279,
+   "b4a3d6271486f06c4325a6f8d8d2e73ffeef302d33d0ea7aeb2f521151eefa4a"
+  ],
+  "handout/vendor/pdf-lib.js": [
+   543198,
+   "d7c63b06e733579ce7a314168e9d5ac8ae3764d175997741657bf798af1b7810"
+  ],
+  "delta/match.js": [
+   11114,
+   "d4b41eaa48436709f604df2b0619fc77a5ede9738a7c9e4c0134708e2ba1f853"
+  ],
+  "delta/diff.js": [
+   3518,
+   "8aa4c43c5c424d5ba357fc0c0e975473fedef62f012e17287de761428e580450"
+  ],
+  "delta/notes.js": [
+   7527,
+   "a9aca734a32217fdda65c59367c221ee4b2c171335f86a9fff8e75b0d7a29400"
+  ],
+  "delta/sample.js": [
+   4718,
+   "ce84e2568e2b7f703305aaed837e30fc88a2f63dbddded9defe9978a87aea11c"
+  ],
+  "delta/pdf.js": [
+   5312,
+   "d974bd8d3b924980bbfcae648871ef7ad8ac6a4faa60884b97e6a650f2192d09"
+  ],
+  "delta/copy.js": [
+   7593,
+   "d41af5f9bb99d9626b88c80db269c79bb0b44f1bd221a9d4f9814a188bb4c2c6"
+  ],
+  "delta/app.js": [
+   32890,
+   "62032d28e2d93b59fde17aaf16f7d7cb2fbd6369531c9298f66f3fea3c9d39f7"
+  ],
+  "dorm/index.html": [
+   5610,
+   "86472b4bcb8bed5d90e12e8c25c8515c578e79c004e370661c92c13be127ab26"
+  ],
+  "dorm/dorm.css": [
+   9916,
+   "d4804123332cbb8dccdabebde95c4879206c34974f3b2309d7aab96de4bea44a"
+  ],
+  "dorm/engine.js": [
+   13914,
+   "8a972957b1e64c3775ddc7ecf022139dbc8d429c47a506b8156005cbab18df5b"
+  ],
+  "dorm/demo.js": [
+   825,
+   "d17d19ae6ba579baa5409554cc9f8a87dd34b6b4714998d8e8f023cdf9eb27ce"
+  ],
+  "dorm/draw.js": [
+   11953,
+   "0f14fcb8a16639142fd6dfadbb07e049ffb50d963a6fd2799f26059b6a559200"
+  ],
+  "dorm/words.js": [
+   5624,
+   "4b0a3dcae6ad3a39635454936ecdc802311dff8985d78698fe5691d5f7e58a50"
+  ],
+  "dorm/app.js": [
+   39963,
+   "228f7b010675da79c24e347c7c62b232117df2237b8f4467ec87e2fe8928102f"
+  ],
+  "due/index.html": [
+   4703,
+   "35b6508d445640a667f639aa8b86d771ffb647b902d077fdc977f5be14738acc"
+  ],
+  "due/due.css": [
+   3808,
+   "15c79462dd1afd8c6ac25f069cc79e6473959621888733f6a76d88ab4157902b"
+  ],
+  "due/parse.js": [
+   11810,
+   "f430fb7f85cf4e5b151b665df67e7ff891daba4bc4d445c5aed238ccf5d20a2a"
+  ],
+  "due/app.js": [
+   11927,
+   "43bcaa34615ee99f2e057bc97ff569cc7a615214229786f7ffbc7af4db9ef97b"
+  ],
+  "duo/index.html": [
+   7043,
+   "2a9aed1fc11bb01dbe57210fabbb04db7019439219409d257e81c5467ab08cfa"
+  ],
+  "duo/duo.css": [
+   7723,
+   "c75f8f9f74eebf1fcedd9494b69140eae5124f4b020d4bfd22aabef56e6437a5"
+  ],
+  "sync/timing.js": [
+   10590,
+   "22c8b0b0b9ca57814442039926793c2278675582287050c045b4379cb75b7653"
+  ],
+  "duo/parallel.js": [
+   21476,
+   "e02d8e1bf74b631b469a46e998a93eae0aa89c1dfe5ad7633962cf7b7ce04a62"
+  ],
+  "duo/example.js": [
+   1819,
+   "c0a8621f3a99dac08e81e7865879c43b31a0036122f3355093c0344b5fb9c30c"
+  ],
+  "duo/words.js": [
+   5534,
+   "f97e8251aaf2c820f3b6fc40d88802b07c7def19280a7ccafcaaabbed815e9e4"
+  ],
+  "duo/practice.js": [
+   1230,
+   "dc79056537eb7495cbad29d09aee3bc3749947d6ae9d869116eb8c787bbc90da"
+  ],
+  "duo/player.js": [
+   3250,
+   "08c036dc83ea5844aa6ab5f32f76d6dbca5f42ffc1be8cd7f1b208729d3d42f3"
+  ],
+  "duo/app.js": [
+   31244,
+   "dcf207a69f1913d23444cf371d0792819b98391843296df386f5036add371e16"
+  ],
+  "fit/index.html": [
+   7537,
+   "d35fda03bf1304a0ac750b97b80151bebc6b64b4693e950bc12007db913cc643"
+  ],
+  "fit/fit.css": [
+   6923,
+   "853f03d070abffd0a861272da33b8a4d37c1b9e005374339e22e849c83aa9ad7"
+  ],
+  "fit/stl.js": [
+   4111,
+   "5d2db0ddacfdf17c0c285d8f02894a4e0e5a6ae36c2ea6d6131f8fb3efc3de8c"
+  ],
+  "fit/mesh.js": [
+   3263,
+   "87a0f8194d9a8bdb561d876178d1ca2495bfaadf88b57d73eef6e68f82875896"
+  ],
+  "fit/pose.js": [
+   6085,
+   "291965d85ed3a4c79d2b3238009ce6714e24e1cb35fc532cf83508b78943cc39"
+  ],
+  "fit/examples.js": [
+   1773,
+   "7bccda6e9a21426dd6c7c69c14295272334078ced8322bf0a22adba7b2d2cbb6"
+  ],
+  "fit/view.js": [
+   8220,
+   "d338a6f6fd237a619a7f1e71794e0a1b430a9dbf22d2b6d9fb205fc308995614"
+  ],
+  "fit/words.js": [
+   5659,
+   "98c2dcaf39dc6e66b7559a7ff1d6eb2f27fa212f3009b8db28d2eadf3e92aae8"
+  ],
+  "fit/app.js": [
+   20780,
+   "cbefd6bad8cefa31372ba33ed2ed0d480dc1727cf95255053ba38d782245f16f"
+  ],
+  "flow/index.html": [
+   6510,
+   "6851c1ab31da0af403ebe481b1f3123fcaa55c7b71af37e64a6d44e1ef6fb61d"
+  ],
+  "flow/flow.css": [
+   7869,
+   "ba64232a00bdaf193899e376a6e497f1d1a2df4b3ba29ae09f9788e2be9b2b5b"
+  ],
+  "flow/engine.js": [
+   12154,
+   "b0534374d8d04b6c4cf13d2ecddc50c7cf4b76ad5962729283ba81f73d244ab8"
+  ],
+  "flow/demo.js": [
+   157730,
+   "5584a4020f23b14f2e5e1f25580cb9cdc349c8b695bc6e663c97eae8b49d3102"
+  ],
+  "flow/words.js": [
+   3962,
+   "7b61ca70d6d853f6d3708f1efcc9b5e394232fe94029f5a723cf73f222b08c3a"
+  ],
+  "flow/prepare.js": [
+   2425,
+   "70e5f2f423af81b7f529e75ba05e96bd82909f7cd8e69944573730f7d5105510"
+  ],
+  "flow/app.js": [
+   30097,
+   "8a689024954b1dafb034e809a8185f08f044cad92480816b8d6df93e02d97039"
+  ],
+  "folio/index.html": [
+   5472,
+   "384441e99249c9e03d1a98b85e9dade4c5c900e15c11d16f2b72d00be4c8791a"
+  ],
+  "folio/folio.css": [
+   4585,
+   "445e9a07f63aeb93638aaa5bee55728943d95a9cc5cf7c369b2f90c9de89c787"
+  ],
+  "folio/indexer.js": [
+   4789,
+   "41bedd63ce6a73cc0ff29a0735f81cf80eb098144aabc8c2298368051f1d1a79"
+  ],
+  "folio/sample.js": [
+   15397,
+   "34c9d1c2d1bc0c2f91f6813e3a3a78f5615cfc52745729e0ceb504bb4bb8e042"
+  ],
+  "folio/app.js": [
+   15543,
+   "974e1e1c9ae90592da5e64510f2fd88de047b2cf65af34a23f2a0e60f7c4f575"
+  ],
+  "gap/index.html": [
+   8173,
+   "a4405cf53935a08aabb94c002dcdf2a6a3b8d49c2ac6d8e69781f828c7adc71c"
+  ],
+  "gap/gap.css": [
+   12252,
+   "dfa18394784efaacc41aacb156935f5d00588ded683e8bee0f650b089ee992af"
+  ],
+  "gap/sample.js": [
+   981983,
+   "cd623989dff35fc75efdbfbab29aad4285088d56c7ab80c76c793991115bb167"
+  ],
+  "gap/plan.js": [
+   8477,
+   "41152e720a6ab5863cec8defcabdf77e8401588c35913fd5ab27590320533b52"
+  ],
+  "gap/keeps.js": [
+   1879,
+   "1ee14e3107d9a0727125069df974222826dbf939bcf7dd7349486b04a0e68e0c"
+  ],
+  "gap/sheet.js": [
+   6401,
+   "cbe9a9f021834aba926720fe9ed65f5377971f42e53dd660eec61591823e270e"
+  ],
+  "gap/wave.js": [
+   10145,
+   "e4e291d423cfd4dcedb5d71160ca74a2f1af35b859050900d6ffacaf2c168e5e"
+  ],
+  "gap/player.js": [
+   3160,
+   "dce9311e971ac74b7cb68039df9671a28ad1885310b6bd2c9ac418625d3f734d"
+  ],
+  "gap/words.js": [
+   5555,
+   "413bce86c84cb0d6ed5d37f02580c7ece5b9dabdf707a3cda133fd8ed4cc925e"
+  ],
+  "gap/quiz.js": [
+   7061,
+   "62dd5b4c7feb042a5cc6aaba4cb1c2e5509cbbda6e8e52166476e2c38597a3fd"
+  ],
+  "gap/app.js": [
+   35593,
+   "bed626d7e410463bbed45e6edc0fad70a460fb885b4733beaa9945eabe2fdf47"
+  ],
+  "grade/index.html": [
+   6317,
+   "bb8b5bcb316d3096b3e139c1b22c7afeaa68936edd20916da287d69eb6f9bbc1"
+  ],
+  "grade/grade.css": [
+   6061,
+   "c6039e049cd4636acd22d7fed941abb9bdfbce07d2b67160a9bf50bbf7434177"
+  ],
+  "grade/engine.js": [
+   8203,
+   "eb43ae6b2d22ef6ba4e900ee3614a15ce42619dd8cf9e85dfc76d15a0310d23c"
+  ],
+  "grade/output.js": [
+   4186,
+   "d0422fb804acb7dbe7924233f4c8e0bc31afb9dcf78f7ffbc57e076d27205851"
+  ],
+  "grade/app.js": [
+   13117,
+   "2b382b18aca29dc15392856bc1d1eaa9a6df782864b0efdb4041d767605fd575"
+  ],
+  "grid/index.html": [
+   5690,
+   "dcacd8c15e343f3e4a3f9cce24fafcd71e26be5ba1383514e5139a715413a73c"
+  ],
+  "grid/grid.css": [
+   14982,
+   "16dd824b46e3ffc9716bf41d6867110e63b16f62a43ba6496de7e77a5b1ed399"
+  ],
+  "ocr/vendor/tess.js": [
+   6447717,
+   "f832226765326448dc11b56c585af304a729887eace1de1e879775ef69759457"
+  ],
+  "ocr/engine.js": [
+   3927,
+   "2e59a80f5443932b352c5fc9b25b265ce0423448f0e5ef076f7b8d965174f397"
+  ],
+  "ocr/indexer.js": [
+   5899,
+   "8f86adbdf4f73b1d3cd2aa2a81fcceec803402aa8adbbcecb1a84875ac0a4ffe"
+  ],
+  "ocr/geometry.js": [
+   4690,
+   "3556567a2a22dee1f533a4b1afa791c75705e968f96794b215b430881b9d6aa5"
+  ],
+  "ocr/scan.js": [
+   6160,
+   "8b9ff720f677b4eb2f8a4f358eb9687c508e8e3a0c92f98027b7c4ae064d03ed"
+  ],
+  "grid/detect.js": [
+   12884,
+   "bc3f065e08ff87e0640b10e6cc2af1d9890f41ed8156c91204beeef7ea8df353"
+  ],
+  "grid/read.js": [
+   4451,
+   "73f0748e429d4a2268462aed8a34c26958d93a5927915cb9c17edd9347d907e2"
+  ],
+  "grid/model.js": [
+   7535,
+   "c2224ef40f8b6e72f802fd4f911c83c30408dad20ad614642ff29de4ec43089d"
+  ],
+  "grid/sample.js": [
+   2764,
+   "3a8ae825b5569ec2e9e9974f8a4e45380f704083e4e5b725d6943d5e81b18a19"
+  ],
+  "grid/bells.js": [
+   3217,
+   "849bb9bc1e41138492e98b98fbd11d08f0ea43e76427a8a89449475531090394"
+  ],
+  "grid/bell-panel.js": [
+   8829,
+   "6a9c5b46a1b0013d384cc1f339acb3224d70accfe09748fe71c8994eb0a2a0c7"
+  ],
+  "grid/language.js": [
+   10205,
+   "50c16c0bb3e0580de1d5384003bcdf3d42735f2c6f12c095f87c84908f44ccaf"
+  ],
+  "grid/review.js": [
+   13083,
+   "c8d8338ec8a2ae702c5de08e36a97ae68c70836aca3cff1f5ba57426d8769544"
+  ],
+  "grid/calendar.js": [
+   16851,
+   "ce47ba5620b198fb0220444018d3cfb9bfbfd0018cbe6e29f2f34994663bae07"
+  ],
+  "grid/app.js": [
+   14420,
+   "7bb4315a42e22023c2e1a907026981a296c20c4dc4339407b9ce26ce965f5d1d"
+  ],
+  "gutter/index.html": [
+   7119,
+   "6fd83cd4629559fd7e7bdd8e5b09ce71d35dc6fcfe7ce9fb49d03fd23cba78a6"
+  ],
+  "gutter/gutter.css": [
+   11800,
+   "54627daf0a23e585ec4af585191e2669265bcb5668c380276e676177d2b50b19"
+  ],
+  "gutter/engine.js": [
+   9507,
+   "45e5646d7e2dc67bcb93bda804cdb3ec65c3c46317da72b2eddf86535c6c8031"
+  ],
+  "gutter/press.js": [
+   3458,
+   "ba27164a6fbc545d60c9e1ff60f6590727fc5667370c45fe725085e6f8091df5"
+  ],
+  "gutter/inspect.js": [
+   4512,
+   "5d2ba310e2f9320ade8150e0b791252f5c2298fcd9ab4ba396bf72be629ba19a"
+  ],
+  "gutter/demo.js": [
+   8648,
+   "03a589ed157c231586fed143014987d37568c0a1b3c078450687d82547e5983b"
+  ],
+  "gutter/words.js": [
+   4700,
+   "2900783528e14cd1655dc1adc6e64bce849a48668f777068adf833b3917a3a56"
+  ],
+  "gutter/app.js": [
+   33869,
+   "56795e976992acf5043cceefb9beaf29ee808f64d646ee39eda435836b749444"
+  ],
+  "handout/index.html": [
+   6513,
+   "b7cc619fd39f0999a985fa4fc12ff957aab3d1be898643e62f8d0af86d299720"
+  ],
+  "handout/handout.css": [
+   4867,
+   "94467d19e2b3d011213bc4b751a4a0f280434e09f947ecd5f998b95ca1253eb4"
+  ],
+  "handout/layout.js": [
+   6731,
+   "dfa4ca7b862b3d3b1269d58b07cb55ea33a4ffed7c8e3adb9d05fa567e8d4293"
+  ],
+  "handout/compose.js": [
+   7013,
+   "bd181a9deb985aaae0c34ca5e3c81ea52156f2377e924e25e403479b95839d6f"
+  ],
+  "handout/app.js": [
+   15115,
+   "ff5903bb20fb9105e5caf4eaad35494c6f1852009dd3e3cb7250ce9928cdb36a"
+  ],
+  "links/index.html": [
+   8132,
+   "a17437a7443f323c4a1bbbc6e36184bfc4b18b39a1e0f48893a7c506cc1cf4a6"
+  ],
+  "links/links.css": [
+   8042,
+   "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
+  ],
+  "directory.js": [
+   4076,
+   "4acae4353a7194380c31584d7df2ac5ac5936696486cf5dd420dc5e51350af81"
+  ],
+  "english.js": [
+   16057,
+   "a025991c00aad7970db6e1ad25bd2494ff4b10ccdbb895068d6ff2ea83524375"
+  ],
+  "links/vendor/jsQR.js": [
+   268479,
+   "3763a2b1d914b36cc710d6ec771cefdb2d11e14ec49a3fce1f10f76a30157a96"
+  ],
+  "links/engine.js": [
+   5873,
+   "9448cc98b42143d2b828ff9b367331a1e9b358b8a12d8177bec736327bd0279f"
+  ],
+  "links/art.js": [
+   4553,
+   "76e170beb6bfa1db0bdabdb6a4ec53429788612f2918417ea59b282cd8ec0557"
+  ],
+  "links/copy.js": [
+   4052,
+   "c60e05c9bffc5154f4f3d4d7bfa9d991c9938ab63203428e25bfbbdbfea1b91e"
+  ],
+  "links/scan.js": [
+   5198,
+   "5d8f436bccbb31325ae7b98b01b2d7dcb2cadfb8363459bc54db231d949d7fd4"
+  ],
+  "links/paper.js": [
+   2704,
+   "1b1fdcc93d0cdafb88660db98c3429e9b3d6f1757dcd8df3686d1a41dbaa09e9"
+  ],
+  "links/app.js": [
+   18014,
+   "f58614262bedcdf29212aa4b761fe8b3d83259c1234a3eb9502b2310c711faba"
+  ],
+  "mask/index.html": [
+   8462,
+   "d8fc478520b85d5c4dde8ea238ce3a509391748417ffe991c0e2db2c5da76ef5"
+  ],
+  "mask/mask.css": [
+   9289,
+   "eed503d5779fe68aac927182fdb62120e15d0df40a94b9f4744a981dfb108ac9"
+  ],
+  "mask/recall.js": [
+   7145,
+   "759ec31ed60828c1418e9d00f8ec381304df56b571c9d911fbc5c5c730a01f49"
+  ],
+  "mask/sheets.js": [
+   8579,
+   "8ee08771eb1e3ebb2a7d48c21cc8d2bce55c9e07466eb8990555ac3dd5cdb5c3"
+  ],
+  "mask/sample.js": [
+   7768,
+   "1f5775f867948079629a3803df58c27014ca1e2572dd641d716ddfe27bd3cf33"
+  ],
+  "mask/editor.js": [
+   5554,
+   "f017c56a950739b96f6a38fffa8ba19b93a4bad293eb02a1b9f855c1b0d2e4c8"
+  ],
+  "mask/words.js": [
+   7251,
+   "80eaa9d67f759ae2708c4363ad4f3f82c70bc7f8341d9c6d45c37189e658c739"
+  ],
+  "mask/app.js": [
+   26827,
+   "eb6c702be571cd85d42db60c3f517e263cc1ea178c5ca6b09a92491849b9c9ae"
+  ],
+  "meet/index.html": [
+   5115,
+   "805331373dab24d06224a319b91ce108095476efc4830c813aae662e158c6600"
+  ],
+  "meet/meet.css": [
+   5833,
+   "c55db1d2734f6c1b159024a3205e25409e83697bed8f968c778fb9f4a817600a"
+  ],
+  "meet/engine.js": [
+   5888,
+   "f0800e59fac3e5f63a20415a241d6b23e6451a9a5cf0c606962ef10ae08332df"
+  ],
+  "meet/app.js": [
+   20131,
+   "7e105b175f65221e9c4c1d8f72071acf887bca2202612aec495926f6dcbe9ce2"
+  ],
+  "mix/index.html": [
+   9867,
+   "36bf8254c1b7bf4abe9add7e7c68f8c88ca0605eed8b237afe05cac747ff191d"
+  ],
+  "mix/mix.css": [
+   9887,
+   "35e44299c27ec0a8b02b1702d1be64b46e083cea3f1ea30456cbb8448f7762f9"
+  ],
+  "mix/designs.js": [
+   48999,
+   "f34610d7b764aa9310af3037f3fd62c6232e1ca7f20829c81a45071ac93f8e90"
+  ],
+  "mix/scheduler.js": [
+   21612,
+   "c30fb7b5a5d38bf3d0d30bc7149660eceb55b49a65ecc2df402b668619011d84"
+  ],
+  "mix/records.js": [
+   2413,
+   "3930adc43f693d0bdd3f637c636ce88dddbd5cf8990a42674d8f6fb8a1c4752a"
+  ],
+  "mix/copy.js": [
+   6938,
+   "730b118d2cc5a28d19f52fc989e65822171961220db94a1d8fdddf7bb83ea88d"
+  ],
+  "mix/app.js": [
+   29313,
+   "ed6886d94844d92ef9907ce4da799e9240dd26ae8425d8c918bd71ec25ff7c51"
+  ],
+  "motion/index.html": [
+   5822,
+   "94bbf8550eb8befe79dcd74adb9ae5bb9564a8beb29389f69a6b8de24ebb2198"
+  ],
+  "motion/motion.css": [
+   4788,
+   "898c7fd1f951258e1b225b4fc0fc34c90478734962f1dc6683101be253ce9d97"
+  ],
+  "motion/kinematics.js": [
+   6709,
+   "1988e8d9beec12f0b3a48d581413f81bf556bbafe80058e3971feccf8be50a60"
+  ],
+  "motion/chart.js": [
+   4083,
+   "8ac0c68ea059b64fe5314e9f24b5b2f3515eb72f175d356389c208bb6a049eed"
+  ],
+  "motion/input.js": [
+   7124,
+   "3b29ba3932edd8e59d11344d7e57ffc83bd7c4c94a5e414ecc4674e5b2f2ffbc"
+  ],
+  "motion/app.js": [
+   20018,
+   "74ae418dca983bfee078a170c04d026400145d110427f8fdacbfeffcd5077cf3"
+  ],
+  "notebook/index.html": [
+   5182,
+   "de761540fc66d23f0fc1f789f6eceab27f369e5fdabad173980e53f8c650ce16"
+  ],
+  "notebook/notebook.css": [
+   6535,
+   "e399ff028970237e2e378e80f11c28872cfbcaf210596262f8be875f8f08c063"
+  ],
+  "notebook/vendor/python.js": [
+   239693,
+   "cf88b54c75296465802a41ab16437514374d3bad3d8d19aeb353b70602cc7443"
+  ],
+  "notebook/paths.js": [
+   4184,
+   "65e2738c6262720fd1bb401b5679305c56e5bf59223eb551c3adf40557763e6d"
+  ],
+  "notebook/parser.js": [
+   11923,
+   "108179d328bb9bdbb691b6ce3df1679f07abfc21828b2a4e2dc7e23ad7187d6c"
+  ],
+  "notebook/document.js": [
+   6950,
+   "b5e4ef9215a394077d689b2eafc1ee958f88c6dda1e4ec636bc5e301c6a9c7ce"
+  ],
+  "notebook/pack.js": [
+   5090,
+   "3dab86cdeff065af1f270284eadb2a1ae8e6cf44a51f158247e5b584d3ec520c"
+  ],
+  "notebook/demo.js": [
+   1660,
+   "eea00d77cf334b8f58bd532b38432a9b35b2351c0ed55321473dc06861f142d3"
+  ],
+  "notebook/words.js": [
+   8754,
+   "127ae3a0c15473dbb939b3da949cfcdd1ca8de6e918182ea00fa3ccbe9b94125"
+  ],
+  "notebook/app.js": [
+   19296,
+   "15dc6bb683ed78ba506597a5e6c2aeb5e7e91828349eb483a5006697077eefef"
+  ],
+  "notes/index.html": [
+   7658,
+   "7aea93009d229a0f992fbb1be8419bef8f3ffbb3876db2c6dfd36051c1d5c6c7"
+  ],
+  "notes/notes.css": [
+   7675,
+   "d6156c5ea1316c9ba06e569460d6dde8c439347f0cea410d6b074cdfb72315ca"
+  ],
+  "notes/read.js": [
+   6370,
+   "6074ab98b988298e77a0dbd9074b874bd0d059e2f0e463389546fd9bb9d54f16"
+  ],
+  "notes/pair.js": [
+   5205,
+   "036c60246645b6cdac5682f5b78aa6450f03de94f4ebbd338b090a124f41d7f2"
+  ],
+  "notes/images.js": [
+   2431,
+   "f675934db1bf1ae2a242a9891359a1dd02bb51896ffeb94fff7194ce3210369d"
+  ],
+  "notes/sheet.js": [
+   7929,
+   "21a315a5049d4189ac1d3b5043d7807b51a474f795dc528f4c96df7dcd662a6a"
+  ],
+  "notes/word.js": [
+   7932,
+   "99a6657ea7e9674fa092808d3a9ad5f6bccdb4eaa11126717a3c89644663e8ab"
+  ],
+  "notes/example.js": [
+   5951,
+   "c9a1e24e9222af867ad3462eb13bb230fd39ab479f1a23581590043611f4ef09"
+  ],
+  "notes/words.js": [
+   5647,
+   "52290a39e8fcd261defef0c136ae0515bf9ff1cabb6530197c27cf6a9f4a3890"
+  ],
+  "notes/output.js": [
+   6777,
+   "92ec85a6d10d5a06989bb22082b2a2e33f36653880fdd65c92ba8064f59aef4d"
+  ],
+  "notes/app.js": [
+   36274,
+   "cd8108d27b4018610e0fb8c2bdefb169915c5f250ca774d6aa03fbbf16115623"
+  ],
+  "ocr/index.html": [
+   6433,
+   "8b51afc64f7b7ae50f773126a6c3f7639175f006b9d52bfd6ab7fca2095d3ac4"
+  ],
+  "ocr/ocr.css": [
+   13325,
+   "1407334d2e895c6beae03b64b0a351ddf21cd1329bf2eafa3cfdf91efddbb921"
+  ],
+  "ocr/font.js": [
+   1377,
+   "772977162b297608c530726d40cbcc4477e5246ab97be77171ca9622290bb8a0"
+  ],
+  "ocr/searchable.js": [
+   6050,
+   "4c1f3f01081499077c0ecc89170e0e51f37cf9f86089051ddef6eab6ae079af5"
+  ],
+  "ocr/sample.js": [
+   3977,
+   "49d8d879775f9745d5a1f03732876c10be501d9772fdaedb998f312f6cd0e94b"
+  ],
+  "ocr/words.js": [
+   8574,
+   "1dc3cd4014f91f8389ea584d4bd948ef05387dd2ce190492ab3d3a4b0b4d0a70"
+  ],
+  "ocr/setup.js": [
+   9050,
+   "4a52b467d2d6ceea25b8865d36a49c69117b4ff3f159a94dd3f7c488f94954a5"
+  ],
+  "ocr/app.js": [
+   31805,
+   "d2fddcdd744b22857f1be275d37f7562d3f324f0002495edbc9d7e2ddfb39b3c"
+  ],
+  "pair/index.html": [
+   6292,
+   "6ec921b139e0fa3fe1d7adfc36f17322c4e1aa9e1819795b8f719def57a9fb29"
+  ],
+  "pair/pair.css": [
+   6101,
+   "8c91bb1f81537043fa5673f1ea822b5cda6e7297056cc0dbc5cdd0e595999d0d"
+  ],
+  "pair/stats.js": [
+   8387,
+   "162074ae18314690656b555808ca281f58f067c2eb593336af25f4ab26fc4c6f"
+  ],
+  "pair/output.js": [
+   8164,
+   "7def8473f4932d79a9d3f20e37aff4620be0791008774bfc0d93110609fcfb8f"
+  ],
+  "pair/demo.js": [
+   1136,
+   "d83f5fe4c3f6e081ced72e7b4a935347434fb82586fff74b3c1dc0a090af0665"
+  ],
+  "pair/app.js": [
+   16263,
+   "8e23ff06bd4841faffe3cc33ac04f2ebf4bbfa865a1a8940bad69b910d9f6cd6"
+  ],
+  "peer/index.html": [
+   6023,
+   "649bd55e49953cd6756e3fa1e23a748785ee580b1f7e7c36c49afcbda5fca89d"
+  ],
+  "peer/peer.css": [
+   7179,
+   "052da528f07ed0473e8943f8281f6cd315613cf1b35b927bdf5eec96c0c55494"
+  ],
+  "peer/match.js": [
+   10488,
+   "e622b68af64a7bf6b98b0474ce0def7a3787ffaf3219ad28d15aeb1cf42ffbac"
+  ],
+  "peer/ledger.js": [
+   4492,
+   "d0270b22b987ac7b0425b8b0d2cb8d49cb36e854b4176924dcc8f890d4cd193c"
+  ],
+  "peer/app.js": [
+   22639,
+   "216b370450f97a8fec4f0844b5527cf5fa2d716037800fb0edbb39f74d6a77d8"
+  ],
+  "pitch/index.html": [
+   6232,
+   "6e3c3d555b3ca16a4bb3760e8b0741ee32f3d62bcf3c0440d725dacd9b3b0dcf"
+  ],
+  "pitch/pitch.css": [
+   7322,
+   "5a41f23fbcacdcf1c914ebf82996d68e93655564d4e300a1779a49fae77b4dbb"
+  ],
+  "pitch/coach.js": [
+   9143,
+   "81e7ce857c5a163ff16cd721cd11cad29847def8e6a111648b8ba3a70e2dbe5a"
+  ],
+  "pitch/screen.js": [
+   6071,
+   "389dbf8914a726d703cc4633fb9d47561bc37d80cda5ec415bd5e7af7034d5b4"
+  ],
+  "pitch/app.js": [
+   23087,
+   "75d00cce750a0bd46c96142e99905a9ac676d052496ec845068936f0ce383c79"
+  ],
+  "plan/index.html": [
+   4633,
+   "bb44ec45c4f55bb43beb586835ee5a6c5bddf03f14fb7f467601cf56072de024"
+  ],
+  "plan/plan.css": [
+   7134,
+   "50dee63dd5c0e4c5e0d1312e673020d7443d435d488354858b0f0678704d6c21"
+  ],
+  "plan/terms.js": [
+   10364,
+   "2df6e114a779b20d286f3f0487cee0882eae2159355c8fae791a81a263506b0e"
+  ],
+  "plan/search.js": [
+   4206,
+   "3d42cdffefdc4732e21d866d3067a6f24267e6d99bef458705c78613f10fb283"
+  ],
+  "plan/app.js": [
+   22624,
+   "abb10d209632640825ced778555cfd771be2f4554cbc0927082261c0a20727b6"
+  ],
+  "plot/index.html": [
+   5499,
+   "19de2a84d5ef449bf2155d5d6486d42ad6d7a20fe75330624761f489e0417f03"
+  ],
+  "plot/plot.css": [
+   6037,
+   "de07a1379feab05a68d8e79015b691f10128dc366365ca2666b89582a398175e"
+  ],
+  "plot/engine.js": [
+   11968,
+   "cad08dc8ac4424f1aac635a89bc020720b557a622a0c8b0554758a5996dcdc35"
+  ],
+  "plot/demo.js": [
+   2796,
+   "4ab4cc7e0e649c698ad911cb20a59f3da330141492fd0d90bec209645a33d23d"
+  ],
+  "plot/language.js": [
+   4610,
+   "7634aef78b49f34d1d5fe665d55294198b7e81738e5d6f449355901857c352f2"
+  ],
+  "plot/surface.js": [
+   9865,
+   "81d6d07f1fb32952669813ff3c3f15e3a2b79db6ebe7c4660d8270808f4d55a4"
+  ],
+  "plot/app.js": [
+   34812,
+   "0ce43924630493c896a86dca1691c510b05ce374bac7271a8cf351a1f2d48bab"
+  ],
+  "poster/index.html": [
+   8618,
+   "9e385ed638d558024f5247655ecedb62aa3c22ae085b42f405a0792af17b85c8"
+  ],
+  "poster/poster.css": [
+   7295,
+   "3341df04463ce3a77d19fe90e57499e05402bbf1954fcd6cdb511152b3fd6219"
+  ],
+  "poster/layout.js": [
+   5544,
+   "5e0f054447885ecb4b2a7480a6a52002cc4486c8d25bed1ebb0d272e51a95ce9"
+  ],
+  "poster/seams.js": [
+   4744,
+   "f1dd40948ec38d1081bbe0aad6681f1dae2b69ba771ad98c5e4a444cb283387b"
+  ],
+  "poster/guard.js": [
+   4136,
+   "0c8ab3718a6a02c46e1446d5ddd5037080cdde328217b1c8d45dd00c6503cee1"
+  ],
+  "poster/compose.js": [
+   10428,
+   "b843ebfac8bbd9867abbaa160271b0a6c5bb0243bf24c2146de5222ba5491174"
+  ],
+  "poster/files.js": [
+   5269,
+   "108282582a356c4ae7c5ca5fec7d57d259d1c5710092fa6bb6fcaf0710387c98"
+  ],
+  "poster/example.js": [
+   3588,
+   "38b90bfccceecf109bbaeab4a3831be1d9807f4aeb26524c495058050fa29663"
+  ],
+  "poster/words.js": [
+   5181,
+   "daab82fdb0e9a223bc6b7bc4c144bc21096bb5006c2afc29f0e9a55e8d35be15"
+  ],
+  "poster/app.js": [
+   29224,
+   "63ba3810cbac1507574f790111bb090e83f5e0d477578e196f694159d4a61b91"
+  ],
+  "rank/index.html": [
+   4862,
+   "97d0821bf4c061b3588f71b460f45cbae081bc76d5a6f23e6b8eafd6bdc38722"
+  ],
+  "rank/rank.css": [
+   11134,
+   "441d0719cd24d414a155e006fa4f2a9d0ccec87fd3cde243251f992c9f22390f"
+  ],
+  "rank/engine.js": [
+   14722,
+   "dced8886b723dd251383d971467cc5d6dc1dec633a11e25145573f3a8db5d0e3"
+  ],
+  "rank/input.js": [
+   6213,
+   "a4ca2048c3e61b66bf0c95c9cd9b82f8e5c06843b88e446d07c2286fd23d5119"
+  ],
+  "rank/words.js": [
+   6590,
+   "fe8939ee0ddb2bd11c69fe74ae776e92cf6cacb138af627d8d6136d44dd53418"
+  ],
+  "rank/report.js": [
+   6390,
+   "5f111eb263751e755e02a7291983f09494e98766597d0378edab56ab8d0f1078"
+  ],
+  "rank/app.js": [
+   39668,
+   "f30cefdcb1bc5b9dbfbf39e46639f22cc13881a005d0d62d9acaff69692fbb42"
+  ],
+  "receipt/index.html": [
+   4204,
+   "02746d534625bd91a44d8cfc91f4b50f35e645b35aac13f68646ec9de4cf852c"
+  ],
+  "receipt/receipt.css": [
+   10801,
+   "711390cd4f0e8607a1e649f1d8d9ffcecba8cde8311614727448d3e4c850b3fe"
+  ],
+  "receipt/match.js": [
+   9195,
+   "3cb42885d2f70bce26ace3c67cab27d61833ec898749bdf21559438cbd4a5cf4"
+  ],
+  "receipt/records.js": [
+   7041,
+   "571cd5839475baaeef21418d2e617699fa71822cb5b81d5e4f938bfa9a6a7c21"
+  ],
+  "receipt/language.js": [
+   5854,
+   "9bd32531aa66d9bff13ba180aef455b042677941079c7d04e288ff61e7b7fb05"
+  ],
+  "receipt/app.js": [
+   36180,
+   "39b5494e196d52cc1c1c8d3fa2defd2818401dd65f4d577108152646c25e7835"
+  ],
+  "replay/index.html": [
+   6284,
+   "5259bcbec67c1ea265aef3de81cde32a9a5a84772f654fbd34f7f46150bbce8e"
+  ],
+  "replay/replay.css": [
+   4107,
+   "c3361b2a6b85e58710dd9b51dae3a06c362d5c33f983f0872693e76f29d3c605"
+  ],
+  "replay/app.js": [
+   19805,
+   "c18888c9d4fa38feeca4f0007c3a3cc93b39c92168bb3ff22b4f1f207d9f9012"
+  ],
+  "review/index.html": [
+   4507,
+   "01f026e0ba17f6fea4a83b22891418d877acf2411917badb1adbf40db7041420"
+  ],
+  "review/review.css": [
+   8136,
+   "1cc5d0c8c7c41aacce0d8805d08307a2f05a5b56e3930b73f989681ca01cd6e5"
+  ],
+  "review/clock.js": [
+   8154,
+   "759e46e474b84a3841b9a9a2247cbab40a67d7d07c0434700d729b5b0b8b9ba2"
+  ],
+  "review/flow.js": [
+   5053,
+   "d132e136eb8517008cccf37d2a66fc6606da9a3295f2ae8e56e2716d7dd14cec"
+  ],
+  "review/output.js": [
+   3662,
+   "8b68ac439e8df50ec3a6f9ceff459a75edc3439a5445fff5acf4307320634fc1"
+  ],
+  "review/app.js": [
+   27632,
+   "4dad0bf15097d5309ea13f7250c905bfd183a124b5654749f817fe1f64d310d1"
+  ],
+  "rooms/index.html": [
+   5409,
+   "de4781079d05d05e9c37d85c718f16403f11033ed2bc145cacd594d6879b5b72"
+  ],
+  "rooms/rooms.css": [
+   10086,
+   "5ea550adbdf657a5142e95a134020809fdd594473613211393de3d29ca280971"
+  ],
+  "rooms/routes.js": [
+   10553,
+   "0a8d64fa8da5903e0e2da022f63a43778b3b55f00659d44904f994ff2fd1d09f"
+  ],
+  "rooms/records.js": [
+   8008,
+   "a94407bbaea2f1557b4389018026c0a14d9ba8ea5d926c693f4a1ea8228e3a75"
+  ],
+  "rooms/sample.js": [
+   1088,
+   "5c77e82142f5ba91104ae90e2e74b32fa4b72b26c8215ddae9efb9ec51124f56"
+  ],
+  "rooms/card.js": [
+   4989,
+   "658b8d77ada7434663ebe4561a74ffff2cebc52613fbde11902ab166843ee189"
+  ],
+  "rooms/copy.js": [
+   10993,
+   "ad95ee615d2c2089d5303d278a194aa6ee43b7ccbba47bacd516ea8a9a67b3c7"
+  ],
+  "rooms/app.js": [
+   33653,
+   "ff969d83a444c5483d3c58c318afb4d0a67cea1f9ed682ffbf24a909dc7308c3"
+  ],
+  "rota/index.html": [
+   4346,
+   "111d60a1974763a923557277e51514585dc478a1deedaefc3a15c9cddb886c10"
+  ],
+  "rota/rota.css": [
+   5701,
+   "fe24496cc598ad0c03a785e6fd9e641d571c259a83b7ed0a6d8a2baf63aef75e"
+  ],
+  "rota/solver.js": [
+   9738,
+   "5cd8e053bf43a5032d1623437b985c97090b36afd2e0e8dda10fdf3423188266"
+  ],
+  "rota/app.js": [
+   14131,
+   "119a55206affeebac9ed8cade7b58a5295ccb47ebc48520de7320a0012a2e0aa"
+  ],
+  "screen/index.html": [
+   5820,
+   "df350b6f83327becbec27b73e254c4c1e503c827e64d99d316bbbc4a3a24d184"
+  ],
+  "screen/screen.css": [
+   6467,
+   "675e8ffc1fe08911a49fa8332bd76b903689f26ccf1f2c8a0e426221ab776feb"
+  ],
+  "screen/core.js": [
+   11108,
+   "f8d6130ba8b01c8473731007973883c3f0910a295a5579b192d1532f92473cf9"
+  ],
+  "screen/sample.js": [
+   3028,
+   "6e2fbe0f88e2486294c4775829c27eff65703e778ff45bbf4e2b520397b429c7"
+  ],
+  "screen/app.js": [
+   26093,
+   "895b738f2e99322fb60a3133566b07eefe49ecaedff01e4a7aafbf31caca5943"
+  ],
+  "scrub/index.html": [
+   5708,
+   "444f6ead7b2dab8cc6cb52f5b6c083bc1ce154e642d24de978e4b9701814098d"
+  ],
+  "scrub/scrub.css": [
+   4343,
+   "4d0fbfee4d4a400eec89a8d2657317bcc5a5d0d9130250488eec122fe255edfb"
+  ],
+  "scrub/demo.js": [
+   4716,
+   "e1734933f0cb4849c0212a7ea730517012e6fef7c5502302d51a628ec44aa7fe"
+  ],
+  "scrub/app.js": [
+   18120,
+   "95f164f02bb092c5d25a9e377d516a42bf2b2cc7e75d882fdddcaf7581c886b8"
+  ],
+  "share/index.html": [
+   3765,
+   "920764348bb4a6874cfaf633dac5f6638ea0f011791395658a1881c0184fcfc1"
+  ],
+  "share/share.css": [
+   4689,
+   "0c683743af0a8aee52cf640bb865ef55cb0bc4cd4a3aaf9072c313d074ece5c9"
+  ],
+  "share/ledger.js": [
+   8499,
+   "75d07f7e2877bfb37de04027a8b86994ad7a01b5dcb2316ea7e81c69e844611e"
+  ],
+  "share/app.js": [
+   15637,
+   "02fe0cb0138fbe468c1c34951e2ef73685e82473369af22836bb0a1d44ef9779"
+  ],
+  "shuttle/index.html": [
+   6648,
+   "eaddd313d7e46e04f5276a14ee8b301996594e9c4b40c901c66f8666119e122a"
+  ],
+  "shuttle/shuttle.css": [
+   12691,
+   "ad1649bff69e06192746627edddc95606382108fdd8fff29b7d2e4d892231f01"
+  ],
+  "shuttle/routes.js": [
+   9955,
+   "d35e8483455521a037d633398904cf7f3691b968b56c5ed927289c312daf3aae"
+  ],
+  "shuttle/records.js": [
+   6309,
+   "9a37d8c298362d00bda1b891734c1a79614ccda68fb6e41250fb3dc6711ebf38"
+  ],
+  "shuttle/sample.js": [
+   1874,
+   "24314448fd065a177f664eb3c0d891047b67334402da34d49e653a7f84cbd092"
+  ],
+  "shuttle/copy.js": [
+   9141,
+   "064c86c382db942dd6aeaa0defa9cab1cd23985d90b9f3e6c0f74ec0ecd23bfc"
+  ],
+  "shuttle/app.js": [
+   37371,
+   "eca2cec068a890485bfeb840cceaadc64557d6fcf91609c9f0e1418de7469c38"
+  ],
+  "slots/index.html": [
+   3953,
+   "7e9d2cbd5e8ff554a0c8eae0af83c42dc5a1fb54ab293eb291179c99876d7e73"
+  ],
+  "slots/slots.css": [
+   12814,
+   "a094c9889f937106a78ba5245efbc336b51b30c0a3bd60c408f722eb635910c0"
+  ],
+  "slots/match.js": [
+   10206,
+   "c1e75194f21aabbf510a2de663cad2957bec8762138882ec24f3b280fdb74d3e"
+  ],
+  "slots/forms.js": [
+   9320,
+   "04d9262997dbed273517c335f1b6be76b9009231442620c41c18682a9570714b"
+  ],
+  "slots/language.js": [
+   7815,
+   "b32594903648d885961a0310a3699f43aeec3471a3605537de8da22367b9269f"
+  ],
+  "slots/app.js": [
+   39362,
+   "8c6fffbb703281ef1fa169991a0b42fb455f5bc160b229a34c13b955aab2c258"
+  ],
+  "spread/index.html": [
+   7202,
+   "714e6f4f5167a72b18327263ca6e2e53a55d242dea4e56502883719149278e97"
+  ],
+  "spread/spread.css": [
+   11052,
+   "b6dd1a426885b054c7d2386bff55a0ea021e970218f5496fa597e7765a11e059"
+  ],
+  "spread/split.js": [
+   10567,
+   "491c6733ed8f16d9480679abc797536a37f3cfbec5181f1595425346d5457b6d"
+  ],
+  "spread/pdf.js": [
+   7540,
+   "d45b88213df3306c29eed0283118892def64a2d22c337df91f7051b60cad5ac2"
+  ],
+  "spread/sample.js": [
+   5905,
+   "80db6ed9e84b635379a1a771d83d340529c8be66b47e6dc09c29d53ead2234f9"
+  ],
+  "spread/words.js": [
+   7291,
+   "4eaaad3aea78c27e180f386754a027380d5c0d5d1d7f312d14d6703bf3f5274a"
+  ],
+  "spread/app.js": [
+   23891,
+   "7662dd7f78219b0af3204686044084d9c09b4e2c094d0a23d1609e8fb76da201"
+  ],
+  "stack/index.html": [
+   7246,
+   "d731234b5375a834d72629e54dd5f22ef26ae0d9800e88eb3933c7e16db8390b"
+  ],
+  "stack/stack.css": [
+   7836,
+   "01912b121ddb32c03bcdb448279c52076eb2cefdb506ea1b97a08cdee5ad333e"
+  ],
+  "stack/vendor/sql.js": [
+   983577,
+   "3791bc6abee929dc842ce408d184396e5f538f3a5645755a004211b22a42815d"
+  ],
+  "stack/package.js": [
+   7834,
+   "63d2bbf9b860806a00a3f40f6b3c82d1fd27c854c02feada3f4ec43e70700073"
+  ],
+  "stack/table.js": [
+   7901,
+   "a0a28312f482cc5f70d52032eb268967d5e8f54c4cadac78804b16e0e9e28846"
+  ],
+  "stack/pictures.js": [
+   11963,
+   "3a017e405554caba83acce9e3b22e9b7756b4accd2c1b19eca256dc1b2b56702"
+  ],
+  "stack/draft.js": [
+   3607,
+   "9d952c34394e7c310556e3d0cae199b54f67d99317a00fc2de40b5d9de796365"
+  ],
+  "stack/words.js": [
+   9893,
+   "1a942fe8c1fc0de040bbb8d3098aa37a36bf874dda83a3f9b650aed8dcaba0f8"
+  ],
+  "stack/example.js": [
+   3751,
+   "3b1411fba1f078115b26b11b4c78331a5cdeb1e53cb22e9c42cc51c7bcf99e6a"
+  ],
+  "stack/import.js": [
+   9625,
+   "5985f7c1f52e3636536583b75bf4a0e5bee1879584b3253b7b21fe476113b851"
+  ],
+  "stack/app.js": [
+   17685,
+   "d360b92ccc36aa250931e4a2ab3f1a49fea146a9295850cf2473d9e6f207e939"
+  ],
+  "survey/index.html": [
+   5286,
+   "a728d062ef0a16c674206ebb04fa7356be1ea4e310bdfec31529dc67a6ec2dc0"
+  ],
+  "survey/survey.css": [
+   6315,
+   "f8c2903c77d221a9d39fccda02e8850257d56039be793ca0142a2a22a34b0b69"
+  ],
+  "survey/engine.js": [
+   7340,
+   "9486aaa17f6a0a4a7971776c6d43d19b6dd2edcb39f6c44cef0a65bf6ef8613f"
+  ],
+  "survey/demo.js": [
+   648,
+   "6aa586bd9fa0e81cf12ae587380a775b8a6d1ad9aaf106246ef45c8ad068fa0a"
+  ],
+  "survey/output.js": [
+   5569,
+   "71e6dc379ff2cbc57760acf9732dbf728b671f658fe50ea579405f9028b63e68"
+  ],
+  "survey/app.js": [
+   16164,
+   "1cb69f90c7e023ebb3417de0c382ae4eb0920906a7de50bd4cb0d5c0756b31f4"
+  ],
+  "swap/index.html": [
+   5611,
+   "2204680d83287d7f80e15495e99b494b100c5ba612db8ba92ab107b23c7807ff"
+  ],
+  "swap/swap.css": [
+   10235,
+   "25432604762e3d26a17cf1012e68569fba276aafeb3148f6114424009f09ff7e"
+  ],
+  "swap/vendor/highs.js": [
+   5702843,
+   "012e834f09f32df45918ef86499915284452fb968ce5ffc555a48009a44b893a"
+  ],
+  "swap/input.js": [
+   8140,
+   "1e6e1283242e0fefa5673cc273e8da055f08397f4f88436fc10c81bb65fb38f2"
+  ],
+  "swap/solve.js": [
+   10464,
+   "c2a19af8621177c1b090f430e4b11cf2277cd19b2a000e37d27ea0f471e2b521"
+  ],
+  "swap/mip.js": [
+   6904,
+   "c807aa4e6772d8180ba0081db39c682b64a7d13002b41edeabf7ce50fa430fff"
+  ],
+  "swap/engine.js": [
+   2806,
+   "35a54d7ac623d08f66ac30d3af1d499b6561661ef7aa819ad803be11fc602561"
+  ],
+  "swap/plan.js": [
+   5527,
+   "ae39e92a8ec508a96cdad2483bd2cae3534f8c2dd1cc3847b74c5900c2262c38"
+  ],
+  "swap/words.js": [
+   5259,
+   "674a06db3ce32b5c89afda7a274ff6b9b23febc416cf821d92dba9b542ce5f81"
+  ],
+  "swap/app.js": [
+   39709,
+   "716ef86d8204ccc5d60d6d12b60db87f34175e2e577e963d0b4cee2d4d2b98f7"
+  ],
+  "swing/index.html": [
+   6689,
+   "5718508cfea63e6bf63fe424c2149d8f5ad7ef09c94f35355a72ba0aefca6aa1"
+  ],
+  "swing/swing.css": [
+   8746,
+   "55a8d7fef21363afa7eeb887d732031ec6f3adf4b5a5de6a82040a0fbaaa3ed9"
+  ],
+  "swing/ingest.js": [
+   7025,
+   "55f85a33a26e1f19dc956e9501e801a312be2e302fa6ab62c02b3db58da1da33"
+  ],
+  "swing/meter.js": [
+   10431,
+   "e23a218a923f88db693bb8b1ed7e8143b3c01cb83cf33c78919146f01878ff23"
+  ],
+  "swing/demo.js": [
+   1536,
+   "76583393161a8a488362777be6834575eba757af2e5eb7b395b55912a1345d00"
+  ],
+  "swing/words.js": [
+   4596,
+   "3696ccd02a70bd79b440f5f5040afd95ebe47a3174ee428622bb2c3dff3125d0"
+  ],
+  "swing/draw.js": [
+   11257,
+   "9bcec03d6ba9f6bbc3f2db2d4724157d2c0ed8d8b1581f3460e318c70a0d82ad"
+  ],
+  "swing/app.js": [
+   40834,
+   "6aef352455127a3e6cb58c6c77b800c3ce30888478a1af1fbe9d536231c79f97"
+  ],
+  "sync/index.html": [
+   5836,
+   "a5ee9ce35e23827e538c98c78303ac8d3e28aed951f43d31de1b712d160af4a6"
+  ],
+  "sync/sync.css": [
+   6814,
+   "7af6d1444ff29f6e82cec846e625f98fbaaa6ae5917dc155569060b80ffa523d"
+  ],
+  "sync/language.js": [
+   7193,
+   "7a05a0ccabbd4018fd043f062abd53c90ced10027ea31770616d8b605f6160f2"
+  ],
+  "sync/visuals.js": [
+   7078,
+   "9bb4bf53e037b5b73d1bf9098eb36049dacac5016cf3db52ccc37b288289ddb2"
+  ],
+  "sync/app.js": [
+   23758,
+   "7919c4570ad56a0e0e2194d75a7c02609f46667dfdb7300ac5e2e441cd571c0b"
+  ],
+  "uncertainty/index.html": [
+   3924,
+   "8a5e239fa5b9f1959ee25a1230d09765c63513f58b7cb04ccb3c129412fc2dc5"
+  ],
+  "uncertainty/lab.css": [
+   7316,
+   "408889914bccac85c1d10957bb7cc9a99dbb84ac512332465b31fd10d6fd63a2"
+  ],
+  "uncertainty/math.js": [
+   9391,
+   "4aa955ac260b4191d5d3c1e46e5105ae4f3a3c39c7f298c7b4cb01d8efb565f5"
+  ],
+  "uncertainty/model.js": [
+   12011,
+   "3400fbc72ab6ab705ede0c81608b00add5a2d70f0385c4cd9c18fc59e6eddd87"
+  ],
+  "uncertainty/examples.js": [
+   2134,
+   "4d55b2fc94dcf8f0422bd44d2c800da58e1f9d3995a8ed37c6313fedb7ded7e9"
+  ],
+  "uncertainty/language.js": [
+   7749,
+   "13e13093bccb2fec22c6ef11cb207547046d9855e70010d8792c20fc54634e35"
+  ],
+  "uncertainty/plot.js": [
+   3614,
+   "745aee2d4c9e839a6d3ece80da269cf3b0d4b69d3f723701207083785d901206"
+  ],
+  "uncertainty/app.js": [
+   31698,
+   "12987902ef27a03e80aa54d4b003d966e0c76dcc5e21130940cb514b80fd8ad5"
+  ],
+  "views/index.html": [
+   5180,
+   "6c88f85dfe6d6b4053fb14273a977dc3bbdf7c38cec5f673e3db9a1dedeaa8ea"
+  ],
+  "views/views.css": [
+   7763,
+   "55f4fd633648b5f1e5ea6e394e20eea0bd2c14d7481f091b9a54ca5b9e060023"
+  ],
+  "views/solver.js": [
+   4276,
+   "8bbc5a9cb8c861931eb623df5985c3a3857510f28394b23feccadf086267c036"
+  ],
+  "views/projector.js": [
+   3168,
+   "65c605f6306f98549280b6096ec51440bf8cdcd8f0d7aef9e0494c11a2dc5484"
+  ],
+  "views/language.js": [
+   2932,
+   "643e0c0986b4539b043d9a8683a5fcd60288da2a3f365c07f264c60fb69354d6"
+  ],
+  "views/app.js": [
+   19702,
+   "f68a6896a8d97556352927aace8c288612326226485a34d4f3e3cea816a865b9"
+  ],
+  "vote/index.html": [
+   2939,
+   "4c84713080914d3be41ef4e3be2f3a82ca5ac513faff47b1daabcae821bc84fc"
+  ],
+  "vote/vote.css": [
+   8491,
+   "f8f9d43101f618411c104a3200316d2322bd4e58c8e876d219ce5d88f01edad5"
+  ],
+  "vote/card.js": [
+   2679,
+   "b5e6503af4a339fed03bbaa8e23d5923d4a559bd8dc24bf648a0bb836f3f40ce"
+  ],
+  "vote/scan.js": [
+   7317,
+   "b1d11b8ed5253f2c50cbca9f80ed5aea1a2a4dcd0efbfa6c7c477e2e1d3b4687"
+  ],
+  "vote/poll.js": [
+   2744,
+   "b4e601c1500af41226b14db4816882b417d538a75b472688414cad6770d3c30d"
+  ],
+  "vote/capture.js": [
+   2524,
+   "d492b3dde151022f69d8bc4d836bd954510d9b83ba622ba73fb56a4285f4b79c"
+  ],
+  "vote/app.js": [
+   27820,
+   "f7634e31b7744ec6f1d29b6fec7ef6f4dc4704e9f1fa0019917b95b4edca6007"
+  ],
+  "xref/index.html": [
+   5901,
+   "bee42f657eb764aede6d832969dd243c17495fbf23bcfe76c2da1870a1237634"
+  ],
+  "xref/xref.css": [
+   7287,
+   "7c176cf1e3d50b907043d05f5c36c3d222d1c008a79ac71d86f46fa48d34016f"
+  ],
+  "xref/core.js": [
+   14816,
+   "b3fbf1768ddc9c5c52821c7efdfe1ca9e8f021fac2dd1403f8293f55b1bf9b43"
+  ],
+  "xref/alias.js": [
+   2788,
+   "0dab8df87994c6e702867c8f9f6bb73d1f8d7bf6541a4654a1eed16d8e6561f5"
+  ],
+  "xref/read.js": [
+   12975,
+   "44a50f673851d24cb08018ddeb99035317a7bea2748a4187325288d1557ab440"
+  ],
+  "xref/example.js": [
+   175006,
+   "8b0611e32a2e2e25a78f4b242056f3e08976d085af52f055cf252caf2f6d6335"
+  ],
+  "xref/words.js": [
+   8782,
+   "a504d389b928f772509fe86151408a2d34c49ffc91041e460ad3df820351ebb8"
+  ],
+  "xref/app.js": [
+   31278,
+   "d16b0f92fafbfabcbaabecebe3b1e257774f867738aab5e94e30cf1051125591"
+  ],
+  "folio/vendor/LICENSES.txt": [
+   55159,
+   "8b20120c794ead927edd258b6788d7516902544dd94a9bcfd6fc3823ec5818ad"
+  ],
+  "handout/vendor/LICENSES.txt": [
+   17412,
+   "829b4399f06ed27a0d0718103b9e8f64fbab50674711f92f81a5a2d5a7903e25"
+  ],
+  "links/vendor/LICENSES.txt": [
+   12921,
+   "124d7331cc7ae960630e83479620b66cbcd90653712e48e33da878f5f5b17648"
+  ],
+  "notebook/vendor/LICENSES.txt": [
+   4780,
+   "8e696e11fec725296c852855f08bd3f46709433223a4a942e4bccb745fdfb62b"
+  ],
+  "ocr/vendor/LICENSES.txt": [
+   84014,
+   "991ccc31248f8025137cc1d2037e58d16ba583bf1b4a89f7636604ee55f7b468"
+  ],
+  "stack/vendor/LICENSES.txt": [
+   2466,
+   "4d73afba8b4b2163d55dfb8ab30d619a2b6b65856ba3ad9c70f24d610ba289f3"
+  ],
+  "swap/vendor/LICENSES.txt": [
+   1338,
+   "b00be30f1fcfe99c8e4d57473f00dabdf01ab85b21e305af0443c4e5188dc98f"
+  ],
+  "apply/vendor/LICENSES.txt": [
+   1066,
+   "5b0d521238062c8e08262104edb53d63894f3262f362096f242d8568d28c0a49"
+  ]
+ }
+}

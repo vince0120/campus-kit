@@ -17,7 +17,8 @@
     (name?'GitHub ↗':'<svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 2 3 6.4 7 1-5.1 5 1.2 7L12 18l-6.1 3.4 1.2-7-5.1-5 7-1z"/></svg>GitHub Star ↗')+'</a></nav></div>';
   if(name){
     const english=new URL(location.href).searchParams.get('directory')==='en';
-    const apply=()=>document.querySelector('.brand').setAttribute('href',homeLink+((english||document.documentElement.lang==='en')?'?lang=en':''));
+    const chinese=document.documentElement.hasAttribute('data-subset')?'?lang=zh':'';
+    const apply=()=>document.querySelector('.brand').setAttribute('href',homeLink+((english||document.documentElement.lang==='en')?'?lang=en':chinese));
     apply();
     new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }

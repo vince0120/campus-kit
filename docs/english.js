@@ -78,7 +78,7 @@ const CampusEnglish=(()=>{
    '.lead p':'Try a sample in your browser. No account needed.',
    '#buildSet':'Build a kit','#downloadAll':'Get ZIP ↓','#setTitle':'Build a kit',
    '#editSet':'Edit kit','#kitCode':'Make QR card','#copySet':'Copy kit link','#previewSet':'Preview','#shareSet':'Create & copy link',
-   '#custom>p':'Pick up to eight tools in order. Your link contains only tool IDs.',
+   '#custom>p':'Pick up to eight tools. Save an offline ZIP or share a link with just their IDs.',
    '#clearSet':'Clear','.set-lists>div:last-child>h3':'All tools',
    '#quickName':'Try a demo','#nextDemo':'More demos','#expand':'Search all tools',
    '.empty h2':'No matching tools','#unfilter':'Show all tools',
@@ -98,6 +98,8 @@ const CampusEnglish=(()=>{
    const $=s=>document.querySelector(s);
    const capture=(node,key,value)=>entries.push([node,key,node[key],value]);
    for(const [selector,t] of Object.entries(staticText))capture($(selector),'textContent',t);
+   if($('#zipSet'))capture($('#zipSet'),'textContent','Get this kit ↓');
+   if($('#saveSet'))capture($('#saveSet'),'textContent','Pack selected');
    for(const [selector,t] of Object.entries(accessible))capture($(selector),'ariaLabel',t);
    capture($('.set-lists h3').firstChild,'textContent','Selected ');
    capture($('footer span').lastChild,'textContent','Processed on this device');

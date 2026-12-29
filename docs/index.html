@@ -37,7 +37,7 @@
   <p class="error" id="badSet" role="alert" hidden>这个工具单无法完整识别，已显示全部工具。离线版缺少新工具时，请更新整包。</p>
   <section id="setBanner" class="between wrap" hidden>
     <div><h2 id="setName"></h2><p class="hint" id="setText"></p></div>
-    <div class="actions"><button id="editSet">调整工具单</button><button id="kitCode">制作投屏码</button><button class="primary" id="copySet">复制工具单链接</button></div>
+    <div class="actions"><button id="editSet">调整工具单</button><button id="kitCode">制作投屏码</button><button id="zipSet" hidden>下载所选 ZIP</button><button class="primary" id="copySet">复制工具单链接</button></div>
   </section>
   <section id="quick" aria-labelledby="quickName" hidden>
     <h2 id="quickName">示例直达</h2>
@@ -576,7 +576,7 @@
     <h2 id="setTitle">配一份工具单</h2>
     <button id="closeSet" class="close" aria-label="关闭">✕</button>
   </div>
-  <p class="hint">给同学发一条链接，就能按顺序打开这些工具。链接只含工具代号，不含输入内容。</p>
+  <p class="hint">选 1–8 款工具按顺序排列，可以离线打包或发给同学。分享链接只含工具代号。</p>
   <div id="presets" class="actions" aria-label="使用预设"></div>
   <div class="set-lists">
     <div>
@@ -590,14 +590,23 @@
   </div>
   <div id="actionsSet" class="actions">
     <button id="previewSet">先看目录</button>
+    <button id="saveSet" class="soft" hidden>打包所选</button>
     <button id="shareSet" class="primary">生成并复制链接</button>
   </div>
+</dialog>
+<dialog id="kitZip" aria-labelledby="zipTitle">
+  <div class="between">
+    <h2 id="zipTitle">离线工具单</h2>
+    <button id="zipClose" class="close" aria-label="关闭">✕</button>
+  </div>
+  <div id="zipBody"></div>
 </dialog>
 <script src="shared/common.js"></script>
 <script src="shared/shell.js"></script>
 <script src="directory.js"></script>
 <script src="english.js"></script>
 <script src="find.js"></script>
+<!-- offline kit builder -->
 <script src="home.js"></script>
 </body>
 </html>

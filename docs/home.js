@@ -56,6 +56,7 @@
    try{active=Directory.decode(location.hash,known);}
    catch{active=null;$('badSet').hidden=false;}
    $('setBanner').hidden=!active;
+   $('downloadAll').hidden=packed||!!active;
    $('buildSet').hidden=!!active;$('shareHome').hidden=!!active;
    if(active){
      $('setName').textContent=Directory.title(active,en);
@@ -173,6 +174,7 @@
  function redraw(){
    $('limit').textContent=chosen.length+' / '+Directory.max;
    $('clearSet').disabled=$('previewSet').disabled=$('shareSet').disabled=!chosen.length;
+   if($('saveSet'))$('saveSet').disabled=!chosen.length;
    for(const button of $('presets').children){
      const [,items]=Directory.presets[Number(button.dataset.preset)];
      button.setAttribute('aria-pressed',String(chosen.join()===items.join()));
@@ -227,4 +229,58 @@
  $('kitCode').onclick=()=>{
    if(active)location.href=known.get('links').href+(en?'?lang=en':'')+Directory.encode(active,known);
  };
+ // Load the builder only when requested. The full offline ZIP embeds
+ // the components and its own inventory at the same location.
+ const zipDialog=$('kitZip');
+ if(!zipDialog||!Directory.packer)return;
+ const eligible=packed||location.protocol==='https:'||location.protocol==='http:';
+ $('zipSet').hidden=$('saveSet').hidden=!eligible;
+ const loaded=new Map();
+ function script(path){
+   if(!loaded.has(path))loaded.set(path,new Promise((resolve,reject)=>{
+     const node=document.createElement('script');
+     node.src=path;node.referrerPolicy='no-referrer';
+     node.onload=resolve;
+     node.onerror=()=>{loaded.delete(path);node.remove();reject(Error('network'));};
+     document.head.append(node);
+   }));
+   return loaded.get(path);
+ }
+ let packing;
+ async function packKit(slugs){
+   if(!eligible||!slugs?.length)return;
+   const list=slugs.slice();
+   Directory.encode(list,known);
+   packing?.abort();
+   const scope=packing=new AbortController();
+   const panel=$('zipBody');
+   $('zipTitle').textContent=t('离线工具单','Offline kit');
+   $('zipClose').ariaLabel=t('关闭','Close');
+   panel.innerHTML='<p class="hint" role="status">'+t('正在准备打包工具…','Opening the packer…')+'</p>';
+   if(!zipDialog.open)zipDialog.showModal();
+   zipDialog.scrollTop=0;
+   try{
+     if(!packed)await Promise.all(Directory.packer.map(script));
+     if(scope.signal.aborted||!zipDialog.open)return;
+     await KitPicker.open(list,known,en,scope.signal);
+   }catch{
+     if(scope.signal.aborted||!zipDialog.open)return;
+     panel.innerHTML='<p class="error" role="alert">'+t('无法打开打包工具，请检查网络。','Could not load the packer. Check your connection.')+
+       '</p><button class="primary" id="zipAgain">'+t('重试','Retry')+'</button>';
+     $('zipAgain').onclick=()=>packKit(list);
+   }
+ }
+ $('zipSet').onclick=()=>packKit(active);
+ $('saveSet').onclick=()=>packKit(chosen);
+ $('zipClose').onclick=()=>{packing?.abort();zipDialog.close();};
+ function leaveKit(){
+   if(zipDialog.open){packing?.abort();zipDialog.close();}
+   if(dialog.open)dialog.close();
+ }
+ window.addEventListener('hashchange',leaveKit);
+ window.addEventListener('popstate',leaveKit);
+ zipDialog.addEventListener('close',()=>{
+   if(zipDialog.open)return;
+   packing?.abort();packing=null;$('zipBody').replaceChildren();
+ });
 })();

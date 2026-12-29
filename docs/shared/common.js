@@ -64,7 +64,9 @@ const Kit = (() => {
   function toolLink(slug,en=false) {
     if(!/^[a-z][a-z0-9-]*$/.test(slug))throw Error('Tool');
     const root=document.documentElement;
-    const href=root.hasAttribute('data-pack')?'CampusKit-'+slug+'.html':
+    const subset=root.getAttribute('data-subset');
+    const included=!subset||subset.split(',').includes(slug);
+    const href=root.hasAttribute('data-pack')&&included?'CampusKit-'+slug+'.html':
       root.hasAttribute('data-offline')?'https://vince0120.github.io/campus-kit/'+slug+'/':
       '../'+slug+'/'+(location.protocol==='file:'?'index.html':'');
     return href+(en?'?lang=en':'');

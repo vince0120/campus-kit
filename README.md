@@ -12,6 +12,8 @@
 
 **CampusKit 课间工具箱**把大学里反复要做的事，做成能单独下载的网页。手机和电脑都能用，不需要注册或配置 API Key。打开示例就能试，不用先交出自己的课表或文件。
 
+**上课的地方没网？** [把 8 款实验工具装进约 705 KB 的 ZIP](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)，解压后打开 `index.html`。[看三步图解](guides/offline-kits.md)
+
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
 | [简历 A 还是 B →](https://vince0120.github.io/campus-kit/flow/) | 两份 PDF 外观一样，哪份会把「教育经历」插进联系方式？ | [看看三种读法](guides/flow.md) · [实习投递工具单](https://vince0120.github.io/campus-kit/#kit=flow,scrub,bind,apply,pitch) |
@@ -81,6 +83,10 @@
 </details>
 
 ### 发给同学的工具单
+
+打开下表的工具单，点「下载所选 ZIP」→「生成离线包」→「保存 ZIP」。解压整包后也能断网拆出小包。每份只带所选工具、离线目录、说明和许可，个人数据请另行导出。
+
+[![从实验工具单生成离线 ZIP，解压后按顺序打开](research/offline-kit.png)](https://vince0120.github.io/campus-kit/#kit=motion,swing,plot,calibrate,uncertainty,pair,cite,bind)
 
 | 需要做什么 | 按使用顺序打开 |
 |:--|:--|
@@ -203,7 +209,7 @@
 node scripts/check.cjs
 ```
 
-打包产物在 `dist/`。浏览器集成测试额外需要 Playwright，测试会启动仅监听本机的临时服务器。
+打包产物在 `dist/`。构建还会更新 `docs/kit/catalog.json`。工具或公用文件变更后，请把重新生成的清单一并提交。可在 HTTPS 或 localhost 上测试自选打包。浏览器集成测试额外需要 Playwright，测试会启动仅监听本机的临时服务器。
 
 ```sh
 npm install --no-save --package-lock=false playwright
