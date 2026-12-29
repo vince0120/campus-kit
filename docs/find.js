@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  rally:['安排双打上场次序，记录搭档和候场时间','Rotate doubles teams as courts open',
+    '双打叫场|羽毛球|羽球|换搭档|球场轮换|双打排场|双打轮换|羽协|羽社|双打轮转|排球局|双打搭档|多块场地|羽球社|网球双打|约球排队|几块场地|badminton|doubles queue|doubles rotation|rotate partners|pickleball|doubles pairings|doubles pair|court rotation|court time',
+    '打球|双打|球场|球友|球局|球馆|场地|打完|队友|组队|上场|搭档|等场|空场|乒乓球|网球|doubles|court|courts|partner|players|rackets',
+    '上场|安排|场次|轮换|排队|计时|谁上|空场|下一场|几场|公平|候场|等场|重复|搭档|组队|对手|比分|rotation|pair|play|queue|repeat|score|who|sit out|bench|turns|fair|team|waiting|rotate'],
   shelf:['检查 README 中缺失的图片、路径和章节','Find missing README images, paths and headings',
     '仓库查链|readme|md 链接|markdown 链接|项目缺图|仓库缺图|说明文档缺图|git 清单|git ls-files|github 截图|github 图片|相对路径|大小写不对|章节链接|repo links|missing screenshots|broken image paths|markdown links|untracked file|github readme|link to a heading',
     '仓库|github|开源|git|课程项目|项目说明|说明文档|markdown|目录锚点|repo|repository|capstone',

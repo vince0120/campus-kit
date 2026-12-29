@@ -21,10 +21,11 @@
 [![校园早八第 1 站。08:00 上两节 45 分钟的课，课间 10 分钟，几点下课？点图开始，或用手机扫码。](research/loop-invite.png)](https://vince0120.github.io/campus-kit/loop/)
 
 <details>
-<summary>再挑一道课间挑战 · 8 道题</summary>
+<summary>再挑一道课间挑战 · 9 道题</summary>
 
 | 课间挑战 | 先试一道 | 接着用 |
 | --- | --- | --- |
+| [羽毛球场谁先上 →](https://vince0120.github.io/campus-kit/rally/) | 03 和 04 号这次没入选，为什么继续排队就能上下一场？ | [看两块场地怎么换](guides/rally.md) · [羽球活动工具单](https://vince0120.github.io/campus-kit/#kit=rally,meet,share,burst) |
 | [18 还是 1.8 分钟 →](https://vince0120.github.io/campus-kit/quote/) | 原句一字不差，为什么还需要修改这条引文？ | [回查两份报告](guides/quote.md) · [引文核对工具单](https://vince0120.github.io/campus-kit/#kit=quote,folio,dedupe,cite,xref) |
 | [谁要提前交 →](https://vince0120.github.io/campus-kit/notice/) | 两版通知都有 10 日和 12 日，哪份作业少了两天？ | [看同名附件怎么比](guides/notice.md) · [课程变更工具单](https://vince0120.github.io/campus-kit/#kit=notice,due,changes,delta,audit) |
 | [87.96% 和 95.78% →](https://vince0120.github.io/campus-kit/split/?quiz=1) | 同一批 3,645 条记录，哪个成绩测的是从没见过的人？ | [复现实验](research/split-study.md) · [模型实验工具单](https://vince0120.github.io/campus-kit/#kit=split,curve,lines,pair,notebook,plot) |
@@ -218,6 +219,7 @@
 | [解题接龙](guides/loop.md) | 按答案走六站，或自编题卡检查错贴的答案条 | [玩一圈](https://vince0120.github.io/campus-kit/loop/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-loop.html) |
 | [引文回查](guides/quote.md) | 对照 PDF 核实原话、数字、省略处和出处页码 | [核实原句](https://vince0120.github.io/campus-kit/quote/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-quote.html) |
 | [仓库查链](guides/shelf.md) | 检查 README 的截图、文件、章节和 Git 清单，下载修改稿 | [试改](https://vince0120.github.io/campus-kit/shelf/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-shelf.html) |
+| [双打叫场](guides/rally.md) | 按空场换搭档，记录等候、上场与比分 | [试排](https://vince0120.github.io/campus-kit/rally/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rally.html) |
 
 ## 数据与离线使用
 

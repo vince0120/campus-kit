@@ -13,10 +13,11 @@ CampusKit is a set of browser tools for university students. Try a sample or dow
 [![Classes start at 08:00. Two 45-minute classes with a 10-minute break. When does the second one end? Click the card or scan to play.](research/loop-invite-en.png)](https://vince0120.github.io/campus-kit/loop/?lang=en)
 
 <details>
-<summary>Eight more short challenges</summary>
+<summary>Nine more short challenges</summary>
 
 | Short challenge | Try it | Next step |
 | --- | --- | --- |
+| [Who plays next? →](https://vince0120.github.io/campus-kit/rally/?lang=en) | Players 03 and 04 sat out this call. Why are they next if they stay in line? | [Watch two courts rotate](guides/rally.md#doubles-queue) · [Doubles night kit](https://vince0120.github.io/campus-kit/?lang=en#kit=rally,meet,share,burst) |
 | [18 or 1.8 minutes? →](https://vince0120.github.io/campus-kit/quote/?lang=en) | The quote is word for word. Is it from the right paper? | [Compare two reports](guides/quote.md#quote-check) · [Citation kit](https://vince0120.github.io/campus-kit/?lang=en#kit=quote,folio,dedupe,cite,xref) |
 | [Due earlier →](https://vince0120.github.io/campus-kit/notice/?lang=en) | Both notices list June 10 and 12. Which assignment lost two days? | [Check attachments](guides/notice.md#notice-diff) · [Class updates kit](https://vince0120.github.io/campus-kit/?lang=en#kit=notice,due,changes,delta,audit) |
 | [87.96% or 95.78% →](https://vince0120.github.io/campus-kit/split/?lang=en&quiz=1) | Same 3,645 windows. Which score measured performance on unseen people? | [Reproduce](research/split-study.md#reproduction) · [Model training kit](https://vince0120.github.io/campus-kit/?lang=en#kit=split,curve,lines,pair,notebook,plot) |
@@ -188,6 +189,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Loop Cards](https://vince0120.github.io/campus-kit/loop/?lang=en) | Follow answers to the next stop. Print cards, find split loops and check group routes. [Guide](guides/loop.md#loop-cards) |
 | [Quote Check](https://vince0120.github.io/campus-kit/quote/?lang=en) | Check quotations against PDFs. Compare numbers, omissions, printed labels and PDF order. [Guide](guides/quote.md#quote-check) |
 | [README Check](https://vince0120.github.io/campus-kit/shelf/?lang=en) | Find missing files, broken section links and case mismatches in a local folder or ZIP. [Guide](guides/shelf.md#readme-check) |
+| [Doubles Queue](https://vince0120.github.io/campus-kit/rally/?lang=en) | Call four as each court opens and track partners, waits and breaks. [Guide](guides/rally.md#doubles-queue) |
 
 ## Privacy
 

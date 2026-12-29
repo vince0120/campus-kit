@@ -76,7 +76,8 @@ const CampusEnglish=(()=>{
    backrow:['Back Row','Check your slides from the last seat. Find small text, select a chart detail and export close-up pages.','readability fonts classroom projection PDF slide deck label back seat projector audience display zoom',true],
    loop:['Loop Cards','Follow answers from card to card. Make a classroom loop, print stations and check for misplaced strips.','quiz activity classroom game circuit scavenger hunt print cards trail station answers',true],
    quote:['Quote Check','Match draft quotes to source PDFs. Inspect changed numbers, omitted words and page labels.','quotation citations direct quote verify source references page number compare omitted ellipsis hyphen',true],
-   shelf:['README Check','Check local paths, images and headings against a project folder or ZIP. Save a corrected copy.','github git markdown relative links file case screenshots submit capstone assignment repository missing untracked',true]
+   shelf:['README Check','Check local paths, images and headings against a project folder or ZIP. Save a corrected copy.','github git markdown relative links file case screenshots submit capstone assignment repository missing untracked',true],
+   rally:['Doubles Queue','Call four when a court opens. Track partners, breaks, scores and waiting time.','badminton tennis pickleball doubles partners queue rotation courts waiting lineup sports club',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

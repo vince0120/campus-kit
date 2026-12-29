@@ -96,6 +96,13 @@ run(async({base,page,fits})=>{
    a.deepEqual(await ordered(r),talk);await fits(r);
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #busB');
    await r.click('#busB');a.match(await r.innerText('#quiz'),/答对|Correct/);await fits(r);
+   const doubles=['rally','meet','share','burst'];
+   await r.goto(base+query+'#kit='+doubles.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Doubles night kit':'羽球活动工具单');
+   a.deepEqual(await ordered(r),doubles);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#start');
+   await r.click('#start');await r.waitForSelector('#end');
+   a.equal(await r.locator('.queueEntry').first().getAttribute('id'),'person2');await fits(r);
    const submit=['shelf','notebook','deck','copycheck'];
    await r.goto(base+query+'#kit='+submit.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Project submission kit':'项目提交工具单');

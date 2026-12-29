@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; font-src 'self'; img-src blob: data: 'self'">
+<meta name="description" content="羽毛球双打按空场轮换，换搭档、看候场和上场时间，迟到或休息可随时调整。Run a doubles rotation with independent courts, fair waiting turns and local session records.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/rally/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/rally/">
+<meta property="og:title" content="双打叫场 · Doubles Queue | CampusKit">
+<meta property="og:description" content="按空场轮换四人，少重复搭档，记下场次、比分和等候时间。 Call four when a court opens. Track partners, breaks, scores and waiting time.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/rally.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 双打叫场 · Doubles Queue。羽毛球场两侧各站两名球员，候场牌写着 03 和 04。两块场地，下一组谁上？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>双打叫场 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="rally.css">
+</head>
+<body data-app="双打叫场">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Doubles Queue">双打叫场</h1>
+   <p data-en="Call four as soon as a court opens. Keep other games running.">哪块场先空，就叫下一组四人。其他场照常打。</p></div>
+  <div class="actions">
+   <button id="sample" class="link" data-en="Sample">示例</button>
+   <button id="big" data-en="Big board">大字牌</button>
+   <button id="save" data-en="Records">记录与备份</button>
+   <button id="create" class="primary" data-en="New session">新活动</button>
+  </div>
+ </div>
+ <p id="error" class="error" hidden role="alert"></p>
+ <section id="recovery" class="between wrap" hidden></section>
+ <div id="work">
+  <div id="clockbar" class="between wrap"></div>
+  <section id="courts" class="card">
+   <div id="tabs"></div>
+   <div id="court"></div>
+   <div id="details"></div>
+  </section>
+  <section id="bench" class="card">
+   <div id="lineup"></div>
+   <div id="queue"></div>
+  </section>
+  <div id="bottomBar" class="between wrap"></div>
+ </div>
+ <span id="announce" role="status" class="sr-only"></span>
+ <input id="import" type="file" accept=".json,application/json" hidden>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close"></button></div>
+  <div id="content"></div>
+  <p id="problem" role="alert" class="error" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="pairs.js"></script>
+<script src="core.js"></script>
+<script src="book.js"></script>
+<script src="demo.js"></script>
+<script src="ui.js"></script>
+<script src="forms.js"></script>
+<script src="board.js"></script>
+<script src="image.js"></script>
+<script src="records.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -755,8 +755,8 @@
     "links/app.js"
    ],
    "packed": [
-    438096,
-    "c36417ce1aaf55f4c66acaf6f98f02a8609afaef6be6aac5061fee208a5daab7"
+    438391,
+    "89b84e7a3e50e038b75868b0815f14ee0868bfcc035601e7ec3751136e001e6f"
    ]
   },
   "loop": {
@@ -1173,6 +1173,30 @@
    "packed": [
     3327537,
     "81b27400d280c091f4da5f743c2226e46c8e4662e047907f435f5539d259f8a1"
+   ]
+  },
+  "rally": {
+   "files": [
+    "rally/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "rally/rally.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "rally/pairs.js",
+    "rally/core.js",
+    "rally/book.js",
+    "rally/demo.js",
+    "rally/ui.js",
+    "rally/forms.js",
+    "rally/board.js",
+    "rally/image.js",
+    "rally/records.js",
+    "rally/app.js"
+   ],
+   "packed": [
+    86831,
+    "f4823ec8ada53cc0bfe71d1643a844f48b7caa3ec8ff4f38e55aeb50a04bfe7b"
    ]
   },
   "rank": {
@@ -2792,12 +2816,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   5033,
-   "1e6d1e89a49207b1e2ca2f6197147f6b4ff67ccfc6d925e936e3b8fa7663a00d"
+   5118,
+   "aa13467408c889f23e1b6a02a8a5ee34431133d029e905a2136ecfbce03c68e7"
   ],
   "english.js": [
-   18887,
-   "7e6c6205fa4d9fc28c6a98e1b3d59de92c8824a397be778f003395f6c1be6fc6"
+   19097,
+   "a52d05a8f503ac1d08cd0e78f979f582770516b33575139ee34dd5adbfb084cc"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -3426,6 +3450,54 @@
   "quote/app.js": [
    5244,
    "dc8b69ebd40181e76ce07328f15f89cb261ebc90a5999d1a3e886153246ce6a5"
+  ],
+  "rally/index.html": [
+   3739,
+   "d808d9b764bac1769ddc227790bd7db3c5352fc2892de9a99621573a199a3af9"
+  ],
+  "rally/rally.css": [
+   12522,
+   "be9e1cad9df7da9e59b2dd44abce34c4231679806e0149fe76516c00bc84f871"
+  ],
+  "rally/pairs.js": [
+   1962,
+   "07c5ec0f0c0bb1f2e2fe719240210365edc4e402f12c4eec6369699719eeacc3"
+  ],
+  "rally/core.js": [
+   7296,
+   "cec0e11cde1650a564a7e2bd6940f9d77ada9767a68e80dc726e62ebdfea1949"
+  ],
+  "rally/book.js": [
+   4283,
+   "05de944998774fffe2498c7f5c55d87af1e98d4d4d2daa5432fd2b2879496902"
+  ],
+  "rally/demo.js": [
+   1010,
+   "99c6f1a8da5a9b03be086428127a8e9c0c60aec6ea576537d4b5e22dfb8a481d"
+  ],
+  "rally/ui.js": [
+   5652,
+   "12ce0bb9a061855cfe53f7886ac8b632407941837cafc49d81d79ca825293110"
+  ],
+  "rally/forms.js": [
+   10905,
+   "e7887c333fafd18e43e15719c73535ef582a7c934ab3234f2497738e2c5b2f05"
+  ],
+  "rally/board.js": [
+   7692,
+   "7ce62ffcfb57a21801ca0ab642e65bf527e7460a09719ad0b6013ef2e1b7262e"
+  ],
+  "rally/image.js": [
+   2429,
+   "b5f6919a3ef5e5790afc69abf614f27182feb8d66ff42f0aba53fd9e72a1894f"
+  ],
+  "rally/records.js": [
+   9267,
+   "dded84340a3504651f81ccdf9946be6f79fd5d7494b804b4e26f9d5cb7f19ccf"
+  ],
+  "rally/app.js": [
+   4480,
+   "0c1db7b070edb381b08bd994ec26bc1fe7d1b45894f31e789de10ad4753bdefa"
   ],
   "rank/index.html": [
    4862,

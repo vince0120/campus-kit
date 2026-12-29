@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ rally:['两块场地，下一组谁上？','羽毛球场两侧各站两名球员，候场牌写着 03 和 04'],
  shelf:['README 里的图，交上去能打开吗？','文档里的图片和文件夹用一段勾选的连线相接'],
  quote:['原文写的是 18，还是 1.8？','放大镜正对文献中高亮的一句原文'],
  loop:['你能用六道题走回起点吗？','两张彩色题卡用箭头相连，右卡下方有对勾'],

@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ rally:['羽毛球双打下一场谁上','Take turns on two badminton courts'],
  shelf:['GitHub 的 README 里的截图打不开怎么办','Check my repository for broken image paths'],
  quote:['论文的引文页码和原文对得上吗','Verify a quote against the source PDF'],
  loop:['给全班做一圈题卡找下一站','Can I make a quiz loop for class?'],
@@ -91,6 +92,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ rally:'球友想换搭档又不想一直等场',
  shelf:'项目说明文档附件路径大小写有错',
  quote:'这句话来自哪篇论文的第几页',
  loop:'想让同学分组在教室走一圈答题',

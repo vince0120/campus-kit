@@ -2,6 +2,13 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises');
 const run=require('./browser.cjs');
 const ready=p=>p.waitForSelector('#desk:not([inert]) #original canvas');
+async function exitReader(p){
+ // dialog.close() queues the close event. The original sheet can still be
+ // visible until the handler frees the reader canvas and selects the source.
+ await p.click('#exit');
+ await p.waitForSelector('#sheet canvas',{state:'detached'});
+ await ready(p);
+}
 async function get(p,id){
  const [d]=await Promise.all([p.waitForEvent('download'),p.click(id)]);
  return fs.readFile(await d.path());
@@ -63,7 +70,7 @@ run(async({base,page,offline,fits})=>{
  assert.equal(await p.inputValue('#jump'),'3');assert.match(await p.innerText('#from'),/左页/);
  await p.click('#zoom');await p.waitForSelector('#sheet canvas');
  assert.equal(await p.innerText('#zoom'),'1.5×');
- await p.click('#exit');await ready(p);
+ await exitReader(p);
  await p.click('#map');const map=(await get(p,'[data-do=csv]')).toString('utf8');
  assert.match(map,/\r\n2,2,right,0,/);assert.match(map,/\r\n3,2,left,0,/);
  await p.click('#close');
@@ -94,7 +101,8 @@ run(async({base,page,offline,fits})=>{
  await q.waitForFunction(()=>document.querySelector('#jump').value==='3');
  await q.click('#zoom');await q.waitForSelector('#sheet canvas');assert.ok((await dims())[0]<0);
  await q.fill('#jump','6');await q.press('#jump','Enter');await q.waitForSelector('#sheet canvas');
- assert.ok(await q.isDisabled('#ahead'));await q.click('#exit');await ready(q);
+ assert.ok(await q.isDisabled('#ahead'));assert.match(await q.innerText('#from'),/Sheet 4/);
+ await exitReader(q);
  assert.match(await q.innerText('#sheetTitle'),/Sheet 4/);
  for(const id of ['#focus','#trim','#batch','#map','#output','#help']){
    await q.click(id);await q.waitForSelector('#box[open]');
