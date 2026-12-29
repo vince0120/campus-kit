@@ -175,6 +175,7 @@
 | [找回引用](guides/xref.md) | Word 图表改号后，跟旧稿对照失效的交叉引用，补回书签并另存副本 | [查书签](https://vince0120.github.io/campus-kit/xref/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-xref.html) |
 | [选题试分](guides/rank.md) | 按志愿、题目名额和导师上限试排，对比两种规则并核对候补原因 | [试分选题](https://vince0120.github.io/campus-kit/rank/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-rank.html) |
 | [装订预检](guides/gutter.md) | 双面 PDF 逐页量装订边，核对章节正反面，试印一张或另存整份副本 | [翻开报告](https://vince0120.github.io/campus-kit/gutter/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-gutter.html) |
+| [续跑曲线](guides/curve.md) | 按检查点接起训练日志，查出旧分支上的高分，导出曲线和逐条去留记录 | [核对高分](https://vince0120.github.io/campus-kit/curve/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-curve.html) |
 
 ## 数据与离线使用
 

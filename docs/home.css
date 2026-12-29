@@ -602,3 +602,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .gutterArt{--art:#cee7df;--brand:#285f53;--tint:#d8f1e7}
 .gutterBook{transform:rotate(-5deg);filter:drop-shadow(0 7px 6px #1a5d4d25)}
+
+.curveArt{--art:#d6e9ef;--brand:#185963;--tint:#e2f1f6}
+.runSketch{transform:rotate(4deg);filter:drop-shadow(0 8px 6px #16536a21)}

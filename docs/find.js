@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  curve:['接起中断前后的训练曲线','Reconnect training logs after a restart',
+    '续跑曲线|续跑日志|断点续训|续训|断点续跑|训练中断|训练日志|训练曲线|训练步数|恢复训练|模型重启|重启训练|tensorboard|tfevents|mlflow|trainer_state|training logs|training curve|training curves|resumed training|training resumed|restart training|resume from checkpoint',
+    '训练|模型|实验|checkpoint|training|metrics|loss|accuracy|steps',
+    '中断|重复|续跑|重启|接上|对齐|最高分|回退|restart|interrupted|resume|reset|overlap|duplicated|duplicate'],
   gutter:['检查打印件的装订边，试着补空白面','Check binding margins and add a blank verso',
     '装订边|装订线|装订预检|双面装订|装订留白|书脊留白|打印留白|内侧留白|论文打印|打印论文|毕业论文装订|打印边距|奇偶页|给封面留白|镜像页边距|binding margins|binding edge|margin for binding|gutter margin|add a blank page|start on a right page|print my thesis|mirrored margins|add gutter|thesis binding',
     '打印|双面|论文|封面|报告|pdf|装订|印刷|print|printing|cover|thesis|report|dissertation|duplex',

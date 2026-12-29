@@ -59,7 +59,8 @@ const CampusEnglish=(()=>{
    gap:['Pause Skipper','Shorten long pauses in a recording. Retime captions and notes, then trace any moment back to the original.','lecture audio recording silence skip silence remove pauses trim gaps shorten recording transcript retime export WAV MP3 M4A SRT VTT timestamps bookmarks',true],
    xref:['Reference Rescue','Check Word cross-references against an older draft. Restore lost bookmarks in a copy without changing the original text.','Word docx bookmark cross-reference captions reference source not found broken link field report table pageref',true],
    rank:['Topic Match','Assign projects from ranked choices, compare two rules and see which extra seat can shorten the waitlist.','project allocation preference ranking supervisor course assignment capacity wait list waitlist shared quota',true],
-   gutter:['Binding Proof','Check the inner margins of facing PDF pages, start chapters on a front and test both sides of one sheet.','binding thesis print margins gutter double sided printing odd even blank pages duplex proof sheets',true]
+   gutter:['Binding Proof','Check the inner margins of facing PDF pages, start chapters on a front and test both sides of one sheet.','binding thesis print margins gutter double sided printing odd even blank pages duplex proof sheets',true],
+   curve:['Training Curves','Reconnect logs after a restart. Trace discarded peaks and export the chart with an audit of every observation.','TensorBoard MLflow training step resume checkpoint csv JSONL trainer_state loss accuracy tfevents',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ curve:['训练重启，哪个高分还能用？','两条训练曲线在恢复点分开，橙色虚线的峰值落在旧分支上'],
  gutter:['封面多一页，内侧留白还对吗？','翻开的报告有几行字伸入橙色装订区，右页有一张柱状图'],
  rank:['多一个名额，给哪里才有用？','四位学生连向 A、B 两项课题，其中一条虚线通向新增的一个名额'],
  xref:['交稿前，查查「表 1」还指向哪儿','一页报告上，箭头从旧编号 1 指向新编号 2，右上角有绿色书签'],

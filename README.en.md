@@ -143,6 +143,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Reference Rescue](https://vince0120.github.io/campus-kit/xref/?lang=en) | Check Word cross-references against an earlier draft and restore missing bookmarks in a copy. |
 | [Topic Match](https://vince0120.github.io/campus-kit/rank/?lang=en) | Compare average and worst ranks, inspect waitlist alternatives and test project or supervisor limits. |
 | [Binding Proof](https://vince0120.github.io/campus-kit/gutter/?lang=en) | Check facing PDF pages, reserve space at the spine and print a proof sheet before binding. |
+| [Training Curves](https://vince0120.github.io/campus-kit/curve/?lang=en) | Reconnect logs from resumed training. Trace old peaks and conflicting steps, then export an SVG, CSV and audit. [Example and guide](guides/curve.md#training-curves) |
 
 ## Privacy
 

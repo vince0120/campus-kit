@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="在浏览器里对齐中断前后的训练日志，辨认旧分支上的高分，导出曲线和每个点的去留依据。Inspect resumed training runs, overlapping steps and stale peaks locally.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/curve/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/curve/">
+<meta property="og:title" content="续跑曲线 · Training Curves | CampusKit">
+<meta property="og:description" content="训练中断后，按检查点接起多份日志。对照旧分支和保留的高分，导出曲线与逐条记录。 Reconnect logs after a restart. Trace discarded peaks and export the chart with an audit of every observation.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/curve.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 续跑曲线 · Training Curves。两条训练曲线在恢复点分开，橙色虚线的峰值落在旧分支上。训练重启，哪个高分还能用？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>续跑曲线 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="curve.css">
+</head>
+<body data-app="续跑曲线">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Training Curves">续跑曲线</h1>
+   <p data-en="Training restarted. Which peak still belongs in your report?">训练中断又重启，哪个最高分还能写进报告？</p>
+  </div>
+  <div class="actions">
+   <input id="file" type="file" hidden multiple>
+   <input id="recipe" type="file" hidden accept=".json">
+   <button id="open"><span data-en="Open logs">导入日志</span></button>
+   <button id="output" class="primary"><span data-en="Export">导出结果</span></button>
+  </div>
+ </div>
+ <div id="work">
+  <div class="desk">
+   <section class="card board">
+    <div class="toolbar between">
+     <label class="row measure"><span class="hint" data-en="Metric">指标</span><select id="tag"></select></label>
+     <div class="row right">
+      <div class="switch" id="goal"><button id="high" data-en="Higher ↑">越高越好</button><button id="low" data-en="Lower ↓">越低越好</button></div>
+      <button id="percent">%</button>
+     </div>
+    </div>
+    <div class="scores" id="scores"></div>
+    <div id="plot" tabindex="0" role="group"></div>
+    <div class="plotTools between">
+     <div class="row legend"><span><i></i><b data-en="Kept">保留</b></span><button class="link" id="ghost"></button><span id="pendingKey" hidden><i></i><b data-en="Pending">待定</b></span></div>
+     <div class="row right"><button class="link" id="range"></button><button class="link" id="whole" data-en="Reset zoom">看全程</button></div>
+    </div>
+    <p id="thin" class="hint" hidden></p>
+    <div class="probe">
+     <div class="between"><div class="row"><button id="prev"></button><strong id="step"></strong><button id="next"></button></div>
+     <button class="link" id="evidence" data-en="Inspect step">看原记录</button></div>
+     <div id="probeRows" aria-live="polite"></div>
+    </div>
+   </section>
+   <aside class="card side">
+    <div class="between"><h2 data-en="Order of runs">续跑顺序</h2><button class="link" id="data"></button></div>
+    <div id="intro"></div>
+    <div id="parts"></div>
+    <div id="actions"></div>
+    <div class="between actions bottom"><button id="undo" class="link" data-en="Undo">撤销上一步</button>
+     <button id="restore" class="link" data-en="Load recipe">恢复方案</button>
+     <button id="demo" class="link" data-en="Example">载入示例</button></div>
+   </aside>
+  </div>
+  <section class="card inspect">
+   <div class="between wrap">
+    <div><h2 data-en="Trace every observation">逐条核对</h2><p class="hint" id="summary"></p></div>
+    <div class="row wrap"><select id="scope"></select><select id="filter"></select><button id="resolve" class="soft"></button></div>
+   </div>
+   <div id="audit"></div>
+   <div class="between wrap"><p class="hint" id="page"></p><div class="row"><button id="back" data-en="Previous">上一页</button><button id="more" data-en="Next">下一页</button></div></div>
+  </section>
+  <div class="fine">
+   <p data-en="Drop event files, MLflow metric files, CSV, TSV, JSON or JSONL here. Use logs from one experiment. No checkpoints are read.">可拖入同一实验的 TensorBoard 事件文件、MLflow 单指标文件、CSV、TSV、JSON 或 JSONL。无需模型权重。</p>
+   <p id="source"></p>
+  </div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title"><div class="body">
+ <div class="between"><h2 id="title"></h2><button id="done" class="close"></button></div>
+ <div id="panel"></div>
+ <p id="warning" class="error" hidden role="alert"></p>
+</div></dialog>
+<dialog id="busy" aria-labelledby="task"><div class="body">
+ <h2 id="task"></h2><progress id="bar"></progress><button id="cancel" data-en="Cancel">取消</button>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../collect/zip.js"></script>
+<script src="events.js"></script>
+<script src="input.js"></script>
+<script src="engine.js"></script>
+<script src="plot.js"></script>
+<script src="demo.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -66,7 +66,14 @@ run(async({base,page,fits})=>{
    a.deepEqual(await ordered(r),thesis);await fits(r);
    await r.locator('.tile:visible').last().click();
    await r.waitForSelector('#work[data-ready=yes] .folio',{timeout:15000});await fits(r);
-   a.ok(r.url().endsWith('gutter/'+query));await r.close();
+   a.ok(r.url().endsWith('gutter/'+query));
+   const training=['curve','pair','notebook','plot'];
+   await r.goto(base+query+'#kit='+training.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Model training kit':'模型实验工具单');
+   a.deepEqual(await ordered(r),training);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #plot svg');
+   a.match(await r.innerText('#best'),/95\.28%/);await fits(r);
+   a.ok(r.url().endsWith('curve/'+query));await r.close();
  }
  console.log('Directory: ordered presets, sharing, private search, valid paths, mobile layout and back navigation passed');
 });

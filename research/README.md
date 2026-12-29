@@ -694,3 +694,11 @@
 [装订预检](../guides/gutter.md)翻开 PDF 看相邻两页，试印时取同一张纸的正反面。补一面空白前，可以先看后面哪些页会换边。打印时另存副本，原稿不变。[论文交稿工具单](https://vince0120.github.io/campus-kit/#kit=cite,xref,delta,gutter)
 
 用 11 份公开 PDF、270 页比较两种缩放方式。另用 102 页已知位置和颜色的标记验证旋转、裁剪与空白面。独立渲染器复核了内容边界，还要在实际设备上试印。[样本与测量记录](gutter-study.md) · [算法测试](../tests/gutter.test.cjs) · [浏览器测试](../tests/gutter.browser.cjs)
+
+## 59 · 续跑曲线
+
+[12 月 29 日周榜](trending-2026-12-29.md)第 10 位是 [MLflow](https://github.com/mlflow/mlflow)。[MLflow #11982](https://github.com/mlflow/mlflow/issues/11982) 描述同一步写入多次时的比较困难，[TensorBoard #6782](https://github.com/tensorflow/tensorboard/issues/6782) 讨论中断后产生的多份日志，[PyTorch #42379](https://github.com/pytorch/pytorch/issues/42379) 提到了多个标量目录的清理差异。
+
+[续跑曲线](../guides/curve.md)把问题放到实验课的报告里。旧分支在第 340 步拿到 95.83%，最终分支只走到第 240 步。逐条追溯实际采用的记录，才知道这个分支的最高值是第 180 步的 95.28%。[模型实验工具单](https://vince0120.github.io/campus-kit/#kit=curve,pair,notebook,plot)
+
+用 TensorBoard、tensorboardX 和 MLflow 本地生成日志，核对 9 种恢复顺序和 60 组同一步冲突。另有 500 组随机接续对照。[实验与验证](curve-study.md) · [算法测试](../tests/curve.test.cjs) · [浏览器测试](../tests/curve.browser.cjs)
