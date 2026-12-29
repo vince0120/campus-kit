@@ -675,3 +675,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .splitArt{--art:#deecea;--brand:#175668;--tint:#e4f3f4}
 .splitTile{filter:drop-shadow(0 6px 5px #133e4626);transform:rotate(-5deg)}
+
+.mendArt{--art:#e0f1e9;--brand:#176556;--tint:#e3f3ed}
+.mendTile{filter:drop-shadow(0 7px 5px #123a362d);transform:rotate(-5deg)}

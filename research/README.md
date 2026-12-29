@@ -772,3 +772,11 @@
 [第六轮周榜](trending-2026-12-29-pm.md)的 [MLflow](https://github.com/mlflow/mlflow) 引出一个实验前的问题。数据分过了，训练和验证真的来自不同的人吗？[scikit-learn #12076](https://github.com/scikit-learn/scikit-learn/issues/12076) 还提到整组分开后某个类别可能只留在一边。工具可以沿多个编号追查间接重合，固定测试集，比较保留类别和减少移动两种方案。
 
 在 [UCI HAR](https://doi.org/10.24432/C54S4K) 的训练分区内，固定 3,645 条测验记录和两组训练的类别数量。最近邻分类器见过同一人的其他片段时多答对 285 条。时间窗也可能重叠。这是一次具体对照。另用 7,352 行练习表检验划分方案，独立穷举 2,097,150 种非空分法。
+
+## 68 · 录音补句
+
+[十个周期用了几秒？听备份补一句](https://vince0120.github.io/campus-kit/mend/?listen=1) · [操作动图](../guides/mend.md) · [双麦克风验证](mend-study.md)
+
+[周榜](trending-2026-12-29-pm.md)上的 [anarlog](https://github.com/fastrepl/anarlog) 讨论过文字暂停时不应保证恢复内容。结合[大学录课故障](https://iet.ucdavis.edu/faculty-checklist-successful-lecture-recordings)和[设备时钟差](https://github.com/SebsCubs/Audio-synchro)，这里选择两份已有录音的场景。以主录音为准，只从备份借用听过并确认的一小段。
+
+[AMI](https://groups.inf.ed.ac.uk/ami/corpus/) 六场新会议对调主备后，36 处人工静音中有 33 处至少覆盖一半。12 个跳时和 12 个错配对照均未自动对齐。逐一导出后，选区外 33,059,840 个 16 位采样值全部保留。这些检查不判断一句话是否听清或是否该替换。

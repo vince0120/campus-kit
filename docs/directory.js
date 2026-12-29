@@ -14,7 +14,7 @@ const Directory=(()=>{
    ['课后答疑',['hours','links','folio','board']],
    ['双语课堂',['links','views','mix','vote','board','plot','uncertainty','delta']],
    ['课间空档',['audit','shuttle','rooms','review']],
-   ['听课补记',['board','folio','delta','sync','cue','replay']],
+   ['听课补记',['board','folio','delta','mend','gap','sync','cue','replay']],
    ['课后自测',['notes','mask','stack','duo']],
    ['课程项目',['rank','meet','notebook','cite','xref','pitch','deck','peer']],
    ['论文交稿',['cite','xref','delta','gutter']],
@@ -37,7 +37,7 @@ const Directory=(()=>{
    return list;
  }
  function title(list,en=false){
-   const legacy={'credits,plan,due':'开学选课','board,folio,sync,replay':'听课补记','board,folio,delta,sync,replay':'听课补记','links,handout,vote,board,bubble,collect,peer':'助教上课',
+   const legacy={'board,folio,delta,sync,cue,replay':'听课补记','credits,plan,due':'开学选课','board,folio,sync,replay':'听课补记','board,folio,delta,sync,replay':'听课补记','links,handout,vote,board,bubble,collect,peer':'助教上课',
      'curve,pair,notebook,plot':'模型实验',
      'links,views,vote,board,plot,uncertainty':'双语课堂','grade,review,folio,replay,due':'期末复习','meet,rota,share,scrub':'社团活动',
      'audit,rooms,review':'课间空档','meet,slots,rota,share,receipt,scrub':'社团活动','motion,plot,uncertainty,pair,cite,bind':'实验报告',

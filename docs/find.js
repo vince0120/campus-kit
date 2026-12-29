@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  mend:['对齐两份录音，试听备份再补回缺句','Align two recordings and patch a missing sentence',
+    '录音补句|备份录音|录音断了|缺了一句|录音突然没声|两份录音|两段录音对齐|录音缺了|漏录|录音掉音|双轨录音|lecture patch|audio dropout|backup recording|sync two recordings|align two recordings|patch a recording|sound cut out',
+    '录课|声音|课堂录音|录音|麦克风|声轨|音频|audio|recording|microphone|lecture|recordings',
+    '断掉|没声|缺一段|备份|补上|对齐两|断了|缺失|另一份|两路|听不见|missing sentence|dropout|fill gap|backup|second copy|cuts out|restore sound'],
   split:['按来源检查训练与验证重合，固定测试集','Trace shared sources in a train and validation split',
     '划分体检|数据泄漏|数据泄露|数据集划分|训练集和验证集|训练验证划分|训练集验证集|同源泄漏|按人分组|训练测试划分|train test split|train val split|groupkfold|data leakage|dataset split|split dataset|train validation split|holdout set|training and validation sets|subject leakage',
     '样本|抽帧|数据集|机器学习|训练集|验证集|受试者|参与者|dataset|sample|train|validation|training|holdout|subjects',

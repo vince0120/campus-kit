@@ -68,7 +68,8 @@ const CampusEnglish=(()=>{
    meter:['Dorm Power','Splitting prepaid electricity after a move? Check who covered each stay and who keeps the remaining credit.','campus dorm electricity bills electric meter utilities roommates balance reading split top-ups refund move out air conditioning power kwh',true],
    duplex:['Duplex Check','Match scans of fronts and backs by sheet. Check duplicates and insert a missing side before merging the PDF.','duplex scanning interleave rescan reverse missing back blank order sheet assignment',true],
    hours:['Office Hours','Can I step away for 15 minutes? Compare waits, group tickets by consent and project numbers only.','queue office hours help TA line desk call away return hours grouping opt in',true],
-   split:['Split Check','Are the same subjects in training and validation? Trace shared sources, regroup rows and keep test data fixed.','dataset train test split leakage group stratification model audit machine learning',true]
+   split:['Split Check','Are the same subjects in training and validation? Trace shared sources, regroup rows and keep test data fixed.','dataset train test split leakage group stratification model audit machine learning',true],
+   mend:['Lecture Patch','Align two recordings, listen and patch a missing sentence from a backup. Keep the original timeline.','lecture patch dropout restore audio drift wave microphone sync missing sentence recording WAV',true]
  };
 
  const available=slug=>!!cards[slug]?.[3];

@@ -674,8 +674,8 @@
     "links/app.js"
    ],
    "packed": [
-    435538,
-    "5757f1f5c38878783fc0d4c5df65f838bf0386563930bbb4d5b21d68095c5b22"
+    435833,
+    "8bbb911c6d8cf5d24059a7f678c7e69227149014cc245cba9e848e65a911a575"
    ]
   },
   "mask": {
@@ -717,6 +717,35 @@
    "packed": [
     61742,
     "5b7e4e1d149e8a17dabae0b45d247a7e18316bedfb33a627caf09277be2d2cb0"
+   ]
+  },
+  "mend": {
+   "files": [
+    "mend/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "mend/mend.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "sync/timing.js",
+    "gap/plan.js",
+    "gap/wave.js",
+    "gap/sample.js",
+    "mend/align.js",
+    "mend/mix.js",
+    "mend/report.js",
+    "mend/example.js",
+    "mend/words.js",
+    "mend/tracks.js",
+    "mend/project.js",
+    "mend/ui.js",
+    "mend/marks.js",
+    "mend/files.js",
+    "mend/app.js"
+   ],
+   "packed": [
+    1105333,
+    "7d747820fb6471abb04e911cdecd61614a5abe44e39b3599f6877d416ac78863"
    ]
   },
   "meter": {
@@ -2423,12 +2452,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4356,
-   "f8be78ce29cdb9d06292f3c3eb359bb86036035448ce81f21ac9141ccfc4d461"
+   4420,
+   "99b5af47fe6dbca5bbeb84d8032edf936d6646afb2c2d207fc263af2a8387054"
   ],
   "english.js": [
-   17006,
-   "d9fd144918226e4a81e688803faafaa7e87b2fea2b784ea358cd89f78905640f"
+   17237,
+   "32d6dd60192ac68aeba36ae71deca17808012f1d9a7369a8b642ff533bb51924"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -2505,6 +2534,58 @@
   "meet/app.js": [
    20131,
    "7e105b175f65221e9c4c1d8f72071acf887bca2202612aec495926f6dcbe9ce2"
+  ],
+  "mend/index.html": [
+   5784,
+   "74b25fa06cfb2c504d07e7ea20daf1495abda0945d99b419f799fbf6d2ec00ab"
+  ],
+  "mend/mend.css": [
+   7335,
+   "9741cd1571a2b296d550d143c7afc22b477208d6709806c6acc9f80cdd614d88"
+  ],
+  "mend/align.js": [
+   9238,
+   "d703403077316359ea0ffe2e8b5e750786222f3a9ea20924dbaaaade8320ec4f"
+  ],
+  "mend/mix.js": [
+   6845,
+   "e1c17cc342af3e64344dd750fbbb98507cbc18e73949bb4264e57167a104605c"
+  ],
+  "mend/report.js": [
+   2061,
+   "c53c2c3d9dda7ef7823c540cf030521a72825b5c156aa71c96fbe62628c23fd9"
+  ],
+  "mend/example.js": [
+   968,
+   "e8a6a919f651ec5ae123612b221bcd168f1577e068f08b859ec8fe19cae0a94d"
+  ],
+  "mend/words.js": [
+   5455,
+   "776e2c33c62147bbbed935846179d61f687700b2912bef87f71d30271314c1f1"
+  ],
+  "mend/tracks.js": [
+   4645,
+   "fabf1f411ab48256f95f7243b19cf0659c9c95a77945be06b9451ef3b24160be"
+  ],
+  "mend/project.js": [
+   3654,
+   "4a638a836e56ea7b48302568e4ccf4255963967a88301a4805fef6f8772bbdde"
+  ],
+  "mend/ui.js": [
+   2977,
+   "25c17280d13deaf7e4a00fc19d4390e396a4de10be1e0a3ce46ca85603a00395"
+  ],
+  "mend/marks.js": [
+   5951,
+   "99831f86c4dc41addb21b05ddf17c1dc80db5bed8406fdbf37d1ca3224a03346"
+  ],
+  "mend/files.js": [
+   10169,
+   "4be2812766a6dd077a1242b756e4b0435a5ee4aa71cd82d95adb098b0191f454"
+  ],
+  "mend/app.js": [
+   13560,
+   "0e483f1165a1921e8e78199e72c90035d47f402e07788a7f14e51018d1477b98"
   ],
   "meter/index.html": [
    5882,

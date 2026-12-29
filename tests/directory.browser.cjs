@@ -74,6 +74,15 @@ run(async({base,page,fits})=>{
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #plot svg');
    a.match(await r.innerText('#best'),/95\.28%/);await fits(r);
    a.ok(r.url().endsWith('curve/'+query));
+   const original=['board','folio','delta','sync','cue','replay'];
+   for(const list of [original,[...original.slice(0,3),'mend','gap',...original.slice(3)]]){
+     await r.goto(base+query+'#kit='+list.join(','));await r.waitForSelector('#setBanner');
+     a.equal((await r.textContent('#setName')).trim(),query?'Lecture notes kit':'听课补记工具单');
+     a.deepEqual(await ordered(r),list);await fits(r);
+   }
+   await r.locator('.tile[href="mend/"]').or(r.locator('.tile[href="mend/?lang=en"]')).first().click();
+   await r.waitForSelector('#desk[data-ready=yes] #commit');
+   await r.click('#commit');a.match(await r.innerText('#saved'),/1/);await fits(r);
    const grouped=['split',...training];
    await r.goto(base+query+'#kit='+grouped.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Model training kit':'模型实验工具单');

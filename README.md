@@ -195,6 +195,7 @@
 | [配页核对](guides/duplex.md) | 正反面分开扫，按原纸查缺页、比重复，补一面再合并 PDF | [找漏扫的一面](https://vince0120.github.io/campus-kit/duplex/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-duplex.html) |
 | [答疑候场](guides/hours.md) | 暂离保留顺序，比较不同用时下的叫号安排，确认后才同题合讲 | [试算还能问几轮](https://vince0120.github.io/campus-kit/hours/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-hours.html) |
 | [划分体检](guides/split.md) | 沿样本来源查训练与验证重合，保留测试集，按组调整划分并复核 | [查同源记录](https://vince0120.github.io/campus-kit/split/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-split.html) |
+| [录音补句](guides/mend.md) | 用备份录音补一句，保留主录音的时间线。试听、逐段确认、导出 WAV | [听一听](https://vince0120.github.io/campus-kit/mend/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-mend.html) |
 
 ## 数据与离线使用
 

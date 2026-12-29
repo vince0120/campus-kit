@@ -163,6 +163,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Duplex Check](https://vince0120.github.io/campus-kit/duplex/?lang=en) | Match fronts and backs, inspect duplicate scans and restore a missing side before exporting a PDF. [Guide](guides/duplex.md#duplex-check) |
 | [Office Hours](https://vince0120.github.io/campus-kit/hours/?lang=en) | Try a break, compare how many turns fit and manage a local queue with opt-in groups and a ticket display. [Guide](guides/hours.md#office-hours) |
 | [Split Check](https://vince0120.github.io/campus-kit/split/?lang=en) | Trace sources shared by train and validation, hold out test-linked rows and compare grouped splits. [Guide](guides/split.md#split-check) |
+| [Lecture Patch](https://vince0120.github.io/campus-kit/mend/?lang=en) | Align two recordings, listen to a missing sentence and patch it without shifting your notes. [Guide](guides/mend.md#lecture-patch) |
 
 ## Privacy
 

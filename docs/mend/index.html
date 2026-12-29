@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; media-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="课堂录音突然没声？把同一堂课的两份录音对齐，试听缺口，用备份补回一句，原时间不变。Align two recordings, listen and patch a dropout from a backup on your device.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/mend/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/mend/">
+<meta property="og:title" content="录音补句 · Lecture Patch | CampusKit">
+<meta property="og:description" content="录音漏了一句？把两个麦克风对齐，试听备份再补回，笔记时间不变。 Align two recordings, listen and patch a missing sentence from a backup. Keep the original timeline.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/mend.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 录音补句 · Lecture Patch。两路录音上下对齐，框出主录音的空白，箭头从下方的备份波形指向缺口。录音漏了一句，如何从备份补回来？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>录音补句 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="mend.css">
+</head>
+<body data-app="录音补句">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div>
+   <div class="row wrap"><h1 data-en="Lecture Patch">录音补句</h1><button class="soft" id="quiz" data-en="Listening quiz">听力挑战</button></div>
+   <p data-en="Patch a sentence from a backup. Keep your notes in sync.">漏了一句？用备份录音补回，笔记时间不变。</p>
+  </div>
+  <div class="actions">
+   <button id="open" data-en="Open two tracks">打开两份录音</button>
+   <button id="export" class="primary" data-en="Export" disabled>导出成品</button>
+  </div>
+ </div>
+ <p id="error" class="error" role="alert" hidden></p>
+ <div id="desk" hidden>
+  <section class="studio">
+   <div class="between wrap top">
+    <div class="row wrap">
+     <span id="source"></span>
+     <strong id="sync"></strong>
+    </div>
+    <button id="align" data-en="Check sync">核对时间</button>
+   </div>
+   <div class="timeline">
+    <div class="channels">
+     <div><b>A</b><span data-en="Main">主录音</span></div>
+     <div><b>B</b><span data-en="Backup">备份</span></div>
+    </div>
+    <div id="view">
+     <canvas id="waves" aria-hidden="true"></canvas>
+     <div id="needle" hidden></div>
+    </div>
+   </div>
+   <div class="between wrap tools">
+    <div id="selection"></div>
+    <div class="row zoom">
+     <button id="less" aria-label="缩小">−</button>
+     <button id="more" aria-label="放大">＋</button>
+     <button id="focus" data-en="Selection">看选区</button>
+     <button id="all" data-en="Full track">看全程</button>
+    </div>
+   </div>
+   <div id="monitor" class="between wrap">
+    <div class="row" id="playback" role="group">
+     <button id="listenA"><span data-en="Main">主录音</span></button>
+     <button id="listenB"><span data-en="Backup">备份</span></button>
+     <button id="listenMix"><span data-en="Preview">补后试听</span></button>
+    </div>
+    <audio id="preview" controls preload="metadata" controlslist="nodownload"></audio>
+    <span id="idle" data-en="Pick a track to hear the selection in context.">点一个声源，连同前后文一起听。</span>
+   </div>
+   <p id="watch" role="status" hidden></p>
+  </section>
+  <section id="challenge" class="card pad" hidden></section>
+  <section id="wait" class="card pad" hidden></section>
+  <div id="panels">
+   <section class="card pad" id="editor"></section>
+   <section class="card pad" id="list"></section>
+  </div>
+  <div id="tip" class="between wrap">
+   <span class="hint" data-en="Review each patch. Only your saved selection goes into the export. Nothing stays after closing.">逐段试听，只有加入成品的片段会导出。关闭页面前可保存方案。</span>
+   <button class="link" id="sheet" data-en="Save or restore edits">保存或恢复方案</button>
+  </div>
+ </div>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close" class="close"></button></div>
+  <div id="content"></div>
+  <p class="error" role="alert" id="problem" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<dialog id="busy" aria-labelledby="status">
+ <div class="body"><h2 id="status"></h2><progress id="progress" max="1"></progress><button id="cancel" data-en="Cancel">取消</button></div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../sync/timing.js"></script>
+<script src="../gap/plan.js"></script>
+<script src="../gap/wave.js"></script>
+<script src="../gap/sample.js"></script>
+<script src="align.js"></script>
+<script src="mix.js"></script>
+<script src="report.js"></script>
+<script src="example.js"></script>
+<script src="words.js"></script>
+<script src="tracks.js"></script>
+<script src="project.js"></script>
+<script src="ui.js"></script>
+<script src="marks.js"></script>
+<script src="files.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
