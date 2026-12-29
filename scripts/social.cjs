@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ apply:['这封面试邀请对应哪个岗位？','蓝色信封里露出一封标记申请编号的回信，旁边是已勾选的日历'],
  dorm:['门够宽，行李怎么还过不去？','俯视双人宿舍，行李路线沿着床和收纳箱之间的窄口拐弯'],
  curve:['训练重启，哪个高分还能用？','两条训练曲线在恢复点分开，橙色虚线的峰值落在旧分支上'],
  gutter:['封面多一页，内侧留白还对吗？','翻开的报告有几行字伸入橙色装订区，右页有一张柱状图'],

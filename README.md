@@ -179,6 +179,7 @@
 | [装订预检](guides/gutter.md) | 双面 PDF 逐页量装订边，核对章节正反面，试印一张或另存整份副本 | [翻开报告](https://vince0120.github.io/campus-kit/gutter/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-gutter.html) |
 | [续跑曲线](guides/curve.md) | 按检查点接起训练日志，查出旧分支上的高分，导出曲线和逐条去留记录 | [核对高分](https://vince0120.github.io/campus-kit/curve/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-curve.html) |
 | [宿舍试摆](guides/dorm.md) | 按尺寸试摆家具，核对开门和柜前留空，比较行李路线和挪动方案 | [试摆宿舍](https://vince0120.github.io/campus-kit/dorm/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-dorm.html) |
+| [实习回信](guides/apply.md) | 同一家公司投多个岗位，在本机核对回信并导出跟进待办 | [试三封回信](https://vince0120.github.io/campus-kit/apply/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-apply.html) |
 
 ## 数据与离线使用
 
@@ -232,3 +233,5 @@ CampusKit 自写代码采用 [MIT License](LICENSE)。讲义页签、答辩彩�
 换班试排在本机运行 HiGHS 1.16.1。参见 [MIT 许可与来源](docs/swap/vendor/LICENSES.txt)，用 `python scripts/vendor-swap.py` 核验并重建内嵌的 WebAssembly 版本。
 
 重跑包使用 Lezer 的 Python 语法解析器。四个 MIT 组件的[版本、出处与许可](docs/notebook/vendor/LICENSES.txt)随离线版保留。运行 `python scripts/vendor-notebook.py` 从固定版本重新生成，脚本核对每个压缩包的 SHA-512。
+
+实习回信使用本机打包的 postal-mime 4.3.1 解析邮件。参见 [MIT-0 许可和来源](docs/apply/vendor/LICENSES.txt)。运行 `python scripts/vendor-apply.py` 校验固定的 SHA-512 并重新打包。

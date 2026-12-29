@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  apply:['核对实习邮件对应的岗位，记录进度','Match a reply to an internship application',
+    '实习回信|实习投递|投递进度|求职进度|校招进度|秋招进度|找实习|投了两个岗位|招聘邮件|求职邮件|面试邀请|拒信|岗位回信|申请编号|实习面试|实习申请|job application|internship application|interview invitation|track internship|recruiter email|job rejection|offer letter|job tracker|application inbox',
+    '实习|校招|秋招|春招|应聘|求职|招聘|岗位|面试|笔试|offer|internship|recruiter|hiring|job|role',
+    '投递|回信|邮件|哪份|哪个|编号|跟进|进度|通知|拒绝|申请|公司|回复|email|reply|applied|company|interview|invitation|follow up|track|status|application|rejection'],
   dorm:['画宿舍平面图，试走行李路线','Plan a dorm and test a suitcase route',
     '宿舍布局|摆家具|宿舍试摆|布置宿舍|寝室布局|寝室家具|家具摆放|摆放家具|宿舍平面图|试摆家具|行李箱能过|寝室摆放|房间布局|宿舍搬家|家具挡门|dorm layout|dorm room|furniture layout|arrange furniture|suitcase fit|door swing|room planner|furniture placement|move furniture',
     '宿舍|寝室|房间|床边|行李箱|衣柜|书桌|床架|furniture|wardrobe|suitcase|dorm|desk|bed',

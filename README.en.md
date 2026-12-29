@@ -147,6 +147,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Binding Proof](https://vince0120.github.io/campus-kit/gutter/?lang=en) | Check facing PDF pages, reserve space at the spine and print a proof sheet before binding. |
 | [Training Curves](https://vince0120.github.io/campus-kit/curve/?lang=en) | Reconnect logs from resumed training. Trace old peaks and conflicting steps, then export an SVG, CSV and audit. [Example and guide](guides/curve.md#training-curves) |
 | [Dorm Layout](https://vince0120.github.io/campus-kit/dorm/?lang=en) | Arrange furniture to scale and test a suitcase route. [Try the challenge](https://vince0120.github.io/campus-kit/dorm/?lang=en&challenge=1) · [Guide](guides/dorm.md#dorm-layout) |
+| [Application Inbox](https://vince0120.github.io/campus-kit/apply/?lang=en) | File internship replies by role, check ambiguous matches and export follow-up tasks. [Guide](guides/apply.md#application-inbox) |
 
 ## Privacy
 
@@ -173,3 +174,5 @@ Flashcard Pack runs sql.js 1.17.0 in memory. The [MIT license and source details
 Section Swap uses HiGHS 1.16.1 locally. Its [MIT notice and sources](docs/swap/vendor/LICENSES.txt) ship with the runtime. Verify and rebuild the WebAssembly bundle with `python scripts/vendor-swap.py`.
 
 Notebook Pack includes the Lezer Python parser. [Versions, sources and MIT licenses](docs/notebook/vendor/LICENSES.txt) are bundled offline. Run `python scripts/vendor-notebook.py` to rebuild it from the pinned archives with SHA-512 checks.
+
+Application Inbox uses postal-mime 4.3.1 on this device. See its [MIT-0 notice and source](docs/apply/vendor/LICENSES.txt). Run `python scripts/vendor-apply.py` to verify the pinned SHA-512 and rebuild the bundle.

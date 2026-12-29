@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data: blob: 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:">
+<meta name="description" content="同一家公司投了两个实习，笔试、面试、拒信分别对应哪一份？在本机核对邮件，记录每个岗位的进度和待办。Match internship emails with applications by role, number and thread, without connecting an inbox.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/apply/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/apply/">
+<meta property="og:title" content="实习回信 · Application Inbox | CampusKit">
+<meta property="og:description" content="同一家公司投了两个岗位，哪份收到了面试？对照申请编号和邮件记录，确认后再更新进度。 Two roles at one company? Match replies by application ID, role and thread before recording a change.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/apply.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 实习回信 · Application Inbox。蓝色信封里露出一封标记申请编号的回信，旁边是已勾选的日历。这封面试邀请对应哪个岗位？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>实习回信 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="apply.css">
+</head>
+<body data-app="实习回信">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Application Inbox">实习回信</h1>
+   <p data-en="One company, two internships. Which one sent this invitation?">同一家公司投了两个实习，这封面试邀请对应哪一个？</p>
+  </div>
+  <div class="actions top">
+   <input id="file" type="file" accept=".eml,message/rfc822" multiple hidden>
+   <input id="backup" type="file" accept=".json,application/json" hidden>
+   <button id="paste"><span data-en="Paste">粘贴回信</span></button>
+   <button id="import" class="primary"><span data-en="Open .eml">导入 .eml</span></button>
+   <button id="output"><span data-en="Files">存档与导出</span></button>
+  </div>
+ </div>
+ <div class="desk">
+  <div class="rail">
+   <section class="card list">
+    <div class="between">
+     <h2><span data-en="Applications">我的投递</span> <small id="total"></small></h2>
+     <button class="link" id="add"><span data-en="Add role">添加岗位</span></button>
+    </div>
+    <input type="search" id="search" autocomplete="off" hidden>
+    <div id="jobs"></div>
+   </section>
+   <section class="card list">
+    <div class="between">
+     <h2><span data-en="Next steps">待办</span> <small id="count"></small></h2>
+     <button class="link" id="task"><span data-en="Add task">加待办</span></button>
+    </div>
+    <div id="tasks"></div>
+   </section>
+  </div>
+  <section id="inbox" class="card" tabindex="-1">
+   <div class="between rowHead">
+    <div class="row wrap">
+     <h2 id="queue"></h2>
+     <span id="sample" class="tag" data-en="Example">虚构示例</span>
+    </div>
+    <div class="row nav">
+     <button id="prev"></button><span id="counter"></span><button id="next"></button>
+    </div>
+   </div>
+   <div id="review"></div>
+   <div class="between wrap deskFoot">
+    <div class="row wrap"><button id="undo" class="link" data-en="Undo">撤销</button>
+     <button id="clear" class="link"></button></div>
+    <div class="row wrap">
+     <button id="empty" class="link"></button>
+    </div>
+   </div>
+  </section>
+ </div>
+ <p id="privacy" class="hint"></p>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title"><div class="body">
+ <div class="between"><h2 id="title"></h2><button id="done" class="close"></button></div>
+ <div id="panel"></div>
+ <p id="warning" role="alert" class="error" hidden></p>
+</div></dialog>
+<dialog id="busy" aria-labelledby="busyLabel"><div class="body">
+ <h2 id="busyLabel"></h2><progress id="progress"></progress>
+ <button id="stop" data-en="Cancel batch">取消整批</button>
+</div></dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="vendor/postal.js"></script>
+<script src="letters.js"></script>
+<script src="engine.js"></script>
+<script src="demo.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

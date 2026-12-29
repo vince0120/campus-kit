@@ -608,3 +608,6 @@ html[lang=en] .categories button{font-size:13px}
 
 .dormArt{--art:#fae3bd;--brand:#88471f;--tint:#ffeed5}
 .dormRoom{transform:rotate(-5deg);filter:drop-shadow(0 6px 4px #76502c22)}
+
+.applyArt{--art:#dce6ff;--brand:#2b4d99;--tint:#e9efff}
+.applyMail{filter:drop-shadow(0 7px 5px #2e4b8026)}

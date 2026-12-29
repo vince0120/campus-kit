@@ -710,3 +710,11 @@
 [宿舍试摆](../guides/dorm.md)同时检查摆放和行李路线。54 cm 的箱子能过 90 cm 的门，但到床边还差 8 cm。试着左挪收纳箱，或在门外转向。[来做挪动挑战](https://vince0120.github.io/campus-kit/dorm/?challenge=1) · [宿舍入住工具单](https://vince0120.github.io/campus-kit/#kit=dorm,rota,share,shuttle)
 
 用独立的半厘米网格法核对 652 个几何场景，179 个可达，473 个不可达。检查 416 段行李轨迹。结论只针对行李的平面占地。[示例与验证](dorm-study.md) · [算法测试](../tests/dorm.test.cjs) · [浏览器测试](../tests/dorm.browser.cjs)
+
+## 61 · 实习回信
+
+[周榜首位的 Horizon](trending-2026-12-29.md)引出了信息筛选问题。投实习时，来自同一公司的邮件可能对应几份申请。[rapport #14](https://github.com/EGulinsky/rapport/issues/14) 记录过错误关联已被拒岗位的情况，[JobPilot #82](https://github.com/SagiEv/JobPilot/issues/82) 记录过跨公司的误判。
+
+[实习回信](../guides/apply.md)让学生只挑几封邮件，在本机对照申请编号、回复关系、公司与岗位。证据冲突时不预选，任何进度变化都要本人确认。[打开三封虚构回信](https://vince0120.github.io/campus-kit/apply/)
+
+32 种情形各生成 6 种邮件，共 192 封。60 封给出预期建议，132 封按预期保留人工判断。测试没有使用私人邮箱。[方法与限制](apply-study.md) · [算法测试](../tests/apply.test.cjs) · [浏览器测试](../tests/apply.browser.cjs)

@@ -40,6 +40,7 @@ async function build(){
  add('OCR-NOTICES.txt',utf8(path.join(root,'ocr','vendor','LICENSES.txt')));
  add('SQLJS-NOTICES.txt',utf8(path.join(root,'stack','vendor','LICENSES.txt')));
  add('HIGHS-NOTICES.txt',utf8(path.join(root,'swap','vendor','LICENSES.txt')));
+ add('POSTAL-MIME-NOTICES.txt',utf8(path.join(root,'apply','vendor','LICENSES.txt')));
  for(const slug of fs.readdirSync(root).sort()){
    const file=path.join(root,slug,'index.html');
    if(!fs.existsSync(file))continue;
