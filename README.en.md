@@ -183,6 +183,7 @@ Try [Lecture Index](https://vince0120.github.io/campus-kit/folio/) and select a 
 | [Copy Check](https://vince0120.github.io/campus-kit/copycheck/?lang=en) | Compare folders or SHA-256 lists and pack just the missing paths. [Guide](guides/copycheck.md#copy-check) |
 | [Back Row](https://vince0120.github.io/campus-kit/backrow/?lang=en) | Check a projected slide from the last seat and make close-up pages. [Guide](guides/backrow.md#back-row) |
 | [Loop Cards](https://vince0120.github.io/campus-kit/loop/?lang=en) | Follow answers to the next stop. Print cards, find split loops and check group routes. [Guide](guides/loop.md#loop-cards) |
+| [Quote Check](https://vince0120.github.io/campus-kit/quote/?lang=en) | Check quotations against PDFs. Compare numbers, omissions, printed labels and PDF order. [Guide](guides/quote.md#quote-check) |
 
 ## Privacy
 

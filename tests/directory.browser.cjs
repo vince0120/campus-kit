@@ -96,6 +96,12 @@ run(async({base,page,fits})=>{
    a.deepEqual(await ordered(r),talk);await fits(r);
    await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #busB');
    await r.click('#busB');a.match(await r.innerText('#quiz'),/答对|Correct/);await fits(r);
+   const quotations=['quote','folio','dedupe','cite','xref'];
+   await r.goto(base+query+'#kit='+quotations.join(','));await r.waitForSelector('#setBanner');
+   a.equal((await r.textContent('#setName')).trim(),query?'Citation review kit':'引文核对工具单');
+   a.deepEqual(await ordered(r),quotations);await fits(r);
+   await r.locator('.tile:visible').first().click();await r.waitForSelector('#work[data-ready=yes] #number');
+   await r.click('#number');a.match(await r.innerText('#sourceName'),/工作日|Weekday/);await fits(r);
    const game=['loop','links','vote','bubble'];
    await r.goto(base+query+'#kit='+game.join(','));await r.waitForSelector('#setBanner');
    a.equal((await r.textContent('#setName')).trim(),query?'Classroom loop kit':'课堂接龙工具单');

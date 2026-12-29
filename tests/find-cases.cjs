@@ -2,6 +2,7 @@
 // Deliberately phrased differently from the tool names. These are curated
 // regression scenarios, not user logs or a representative accuracy sample.
 const questions={
+ quote:['论文的引文页码和原文对得上吗','Verify a quote against the source PDF'],
  loop:['给全班做一圈题卡找下一站','Can I make a quiz loop for class?'],
  backrow:['答辩时最后一排能看清图上的字吗','Can people in the back row read my slides?'],
  copycheck:['U盘里的实验数据拷齐了吗','How do I compare two folders after moving my lab data?'],
@@ -89,6 +90,7 @@ const outside=[
  'Solve a graph theory exercise','Find a plagiarism checker','Build a website for my club','Show me a classification report','What should I eat for dinner?'
 ];
 const inside={
+ quote:'这句话来自哪篇论文的第几页',
  loop:'想让同学分组在教室走一圈答题',
  backrow:'投影仪上课件的字太小怎么放大',
  copycheck:'从机房复制回来的备份有没有少文件',

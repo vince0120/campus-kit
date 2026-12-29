@@ -213,6 +213,7 @@
 | [拷贝核对](guides/copycheck.md) | 核对机房、U 盘与宿舍的文件夹或清单，找出漏拷和同名改动，按需导出补拷包。 | [验备份](https://vince0120.github.io/campus-kit/copycheck/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-copycheck.html) |
 | [后排试读](guides/backrow.md) | 按座位距离预览 PDF 或截图，试读小字，把图例和单位单独放大讲。 | [坐到后排](https://vince0120.github.io/campus-kit/backrow/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-backrow.html) |
 | [解题接龙](guides/loop.md) | 按答案走六站，或自编题卡检查错贴的答案条 | [玩一圈](https://vince0120.github.io/campus-kit/loop/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-loop.html) |
+| [引文回查](guides/quote.md) | 对照 PDF 核实原话、数字、省略处和出处页码 | [核实原句](https://vince0120.github.io/campus-kit/quote/) | [下载 HTML](https://github.com/vince0120/campus-kit/releases/latest/download/CampusKit-quote.html) |
 
 ## 数据与离线使用
 

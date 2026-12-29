@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; worker-src blob:; font-src blob: data: 'self'; img-src blob: data: 'self'">
+<meta name="description" content="论文里的直接引文，真的是这份文献、这个页码、这几个数字吗？本地对照 PDF，查看省略内容和相邻两页。Check direct quotes, source pages, omissions and numerical differences against local PDFs.">
+<!-- link preview -->
+<link rel="canonical" href="https://vince0120.github.io/campus-kit/quote/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CampusKit">
+<meta property="og:url" content="https://vince0120.github.io/campus-kit/quote/">
+<meta property="og:title" content="引文回查 · Quote Check | CampusKit">
+<meta property="og:description" content="对照多份 PDF 检查原句、数字和页码，展开引文中间省掉的文字。 Match draft quotes to source PDFs. Inspect changed numbers, omitted words and page labels.">
+<meta property="og:image" content="https://vince0120.github.io/campus-kit/cards/quote.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="CampusKit 引文回查 · Quote Check。放大镜正对文献中高亮的一句原文。原文写的是 18，还是 1.8？">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end preview -->
+<title>引文回查 · CampusKit</title>
+<link rel="icon" href="../shared/mark.svg">
+<link rel="stylesheet" href="../shared/kit.css">
+<link rel="stylesheet" href="quote.css">
+</head>
+<body data-app="引文回查">
+<header></header>
+<main class="shell">
+ <div class="intro">
+  <div><h1 data-en="Quote Check">引文回查</h1>
+   <p data-en="Check the words, numbers and page behind a direct quote.">交稿前，逐句对照引文、数字和出处页码。</p></div>
+  <div class="actions">
+   <button id="sample" class="link" data-en="Try sample">示例</button>
+   <button id="export" data-en="Save notes">导出记录</button>
+   <button id="open" class="primary" data-en="Add sources">导入文献</button>
+  </div>
+ </div>
+ <p id="error" class="error" hidden role="alert"></p>
+ <div id="work">
+  <div id="shelf" class="between wrap"></div>
+  <section id="queue" class="card">
+   <div class="between wrap">
+    <h2 data-en="Draft quotes">稿件引文</h2>
+    <button id="edit" class="link" data-en="Paste quotes">粘贴引文</button>
+   </div>
+   <div class="between wrap" id="tally"></div>
+   <div id="list"></div>
+   <div id="jump"></div>
+  </section>
+  <section id="sheet" class="card" aria-labelledby="sentence">
+   <div id="draft"></div>
+   <div id="evidence"></div>
+   <div id="decide"></div>
+  </section>
+  <div id="scope" class="between wrap"></div>
+ </div>
+ <span id="announce" role="status" class="sr-only"></span>
+</main>
+<footer></footer>
+<dialog id="modal" aria-labelledby="title">
+ <div class="body">
+  <div class="between"><h2 id="title"></h2><button id="close"></button></div>
+  <div id="content"></div>
+  <p id="problem" role="alert" class="error" hidden></p>
+  <div id="bottom" class="actions"></div>
+ </div>
+</dialog>
+<script src="../shared/common.js"></script>
+<script src="../shared/shell.js"></script>
+<!-- quote PDF library -->
+<script src="../folio/reader.js"></script>
+<script src="../backrow/geometry.js"></script>
+<script src="../backrow/text.js"></script>
+<script src="map.js"></script>
+<script src="diff.js"></script>
+<script src="find.js"></script>
+<script src="read.js"></script>
+<script src="records.js"></script>
+<script src="demo.js"></script>
+<script src="ui.js"></script>
+<script src="sources.js"></script>
+<script src="viewer.js"></script>
+<script src="review.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

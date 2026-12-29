@@ -25,9 +25,10 @@ const Directory=(()=>{
    ['课程变更',['notice','due','changes','delta','audit']],
    ['资料交接',['copycheck','deck','notice','scrub']],
    ['答辩准备',['backrow','deck','pitch','lines','copycheck']],
-   ['课堂接龙',['loop','links','vote','bubble']]
+   ['课堂接龙',['loop','links','vote','bubble']],
+   ['引文核对',['quote','folio','dedupe','cite','xref']]
  ];
- const translations={'期末复习':'Exam week','开学选课':'Registration','小组汇报':'Group talk','社团活动':'Club event','实验报告':'Lab report','文献综述':'Literature review','助教上课':'Teaching','课后答疑':'Office hours','双语课堂':'Bilingual class','听课补记':'Lecture notes','课间空档':'Between classes','课后自测':'Study practice','课程项目':'Course project','论文交稿':'Thesis hand-in','模型实验':'Model training','宿舍入住':'Move-in','实习投递':'Internship','纸质作业':'Paper homework','课程变更':'Class updates','资料交接':'File handoff','答辩准备':'Talk prep','课堂接龙':'Classroom loop'};
+ const translations={'期末复习':'Exam week','开学选课':'Registration','小组汇报':'Group talk','社团活动':'Club event','实验报告':'Lab report','文献综述':'Literature review','助教上课':'Teaching','课后答疑':'Office hours','双语课堂':'Bilingual class','听课补记':'Lecture notes','课间空档':'Between classes','课后自测':'Study practice','课程项目':'Course project','论文交稿':'Thesis hand-in','模型实验':'Model training','宿舍入住':'Move-in','实习投递':'Internship','纸质作业':'Paper homework','课程变更':'Class updates','资料交接':'File handoff','答辩准备':'Talk prep','课堂接龙':'Classroom loop','引文核对':'Citation review'};
  function encode(list,known){
    if(!Array.isArray(list)||!list.length||list.length>max||new Set(list).size!==list.length||
       list.some(slug=>typeof slug!=='string'||!/^[a-z][a-z0-9-]*$/.test(slug)||!known.has(slug)))throw Error('请选择 1 至 8 个不同的工具');

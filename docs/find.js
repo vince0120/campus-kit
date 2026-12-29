@@ -4,6 +4,10 @@
 // one distinctive phrase or several clues. Never put the query in a link.
 const CampusFind=(()=>{
  const scenarios={
+  quote:['对照文献原文、页码和省略内容','Check quoted wording, numbers and source pages',
+    '引文回查|直接引语|逐字核对|原文出处|核对原句|引文页码|引号里的|引文原文|查引文|核实引文|查证引文|引文中的|省略号|direct quote|direct quotation|quote check|verify a quote|check a quote|verify quotes|quoted passage|page of a quote|omitted text',
+    '引文|原句|引语|原话|引用的|引用了|引用原文|这句话|quotation|quoted|quote|quotes|quotations',
+    '哪一页|原文|哪篇|哪份|出处|省略|逐字|页码|是否准确|写错|查证|核实|说过|数字|一样|来源|source|wording|paper|pages|page|pdf|reliable|verify|accurate|verbatim|number|omitted|ellipsis'],
   loop:['用答案串起下一站，打印一圈题卡','Follow answers around a loop of printable cards',
     '解题接龙|答题接龙|答案条|一圈题卡|接龙题|题卡接力|校园早八|loop cards|question loop|quiz loop|scavenger hunt|answer strips|math loop|loop of cards',
     '课堂|小组|班级|分组|练习|答题|题卡|环节|教室|同学|class|exercise|worksheet|quiz|card|activity|answer',

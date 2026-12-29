@@ -7,6 +7,7 @@ const root=path.resolve(__dirname,'..','docs');
 const site='https://vince0120.github.io/campus-kit/';
 const cards=require('../docs/english.js').cards;
 const hooks={
+ quote:['原文写的是 18，还是 1.8？','放大镜正对文献中高亮的一句原文'],
  loop:['你能用六道题走回起点吗？','两张彩色题卡用箭头相连，右卡下方有对勾'],
  backrow:['坐到最后一排，图例还能看清吗？','投影仪幕布上有折线，放大镜在右侧的图例上'],
  copycheck:['都是六个文件，拷齐了吗？','两只文件夹之间有双向箭头，右边的文件夹有一个勾'],

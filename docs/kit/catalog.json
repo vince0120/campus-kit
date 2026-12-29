@@ -754,8 +754,8 @@
     "links/app.js"
    ],
    "packed": [
-    437432,
-    "86b32855e88c145c8bc001294ee1ca4133cf5f98eafebdded1d8720cb623411a"
+    437755,
+    "c09cba870b8794823549443eacfb37625469327d10e524cf2634be4aee37f0cb"
    ]
   },
   "loop": {
@@ -1143,6 +1143,35 @@
    "packed": [
     4205871,
     "6ef493dd8e006e6ecfca1d490f519d9faa9ffc24c03dfd4f81c8eda65ecc50bf"
+   ]
+  },
+  "quote": {
+   "files": [
+    "quote/index.html",
+    "shared/mark.svg",
+    "shared/kit.css",
+    "quote/quote.css",
+    "shared/common.js",
+    "shared/shell.js",
+    "folio/vendor/pdfjs.js",
+    "folio/reader.js",
+    "backrow/geometry.js",
+    "backrow/text.js",
+    "quote/map.js",
+    "quote/diff.js",
+    "quote/find.js",
+    "quote/read.js",
+    "quote/records.js",
+    "quote/demo.js",
+    "quote/ui.js",
+    "quote/sources.js",
+    "quote/viewer.js",
+    "quote/review.js",
+    "quote/app.js"
+   ],
+   "packed": [
+    3327537,
+    "81b27400d280c091f4da5f743c2226e46c8e4662e047907f435f5539d259f8a1"
    ]
   },
   "rank": {
@@ -2733,12 +2762,12 @@
    "272555f43a20d650b2b857b8cf832aed935484c64ecc1cbe0bd248cd63c60b1c"
   ],
   "directory.js": [
-   4841,
-   "6aed5f0a57cfcf5dfbc2e01dcfc7f89d98287836d62af0ef00bcbbd9f993eea2"
+   4936,
+   "06a0d93f6cfa57e7be417ea55c40d31241dce78ecb5467a8b37e59fa0628469b"
   ],
   "english.js": [
-   18415,
-   "c43bca5210fd7e984ea4dd04254ccae7cffad83c3c5eb82fb88e135af61b073d"
+   18643,
+   "c52adcd81b2d3a1cdcc23127f25e14febda3c195f0f583646a7c72de61da3573"
   ],
   "links/vendor/jsQR.js": [
    268479,
@@ -3315,6 +3344,58 @@
   "poster/app.js": [
    29224,
    "63ba3810cbac1507574f790111bb090e83f5e0d477578e196f694159d4a61b91"
+  ],
+  "quote/index.html": [
+   4008,
+   "226eb3b90744ab89460f7c1ed80e1c1d5e63dc6a9a0aff66d2019c00f91cd4e0"
+  ],
+  "quote/quote.css": [
+   7608,
+   "b089b2ccb85bf246bf4f145f2452d0140aa35ee1578e93fb60acd728c29eff98"
+  ],
+  "quote/map.js": [
+   5900,
+   "a105f4883db138507e1b2aba58685322c65f92c2f6ace68150a5ca331c7af127"
+  ],
+  "quote/diff.js": [
+   5333,
+   "677d96224c691818eb94da00a11bb70c8f9b791d229dfa6eb26e6454b8a095b4"
+  ],
+  "quote/find.js": [
+   6932,
+   "7e472ad8b865cb19d17b304c7fc95b39daf0808a3c89cc5361b26bdc371d9cba"
+  ],
+  "quote/read.js": [
+   4661,
+   "79af64c0077c3e26ef89a4a56de41500767dbf99fc9b3f3778d28764a1102c0a"
+  ],
+  "quote/records.js": [
+   4748,
+   "9e950b27f31ca021f02f1a439c4d2b641d6649cc7117e02e2235789a31cc4882"
+  ],
+  "quote/demo.js": [
+   2702,
+   "4e4cab01fc54f553f2d55f625d2519e70da54b91477bfb61886c464ee5f1c89f"
+  ],
+  "quote/ui.js": [
+   5728,
+   "4cbcd5545d67f85d728c7baaa90a5b67c96a5853decfd686c4420c714795997d"
+  ],
+  "quote/sources.js": [
+   10994,
+   "80690c1e56282e86842c0d9fdc3788e1b99f7cc0167845d1e187eedb3806ab42"
+  ],
+  "quote/viewer.js": [
+   5768,
+   "babed3a8793314cbebad6ebe0116cefaae1d2bd2feeae5b6721a4c7cb15c0154"
+  ],
+  "quote/review.js": [
+   8231,
+   "a421672b8ce9d16ec63da8cad0c384d636fd077b1a6b0678384127ecbdb09bc8"
+  ],
+  "quote/app.js": [
+   5244,
+   "dc8b69ebd40181e76ce07328f15f89cb261ebc90a5999d1a3e886153246ce6a5"
   ],
   "rank/index.html": [
    4862,

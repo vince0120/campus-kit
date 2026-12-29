@@ -28,6 +28,11 @@ const KitPack=(()=>{
      ensure(source.includes(marker));
      source=source.replace(marker,'<script src="../folio/vendor/pdfjs.js"></script>\n<script src="../handout/vendor/pdf-lib.js"></script>');
    }
+   if(page==='quote/index.html'){
+     const marker='<!-- quote PDF library -->';
+     ensure(source.includes(marker));
+     source=source.replace(marker,'<script src="../folio/vendor/pdfjs.js"></script>');
+   }
    if(page==='flow/index.html'){
      const cached='<script src="demo-view.js"></script>';
      ensure(source.includes(cached));
